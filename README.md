@@ -113,6 +113,12 @@ The parallel batch produced 18 files from 21 attempts. Fifteen scenes opened wit
 
 The batch took about 25 minutes of wall time, with an estimated **$19.89** in API-equivalent usage. [See the per-run statistics](https://dmoliveira.github.io/renderfolio/?tab=Statistics) and [cost methodology](#-cost-estimates).
 
+## Model comparisons through the chat API
+
+The [model statistics](https://dmoliveira.github.io/renderfolio/?tab=Statistics) group results by model. A model family can have multiple weight variants. The archived model ID identifies the variant that produced each result. Infrastructure addresses and routing details stay private.
+
+The chat runs reuse the exact prompt, shared assets, and time limits for games and art. The model returns a complete HTML document in a single response. The archive records the requested reasoning setting. **Direct** means the retry requested no reasoning. These runs use a different harness from the coding agents. Token counts describe the accepted response. Costs remain unavailable without a published billable rate.
+
 ## Methodology
 
 - Each run receives its challenge followed by the shared instructions for [scenes](prompts/common.md), [games](prompts/game.md), [art](prompts/art.md) or [sprite games](prompts/sprites.md) and the same locally bundled Three.js r188 with OrbitControls. Each starts in a fresh working directory. No manual repairs are applied to generated HTML.

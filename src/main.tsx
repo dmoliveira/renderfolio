@@ -16,6 +16,7 @@ type Run = {
   iteration: number;
   seconds: number;
   limitSeconds?: number;
+  firstOutput?: number;
   partialUsage?: boolean;
   savedSeconds?: number;
   total: number | null;
@@ -966,6 +967,9 @@ function App({ runs, prompts }: Archive) {
                     .reduce((sum, r) => sum + (r.cost || 0), 0)
                     .toFixed(3)}{" "}
                   estimated API cost
+                  {filtered.some((r) => r.cost == null)
+                    ? " (priced runs only)"
+                    : ""}
                 </p>
                 <details className="totals">
                   <summary>Totals by model</summary>
@@ -1231,6 +1235,9 @@ function App({ runs, prompts }: Archive) {
                       Effort: detail.effort,
                       "UTC start": detail.started.slice(0, 19),
                       "Agent elapsed": detail.seconds + " s",
+                      ...(detail.firstOutput != null
+                        ? { "First output": detail.firstOutput + " s" }
+                        : {}),
                       "Final file saved":
                         detail.savedSeconds == null
                           ? "—"
