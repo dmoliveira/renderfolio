@@ -1,0 +1,642 @@
+import React, { useEffect, useState } from "react";
+import { createRoot } from "react-dom/client";
+import { frame } from "./frame";
+import "./style.css";
+type Run = {
+  id: string;
+  company: string;
+  model: string;
+  name: string;
+  agent: string;
+  started: string;
+  effort: string;
+  prompt: string;
+  iteration: number;
+  seconds: number;
+  total: number | null;
+  input: number | null;
+  output: number | null;
+  cached: number | null;
+  reasoning: number | null;
+  calls: number | null;
+  cost: number | null;
+  lines: number;
+  bytes: number;
+  sha256: string;
+  test?: {
+    canvasMs: number;
+    fps?: number;
+    minFps?: number;
+    draws?: number;
+    triangles?: number;
+    errors: number;
+    browser: string;
+  };
+};
+type Prompt = { id: string; name: string; text: string; hash: string };
+type Archive = { prompts: Prompt[]; runs: Run[] };
+const git = "https://github.com/dmoliveira/renderfolio";
+const pages = [
+  "Compare",
+  "Explore",
+  "Prompts",
+  "Models",
+  "Statistics",
+  "History",
+];
+const layouts = ["2×1", "2×2", "3×2", "2×3", "3×3"];
+const root = createRoot(document.querySelector("#root")!);
+const fmt = (n: number | null | undefined) =>
+  n == null ? "—" : n.toLocaleString("en-US");
+const duration = (r: Run) =>
+  Math.floor(r.seconds / 60) +
+  "m " +
+  String(Math.floor(r.seconds % 60)).padStart(2, "0") +
+  "s";
+const price = (r: Run) => (r.cost == null ? "Cost —" : "$" + r.cost.toFixed(3));
+const unique = (a: string[]) => Array.from(new Set(a));
+const path = (r: Run) => "./runs/" + r.id + "/";
+const year = (r: Run) => r.started.slice(0, 4);
+const icons: Record<string, string[]> = {
+  OpenAI: ["❋", "#80eac8"],
+  Google: ["✦", "#81afff"],
+  xAI: ["◩", "#e2ddff"],
+};
+let lib: Promise<string> | undefined;
+async function read(url: string) {
+  const r = await fetch(url);
+  if (!r.ok) throw Error(url);
+  return r.text();
+}
+function Live({ run }: { run: Run }) {
+  const [html, set] = useState("");
+  useEffect(() => {
+    let active = true;
+    Promise.all([read(path(run) + "source.json"), (lib ??= read("./three.js"))])
+      .then(([source, v]) => {
+        if (active) set(frame(JSON.parse(source), v));
+      })
+      .catch(() => set("Unable to load render."));
+    return () => {
+      active = false;
+    };
+  }, [run]);
+  return (
+    <iframe
+      sandbox="allow-scripts"
+      referrerPolicy="no-referrer"
+      title="Interactive render"
+      srcDoc={html}
+    />
+  );
+}
+const ga = import.meta.env.VITE_GA_ID;
+function track() {
+  if (!/^G-[A-Z0-9]+$/.test(ga) || navigator.doNotTrack === "1") return;
+  const w = window as any;
+  if (!w.dataLayer) {
+    w.dataLayer = [];
+    w.gtag = function () {
+      w.dataLayer.push(arguments);
+    };
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + ga;
+    document.head.append(s);
+    w.gtag("js", new Date());
+    w.gtag("config", ga, { send_page_view: false });
+  }
+  w.gtag("event", "page_view", {
+    page_location: location.href,
+    page_title: document.title,
+  });
+}
+function App({ runs, prompts }: Archive) {
+  const [query, setQuery] = useState(location.search),
+    [live, play] = useState<string[]>([]),
+    [notice, say] = useState("");
+  const q = new URLSearchParams(query),
+    get = (k: string) => q.get(k) || "";
+  function go(values: Record<string, string>, reset = false) {
+    const next = reset ? new URLSearchParams() : new URLSearchParams(query);
+    next.delete("page");
+    next.delete("detail");
+    for (const [k, v] of Object.entries(values))
+      v ? next.set(k, v) : next.delete(k);
+    history.pushState({}, "", location.pathname + "?" + next);
+    setQuery(location.search);
+    play([]);
+    say("");
+  }
+  useEffect(() => {
+    const back = () => {
+      setQuery(location.search);
+      play([]);
+    };
+    window.addEventListener("popstate", back);
+    return () => window.removeEventListener("popstate", back);
+  }, []);
+  const tab = pages.find((t) => t === get("tab")) || pages[0],
+    compare = tab === "Compare" || tab === "History";
+  const prompt = prompts.find((p) => p.id === get("prompt")) || prompts[0];
+  const label = (r: Run) => prompts.find((p) => p.id === r.prompt)?.name;
+  const layout =
+    layouts.find((l) => l === get("grid")) ||
+    (tab === "History" ? "2×1" : "3×2");
+  const size = +layout[0] * +layout[2],
+    blind = get("blind") === "1";
+  const selected = get("pick").split(",").filter(Boolean);
+  const all = runs.filter((r) => !compare || r.prompt === prompt.id);
+  const fields: Record<string, (r: Run) => string> = {
+    company: (r) => r.company,
+    model: (r) => r.model,
+    year,
+    iteration: (r) => "Run " + r.iteration,
+    effort: (r) => r.effort,
+  };
+  let filtered = all.filter((r) =>
+    Object.entries(fields).every(([k, f]) => !get(k) || get(k) === f(r)),
+  );
+  if (compare && selected.length)
+    filtered = selected.flatMap((id) => all.filter((r) => r.id === id));
+  if (tab === "History" && !selected.length)
+    filtered.sort((a, b) => a.started.localeCompare(b.started));
+  const count = Math.max(1, Math.ceil(filtered.length / size)),
+    page = Math.max(1, Math.min(count, Number(get("page")) || 1)),
+    shown = filtered.slice((page - 1) * size, page * size);
+  const detail = runs.find((r) => r.id === get("detail"));
+  const playing = shown.length > 0 && shown.every((r) => live.includes(r.id));
+  useEffect(() => {
+    document.title =
+      (detail && !blind ? detail.model + " · " : "") +
+      (compare ? prompt.name + " · " : "") +
+      tab +
+      " | Renderfolio";
+    track();
+  }, [query]);
+  const picker = (
+    field: string,
+    title: string,
+    options: string[],
+    value = get(field),
+    required = false,
+  ) => (
+    <select
+      aria-label={title}
+      value={value}
+      onChange={(e) =>
+        go({
+          [field]: e.target.value,
+          ...(field === "grid" ? {} : { pick: "" }),
+          ...(field === "company" ? { model: "" } : {}),
+        })
+      }
+    >
+      {!required && <option value="">{title}</option>}
+      {options.map((s) => (
+        <option key={s}>{s}</option>
+      ))}
+    </select>
+  );
+  const open = (r: Run) => go({ detail: r.id, page: String(page) });
+  const render = (r: Run, i: number) => {
+    const [icon, color] = icons[r.company] || ["◆", "#fff"];
+    const on = live.includes(r.id);
+    return (
+      <article key={r.id}>
+        <div className="art">
+          {on ? (
+            <Live run={r} />
+          ) : (
+            <button
+              className="poster"
+              onClick={() => play([...live, r.id])}
+              aria-label={"Play render " + (i + 1)}
+            >
+              <img loading="lazy" alt="" src={path(r) + "preview.jpg"} />
+              <b>▶</b>
+            </button>
+          )}
+          <button
+            className="num"
+            onClick={() =>
+              play(on ? live.filter((x) => x !== r.id) : [...live, r.id])
+            }
+          >
+            {on ? "■ Stop" : String(i + 1 + (page - 1) * size).padStart(2, "0")}
+          </button>
+          <button
+            className="zoom"
+            aria-label="Expand render"
+            onClick={() => open(r)}
+          >
+            ⤢
+          </button>
+        </div>
+        <button className="info" onClick={() => open(r)}>
+          <b className="symbol" style={{ color: blind ? "white" : color }}>
+            {blind ? "◇" : icon}
+          </b>
+          <strong>{blind ? "Render " + (i + 1) : r.name}</strong>
+          <span>{blind ? "" : r.company}</span>
+          <div className="price">{blind ? "Reveal ↗" : price(r)}</div>
+        </button>
+        {!blind && (
+          <div className="foot">
+            <small>
+              {r.effort} · {duration(r)} · {fmt(r.total)} tokens
+            </small>
+            <small>
+              Run {r.iteration} · {r.started.slice(0, 10)}
+            </small>
+          </div>
+        )}
+        {!compare && (
+          <button
+            className="caption"
+            onClick={() => go({ prompt: r.prompt }, true)}
+          >
+            {label(r)} ↗
+          </button>
+        )}
+      </article>
+    );
+  };
+  const share = async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      say("Link copied");
+    } catch {
+      say("Copy the URL from your address bar");
+    }
+  };
+  const modal = get("detail");
+  return (
+    <>
+      <header>
+        <a className="mark" href="./">
+          <div className="logo">
+            <i />
+            <i />
+            <i />
+          </div>
+          Renderfolio
+        </a>
+        <nav>
+          {pages.map((t) => (
+            <button
+              key={t}
+              className={tab === t ? "on" : ""}
+              onClick={() => go({ tab: t, prompt: prompt.id }, true)}
+            >
+              {t}
+            </button>
+          ))}
+        </nav>
+        <a href={git} className="tag">
+          GitHub ↗
+        </a>
+      </header>
+      <main>
+        <div className="row">
+          <div>
+            <div className="eyebrow">
+              ◈　
+              {compare
+                ? "PROMPT " + prompt.id + "　 /　 3D　 /　 V1.0"
+                : "ARCHIVE　 /　 " + runs.length + " RUNS"}
+            </div>
+            <h1>{compare ? prompt.name : tab}</h1>
+            <p>
+              {compare
+                ? prompt.text.split("\n")[0]
+                : "Browse the archive by model, prompt and generation."}
+            </p>
+          </div>
+          <div className="actions">
+            {compare && (
+              <button
+                onClick={() => go({ detail: "prompt", page: String(page) })}
+              >
+                〈 〉 View prompt
+              </button>
+            )}
+            <button onClick={share}>{notice || "Share ↗"}</button>
+          </div>
+        </div>
+        {compare && (
+          <div className="tabs">
+            {prompts.map((p) => (
+              <button
+                key={p.id}
+                className={p === prompt ? "active" : ""}
+                onClick={() => go({ tab, prompt: p.id, grid: layout }, true)}
+              >
+                {p.id}　{p.name}
+              </button>
+            ))}
+          </div>
+        )}
+        {tab === "Prompts" ? (
+          <div className="shelf">
+            {prompts.map((p) => (
+              <article key={p.id}>
+                <small>3D / {p.id}</small>
+                <h2>{p.name}</h2>
+                <p>{p.text.split("\n")[0]}</p>
+                <button onClick={() => go({ prompt: p.id }, true)}>
+                  Compare runs ↗
+                </button>
+              </article>
+            ))}
+          </div>
+        ) : tab === "Models" ? (
+          <div className="shelf">
+            {unique(runs.map((r) => r.model)).map((m) => {
+              const matches = runs.filter((r) => r.model === m),
+                r = matches[0];
+              return (
+                <article key={m}>
+                  <small>
+                    {r.company} / {r.agent}
+                  </small>
+                  <h2>{m}</h2>
+                  <button
+                    onClick={() => go({ tab: "Explore", model: m }, true)}
+                  >
+                    Explore {matches.length} runs ↗
+                  </button>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <>
+            <div className="tools">
+              {!selected.length &&
+                Object.entries(fields).map(([k, f], i) => (
+                  <React.Fragment key={k}>
+                    {picker(
+                      k,
+                      [
+                        "All companies",
+                        "All models",
+                        "All years",
+                        "All runs",
+                        "All efforts",
+                      ][i],
+                      unique(
+                        all
+                          .filter(
+                            (r) =>
+                              k !== "model" ||
+                              !get("company") ||
+                              get("company") === r.company,
+                          )
+                          .map(f),
+                      ),
+                    )}
+                  </React.Fragment>
+                ))}
+              {compare && (
+                <button
+                  onClick={() => go({ detail: "select", page: String(page) })}
+                >
+                  Choose runs {selected.length || "+"}
+                </button>
+              )}
+              {(selected.length > 0 ||
+                Object.keys(fields).some((k) => get(k))) && (
+                <button
+                  onClick={() =>
+                    go({ tab, prompt: prompt.id, grid: layout }, true)
+                  }
+                >
+                  Reset
+                </button>
+              )}
+              <span className="push" />
+              {tab !== "Statistics" && (
+                <>
+                  {count > 1 && (
+                    <>
+                      <button
+                        aria-label="Previous"
+                        disabled={page === 1}
+                        onClick={() => go({ page: String(page - 1) })}
+                      >
+                        ‹
+                      </button>
+                      <small>
+                        {page} / {count}
+                      </small>
+                      <button
+                        aria-label="Next"
+                        disabled={page === count}
+                        onClick={() => go({ page: String(page + 1) })}
+                      >
+                        ›
+                      </button>
+                    </>
+                  )}
+                  {picker("grid", "Grid", layouts, layout, true)}
+                  <button
+                    aria-pressed={blind}
+                    onClick={() =>
+                      go({ blind: blind ? "" : "1", page: String(page) })
+                    }
+                  >
+                    {blind ? "Reveal" : "Blind"}
+                  </button>
+                  <button
+                    disabled={!shown.length}
+                    className="play"
+                    onClick={() => play(playing ? [] : shown.map((r) => r.id))}
+                  >
+                    {playing ? "■　Stop all" : "▶　Play all"}
+                  </button>
+                </>
+              )}
+            </div>
+            {tab === "Statistics" ? (
+              <div className="table">
+                <table>
+                  <thead>
+                    <tr>
+                      {[
+                        "Model",
+                        "Prompt",
+                        "Effort",
+                        "Elapsed",
+                        "Input",
+                        "Cached",
+                        "Output",
+                        "Reasoning",
+                        "Total",
+                        "USD",
+                        "FPS",
+                        "Errors",
+                      ].map((k) => (
+                        <th key={k}>{k}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filtered.map((r) => (
+                      <tr key={r.id}>
+                        <td>
+                          <button onClick={() => open(r)}>{r.model}</button>
+                        </td>
+                        <td>{label(r)}</td>
+                        <td>{r.effort}</td>
+                        <td>{duration(r)}</td>
+                        {[
+                          r.input,
+                          r.cached,
+                          r.output,
+                          r.reasoning,
+                          r.total,
+                          r.cost,
+                          r.test?.fps,
+                          r.test?.errors,
+                        ].map((v, i) => (
+                          <td key={i}>{fmt(v)}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <div
+                className="grid"
+                style={{ "--n": +layout[0] } as React.CSSProperties}
+              >
+                {shown.map(render)}
+              </div>
+            )}
+            {!filtered.length && <p>No matching runs in the archive yet.</p>}
+          </>
+        )}
+      </main>
+      <footer>
+        {runs.length} runs · {unique(runs.map((r) => r.model)).length} models ·
+        — means unavailable · <a href={git + "#methodology"}>Methodology ↗</a>
+      </footer>
+      {modal && (
+        <dialog
+          ref={(d) => {
+            if (d && !d.open) d.showModal();
+          }}
+          onCancel={() => go({ page: String(page) })}
+        >
+          <div className="row">
+            <h2>
+              {detail
+                ? blind
+                  ? "Blind comparison"
+                  : detail.model
+                : modal === "select"
+                  ? "Choose runs"
+                  : prompt.name}
+            </h2>
+            <button onClick={() => go({ page: String(page) })}>Close ×</button>
+          </div>
+          {detail ? (
+            <>
+              <div className="stage">
+                <Live run={detail} />
+              </div>
+              <div className="tools">
+                <button
+                  onClick={() =>
+                    document.querySelector(".stage")?.requestFullscreen()
+                  }
+                >
+                  Fullscreen ⤢
+                </button>
+                <button onClick={share}>{notice || "Share ↗"}</button>
+                {!blind && (
+                  <a href={git + "/tree/main/public/runs/" + detail.id}>
+                    Source ↗
+                  </a>
+                )}
+              </div>
+              {!blind && (
+                <dl>
+                  {Object.entries({
+                    Harness: detail.agent,
+                    Effort: detail.effort,
+                    "UTC start": detail.started.slice(0, 19),
+                    Elapsed: detail.seconds + " s",
+                    Input: fmt(detail.input),
+                    Cached: fmt(detail.cached),
+                    Output: fmt(detail.output),
+                    Reasoning: fmt(detail.reasoning),
+                    Total: fmt(detail.total),
+                    USD: fmt(detail.cost),
+                    "Tool calls": fmt(detail.calls),
+                    HTML: fmt(detail.bytes) + " bytes",
+                    Lines: detail.lines,
+                    "Canvas visible": fmt(detail.test?.canvasMs) + " ms",
+                    "Page errors": fmt(detail.test?.errors),
+                    "FPS (sample)": fmt(detail.test?.fps),
+                    "Minimum FPS": fmt(detail.test?.minFps),
+                    "Draws / frame": fmt(detail.test?.draws),
+                    "Triangles / frame": fmt(detail.test?.triangles),
+                  }).map(([k, v]) => (
+                    <div key={k}>
+                      <dt>{k}</dt>
+                      <dd>{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </>
+          ) : modal === "select" ? (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const ids = new FormData(e.currentTarget).getAll("runs");
+                go(
+                  { tab, prompt: prompt.id, grid: layout, pick: ids.join(",") },
+                  true,
+                );
+              }}
+            >
+              {all.map((r) => (
+                <label key={r.id}>
+                  <input
+                    type="checkbox"
+                    name="runs"
+                    value={r.id}
+                    defaultChecked={selected.includes(r.id)}
+                  />
+                  {r.model} · {r.started.slice(0, 10)} · Run {r.iteration} ·{" "}
+                  {r.effort}
+                </label>
+              ))}
+              <button className="play">Compare selected</button>
+            </form>
+          ) : (
+            <>
+              <p style={{ whiteSpace: "pre-line" }}>{prompt.text}</p>
+              <button
+                onClick={() =>
+                  navigator.clipboard
+                    .writeText(prompt.text)
+                    .then(() => say("Copied"))
+                }
+              >
+                {notice || "Copy prompt"}
+              </button>
+            </>
+          )}
+        </dialog>
+      )}
+    </>
+  );
+}
+read("./catalog.json")
+  .then((data) => root.render(<App {...JSON.parse(data)} />))
+  .catch(() => root.render(<p>Archive could not load. Please refresh.</p>));

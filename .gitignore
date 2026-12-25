@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.private/
+.DS_Store
+.env*
+public/three.js
+__pycache__/

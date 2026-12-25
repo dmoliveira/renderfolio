@@ -1,0 +1,92 @@
+{
+  "prompts": [
+    {
+      "id": "001",
+      "name": "Mechanical Watch",
+      "text": "Create a photorealistic 3D mechanical wristwatch with a transparent dial, interconnected moving gears, a working escapement, realistic materials and lighting. Allow interactive camera movement.\n\nDeliver one responsive index.html in the current folder with inline CSS and JS. A local <script src=\"three.js\"></script> provides global THREE (r188 including THREE.OrbitControls). Use only that library and procedural assets. No external requests, imports, audio, storage or additional files. Run automatically in a sandboxed iframe with scripts only. Work independently, without subagents or outside files. Finish by saving index.html, then reply briefly.\n",
+      "hash": "9b000203c94f91e559e8c2e3f0ae94db6a7a0c7f6302a19815ab17543b960a93"
+    },
+    {
+      "id": "002",
+      "name": "Tropical Island",
+      "text": "Create a beautiful interactive 3D tropical island with realistic ocean waves, palm trees, sandy beaches, moving clouds, wildlife and a continuous day-night cycle.\n\nDeliver one responsive index.html in the current folder with inline CSS and JS. A local <script src=\"three.js\"></script> provides global THREE (r188 including THREE.OrbitControls). Use only that library and procedural assets. No external requests, imports, audio, storage or additional files. Run automatically in a sandboxed iframe with scripts only. Work independently, without subagents or outside files. Finish by saving index.html, then reply briefly.\n",
+      "hash": "81c889336e14e7dbf93be3bbfc615f5bbce9031127f412f4acf8d0c236ebf57d"
+    },
+    {
+      "id": "003",
+      "name": "Marble Machine",
+      "text": "Create an elaborate interactive 3D marble machine with multiple marbles, spiral tracks, ramps, moving mechanisms and a lift that continuously recirculates the marbles using realistic physics.\n\nDeliver one responsive index.html in the current folder with inline CSS and JS. A local <script src=\"three.js\"></script> provides global THREE (r188 including THREE.OrbitControls). Use only that library and procedural assets. No external requests, imports, audio, storage or additional files. Run automatically in a sandboxed iframe with scripts only. Work independently, without subagents or outside files. Finish by saving index.html, then reply briefly.\n",
+      "hash": "fe76b6287abc63363b113a35db3b182539872e92d3c7a1aaef1b8cbd9eda0116"
+    }
+  ],
+  "runs": [
+    {
+      "model": "gpt-6.1-terra",
+      "effort": "xhigh",
+      "prompt": "001",
+      "started": "2026-12-25T03:16:56.463393+00:00",
+      "promptHash": "9b000203c94f91e559e8c2e3f0ae94db6a7a0c7f6302a19815ab17543b960a93",
+      "seconds": 129.08,
+      "exit": 0,
+      "input": 119041,
+      "output": 6523,
+      "cached": 97966,
+      "reasoning": 939,
+      "total": 125564,
+      "calls": 3,
+      "cost": null,
+      "company": "OpenAI",
+      "agent": "Codex",
+      "name": "Terra",
+      "id": "001/terra/01",
+      "iteration": 1,
+      "bytes": 14806,
+      "lines": 126,
+      "sha256": "548e117adc2d89c576cc23d681a1704f3bfef0f6df0209e06c7f393b51fa54e8",
+      "test": {
+        "frames": 152,
+        "fps": 40.9,
+        "minFps": 29.9,
+        "draws": 292,
+        "triangles": 51236,
+        "browser": "Chromium 161.0.8219.4",
+        "canvasMs": 450,
+        "errors": 0
+      }
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "effort": "xhigh",
+      "prompt": "002",
+      "started": "2026-12-25T03:19:05.545395+00:00",
+      "promptHash": "81c889336e14e7dbf93be3bbfc615f5bbce9031127f412f4acf8d0c236ebf57d",
+      "seconds": 166.98,
+      "exit": 0,
+      "input": 195384,
+      "output": 8524,
+      "cached": 170789,
+      "reasoning": 887,
+      "total": 203908,
+      "calls": 5,
+      "cost": null,
+      "company": "OpenAI",
+      "agent": "Codex",
+      "name": "Terra",
+      "id": "002/terra/01",
+      "iteration": 1,
+      "bytes": 20140,
+      "lines": 49,
+      "sha256": "18d2b06e2abec07aaaa767e3e070f7df483d756ee8fd911579c05cc96d97657f",
+      "test": {
+        "frames": 55,
+        "fps": 13.9,
+        "minFps": 12,
+        "draws": 998,
+        "triangles": 207696,
+        "browser": "Chromium 161.0.8219.4",
+        "canvasMs": 1421,
+        "errors": 0
+      }
+    }
+  ]
+}

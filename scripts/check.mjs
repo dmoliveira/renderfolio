@@ -1,0 +1,36 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+const hash = (s) => createHash("sha256").update(s).digest("hex");
+const read = (f) => fs.readFileSync(f, "utf8");
+const { prompts, runs } = JSON.parse(read("public/catalog.json"));
+const ids = new Set();
+for (const p of prompts) {
+  assert.match(p.id, /^\d{3}$/);
+  assert.equal(
+    p.text,
+    read("prompts/" + p.id + ".md") + "\n" + read("prompts/common.md"),
+  );
+  assert.equal(p.hash, hash(p.text));
+}
+for (const r of runs) {
+  assert(!ids.has(r.id));
+  ids.add(r.id);
+  assert.match(r.id, /^\d{3}\/[a-z0-9-]+\/\d+$/);
+  assert.equal(r.prompt, r.id.split("/")[0]);
+  assert.equal(r.promptHash, prompts.find((p) => p.id === r.prompt).hash);
+  const path = "public/runs/" + r.id + "/";
+  assert.deepEqual(JSON.parse(read(path + "metadata.json")), r);
+  const html = JSON.parse(read(path + "source.json"));
+  assert.equal(hash(html), r.sha256);
+  assert(!/\/Users\/|BEGIN PRIVATE KEY|ghp_[a-zA-Z0-9]{30}/.test(html), path);
+  assert(fs.statSync(path + "preview.jpg").size > 500);
+  assert(r.model && r.company && r.agent && r.effort && r.seconds > 0);
+  for (const key of ["input", "output", "cached", "total", "reasoning", "cost"])
+    assert(r[key] === null || (Number.isFinite(r[key]) && r[key] >= 0));
+}
+assert.equal(
+  ids.size,
+  [...fs.globSync("public/runs/*/*/*/metadata.json")].length,
+);
+console.log(prompts.length, "prompts,", ids.size, "verified runs");

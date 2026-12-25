@@ -1,0 +1,63 @@
+import { probe } from "./probe.js";
+import { chromium } from "playwright";
+import fs from "node:fs";
+import { frame } from "../src/frame.js";
+const vendor = fs.readFileSync("public/three.js", "utf8");
+const browser = await chromium.launch({
+  args: ["--enable-unsafe-swiftshader"],
+});
+try {
+  for (const file of fs.globSync("public/runs/*/*/*/source.json")) {
+    const base = file.slice(0, -11);
+    if (
+      fs.existsSync(base + "preview.jpg") &&
+      !process.argv.includes("--refresh")
+    )
+      continue;
+    const html = JSON.parse(fs.readFileSync(file));
+    const errors = [];
+    const p = await browser.newPage({ viewport: { width: 960, height: 540 } });
+    try {
+      await p.addInitScript(probe);
+      await p.route("**/*", (route) => route.abort());
+      p.on("pageerror", (e) => errors.push(e.message));
+      const start = Date.now();
+      await p.setContent(
+        '<style>*{margin:0;border:0}</style><iframe sandbox="allow-scripts" width="960" height="540"></iframe>',
+      );
+      await p
+        .locator("iframe")
+        .evaluate((f, source) => (f.srcdoc = source), frame(html, vendor));
+      const canvas = p.frameLocator("iframe").locator("canvas").first();
+      await canvas.waitFor({ timeout: 15000 });
+      const ready = Date.now() - start;
+      await p.waitForTimeout(3600);
+      const stats = await p
+        .frames()[1]
+        .evaluate(() => window.__rfStats?.() || {});
+      await p.screenshot({
+        path: base + "preview.jpg",
+        quality: 90,
+        timeout: 25000,
+      });
+      const data = JSON.parse(fs.readFileSync(base + "metadata.json"));
+      data.test = {
+        ...stats,
+        browser: "Chromium " + browser.version(),
+        canvasMs: ready,
+        errors: errors.length,
+      };
+      fs.writeFileSync(
+        base + "metadata.json",
+        JSON.stringify(data, null, 2) + "\n",
+      );
+      console.log(base, ready, stats, errors.slice(0, 2));
+    } catch (e) {
+      console.log(file, e.message.slice(0, 120), errors.slice(0, 2));
+    } finally {
+      await p.close();
+    }
+  }
+} finally {
+  await browser.close();
+}

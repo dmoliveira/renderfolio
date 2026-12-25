@@ -1,0 +1,58 @@
+<p align="center"><a href="https://dmoliveira.github.io/renderfolio/"><img src="hero.png" alt="Renderfolio — One prompt. Many models. Every iteration."></a></p>
+
+<p align="center">
+<a href="https://dmoliveira.github.io/renderfolio/"><img alt="Open Matrix" src="https://img.shields.io/badge/▶_Open_Matrix-bdfb76?style=for-the-badge&labelColor=101114"></a>
+<a href="https://github.com/dmoliveira/renderfolio/actions/workflows/pages.yml"><img alt="Pages" src="https://github.com/dmoliveira/renderfolio/actions/workflows/pages.yml/badge.svg"></a>
+<img alt="Three.js r188" src="https://img.shields.io/badge/Three.js-r188-17181c?logo=threedotjs">
+<img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white">
+</p>
+
+# Renderfolio
+
+What does a model do when you ask for a working escapement in one sentence? Compare the geometry, watch the gears move, then open the run to see how much time and how many tokens it took.
+
+**[🎛 Compare](https://dmoliveira.github.io/renderfolio/) · [🖼 Explore](https://dmoliveira.github.io/renderfolio/?tab=Explore) · [📊 Statistics](https://dmoliveira.github.io/renderfolio/?tab=Statistics) · [⏳ History](https://dmoliveira.github.io/renderfolio/?tab=History)**
+
+## 🧪 First collection
+
+| Challenge | What to look for |
+| --- | --- |
+| [⌚ Mechanical Watch](https://dmoliveira.github.io/renderfolio/?prompt=001) · [prompt](prompts/001.md) | Do the teeth mesh? Does the balance wheel drive an escapement? |
+| [🏝 Tropical Island](https://dmoliveira.github.io/renderfolio/?prompt=002) · [prompt](prompts/002.md) | Where do the waves meet the beach? How does the light change? |
+| [🔵 Marble Machine](https://dmoliveira.github.io/renderfolio/?prompt=003) · [prompt](prompts/003.md) | Can you follow one marble through a full cycle without a jump? |
+
+Choose runs to make a custom comparison. Switch between 2×1, 2×2, 3×2, 2×3 and 3×3. Try **Blind** before checking the labels. Share copies the current URL. The grid adapts to narrow screens.
+
+Cards show static previews until you press play. **Play all** starts the visible frames together. Independent scripts can load at different speeds. Stop releases the frames. Expand a card to interact with it, enter fullscreen or inspect its statistics. A desktop GPU helps with larger grids.
+
+## Methodology
+
+- Each run receives its challenge followed by [identical delivery instructions](prompts/common.md) and the same locally bundled Three.js r188 with OrbitControls. Each starts in a fresh working directory. No manual repairs are applied to generated HTML.
+- The first collection requests **xhigh** from Codex (Luna, Terra, Sol, Astra), Grok Build (Grok 4.7) and Antigravity (Gemini Helium and Hydrogen). See [the runner](scripts/record.py) for exact IDs. Reasoning labels, system prompts, permissions, token accounting and tools differ among providers. These are model-and-agent results.
+- Elapsed time is wall time from CLI launch to exit, including tool use, checks and service delays. Runs can overlap. An unsuccessful setup attempt without a file is excluded from the completed run's duration and tokens.
+- Token counts come from the CLI. Total uses the reported total when available, otherwise input plus output. Cached and reasoning counts are shown separately and may already be included. A dash means unavailable, including when a subscription exposes no per-run price. No fictional zero-dollar runs.
+- The capture harness checks a 960×540 Chromium frame. A capture-only probe samples WebGL draws for about 3.6 seconds, excluding the first two intervals. FPS is based on animation frames with draw calls. Minimum FPS reflects the slowest interval. Triangles and draw calls include additional render passes. Browser load, software rendering and parallel work can affect these samples. Canvas visibility and uncaught page errors are diagnostic signals. They do not establish visual quality or physical accuracy.
+- Each run has a prompt hash, source hash, UTC start time, versioned model ID and iteration. The exact HTML is stored as a JSON string to prevent direct execution as a page on the site origin. The viewer supplies the local library and runs the scene in a sandboxed frame without same-origin privileges. Treat submissions as untrusted code and review before publishing.
+
+## 🛠 Run locally
+
+Use Node 24+ and Python 3.10+. No model login is needed to browse.
+
+```sh
+npm ci
+npm run dev
+# Validate the archive and build the static site
+npm run check
+npm run build
+npm run preview
+```
+
+To test the preview, install Chromium with `npx playwright install chromium` and run `node scripts/smoke.mjs` while the preview server is running.
+
+## 🌱 Add a run
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). The [catalog](public/catalog.json) powers the public site. GitHub Actions checks changes, then publishes the static build from main. CI never calls a model.
+
+Optional Google Analytics 4 page views use the GitHub Actions repository variable `GA_MEASUREMENT_ID`. Leave it unset to disable analytics. The site respects Do Not Track. No credentials or raw generation logs belong in this repository.
+
+Three.js is distributed under its [MIT license](public/three-LICENSE.txt).
