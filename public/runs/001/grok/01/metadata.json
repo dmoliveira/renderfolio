@@ -27,5 +27,6 @@
     "errors": 1,
     "firstError": "Identifier 'rim' has already been declared"
   },
-  "estimate": "2026-12-25"
+  "estimate": "2026-12-25",
+  "savedSeconds": 198.89
 }

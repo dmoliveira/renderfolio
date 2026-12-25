@@ -13,7 +13,10 @@ import time
 
 P = pathlib.Path
 ROOT = P(__file__).resolve().parents[1]
-PRIVATE = P.home() / ".cache" / "renderfolio" / "v1"
+ITERATION = int(os.getenv("RENDERFOLIO_ITERATION", "1"))
+if ITERATION < 1:
+    raise ValueError("Iteration must be positive")
+PRIVATE = P.home() / ".cache" / "renderfolio" / f"v{ITERATION}"
 models = {
     "luna": "gpt-6-luna",
     "terra": "gpt-6.1-terra",
@@ -30,6 +33,11 @@ def run(key):
     for num in sys.argv[2:]:
         assert num.isdigit()
         folder = PRIVATE / num / key
+        if (
+            ROOT / "public/runs" / num / key / f"{ITERATION:02d}" / "metadata.json"
+        ).exists():
+            print("Already archived", num, key, ITERATION, flush=True)
+            continue
         if folder.exists():
             continue
         work = folder / "work"
@@ -107,7 +115,7 @@ def run(key):
             "model": model,
             "effort": "xhigh",
             "prompt": num,
-            "started": datetime.datetime.now(datetime.UTC).isoformat(),
+            "started": datetime.datetime.now(datetime.timezone.utc).isoformat(),
             "promptHash": hashlib.sha256(prompt.encode()).hexdigest(),
         }
         print("start", num, key, flush=True)
@@ -123,7 +131,7 @@ def run(key):
         meta.update(seconds=round(time.monotonic() - start, 2), exit=result.returncode)
         (folder / "record.json").write_text(json.dumps(meta))
         print("done", num, key, meta["seconds"], result.returncode, flush=True)
-        if not (work / "index.html").is_file():
+        if result.returncode or not (work / "index.html").is_file():
             break
 
 

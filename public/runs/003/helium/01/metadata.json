@@ -28,5 +28,6 @@
     "firstError": "Identifier 'shaft' has already been declared"
   },
   "interruption": "Quota reached",
-  "estimate": "2026-12-25"
+  "estimate": "2026-12-25",
+  "savedSeconds": 241.73
 }

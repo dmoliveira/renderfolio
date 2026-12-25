@@ -49,7 +49,8 @@
         "errors": 1,
         "firstError": "Identifier 'rim' has already been declared"
       },
-      "estimate": "2026-12-25"
+      "estimate": "2026-12-25",
+      "savedSeconds": 198.89
     },
     {
       "model": "gemini-helium-xhigh",
@@ -81,7 +82,8 @@
         "firstError": "Identifier 'initH' has already been declared"
       },
       "interruption": "Quota reached",
-      "estimate": "2026-12-25"
+      "estimate": "2026-12-25",
+      "savedSeconds": 411.7
     },
     {
       "model": "gemini-4-hydrogen-xhigh",
@@ -117,7 +119,8 @@
         "errors": 0
       },
       "interruption": "Quota reached",
-      "estimate": "2026-12-25"
+      "estimate": "2026-12-25",
+      "savedSeconds": 409.83
     },
     {
       "model": "gpt-6-luna",
@@ -152,7 +155,8 @@
         "canvasMs": 2884,
         "errors": 0
       },
-      "estimate": "2026-12-25"
+      "estimate": "2026-12-25",
+      "savedSeconds": 361.97
     },
     {
       "model": "gpt-6.1-terra",
@@ -187,7 +191,8 @@
         "canvasMs": 450,
         "errors": 0
       },
-      "estimate": "2026-12-25"
+      "estimate": "2026-12-25",
+      "savedSeconds": 115.34
     },
     {
       "model": "grok-4.7",
@@ -222,7 +227,8 @@
         "canvasMs": 1524,
         "errors": 0
       },
-      "estimate": "2026-12-25"
+      "estimate": "2026-12-25",
+      "savedSeconds": 145.71
     },
     {
       "model": "gemini-helium-xhigh",
@@ -279,6 +285,42 @@
       "estimate": "2026-12-25"
     },
     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "prompt": "002",
+      "started": "2026-12-25T03:21:05.968723+00:00",
+      "promptHash": "81c889336e14e7dbf93be3bbfc615f5bbce9031127f412f4acf8d0c236ebf57d",
+      "seconds": 473.35,
+      "exit": 0,
+      "input": 509151,
+      "output": 25183,
+      "cached": 467752,
+      "reasoning": 10885,
+      "total": 534334,
+      "calls": 11,
+      "cost": 0.02140892,
+      "company": "OpenAI",
+      "agent": "Codex",
+      "name": "Luna",
+      "id": "002/luna/01",
+      "iteration": 1,
+      "bytes": 35722,
+      "lines": 687,
+      "sha256": "90bd496b51f6cafeec9edc5ac4a02ad05fdd92dc2812c8795af5df9261984a22",
+      "estimate": "2026-12-25",
+      "savedSeconds": 456.21,
+      "test": {
+        "frames": 19,
+        "fps": 4.3,
+        "minFps": 2.5,
+        "draws": 63,
+        "triangles": 529461,
+        "browser": "Chromium 161.0.8219.4",
+        "canvasMs": 2530,
+        "errors": 0
+      }
+    },
+    {
       "model": "gpt-6.1-terra",
       "effort": "xhigh",
       "prompt": "002",
@@ -311,7 +353,8 @@
         "canvasMs": 1421,
         "errors": 0
       },
-      "estimate": "2026-12-25"
+      "estimate": "2026-12-25",
+      "savedSeconds": 161.57
     },
     {
       "model": "grok-4.7",
@@ -346,7 +389,8 @@
         "browser": "Chromium 161.0.8219.4",
         "canvasMs": 2583,
         "errors": 0
-      }
+      },
+      "savedSeconds": 300.68
     },
     {
       "model": "gemini-helium-xhigh",
@@ -378,7 +422,8 @@
         "firstError": "Identifier 'shaft' has already been declared"
       },
       "interruption": "Quota reached",
-      "estimate": "2026-12-25"
+      "estimate": "2026-12-25",
+      "savedSeconds": 241.73
     },
     {
       "model": "gemini-4-hydrogen-xhigh",
@@ -406,6 +451,42 @@
       "missing": true,
       "interruption": "Quota reached",
       "estimate": "2026-12-25"
+    },
+    {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "prompt": "003",
+      "started": "2026-12-25T03:21:06.011415+00:00",
+      "promptHash": "fe76b6287abc63363b113a35db3b182539872e92d3c7a1aaef1b8cbd9eda0116",
+      "seconds": 411.74,
+      "exit": 0,
+      "input": 349406,
+      "output": 22002,
+      "cached": 311802,
+      "reasoning": 10343,
+      "total": 371408,
+      "calls": 8,
+      "cost": 0.01787942,
+      "company": "OpenAI",
+      "agent": "Codex",
+      "name": "Luna",
+      "id": "003/luna/01",
+      "iteration": 1,
+      "bytes": 31330,
+      "lines": 616,
+      "sha256": "a606f20dcc4150201a4382ed0767a0ef2a7fb2b8268fb85db9980d76270207c5",
+      "estimate": "2026-12-25",
+      "test": {
+        "frames": 47,
+        "fps": 11.6,
+        "minFps": 10,
+        "draws": 665,
+        "triangles": 256652,
+        "browser": "Chromium 161.0.8219.4",
+        "canvasMs": 1751,
+        "errors": 0
+      },
+      "savedSeconds": 363.56
     },
     {
       "model": "gpt-6.1-terra",
@@ -440,7 +521,8 @@
         "canvasMs": 795,
         "errors": 0
       },
-      "estimate": "2026-12-25"
+      "estimate": "2026-12-25",
+      "savedSeconds": 161.82
     }
   ]
 }

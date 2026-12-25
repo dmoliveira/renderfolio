@@ -598,3 +598,20 @@ select {
 dialog p a {
   text-decoration: underline;
 }
+.totals {
+  margin-bottom: 18px;
+  border: 1px solid var(--line);
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--card);
+}
+summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+.totals[open] summary {
+  margin-bottom: 12px;
+}
+.table tbody tr:hover {
+  background: #ffffff06;
+}

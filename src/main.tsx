@@ -13,6 +13,7 @@ type Run = {
   prompt: string;
   iteration: number;
   seconds: number;
+  savedSeconds?: number;
   total: number | null;
   input: number | null;
   output: number | null;
@@ -150,7 +151,7 @@ function App({ runs, prompts }: Archive) {
     (tab === "History" ? "2×1" : "3×2");
   const size = +layout[0] * +layout[2],
     blind = get("blind") === "1";
-  const selected = get("pick").split(",").filter(Boolean);
+  const selected = unique(get("pick").split(",").filter(Boolean));
   const all = runs.filter((r) => !compare || r.prompt === prompt.id);
   const fields: Record<string, (r: Run) => string> = {
     company: (r) => r.company,
@@ -169,6 +170,18 @@ function App({ runs, prompts }: Archive) {
     filtered.sort((a, b) => Number(canPlay(b)) - Number(canPlay(a)));
   if (tab === "History" && !selected.length)
     filtered.sort((a, b) => a.started.localeCompare(b.started));
+  if (!compare && get("challenge"))
+    filtered = filtered.filter((r) => label(r) === get("challenge"));
+  const sorters: Record<string, (r: Run) => number> = {
+    "Lowest cost": (r) => r.cost ?? Infinity,
+    "Highest cost": (r) => -(r.cost ?? -Infinity),
+    "Fewest tokens": (r) => r.total ?? Infinity,
+    "Fastest generation": (r) => r.seconds,
+    "Newest first": (r) => -Date.parse(r.started),
+  };
+  const sort = sorters[get("order")];
+  if (sort && Object.hasOwn(sorters, get("order")))
+    filtered.sort((a, b) => sort(a) - sort(b));
   const count = Math.max(1, Math.ceil(filtered.length / size)),
     page = Math.max(1, Math.min(count, Number(get("page")) || 1)),
     shown = filtered.slice((page - 1) * size, page * size);
@@ -436,6 +449,15 @@ function App({ runs, prompts }: Archive) {
                   Reset
                 </button>
               )}
+              {!compare &&
+                !blind &&
+                picker(
+                  "challenge",
+                  "All prompts",
+                  prompts.map((p) => p.name),
+                )}
+              {tab === "Statistics" &&
+                picker("order", "Sort by", Object.keys(sorters))}
               <span className="push" />
               {tab !== "Statistics" && (
                 <>
@@ -486,13 +508,73 @@ function App({ runs, prompts }: Archive) {
                 <p className="summary">
                   {filtered.length} attempts　·　
                   {filtered.filter(canPlay).length} playable　·　
-                  {fmt(filtered.reduce((sum, r) => sum + (r.total || 0), 0))}{" "}
+                  {fmt(
+                    filtered.reduce((sum, r) => sum + (r.total || 0), 0),
+                  )}{" "}
                   reported tokens　·　≈ $
                   {filtered
                     .reduce((sum, r) => sum + (r.cost || 0), 0)
                     .toFixed(3)}{" "}
                   estimated API cost
                 </p>
+                <details className="totals">
+                  <summary>Totals by model</summary>
+                  <div className="table">
+                    <table>
+                      <thead>
+                        <tr>
+                          {[
+                            "Company",
+                            "Model",
+                            "Playable",
+                            "Elapsed",
+                            "Input",
+                            "Cache reads",
+                            "Output",
+                            "Total tokens",
+                            "Est. USD",
+                          ].map((h) => (
+                            <th key={h}>{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {unique(filtered.map((r) => r.model)).map((model) => {
+                          const rows = filtered.filter(
+                            (r) => r.model === model,
+                          );
+                          const sum = (
+                            key:
+                              | "input"
+                              | "output"
+                              | "cached"
+                              | "total"
+                              | "cost"
+                              | "seconds",
+                          ) =>
+                            rows.some((r) => r[key] == null)
+                              ? null
+                              : rows.reduce((n, r) => n + (r[key] || 0), 0);
+                          return (
+                            <tr key={model}>
+                              <td>{rows[0].company}</td>
+                              <td>{model}</td>
+                              <td>
+                                {rows.filter(canPlay).length} / {rows.length}
+                              </td>
+                              <td>{fmt(sum("seconds"))} s</td>
+                              <td>{fmt(sum("input"))}</td>
+                              <td>{fmt(sum("cached"))}</td>
+                              <td>{fmt(sum("output"))}</td>
+                              <td>{fmt(sum("total"))}</td>
+                              <td>{fmt(sum("cost"))}</td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
                 <div className="table">
                   <table>
                     <thead>
@@ -500,6 +582,8 @@ function App({ runs, prompts }: Archive) {
                         {[
                           "Model",
                           "Prompt",
+                          "Date",
+                          "Run",
                           "Effort",
                           "Elapsed",
                           "Input",
@@ -529,6 +613,8 @@ function App({ runs, prompts }: Archive) {
                                 ? " · Partial"
                                 : ""}
                           </td>
+                          <td>{r.started.slice(0, 10)}</td>
+                          <td>{r.iteration}</td>
                           <td>{r.effort}</td>
                           <td>{duration(r)}</td>
                           {[
@@ -622,21 +708,27 @@ function App({ runs, prompts }: Archive) {
               </div>
               {!blind && (
                 <>
-                  <p>
-                    Estimated API cost uses{" "}
-                    <a href="./prices-2026-12-25.json">
-                      published token rates ↗
-                    </a>
-                    . Subscription charges can differ. Antigravity reports cache
-                    reads separately from input and total.
-                  </p>
+                  {detail.estimate && (
+                    <p>
+                      Estimated API cost uses{" "}
+                      <a href={"./prices-" + detail.estimate + ".json"}>
+                        published token rates ↗
+                      </a>
+                      . Subscription charges can differ. Antigravity reports
+                      cache reads separately from input and total.
+                    </p>
+                  )}
                   <dl>
                     {Object.entries({
                       Harness: detail.agent,
                       Company: detail.company,
                       Effort: detail.effort,
                       "UTC start": detail.started.slice(0, 19),
-                      Elapsed: detail.seconds + " s",
+                      "Agent elapsed": detail.seconds + " s",
+                      "Final file saved":
+                        detail.savedSeconds == null
+                          ? "—"
+                          : detail.savedSeconds + " s",
                       Input: fmt(detail.input),
                       Cached: fmt(detail.cached),
                       Output: fmt(detail.output),

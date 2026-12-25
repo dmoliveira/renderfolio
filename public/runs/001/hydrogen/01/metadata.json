@@ -32,5 +32,6 @@
     "errors": 0
   },
   "interruption": "Quota reached",
-  "estimate": "2026-12-25"
+  "estimate": "2026-12-25",
+  "savedSeconds": 409.83
 }

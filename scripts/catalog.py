@@ -1,8 +1,9 @@
+import datetime
 import hashlib
 import json
 import pathlib
 
-from record import PRIVATE, ROOT, models
+from record import ITERATION, PRIVATE, ROOT, models
 
 P = pathlib.Path
 names = ["Mechanical Watch", "Tropical Island", "Marble Machine"]
@@ -94,7 +95,7 @@ if __name__ == "__main__":
                 if model.startswith("gemini")
                 else ("xAI", "Grok Build")
             )
-            dest = ROOT / "public/runs" / p["id"] / key / "01"
+            dest = ROOT / "public/runs" / p["id"] / key / f"{ITERATION:02d}"
             dest.mkdir(parents=True, exist_ok=True)
             data.update(
                 company=co,
@@ -104,8 +105,8 @@ if __name__ == "__main__":
                     "helium": "Gemini Helium",
                     "hydrogen": "Gemini Hydrogen",
                 }.get(key, key.title()),
-                id=f"{p['id']}/{key}/01",
-                iteration=1,
+                id=f"{p['id']}/{key}/{ITERATION:02d}",
+                iteration=ITERATION,
                 bytes=len(raw),
                 lines=len(raw.splitlines()),
                 sha256=hashlib.sha256(raw).hexdigest(),
@@ -118,19 +119,35 @@ if __name__ == "__main__":
                 data["missing"] = True
             (dest / "metadata.json").write_text(json.dumps(data, indent=2) + "\n")
     runs = []
+    cards = sorted((ROOT / "public").glob("prices-????-??-??.json"), reverse=True)
     for path in sorted((ROOT / "public/runs").glob("*/*/*/metadata.json")):
         item = json.loads(path.read_text())
-        if item["exit"] and "interruption" not in item:
+        if "savedSeconds" not in item and not item.get("missing"):
+            local = (
+                PRIVATE / item["prompt"] / item["id"].split("/")[1] / "work/index.html"
+            )
+            if (
+                local.is_file()
+                and not local.is_symlink()
+                and item["iteration"] == ITERATION
+                and hashlib.sha256(local.read_bytes()).hexdigest() == item["sha256"]
+            ):
+                delta = (
+                    local.stat().st_mtime
+                    - datetime.datetime.fromisoformat(item["started"]).timestamp()
+                )
+                if 0 <= delta <= item["seconds"]:
+                    item["savedSeconds"] = round(delta, 2)
+        if item.get("exit") and "interruption" not in item:
             log = PRIVATE / item["prompt"] / item["id"].split("/")[1] / "events"
             item["interruption"] = (
                 "Quota reached"
                 if log.exists() and "Individual quota reached" in log.read_text()
                 else "CLI interrupted"
             )
-        if item["cost"] is None and item["started"].startswith("2026-12-25"):
-            rates = json.loads((ROOT / "public/prices-2026-12-25.json").read_text())[
-                "rates"
-            ].get(item["model"])
+        card = next((f for f in cards if f.stem[7:] <= item["started"][:10]), None)
+        if item["cost"] is None and card:
+            rates = json.loads(card.read_text())["rates"].get(item["model"])
             if rates and all(
                 item[k] is not None for k in ["input", "output", "cached"]
             ):
@@ -149,7 +166,7 @@ if __name__ == "__main__":
                     / 1e6,
                     8,
                 )
-                item["estimate"] = "2026-12-25"
+                item["estimate"] = card.stem[7:]
         if item != json.loads(path.read_text()):
             path.write_text(json.dumps(item, indent=2) + "\n")
         if item.get("missing") or (path.parent / "preview.jpg").exists():
