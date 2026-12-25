@@ -10,10 +10,11 @@ export function frame(html, vendor, game = false) {
     `addEventListener("keydown",e=>{
       if(!e.isTrusted||e.repeat||e.ctrlKey||e.metaKey||e.altKey||
         e.target.closest?.("input,textarea,select,[contenteditable=true]"))return;
-      const arrow=e.key==="ArrowLeft"||e.key==="ArrowRight";
-      if(arrow ? e.shiftKey===${game} : !e.shiftKey&&(e.key==="f"||(e.key==="x"&&window.name==="viewer"))){
+      const key=e.key.length===1?e.key.toLowerCase():e.key;
+      if(e.shiftKey!==${game})return;
+      if(["ArrowLeft","ArrowRight","f"].includes(key)||(key==="x"&&(${game}||window.name==="viewer"))){
         e.preventDefault();e.stopImmediatePropagation();
-        parent.postMessage({renderfolioKey:e.key},"*")
+        parent.postMessage({renderfolioKey:key},"*")
       }
     },true);` +
     safe +

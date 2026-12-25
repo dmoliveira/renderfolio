@@ -37,7 +37,7 @@ Cards show static previews until you press play. **Play all** starts the visible
 
 ## 🎮 Five-minute games
 
-Each model had 300 seconds to build each game. [The three prompts](prompts/) share [the game rules](prompts/game.md). Click inside a scene to play. Use **Shift + ← / →** to switch results while the game has keyboard focus.
+Each model had 300 seconds to build each game. [The three prompts](prompts/) share [the game rules](prompts/game.md). Click inside a scene to play. Hold **Shift** for viewer shortcuts during play. Use **Shift + ← / →** to switch results, **Shift + F** for fullscreen and **Shift + X** to close.
 
 | Challenge | Try it |
 | --- | --- |
@@ -48,6 +48,8 @@ Each model had 300 seconds to build each game. [The three prompts](prompts/) sha
 The game previews show the first second of play. A time-limit label means the runner stopped the CLI and preserved the last saved file. An asterisk indicates usage from the latest available Codex token report. These counts and their cost estimates can omit the final in-progress request.
 
 ## ⌨️ Comparison shortcuts
+
+The default **Model capacity** order groups vendors, starting with OpenAI (Luna, Terra, Sol, Astra), then Google (Hydrogen, Helium) and xAI. Use **Sort by** for cost, tokens, generation time, date or playable results first. The viewer follows the selected order.
 
 [Open the four GPT watches in 2×2](https://dmoliveira.github.io/renderfolio/?family=gpt&grid=2%C3%972). Switch prompt tabs to keep this filter and layout. Use **Share** to copy the current comparison.
 

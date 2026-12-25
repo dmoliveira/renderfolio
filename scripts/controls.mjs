@@ -14,6 +14,13 @@ try {
   await press("g");
   await check(".preset[aria-pressed=true]");
   assert.equal(await p.locator("article").count(), 4);
+  const models = () => p.locator(".version").allTextContents();
+  const order = ["gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.3-astra"];
+  assert.deepEqual(await models(), order);
+  await p.selectOption('[aria-label="Sort by"]', "Highest cost");
+  assert.equal((await models())[0], order[3]);
+  await p.selectOption('[aria-label="Sort by"]', "Model capacity");
+  assert.deepEqual(await models(), order);
   await p.selectOption("[aria-label=Grid]", "2×2");
   await press("l");
   assert.equal(query("grid"), "3×2");
@@ -36,11 +43,13 @@ try {
   });
   await press("Shift+f");
   await p.waitForFunction(() => !document.fullscreenElement);
-  await press("2");
+  await press("1");
   await check("dialog .stage");
   assert.equal(query("detail"), "003/luna/01");
   await press("f");
   await check(".stage:fullscreen .screen-bar");
+  await press("ArrowRight");
+  await check('.screen-bar strong:text-is("gpt-6.1-terra")');
   await press("ArrowRight");
   await check('.screen-bar strong:text-is("gpt-6.2-sol")');
   assert.equal(query("detail"), "003/sol/01");
@@ -56,9 +65,9 @@ try {
     "IFRAME",
   );
   await press("ArrowRight");
-  await check('.stage:fullscreen .screen-bar strong:text-is("gpt-6.1-terra")');
-  await p.click('.screen-bar [aria-label="Next result"]');
   await check('.stage:fullscreen .screen-bar strong:text-is("gpt-6.3-astra")');
+  await p.click('.screen-bar [aria-label="Next result"]');
+  await check('.stage:fullscreen .screen-bar strong:text-is("gpt-6-luna")');
   await press("f");
   await p.waitForFunction(() => !document.fullscreenElement);
   await press("Escape");
@@ -67,7 +76,7 @@ try {
   await press("f");
   await check(".stage:fullscreen");
   await press("ArrowLeft");
-  await check('.screen-bar strong:text-is("gpt-6.1-terra")');
+  await check('.screen-bar strong:text-is("gpt-6.3-astra")');
   await p.click('.screen-bar [aria-label="Close result"]');
   await p.waitForFunction(
     () => !document.fullscreenElement && !document.querySelector("dialog"),

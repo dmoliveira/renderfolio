@@ -73,6 +73,28 @@ const price = (r: Run) =>
 const unique = (a: string[]) => Array.from(new Set(a));
 const path = (r: Run) => "./runs/" + r.id + "/";
 const year = (r: Run) => r.started.slice(0, 4);
+// Display order is a catalog preference, independent of benchmark outcomes.
+const vendorOrder = ["OpenAI", "Google", "xAI"];
+const familyOrder: Record<string, string[]> = {
+  OpenAI: ["Luna", "Terra", "Sol", "Astra"],
+  Google: ["Gemini Hydrogen", "Gemini Helium"],
+};
+function rank(list: string[], name: string) {
+  const index = list.indexOf(name);
+  return index < 0 ? list.length : index;
+}
+function byCapacity(a: Run, b: Run) {
+  const families = familyOrder[a.company] ?? [];
+  return (
+    rank(vendorOrder, a.company) - rank(vendorOrder, b.company) ||
+    a.company.localeCompare(b.company) ||
+    rank(families, a.name) - rank(families, b.name) ||
+    a.model.localeCompare(b.model, undefined, { numeric: true }) ||
+    a.prompt.localeCompare(b.prompt) ||
+    a.started.localeCompare(b.started) ||
+    a.iteration - b.iteration
+  );
+}
 const icons: Record<string, string[]> = {
   OpenAI: ["❋", "#80eac8"],
   Google: ["✦", "#81afff"],
@@ -99,10 +121,14 @@ function Live({ run, viewer = false }: { run: Run; viewer?: boolean }) {
   }, [run]);
   return (
     <iframe
+      data-game={!!run.limitSeconds}
       name={viewer ? "viewer" : undefined}
       sandbox="allow-scripts"
       referrerPolicy="no-referrer"
       title="Interactive render"
+      onLoad={(e) => {
+        if (viewer && run.limitSeconds && html) e.currentTarget.focus();
+      }}
       srcDoc={html}
     />
   );
@@ -168,7 +194,8 @@ function App({ runs, prompts }: Archive) {
     blind = get("blind") === "1";
   const selected = unique(get("pick").split(",").filter(Boolean));
   const gpt = get("family") === "gpt";
-  const all = runs.filter(
+  const ordered = React.useMemo(() => [...runs].sort(byCapacity), [runs]);
+  const all = ordered.filter(
     (r) =>
       (!compare || r.prompt === prompt.id) && (!gpt || /^gpt-/i.test(r.model)),
   );
@@ -185,13 +212,12 @@ function App({ runs, prompts }: Archive) {
   if (compare && selected.length)
     filtered = selected.flatMap((id) => all.filter((r) => r.id === id));
   const canPlay = (r: Run) => !r.missing && !r.test?.firstError;
-  if (!selected.length)
-    filtered.sort((a, b) => Number(canPlay(b)) - Number(canPlay(a)));
-  if (tab === "History" && !selected.length)
-    filtered.sort((a, b) => a.started.localeCompare(b.started));
+
   if (!compare && get("challenge"))
     filtered = filtered.filter((r) => label(r) === get("challenge"));
   const sorters: Record<string, (r: Run) => number> = {
+    "Playable first": (r) => Number(!canPlay(r)),
+    "Oldest first": (r) => Date.parse(r.started),
     "Lowest cost": (r) => r.cost ?? Infinity,
     "Highest cost": (r) => -(r.cost ?? -Infinity),
     "Fewest tokens": (r) => r.total ?? Infinity,
@@ -200,7 +226,8 @@ function App({ runs, prompts }: Archive) {
   };
   const sort = sorters[get("order")];
   if (sort && Object.hasOwn(sorters, get("order")))
-    filtered.sort((a, b) => sort(a) - sort(b));
+    filtered.sort((a, b) => sort(a) - sort(b) || byCapacity(a, b));
+  else if (selected.length) filtered.sort(byCapacity);
   const count = Math.max(1, Math.ceil(filtered.length / size)),
     page = Math.max(1, Math.min(count, Number(get("page")) || 1)),
     shown = filtered.slice((page - 1) * size, page * size);
@@ -230,7 +257,7 @@ function App({ runs, prompts }: Archive) {
         e.currentTarget.blur();
         go({
           [field]: e.target.value,
-          ...(field === "grid" ? {} : { pick: "" }),
+          ...(["grid", "order"].includes(field) ? {} : { pick: "" }),
           ...(field === "company" ? { model: "" } : {}),
         });
       }}
@@ -250,9 +277,9 @@ function App({ runs, prompts }: Archive) {
     const n = Math.floor(filtered.indexOf(r) / size) + 1;
     go({ detail: r.id, page: String(n) }, false, !!detail);
   }
-  function step(delta: number) {
+  function step(delta: number, from = index) {
     if (!sequence.length) return;
-    const start = index >= 0 ? index : delta > 0 ? -1 : 0;
+    const start = from >= 0 ? from : delta > 0 ? -1 : 0;
     open(sequence[(start + delta + sequence.length) % sequence.length]);
   }
   async function close() {
@@ -292,6 +319,7 @@ function App({ runs, prompts }: Archive) {
       }
       if (modal && !detail) return false;
       if (!matrix && !detail) return false;
+      if (detail?.limitSeconds && !shift && !inside) return false;
       if (k === "x" && detail) void close();
       else if (k === "f") {
         if (shift && !detail) void toggle("grid");
@@ -342,7 +370,28 @@ function App({ runs, prompts }: Archive) {
         !["f", "x", "ArrowLeft", "ArrowRight"].includes(e.data?.renderfolioKey)
       )
         return;
-      key(e.data.renderfolioKey, false, true);
+      const game = el.dataset.game === "true";
+      if (game && !detail) {
+        const current = playable.find(
+          (r) => r.id === el.closest("article")?.dataset.id,
+        );
+        if (!current) return;
+        if (e.data.renderfolioKey === "x") {
+          play(live.filter((id) => id !== current.id));
+          return;
+        }
+        if (e.data.renderfolioKey === "f") {
+          flushSync(() => open(current));
+          void toggle("viewer");
+          return;
+        }
+        step(
+          e.data.renderfolioKey === "ArrowRight" ? 1 : -1,
+          sequence.indexOf(current),
+        );
+        return;
+      }
+      key(e.data.renderfolioKey, game, true);
     }
     window.addEventListener("keydown", onKey);
     window.addEventListener("message", onMessage);
@@ -351,12 +400,13 @@ function App({ runs, prompts }: Archive) {
       window.removeEventListener("message", onMessage);
     };
   });
+  const modifier = detail?.limitSeconds ? "Shift + " : "";
   const navigation = (
     <div className="viewer-nav">
       <button
         disabled={(sequence.length < 2 && index >= 0) || !sequence.length}
         aria-label="Previous result"
-        title="Previous result (←)"
+        title={modifier + "← · Previous result"}
         onClick={() => step(-1)}
       >
         ←
@@ -367,7 +417,7 @@ function App({ runs, prompts }: Archive) {
       <button
         disabled={(sequence.length < 2 && index >= 0) || !sequence.length}
         aria-label="Next result"
-        title="Next result (→)"
+        title={modifier + "→ · Next result"}
         onClick={() => step(1)}
       >
         →
@@ -546,7 +596,7 @@ function App({ runs, prompts }: Archive) {
           </div>
         ) : tab === "Models" ? (
           <div className="shelf">
-            {unique(runs.map((r) => r.model)).map((m) => {
+            {unique(ordered.map((r) => r.model)).map((m) => {
               const matches = runs.filter((r) => r.model === m),
                 r = matches[0];
               return (
@@ -627,8 +677,14 @@ function App({ runs, prompts }: Archive) {
                   "All prompts",
                   prompts.map((p) => p.name),
                 )}
-              {tab === "Statistics" &&
-                picker("order", "Sort by", Object.keys(sorters))}
+              {!blind &&
+                picker(
+                  "order",
+                  "Sort by",
+                  ["Model capacity", ...Object.keys(sorters)],
+                  get("order") || "Model capacity",
+                  true,
+                )}
               <span className="push" />
               {tab !== "Statistics" && (
                 <>
@@ -878,8 +934,7 @@ function App({ runs, prompts }: Archive) {
               ))}
               <p>
                 Arrows wrap across pages in the current selection and skip
-                unavailable scenes. When a game has focus, use Shift + ← / → to
-                switch results.
+                unavailable scenes. In games, hold Shift for ← / →, F and X.
               </p>
             </div>
           ) : detail ? (
@@ -915,17 +970,17 @@ function App({ runs, prompts }: Archive) {
                       {navigation}
                       <button
                         onClick={full}
-                        title="Leave fullscreen and keep this result open (F)"
+                        title={modifier + "F · Leave fullscreen"}
                         aria-label="Leave fullscreen"
                       >
-                        ⤡ <kbd>F</kbd>
+                        ⤡ <kbd>{modifier}F</kbd>
                       </button>
                       <button
                         onClick={close}
-                        title="Close result and return to grid (X)"
+                        title={modifier + "X · Close result"}
                         aria-label="Close result"
                       >
-                        Close × <kbd>X</kbd>
+                        Close × <kbd>{modifier}X</kbd>
                       </button>
                     </div>
                   )}
@@ -933,14 +988,11 @@ function App({ runs, prompts }: Archive) {
               )}
               <div className="tools">
                 {detail.limitSeconds && canPlay(detail) && (
-                  <small>
-                    Click the game to play. Shift + ← / → switches results while
-                    playing.
-                  </small>
+                  <small>Click to play. Hold Shift for ← / →, F and X.</small>
                 )}
                 {canPlay(detail) && (
                   <button onClick={full}>
-                    Fullscreen ⤢ <kbd>F</kbd>
+                    Fullscreen ⤢ <kbd>{modifier}F</kbd>
                   </button>
                 )}
                 <button onClick={share}>{notice || "Share ↗"}</button>
@@ -1004,7 +1056,13 @@ function App({ runs, prompts }: Archive) {
                 e.preventDefault();
                 const ids = new FormData(e.currentTarget).getAll("runs");
                 go(
-                  { tab, prompt: prompt.id, grid: layout, pick: ids.join(",") },
+                  {
+                    tab,
+                    prompt: prompt.id,
+                    grid: layout,
+                    order: get("order"),
+                    pick: ids.join(","),
+                  },
                   true,
                 );
               }}
