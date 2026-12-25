@@ -12,7 +12,7 @@
   "reasoning": 887,
   "total": 203908,
   "calls": 5,
-  "cost": null,
+  "cost": 0.07575445,
   "company": "OpenAI",
   "agent": "Codex",
   "name": "Terra",
@@ -30,5 +30,6 @@
     "browser": "Chromium 161.0.8219.4",
     "canvasMs": 1421,
     "errors": 0
-  }
+  },
+  "estimate": "2026-12-25"
 }

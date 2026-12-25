@@ -1,0 +1,32 @@
+{
+  "model": "gemini-helium-xhigh",
+  "effort": "xhigh",
+  "prompt": "001",
+  "started": "2026-12-25T03:17:19.469675+00:00",
+  "promptHash": "9b000203c94f91e559e8c2e3f0ae94db6a7a0c7f6302a19815ab17543b960a93",
+  "seconds": 426.54,
+  "exit": 3,
+  "input": 126031,
+  "output": 96927,
+  "cached": 393708,
+  "reasoning": 33080,
+  "total": 222958,
+  "calls": 13,
+  "cost": 0.9455271,
+  "company": "Google",
+  "agent": "Antigravity",
+  "name": "Gemini Helium",
+  "id": "001/helium/01",
+  "iteration": 1,
+  "bytes": 133006,
+  "lines": 3291,
+  "sha256": "c1322326da038497cfdcb14dcf0cdcf8101692085639022cdf841f02536627d2",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "canvasMs": 90,
+    "errors": 1,
+    "firstError": "Identifier 'initH' has already been declared"
+  },
+  "interruption": "Quota reached",
+  "estimate": "2026-12-25"
+}

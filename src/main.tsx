@@ -20,6 +20,9 @@ type Run = {
   reasoning: number | null;
   calls: number | null;
   cost: number | null;
+  estimate?: string;
+  missing?: boolean;
+  interruption?: string;
   lines: number;
   bytes: number;
   sha256: string;
@@ -30,6 +33,7 @@ type Run = {
     draws?: number;
     triangles?: number;
     errors: number;
+    firstError?: string;
     browser: string;
   };
 };
@@ -53,7 +57,8 @@ const duration = (r: Run) =>
   "m " +
   String(Math.floor(r.seconds % 60)).padStart(2, "0") +
   "s";
-const price = (r: Run) => (r.cost == null ? "Cost —" : "$" + r.cost.toFixed(3));
+const price = (r: Run) =>
+  r.cost == null ? "Cost —" : (r.estimate ? "≈ $" : "$") + r.cost.toFixed(3);
 const unique = (a: string[]) => Array.from(new Set(a));
 const path = (r: Run) => "./runs/" + r.id + "/";
 const year = (r: Run) => r.started.slice(0, 4);
@@ -159,13 +164,18 @@ function App({ runs, prompts }: Archive) {
   );
   if (compare && selected.length)
     filtered = selected.flatMap((id) => all.filter((r) => r.id === id));
+  const canPlay = (r: Run) => !r.missing && !r.test?.firstError;
+  if (!selected.length)
+    filtered.sort((a, b) => Number(canPlay(b)) - Number(canPlay(a)));
   if (tab === "History" && !selected.length)
     filtered.sort((a, b) => a.started.localeCompare(b.started));
   const count = Math.max(1, Math.ceil(filtered.length / size)),
     page = Math.max(1, Math.min(count, Number(get("page")) || 1)),
     shown = filtered.slice((page - 1) * size, page * size);
   const detail = runs.find((r) => r.id === get("detail"));
-  const playing = shown.length > 0 && shown.every((r) => live.includes(r.id));
+  const playable = shown.filter(canPlay);
+  const playing =
+    playable.length > 0 && playable.every((r) => live.includes(r.id));
   useEffect(() => {
     document.title =
       (detail && !blind ? detail.model + " · " : "") +
@@ -205,7 +215,13 @@ function App({ runs, prompts }: Archive) {
     return (
       <article key={r.id}>
         <div className="art">
-          {on ? (
+          {!canPlay(r) ? (
+            <button className="issue" onClick={() => open(r)}>
+              <span>◇　{r.missing ? "No artifact" : "Script error"}</span>
+              <small>{r.test?.firstError || r.interruption}</small>
+              <small>View run ↗</small>
+            </button>
+          ) : on ? (
             <Live run={r} />
           ) : (
             <button
@@ -218,6 +234,7 @@ function App({ runs, prompts }: Archive) {
             </button>
           )}
           <button
+            disabled={!canPlay(r)}
             className="num"
             onClick={() =>
               play(on ? live.filter((x) => x !== r.id) : [...live, r.id])
@@ -239,7 +256,7 @@ function App({ runs, prompts }: Archive) {
           </b>
           <strong>{blind ? "Render " + (i + 1) : r.name}</strong>
           <span>{blind ? "" : r.company}</span>
-          <div className="price">{blind ? "Reveal ↗" : price(r)}</div>
+          <div className="price">{blind ? "Inspect ↗" : price(r)}</div>
         </button>
         {!blind && (
           <div className="foot">
@@ -250,6 +267,9 @@ function App({ runs, prompts }: Archive) {
               Run {r.iteration} · {r.started.slice(0, 10)}
             </small>
           </div>
+        )}
+        {r.interruption && !r.missing && (
+          <div className="warning">{r.interruption} · saved artifact</div>
         )}
         {!compare && (
           <button
@@ -373,7 +393,8 @@ function App({ runs, prompts }: Archive) {
         ) : (
           <>
             <div className="tools">
-              {!selected.length &&
+              {!blind &&
+                !selected.length &&
                 Object.entries(fields).map(([k, f], i) => (
                   <React.Fragment key={k}>
                     {picker(
@@ -398,7 +419,7 @@ function App({ runs, prompts }: Archive) {
                     )}
                   </React.Fragment>
                 ))}
-              {compare && (
+              {compare && !blind && (
                 <button
                   onClick={() => go({ detail: "select", page: String(page) })}
                 >
@@ -449,9 +470,11 @@ function App({ runs, prompts }: Archive) {
                     {blind ? "Reveal" : "Blind"}
                   </button>
                   <button
-                    disabled={!shown.length}
+                    disabled={!playable.length}
                     className="play"
-                    onClick={() => play(playing ? [] : shown.map((r) => r.id))}
+                    onClick={() =>
+                      play(playing ? [] : playable.map((r) => r.id))
+                    }
                   >
                     {playing ? "■　Stop all" : "▶　Play all"}
                   </button>
@@ -459,54 +482,73 @@ function App({ runs, prompts }: Archive) {
               )}
             </div>
             {tab === "Statistics" ? (
-              <div className="table">
-                <table>
-                  <thead>
-                    <tr>
-                      {[
-                        "Model",
-                        "Prompt",
-                        "Effort",
-                        "Elapsed",
-                        "Input",
-                        "Cached",
-                        "Output",
-                        "Reasoning",
-                        "Total",
-                        "USD",
-                        "FPS",
-                        "Errors",
-                      ].map((k) => (
-                        <th key={k}>{k}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filtered.map((r) => (
-                      <tr key={r.id}>
-                        <td>
-                          <button onClick={() => open(r)}>{r.model}</button>
-                        </td>
-                        <td>{label(r)}</td>
-                        <td>{r.effort}</td>
-                        <td>{duration(r)}</td>
+              <>
+                <p className="summary">
+                  {filtered.length} attempts　·　
+                  {filtered.filter(canPlay).length} playable　·　
+                  {fmt(filtered.reduce((sum, r) => sum + (r.total || 0), 0))}{" "}
+                  reported tokens　·　≈ $
+                  {filtered
+                    .reduce((sum, r) => sum + (r.cost || 0), 0)
+                    .toFixed(3)}{" "}
+                  estimated API cost
+                </p>
+                <div className="table">
+                  <table>
+                    <thead>
+                      <tr>
                         {[
-                          r.input,
-                          r.cached,
-                          r.output,
-                          r.reasoning,
-                          r.total,
-                          r.cost,
-                          r.test?.fps,
-                          r.test?.errors,
-                        ].map((v, i) => (
-                          <td key={i}>{fmt(v)}</td>
+                          "Model",
+                          "Prompt",
+                          "Effort",
+                          "Elapsed",
+                          "Input",
+                          "Cached",
+                          "Output",
+                          "Reasoning",
+                          "Total",
+                          "Est. USD",
+                          "FPS",
+                          "Errors",
+                        ].map((k) => (
+                          <th key={k}>{k}</th>
                         ))}
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody>
+                      {filtered.map((r) => (
+                        <tr key={r.id}>
+                          <td>
+                            <button onClick={() => open(r)}>{r.model}</button>
+                          </td>
+                          <td>
+                            {label(r)}
+                            {!canPlay(r)
+                              ? " · " + (r.missing ? "No file" : "Error")
+                              : r.interruption
+                                ? " · Partial"
+                                : ""}
+                          </td>
+                          <td>{r.effort}</td>
+                          <td>{duration(r)}</td>
+                          {[
+                            r.input,
+                            r.cached,
+                            r.output,
+                            r.reasoning,
+                            r.total,
+                            r.cost,
+                            r.test?.fps,
+                            r.test?.errors,
+                          ].map((v, i) => (
+                            <td key={i}>{fmt(v)}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             ) : (
               <div
                 className="grid"
@@ -521,7 +563,8 @@ function App({ runs, prompts }: Archive) {
       </main>
       <footer>
         {runs.length} runs · {unique(runs.map((r) => r.model)).length} models ·
-        — means unavailable · <a href={git + "#methodology"}>Methodology ↗</a>
+        ≈ estimated API cost · — unavailable ·{" "}
+        <a href={git + "#methodology"}>Methodology ↗</a>
       </footer>
       {modal && (
         <dialog
@@ -544,53 +587,79 @@ function App({ runs, prompts }: Archive) {
           </div>
           {detail ? (
             <>
-              <div className="stage">
-                <Live run={detail} />
-              </div>
+              {detail.interruption && (
+                <p>
+                  {detail.interruption} ·{" "}
+                  {detail.missing
+                    ? "No HTML was saved."
+                    : "This file was saved before the CLI stopped."}
+                </p>
+              )}
+              {detail.test?.firstError && (
+                <p>Runtime error · {detail.test.firstError}</p>
+              )}
+              {canPlay(detail) && (
+                <div className="stage">
+                  <Live run={detail} />
+                </div>
+              )}
               <div className="tools">
-                <button
-                  onClick={() =>
-                    document.querySelector(".stage")?.requestFullscreen()
-                  }
-                >
-                  Fullscreen ⤢
-                </button>
+                {canPlay(detail) && (
+                  <button
+                    onClick={() =>
+                      document.querySelector(".stage")?.requestFullscreen()
+                    }
+                  >
+                    Fullscreen ⤢
+                  </button>
+                )}
                 <button onClick={share}>{notice || "Share ↗"}</button>
                 {!blind && (
                   <a href={git + "/tree/main/public/runs/" + detail.id}>
-                    Source ↗
+                    {detail.missing ? "Record" : "Source"} ↗
                   </a>
                 )}
               </div>
               {!blind && (
-                <dl>
-                  {Object.entries({
-                    Harness: detail.agent,
-                    Effort: detail.effort,
-                    "UTC start": detail.started.slice(0, 19),
-                    Elapsed: detail.seconds + " s",
-                    Input: fmt(detail.input),
-                    Cached: fmt(detail.cached),
-                    Output: fmt(detail.output),
-                    Reasoning: fmt(detail.reasoning),
-                    Total: fmt(detail.total),
-                    USD: fmt(detail.cost),
-                    "Tool calls": fmt(detail.calls),
-                    HTML: fmt(detail.bytes) + " bytes",
-                    Lines: detail.lines,
-                    "Canvas visible": fmt(detail.test?.canvasMs) + " ms",
-                    "Page errors": fmt(detail.test?.errors),
-                    "FPS (sample)": fmt(detail.test?.fps),
-                    "Minimum FPS": fmt(detail.test?.minFps),
-                    "Draws / frame": fmt(detail.test?.draws),
-                    "Triangles / frame": fmt(detail.test?.triangles),
-                  }).map(([k, v]) => (
-                    <div key={k}>
-                      <dt>{k}</dt>
-                      <dd>{v}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <>
+                  <p>
+                    Estimated API cost uses{" "}
+                    <a href="./prices-2026-12-25.json">
+                      published token rates ↗
+                    </a>
+                    . Subscription charges can differ. Antigravity reports cache
+                    reads separately from input and total.
+                  </p>
+                  <dl>
+                    {Object.entries({
+                      Harness: detail.agent,
+                      Company: detail.company,
+                      Effort: detail.effort,
+                      "UTC start": detail.started.slice(0, 19),
+                      Elapsed: detail.seconds + " s",
+                      Input: fmt(detail.input),
+                      Cached: fmt(detail.cached),
+                      Output: fmt(detail.output),
+                      Reasoning: fmt(detail.reasoning),
+                      Total: fmt(detail.total),
+                      "Est. API cost": price(detail),
+                      "Tool calls": fmt(detail.calls),
+                      HTML: fmt(detail.bytes) + " bytes",
+                      Lines: detail.lines,
+                      "Canvas visible": fmt(detail.test?.canvasMs) + " ms",
+                      "Page errors": fmt(detail.test?.errors),
+                      "FPS (sample)": fmt(detail.test?.fps),
+                      "Minimum FPS": fmt(detail.test?.minFps),
+                      "Draws / frame": fmt(detail.test?.draws),
+                      "Triangles / frame": fmt(detail.test?.triangles),
+                    }).map(([k, v]) => (
+                      <div key={k}>
+                        <dt>{k}</dt>
+                        <dd>{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </>
               )}
             </>
           ) : modal === "select" ? (

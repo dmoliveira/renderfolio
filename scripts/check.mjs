@@ -21,6 +21,18 @@ for (const r of runs) {
   assert.equal(r.promptHash, prompts.find((p) => p.id === r.prompt).hash);
   const path = "public/runs/" + r.id + "/";
   assert.deepEqual(JSON.parse(read(path + "metadata.json")), r);
+  if (r.estimate) {
+    const rates = JSON.parse(read("public/prices-" + r.estimate + ".json"))
+      .rates[r.model];
+    const full = r.agent === "Antigravity" ? r.input : r.input - r.cached;
+    const estimate =
+      (rates[0] * full + rates[1] * r.cached + rates[2] * r.output) / 1e6;
+    assert(full >= 0 && Math.abs(estimate - r.cost) < 1e-7, r.id + " estimate");
+  }
+  if (r.missing) {
+    assert(r.interruption && r.bytes === 0);
+    continue;
+  }
   const html = JSON.parse(read(path + "source.json"));
   assert.equal(hash(html), r.sha256);
   assert(!/\/Users\/|BEGIN PRIVATE KEY|ghp_[a-zA-Z0-9]{30}/.test(html), path);

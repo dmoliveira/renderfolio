@@ -1,0 +1,19 @@
+{
+  "currency": "USD",
+  "per": 1000000,
+  "columns": ["input", "cached", "output"],
+  "rates": {
+    "gpt-6-luna": [0.1, 0.01, 0.5],
+    "gpt-6.1-terra": [1, 0.05, 5],
+    "gpt-6.2-sol": [2, 0.1, 10],
+    "gpt-6.3-astra": [8, 0.4, 40],
+    "gemini-helium-xhigh": [1.5, 0.075, 7.5],
+    "gemini-4-hydrogen-xhigh": [1.5, 0.075, 7.5],
+    "grok-4.7": [2, 0.5, 6]
+  },
+  "sources": {
+    "Google": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+    "OpenAI": "https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true",
+    "xAI": "https://docs.grok.com/developers/models/grok-4.7"
+  }
+}

@@ -34,6 +34,22 @@ Cards show static previews until you press play. **Play all** starts the visible
 - The capture harness checks a 960×540 Chromium frame. A capture-only probe samples WebGL draws for about 3.6 seconds, excluding the first two intervals. FPS is based on animation frames with draw calls. Minimum FPS reflects the slowest interval. Triangles and draw calls include additional render passes. Browser load, software rendering and parallel work can affect these samples. Canvas visibility and uncaught page errors are diagnostic signals. They do not establish visual quality or physical accuracy.
 - Each run has a prompt hash, source hash, UTC start time, versioned model ID and iteration. The exact HTML is stored as a JSON string to prevent direct execution as a page on the site origin. The viewer supplies the local library and runs the scene in a sandboxed frame without same-origin privileges. Treat submissions as untrusted code and review before publishing.
 
+## 💵 Cost estimates
+
+Prices marked ≈ use [the archived rate card](public/prices-2026-12-25.json). They measure the API equivalent of reported usage. A subscription, promotional credit or enterprise contract may have a different actual cost.
+
+| Provider | Input accounting | Rate source |
+| --- | --- | --- |
+| OpenAI | Subtract cache reads from reported input. Apply standard short-context rates per call. | [OpenAI API](https://developers.openai.com/api/docs/pricing?latest-pricing=standard&latest-pricing-expanded=true) |
+| Google | Antigravity reports input and total excluding cache reads. Price the separate cache count as well. | [Vertex AI global](https://cloud.google.com/vertex-ai/generative-ai/pricing) |
+| xAI | Normalize streaming counts to Grok Build session totals including cache reads, then subtract those reads for regular input. | [Grok 4.7](https://docs.grok.com/developers/models/grok-4.7) |
+
+Multiply the three counts (uncached input, cached input and output) by their respective USD rates per million and divide the sum by one million. Reasoning is already part of output. Token totals are provider-specific. Estimates exclude separate tool fees, cache storage, setup retries, long-context premiums and taxes. Interrupted attempts include only reported usage up to interruption.
+
+### Reading failures
+
+A quota label indicates an interrupted CLI session. The viewer preserves files saved before the interruption. If a script fails during capture, the card shows the observed error and links to the original source. Attempts without a saved file retain timing, token counts and estimated cost.
+
 ## 🛠 Run locally
 
 Use Node 24+ and Python 3.10+. No model login is needed to browse.

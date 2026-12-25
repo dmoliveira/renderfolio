@@ -29,8 +29,11 @@ try {
         .locator("iframe")
         .evaluate((f, source) => (f.srcdoc = source), frame(html, vendor));
       const canvas = p.frameLocator("iframe").locator("canvas").first();
-      await canvas.waitFor({ timeout: 15000 });
-      const ready = Date.now() - start;
+      const visible = await canvas.waitFor({ timeout: 20000 }).then(
+        () => true,
+        () => false,
+      );
+      const ready = visible ? Date.now() - start : null;
       await p.waitForTimeout(3600);
       const stats = await p
         .frames()[1]
@@ -46,6 +49,7 @@ try {
         browser: "Chromium " + browser.version(),
         canvasMs: ready,
         errors: errors.length,
+        ...(errors.length ? { firstError: errors[0].slice(0, 160) } : {}),
       };
       fs.writeFileSync(
         base + "metadata.json",

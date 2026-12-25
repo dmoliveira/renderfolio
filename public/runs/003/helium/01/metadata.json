@@ -1,0 +1,32 @@
+{
+  "model": "gemini-helium-xhigh",
+  "effort": "xhigh",
+  "prompt": "003",
+  "started": "2026-12-25T03:21:06.011293+00:00",
+  "promptHash": "fe76b6287abc63363b113a35db3b182539872e92d3c7a1aaef1b8cbd9eda0116",
+  "seconds": 244.04,
+  "exit": 3,
+  "input": 39621,
+  "output": 61954,
+  "cached": 77441,
+  "reasoning": 22992,
+  "total": 101575,
+  "calls": 6,
+  "cost": 0.52989457,
+  "company": "Google",
+  "agent": "Antigravity",
+  "name": "Gemini Helium",
+  "id": "003/helium/01",
+  "iteration": 1,
+  "bytes": 100110,
+  "lines": 2844,
+  "sha256": "2e998891192d36f1bdc20f10602e86d6032cb5e15965a5fced2d6a1eadb6e926",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "canvasMs": null,
+    "errors": 1,
+    "firstError": "Identifier 'shaft' has already been declared"
+  },
+  "interruption": "Quota reached",
+  "estimate": "2026-12-25"
+}

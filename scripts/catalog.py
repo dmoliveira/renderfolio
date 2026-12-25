@@ -39,6 +39,18 @@ def extract(folder, key):
             usage = e["result"].get("usage") or {}
         if e.get("type") == "result":
             usage = e.get("usage") or {}
+            if "inputTokens" in usage:
+                # Grok's stream excludes cache reads from input. Match the CLI session totals.
+                usage = {
+                    "input_tokens": usage["inputTokens"]
+                    + usage.get("cacheReadTokens", 0)
+                    + usage.get("cacheWriteTokens", 0),
+                    "output_tokens": usage["outputTokens"],
+                    "cached_input_tokens": usage.get("cacheReadTokens"),
+                    "reasoning_output_tokens": usage.get("reasoningTokens"),
+                }
+        if e.get("type") == "tool_call" and e.get("subtype") == "completed":
+            calls += 1
         if e.get("type") == "item.completed" and e["item"]["type"] == "tool_call":
             calls += 1
         if (
@@ -55,7 +67,9 @@ def extract(folder, key):
             usage.get("cache_read_tokens", usage.get("cache_read_input_tokens")),
         ),
         reasoning=usage.get("reasoning_output_tokens", usage.get("thinking_tokens")),
-        total=usage.get("total_tokens", a + b if a != None and b != None else None),
+        total=usage.get(
+            "total_tokens", a + b if a is not None and b is not None else None
+        ),
         calls=calls or None,
         cost=None,
     )
@@ -67,12 +81,12 @@ if __name__ == "__main__":
         for key, model in models.items():
             folder = PRIVATE / p["id"] / key
             index = folder / "work/index.html"
-            if not (folder / "record.json").exists() or not index.is_file():
+            if not (folder / "record.json").exists():
                 continue
             data = extract(folder, key)
             assert data["promptHash"] == p["hash"]
             assert not index.is_symlink()
-            raw = index.read_bytes()
+            raw = index.read_bytes() if index.is_file() else b""
             co, agent = (
                 ("OpenAI", "Codex")
                 if model.startswith("gpt")
@@ -98,12 +112,47 @@ if __name__ == "__main__":
             )
             if (dest / "metadata.json").exists():
                 continue
-            (dest / "source.json").write_text(json.dumps(raw.decode()))
+            if raw:
+                (dest / "source.json").write_text(json.dumps(raw.decode()))
+            else:
+                data["missing"] = True
             (dest / "metadata.json").write_text(json.dumps(data, indent=2) + "\n")
     runs = []
     for path in sorted((ROOT / "public/runs").glob("*/*/*/metadata.json")):
         item = json.loads(path.read_text())
-        if (path.parent / "preview.jpg").exists():
+        if item["exit"] and "interruption" not in item:
+            log = PRIVATE / item["prompt"] / item["id"].split("/")[1] / "events"
+            item["interruption"] = (
+                "Quota reached"
+                if log.exists() and "Individual quota reached" in log.read_text()
+                else "CLI interrupted"
+            )
+        if item["cost"] is None and item["started"].startswith("2026-12-25"):
+            rates = json.loads((ROOT / "public/prices-2026-12-25.json").read_text())[
+                "rates"
+            ].get(item["model"])
+            if rates and all(
+                item[k] is not None for k in ["input", "output", "cached"]
+            ):
+                uncached = (
+                    item["input"]
+                    if item["agent"] == "Antigravity"
+                    else item["input"] - item["cached"]
+                )
+                assert uncached >= 0
+                item["cost"] = round(
+                    (
+                        uncached * rates[0]
+                        + item["cached"] * rates[1]
+                        + item["output"] * rates[2]
+                    )
+                    / 1e6,
+                    8,
+                )
+                item["estimate"] = "2026-12-25"
+        if item != json.loads(path.read_text()):
+            path.write_text(json.dumps(item, indent=2) + "\n")
+        if item.get("missing") or (path.parent / "preview.jpg").exists():
             runs.append(item)
     (ROOT / "public/catalog.json").write_text(
         json.dumps({"prompts": prompts, "runs": runs}, indent=2) + "\n"
