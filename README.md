@@ -35,6 +35,22 @@ Choose runs to make a custom comparison. Switch between 2×1, 2×2, 3×2, 2×3 a
 
 Cards show static previews until you press play. **Play all** starts the visible frames together. Independent scripts can load at different speeds. Stop releases the frames. Expand a card to interact with it, enter fullscreen or inspect its statistics. A desktop GPU helps with larger grids.
 
+## 📊 First benchmark · 25 December 2026
+
+The parallel batch produced 18 files from 21 attempts. Fifteen scenes opened without an uncaught page error. Three files had JavaScript errors. Antigravity reached its weekly quota during the batch, interrupting all six Gemini runs. Three of those attempts saved files. Results include interrupted usage and exclude setup retries.
+
+| Model | Playable | Combined agent time | Reported tokens | Est. API USD |
+| --- | ---: | ---: | ---: | ---: |
+| `gemini-4-hydrogen-xhigh` | 1/3 | 15m 50s | 463,975 | $1.947 |
+| `gemini-helium-xhigh` | 0/3 | 15m 44s | 437,875 | $2.058 |
+| `gpt-6-luna` | 3/3 | 21m 45s | 1,206,211 | $0.057 |
+| `gpt-6.1-terra` | 3/3 | 8m 03s | 576,955 | $0.221 |
+| `gpt-6.2-sol` | 3/3 | 52m 37s | 11,782,886 | $3.055 |
+| `gpt-6.3-astra` | 3/3 | 53m 25s | 7,243,697 | $9.827 |
+| `grok-4.7` | 2/3 | 11m 10s | 3,149,633 | $2.727 |
+
+The batch took about 25 minutes of wall time, with an estimated **$19.89** in API-equivalent usage. [See the per-run statistics](https://dmoliveira.github.io/renderfolio/?tab=Statistics) and [cost methodology](#-cost-estimates).
+
 ## Methodology
 
 - Each run receives its challenge followed by [identical delivery instructions](prompts/common.md) and the same locally bundled Three.js r188 with OrbitControls. Each starts in a fresh working directory. No manual repairs are applied to generated HTML.
