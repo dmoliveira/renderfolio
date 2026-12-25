@@ -11,7 +11,9 @@ try {
   for (const file of fs.globSync("public/runs/*/*/*/source.json")) {
     const base = file.slice(0, -11);
     const task = tasks.find((t) => t.id === file.split("/")[2]);
-    if (process.argv.includes("--games") && task?.rules !== "game") continue;
+    if (process.argv.includes("--games") && task?.class !== "Games") continue;
+    if (process.argv.includes("--sprites") && task?.rules !== "sprites")
+      continue;
     if (process.argv.includes("--art") && task?.rules !== "art") continue;
     if (
       fs.existsSync(base + "preview.jpg") &&
@@ -19,6 +21,10 @@ try {
     )
       continue;
     const html = JSON.parse(fs.readFileSync(file));
+    const asset = task?.asset
+      ? "data:image/png;base64," +
+        fs.readFileSync("public/" + task.asset).toString("base64")
+      : undefined;
     const data = JSON.parse(fs.readFileSync(base + "metadata.json"));
     const errors = [];
     const p = await browser.newPage({ viewport: { width: 960, height: 540 } });
@@ -32,7 +38,10 @@ try {
       );
       await p
         .locator("iframe")
-        .evaluate((f, source) => (f.srcdoc = source), frame(html, vendor));
+        .evaluate(
+          (f, source) => (f.srcdoc = source),
+          frame(html, vendor, task?.class === "Games", asset),
+        );
       const canvas = p
         .frameLocator("iframe")
         .locator(task?.rules === "art" ? "canvas, svg, body" : "canvas")
@@ -42,7 +51,7 @@ try {
         () => false,
       );
       const ready = visible ? Date.now() - start : null;
-      if (task?.rules === "game") {
+      if (task?.class === "Games") {
         await p.waitForTimeout(950);
         await p.screenshot({
           path: base + "preview.jpg",
@@ -50,11 +59,11 @@ try {
           timeout: 25000,
         });
       }
-      await p.waitForTimeout(task?.rules === "game" ? 2650 : 3600);
+      await p.waitForTimeout(task?.class === "Games" ? 2650 : 3600);
       const stats = await p
         .frames()[1]
         .evaluate(() => window.__rfStats?.() || {});
-      if (task?.rules !== "game")
+      if (task?.class !== "Games")
         await p.screenshot({
           path: base + "preview.jpg",
           quality: 90,

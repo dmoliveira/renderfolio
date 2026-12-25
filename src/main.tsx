@@ -45,6 +45,7 @@ type Run = {
 };
 type Prompt = {
   game: boolean;
+  asset?: string;
   class: string;
   subclass: string;
   style?: string;
@@ -110,30 +111,60 @@ async function read(url: string) {
   if (!r.ok) throw Error(url);
   return r.text();
 }
+const assets = new Map<string, Promise<string>>();
+function loadAsset(path?: string) {
+  if (!path) return undefined;
+  let pending = assets.get(path);
+  if (!pending) {
+    pending = fetch("./" + path)
+      .then(async (response) => {
+        if (!response.ok) throw Error(path);
+        const blob = await response.blob();
+        return new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result));
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(blob);
+        });
+      })
+      .catch((error) => {
+        assets.delete(path);
+        throw error;
+      });
+    assets.set(path, pending);
+  }
+  return pending;
+}
 function Live({
   run,
-  game,
+  task,
   viewer = false,
 }: {
   run: Run;
-  game: boolean;
+  task: Prompt;
   viewer?: boolean;
 }) {
   const [html, set] = useState("");
+  const { game, asset } = task;
   useEffect(() => {
     let active = true;
-    Promise.all([read(path(run) + "source.json"), (lib ??= read("./three.js"))])
-      .then(([source, v]) => {
-        if (active) set(frame(JSON.parse(source), v, game));
+    Promise.all([
+      read(path(run) + "source.json"),
+      (lib ??= read("./three.js")),
+      loadAsset(asset),
+    ])
+      .then(([source, v, image]) => {
+        if (active) set(frame(JSON.parse(source), v, game, image));
       })
       .catch(() => set("Unable to load render."));
     return () => {
       active = false;
     };
-  }, [run, game]);
+  }, [run, game, asset]);
   return (
     <iframe
       data-game={game}
+      className={asset && !viewer ? "sprite-game" : undefined}
       name={viewer ? "viewer" : undefined}
       sandbox="allow-scripts"
       referrerPolicy="no-referrer"
@@ -509,7 +540,7 @@ function App({ runs, prompts }: Archive) {
               <small>View run ↗</small>
             </button>
           ) : on ? (
-            <Live game={task(r).game} run={r} />
+            <Live task={task(r)} run={r} />
           ) : (
             <button
               className="poster"
@@ -646,6 +677,16 @@ function App({ runs, prompts }: Archive) {
               >
                 〈 〉 View prompt
               </button>
+            )}
+            {compare && prompt.asset && (
+              <a
+                className="tag"
+                href={"./" + prompt.asset}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Sprite sheet ↗
+              </a>
             )}
             <button onClick={share}>{notice || "Share ↗"}</button>
           </div>
@@ -1126,7 +1167,7 @@ function App({ runs, prompts }: Archive) {
                 >
                   <Live
                     viewer
-                    game={task(detail).game}
+                    task={task(detail)}
                     key={detail.id}
                     run={detail}
                   />

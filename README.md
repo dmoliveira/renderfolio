@@ -49,6 +49,18 @@ Cards show static previews until you press play. **Play all** starts the visible
 
 Choose a class and subclass to narrow the prompt list. Use **[** and **]** to move between prompts while keeping the grid and available model filters. Arrow keys move between results for the current prompt. [View the prompt index](prompts/index.json).
 
+## 🦊 Vesper and the Hollow Bell
+
+[Compare the three games](https://dmoliveira.github.io/renderfolio/?prompt=015&subclass=2D%20sprites) under Games → 2D sprites. Vesper must recover the forest bell’s last note from a crystal and return it to the rune tree.
+
+Luna, Terra and Sol each received the [same story and gameplay brief](prompts/015.md), [ten-minute delivery rules](prompts/sprites.md) and [original DM Studio Forest Adventurer Asset Pack](public/assets/015/forest.png). The models chose how to extract the artwork and animate it. The archive stores one copy of the sheet with its SHA-256 digest in the [prompt index](prompts/index.json).
+
+| Move | Jump | Attack | Interact | Restart |
+| --- | --- | --- | --- | --- |
+| A/D or arrows | Space | J | E | R |
+
+Click a game to play. Hold Shift for viewer shortcuts. The sheet contains suggested sound filenames and no audio files.
+
 ## 🎮 Five-minute games
 
 Each model had 300 seconds to build each game. [The six game prompts](prompts/) share [the game rules](prompts/game.md). Click inside a scene to play. Hold **Shift** for viewer shortcuts during play. Use **Shift + ← / →** to switch results, **Shift + F** for fullscreen and **Shift + X** to close.
@@ -103,7 +115,7 @@ The batch took about 25 minutes of wall time, with an estimated **$19.89** in AP
 
 ## Methodology
 
-- Each run receives its challenge followed by the shared instructions for [scenes](prompts/common.md), [games](prompts/game.md) or [art](prompts/art.md) and the same locally bundled Three.js r188 with OrbitControls. Each starts in a fresh working directory. No manual repairs are applied to generated HTML.
+- Each run receives its challenge followed by the shared instructions for [scenes](prompts/common.md), [games](prompts/game.md), [art](prompts/art.md) or [sprite games](prompts/sprites.md) and the same locally bundled Three.js r188 with OrbitControls. Each starts in a fresh working directory. No manual repairs are applied to generated HTML.
 - The first collection requests **xhigh** from Codex (Luna, Terra, Sol, Astra), Grok Build (Grok 4.7) and Antigravity (Gemini Helium and Hydrogen). See [the runner](scripts/record.py) for exact IDs. Reasoning labels, system prompts, permissions, token accounting and tools differ among providers. These are model-and-agent results.
 - Elapsed time is wall time from CLI launch to exit, including tool use, checks and service delays. The final save time records the last HTML modification relative to launch when available. Runs can overlap, so summed elapsed time measures combined agent time. An unsuccessful setup attempt without a file is excluded from the completed run's duration and tokens.
 - Token counts come from the CLI. Total uses the reported total when available, otherwise input plus output. Cached and reasoning counts are shown separately and may already be included. A dash means unavailable, including when a subscription exposes no per-run price. No fictional zero-dollar runs.

@@ -860,3 +860,16 @@ main:fullscreen {
     max-width: 55%;
   }
 }
+
+/* Keep the game's HUD and controls in view when several games share the grid. */
+.art:has(.sprite-game) {
+  container-type: size;
+}
+.art iframe.sprite-game {
+  position: absolute;
+  width: 1024px;
+  height: 640px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(min(100cqw / 1024px, 100cqh / 640px));
+}

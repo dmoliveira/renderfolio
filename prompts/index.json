@@ -101,5 +101,14 @@
     "subclass": "Famous places",
     "rules": "art",
     "style": "Art Deco"
+  },
+  {
+    "id": "015",
+    "name": "Vesper and the Hollow Bell",
+    "class": "Games",
+    "subclass": "2D sprites",
+    "rules": "sprites",
+    "asset": "assets/015/forest.png",
+    "assetHash": "726c7fa8fb7985f38bbfdf3b7db35b486091af7c1862e8b3693e8af8eac17612"
   }
 ]

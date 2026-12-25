@@ -1,5 +1,13 @@
 // Opaque origin. Only the pinned, local Three.js bundle is available.
-export function frame(html, vendor, game = false) {
+export function frame(html, vendor, game = false, asset) {
+  // Keep the original game source and the shared PNG separate in the archive.
+  // An opaque iframe can load data URLs without network or same-origin access.
+  if (asset) {
+    html = html.replace(
+      /(["'`])(?:\.\/)?forest\.png\1/g,
+      (_, quote) => quote + asset + quote,
+    );
+  }
   const policy =
     "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'";
   const safe = vendor.replace(/<\/script/gi, "<\\/script");

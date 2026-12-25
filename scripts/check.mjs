@@ -12,8 +12,12 @@ for (const [i, p] of prompts.entries()) {
   const { text, hash: digest, game, ...task } = p;
   assert.deepEqual(task, tasks[i]);
   assert.ok(task.class && task.subclass);
-  assert.equal(game, task.rules === "game");
-  assert.ok(["common", "game", "art"].includes(task.rules));
+  assert.equal(game, task.class === "Games");
+  if (task.asset) {
+    assert.match(task.asset, /^assets\/\d{3}\/forest\.png$/);
+    assert.equal(hash(fs.readFileSync("public/" + task.asset)), task.assetHash);
+  }
+  assert.ok(["common", "game", "art", "sprites"].includes(task.rules));
   assert.match(p.id, /^\d{3}$/);
   assert.equal(
     p.text,
@@ -27,6 +31,7 @@ for (const r of runs) {
   assert.match(r.id, /^\d{3}\/[a-z0-9-]+\/\d+$/);
   assert.equal(r.prompt, r.id.split("/")[0]);
   assert.equal(r.promptHash, prompts.find((p) => p.id === r.prompt).hash);
+  assert.equal(r.assetHash, prompts.find((p) => p.id === r.prompt).assetHash);
   const path = "public/runs/" + r.id + "/";
   assert.deepEqual(JSON.parse(read(path + "metadata.json")), r);
   if (r.estimate) {

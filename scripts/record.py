@@ -54,7 +54,13 @@ def run(key, num):
     work.mkdir(parents=True)
     shutil.copy(ROOT / "public/three.js", work)
     prompt = instructions(num)
-    timed = TASKS[num]["rules"] in {"game", "art"}
+    task = TASKS[num]
+    limit = {"game": 300, "art": 300, "sprites": 600}.get(task["rules"])
+    if "asset" in task:
+        asset = ROOT / "public" / task["asset"]
+        if hashlib.sha256(asset.read_bytes()).hexdigest() != task["assetHash"]:
+            raise ValueError("Asset digest mismatch")
+        shutil.copy(asset, work / asset.name)
     (folder / "prompt.txt").write_text(prompt)
     if model.startswith("gpt"):
         cmd = [
@@ -119,8 +125,10 @@ def run(key, num):
             "stream-json",
             "-p",
         ]
-    if timed and model.startswith("gpt"):
+    if limit and model.startswith("gpt"):
         cmd.remove("--ephemeral")
+        if "asset" in task:
+            cmd.extend(["--image", asset.name, "--"])
     start = time.monotonic()
     meta = {
         "model": model,
@@ -140,13 +148,17 @@ def run(key, num):
             start_new_session=True,
         )
         try:
-            process.wait(timeout=300 if timed else None)
+            process.wait(timeout=limit)
         except subprocess.TimeoutExpired:
             os.killpg(process.pid, signal.SIGKILL)
             process.wait()
-            meta["interruption"] = "Five-minute limit"
-        if timed:
-            meta["limitSeconds"] = 300
+            meta["interruption"] = (
+                "Ten-minute limit" if limit == 600 else "Five-minute limit"
+            )
+        if limit:
+            meta["limitSeconds"] = limit
+        if "asset" in task:
+            meta["assetHash"] = task["assetHash"]
     meta.update(seconds=round(time.monotonic() - start, 2), exit=process.returncode)
     (folder / "record.json").write_text(json.dumps(meta))
     print("done", num, key, meta["seconds"], process.returncode, flush=True)

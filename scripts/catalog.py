@@ -12,7 +12,7 @@ for num, task in TASKS.items():
     prompts.append(
         {
             **task,
-            "game": task["rules"] == "game",
+            "game": task["class"] == "Games",
             "text": prompt,
             "hash": hashlib.sha256(prompt.encode()).hexdigest(),
         }
