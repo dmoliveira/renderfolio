@@ -29,11 +29,13 @@ models = {
 }
 
 
-GAME_IDS = {"004", "005", "006", "007", "008", "009"}
+TASKS = {
+    item["id"]: item for item in json.loads((ROOT / "prompts/index.json").read_text())
+}
 
 
 def instructions(num):
-    rules = "game" if num in GAME_IDS else "common"
+    rules = TASKS[num]["rules"]
     return "\n".join((ROOT / "prompts" / (x + ".md")).read_text() for x in [num, rules])
 
 
@@ -52,7 +54,7 @@ def run(key, num):
     work.mkdir(parents=True)
     shutil.copy(ROOT / "public/three.js", work)
     prompt = instructions(num)
-    game = num in GAME_IDS
+    timed = TASKS[num]["rules"] in {"game", "art"}
     (folder / "prompt.txt").write_text(prompt)
     if model.startswith("gpt"):
         cmd = [
@@ -117,7 +119,7 @@ def run(key, num):
             "stream-json",
             "-p",
         ]
-    if game and model.startswith("gpt"):
+    if timed and model.startswith("gpt"):
         cmd.remove("--ephemeral")
     start = time.monotonic()
     meta = {
@@ -138,12 +140,12 @@ def run(key, num):
             start_new_session=True,
         )
         try:
-            process.wait(timeout=300 if game else None)
+            process.wait(timeout=300 if timed else None)
         except subprocess.TimeoutExpired:
             os.killpg(process.pid, signal.SIGKILL)
             process.wait()
             meta["interruption"] = "Five-minute limit"
-        if game:
+        if timed:
             meta["limitSeconds"] = 300
     meta.update(seconds=round(time.monotonic() - start, 2), exit=process.returncode)
     (folder / "record.json").write_text(json.dumps(meta))

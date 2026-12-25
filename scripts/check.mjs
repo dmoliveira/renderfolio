@@ -5,13 +5,19 @@ const hash = (s) => createHash("sha256").update(s).digest("hex");
 const read = (f) => fs.readFileSync(f, "utf8");
 const { prompts, runs } = JSON.parse(read("public/catalog.json"));
 const ids = new Set();
-for (const p of prompts) {
+const tasks = JSON.parse(read("prompts/index.json"));
+assert.equal(new Set(tasks.map((t) => t.id)).size, tasks.length);
+assert.equal(prompts.length, tasks.length);
+for (const [i, p] of prompts.entries()) {
+  const { text, hash: digest, game, ...task } = p;
+  assert.deepEqual(task, tasks[i]);
+  assert.ok(task.class && task.subclass);
+  assert.equal(game, task.rules === "game");
+  assert.ok(["common", "game", "art"].includes(task.rules));
   assert.match(p.id, /^\d{3}$/);
   assert.equal(
     p.text,
-    read("prompts/" + p.id + ".md") +
-      "\n" +
-      read(p.game ? "prompts/game.md" : "prompts/common.md"),
+    read("prompts/" + p.id + ".md") + "\n" + read("prompts/" + p.rules + ".md"),
   );
   assert.equal(p.hash, hash(p.text));
 }

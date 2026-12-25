@@ -1,0 +1,105 @@
+[
+  {
+    "id": "001",
+    "name": "Mechanical Watch",
+    "class": "3D scenes",
+    "subclass": "Mechanisms",
+    "rules": "common"
+  },
+  {
+    "id": "002",
+    "name": "Tropical Island",
+    "class": "3D scenes",
+    "subclass": "Environments",
+    "rules": "common"
+  },
+  {
+    "id": "003",
+    "name": "Marble Machine",
+    "class": "3D scenes",
+    "subclass": "Mechanisms",
+    "rules": "common"
+  },
+  {
+    "id": "004",
+    "name": "Neon Stack",
+    "class": "Games",
+    "subclass": "Arcade",
+    "rules": "game"
+  },
+  {
+    "id": "005",
+    "name": "Echo Chamber",
+    "class": "Games",
+    "subclass": "Puzzles",
+    "rules": "game"
+  },
+  {
+    "id": "006",
+    "name": "Polarity Rush",
+    "class": "Games",
+    "subclass": "Arcade",
+    "rules": "game"
+  },
+  {
+    "id": "007",
+    "name": "Mirror Heist",
+    "class": "Games",
+    "subclass": "Puzzles",
+    "rules": "game"
+  },
+  {
+    "id": "008",
+    "name": "Tether Trouble",
+    "class": "Games",
+    "subclass": "Adventure",
+    "rules": "game"
+  },
+  {
+    "id": "009",
+    "name": "Moonshot",
+    "class": "Games",
+    "subclass": "Physics",
+    "rules": "game"
+  },
+  {
+    "id": "010",
+    "name": "Venice",
+    "class": "Art",
+    "subclass": "Famous places",
+    "rules": "art",
+    "style": "Watercolor and ink"
+  },
+  {
+    "id": "011",
+    "name": "Mount Fuji",
+    "class": "Art",
+    "subclass": "Famous places",
+    "rules": "art",
+    "style": "Ukiyo-e"
+  },
+  {
+    "id": "012",
+    "name": "Machu Picchu",
+    "class": "Art",
+    "subclass": "Famous places",
+    "rules": "art",
+    "style": "Paper cutout"
+  },
+  {
+    "id": "013",
+    "name": "Times Square",
+    "class": "Art",
+    "subclass": "Famous places",
+    "rules": "art",
+    "style": "Neon screen print"
+  },
+  {
+    "id": "014",
+    "name": "Petra",
+    "class": "Art",
+    "subclass": "Famous places",
+    "rules": "art",
+    "style": "Art Deco"
+  }
+]

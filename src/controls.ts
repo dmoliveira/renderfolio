@@ -37,6 +37,7 @@ export function useScreen() {
 export const commands = [
   ["G", "Toggle GPT models in this layout"],
   ["Shift G", "Show GPT models in 2×2"],
+  ["[ ]", "Previous or next prompt in this group"],
   ["L", "Cycle layouts"],
   ["1–9", "Open a visible card"],
   ["F", "Fullscreen the focused or first playable result"],

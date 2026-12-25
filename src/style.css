@@ -800,3 +800,63 @@ main:fullscreen {
     font-size: 10px;
   }
 }
+.browse {
+  margin-top: 18px;
+}
+.categories,
+.classes,
+.prompt-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.classes {
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 10px;
+}
+.classes button {
+  border: 0;
+  padding: 8px 14px;
+  color: var(--mut);
+}
+.classes button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--hi);
+}
+.categories select {
+  font-size: 13px;
+}
+.prompt-nav {
+  margin-left: auto;
+}
+.prompt-nav button {
+  font-size: 20px;
+  padding: 4px 12px;
+}
+.browse .tabs {
+  margin-top: 4px;
+  gap: 20px;
+}
+.wide-grid > .browse {
+  display: none;
+}
+@media (max-width: 660px) {
+  .classes button {
+    padding: 8px 9px;
+    font-size: 12px;
+  }
+  .browse .tabs {
+    gap: 0 14px;
+  }
+  .browse .tabs button {
+    padding: 10px 0;
+    font-size: 12px;
+  }
+  .categories select {
+    max-width: 55%;
+  }
+}

@@ -35,6 +35,20 @@ Choose runs to make a custom comparison. Switch between 2×1, 2×2, 3×2, 2×3 a
 
 Cards show static previews until you press play. **Play all** starts the visible frames together. Independent scripts can load at different speeds. Stop releases the frames. Expand a card to interact with it, enter fullscreen or inspect its statistics. A desktop GPU helps with larger grids.
 
+## 🎨 Famous places
+
+[Browse the five animated illustrations](https://dmoliveira.github.io/renderfolio/?prompt=010&subclass=Famous%20places) by Luna, Terra and Sol. Each model had five minutes per place, using the same [art instructions](prompts/art.md).
+
+| Place | Style | Look for |
+| --- | --- | --- |
+| [Venice](https://dmoliveira.github.io/renderfolio/?prompt=010) | Watercolor and ink | Ripples in the gondola’s wake |
+| [Mount Fuji](https://dmoliveira.github.io/renderfolio/?prompt=011) | Ukiyo-e | Mist drifting across the foothills |
+| [Machu Picchu](https://dmoliveira.github.io/renderfolio/?prompt=012) | Paper cutout | Shadows moving across the terraces |
+| [Times Square](https://dmoliveira.github.io/renderfolio/?prompt=013) | Neon screen print | Taxi lights reflected in wet pavement |
+| [Petra](https://dmoliveira.github.io/renderfolio/?prompt=014) | Art Deco | Sunlight revealing the Treasury |
+
+Choose a class and subclass to narrow the prompt list. Use **[** and **]** to move between prompts while keeping the grid and available model filters. Arrow keys move between results for the current prompt. [View the prompt index](prompts/index.json).
+
 ## 🎮 Five-minute games
 
 Each model had 300 seconds to build each game. [The six game prompts](prompts/) share [the game rules](prompts/game.md). Click inside a scene to play. Hold **Shift** for viewer shortcuts during play. Use **Shift + ← / →** to switch results, **Shift + F** for fullscreen and **Shift + X** to close.
@@ -89,7 +103,7 @@ The batch took about 25 minutes of wall time, with an estimated **$19.89** in AP
 
 ## Methodology
 
-- Each run receives its challenge followed by the shared instructions for [scenes](prompts/common.md) or [games](prompts/game.md) and the same locally bundled Three.js r188 with OrbitControls. Each starts in a fresh working directory. No manual repairs are applied to generated HTML.
+- Each run receives its challenge followed by the shared instructions for [scenes](prompts/common.md), [games](prompts/game.md) or [art](prompts/art.md) and the same locally bundled Three.js r188 with OrbitControls. Each starts in a fresh working directory. No manual repairs are applied to generated HTML.
 - The first collection requests **xhigh** from Codex (Luna, Terra, Sol, Astra), Grok Build (Grok 4.7) and Antigravity (Gemini Helium and Hydrogen). See [the runner](scripts/record.py) for exact IDs. Reasoning labels, system prompts, permissions, token accounting and tools differ among providers. These are model-and-agent results.
 - Elapsed time is wall time from CLI launch to exit, including tool use, checks and service delays. The final save time records the last HTML modification relative to launch when available. Runs can overlap, so summed elapsed time measures combined agent time. An unsuccessful setup attempt without a file is excluded from the completed run's duration and tokens.
 - Token counts come from the CLI. Total uses the reported total when available, otherwise input plus output. Cached and reasoning counts are shown separately and may already be included. A dash means unavailable, including when a subscription exposes no per-run price. No fictional zero-dollar runs.

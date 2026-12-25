@@ -3,29 +3,16 @@ import hashlib
 import json
 import pathlib
 
-from record import GAME_IDS, ITERATION, PRIVATE, ROOT, instructions, models
+from record import ITERATION, PRIVATE, ROOT, TASKS, instructions, models
 
 P = pathlib.Path
-names = [
-    "Mechanical Watch",
-    "Tropical Island",
-    "Marble Machine",
-    "Neon Stack",
-    "Echo Chamber",
-    "Polarity Rush",
-    "Mirror Heist",
-    "Tether Trouble",
-    "Moonshot",
-]
 prompts = []
-for i, name in enumerate(names, 1):
-    num = f"{i:03}"
+for num, task in TASKS.items():
     prompt = instructions(num)
     prompts.append(
         {
-            "id": num,
-            "name": name,
-            "game": num in GAME_IDS,
+            **task,
+            "game": task["rules"] == "game",
             "text": prompt,
             "hash": hashlib.sha256(prompt.encode()).hexdigest(),
         }

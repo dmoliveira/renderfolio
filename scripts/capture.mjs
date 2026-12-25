@@ -2,6 +2,7 @@ import { probe } from "./probe.js";
 import { chromium } from "playwright";
 import fs from "node:fs";
 import { frame } from "../src/frame.js";
+const tasks = JSON.parse(fs.readFileSync("prompts/index.json"));
 const vendor = fs.readFileSync("public/three.js", "utf8");
 const browser = await chromium.launch({
   args: ["--enable-unsafe-swiftshader"],
@@ -9,11 +10,9 @@ const browser = await chromium.launch({
 try {
   for (const file of fs.globSync("public/runs/*/*/*/source.json")) {
     const base = file.slice(0, -11);
-    if (
-      process.argv.includes("--games") &&
-      !/^public\/runs\/00[4-9]\//.test(file)
-    )
-      continue;
+    const task = tasks.find((t) => t.id === file.split("/")[2]);
+    if (process.argv.includes("--games") && task?.rules !== "game") continue;
+    if (process.argv.includes("--art") && task?.rules !== "art") continue;
     if (
       fs.existsSync(base + "preview.jpg") &&
       !process.argv.includes("--refresh")
@@ -34,13 +33,16 @@ try {
       await p
         .locator("iframe")
         .evaluate((f, source) => (f.srcdoc = source), frame(html, vendor));
-      const canvas = p.frameLocator("iframe").locator("canvas").first();
+      const canvas = p
+        .frameLocator("iframe")
+        .locator(task?.rules === "art" ? "canvas, svg, body" : "canvas")
+        .first();
       const visible = await canvas.waitFor({ timeout: 20000 }).then(
         () => true,
         () => false,
       );
       const ready = visible ? Date.now() - start : null;
-      if (data.limitSeconds) {
+      if (task?.rules === "game") {
         await p.waitForTimeout(950);
         await p.screenshot({
           path: base + "preview.jpg",
@@ -48,11 +50,11 @@ try {
           timeout: 25000,
         });
       }
-      await p.waitForTimeout(data.limitSeconds ? 2650 : 3600);
+      await p.waitForTimeout(task?.rules === "game" ? 2650 : 3600);
       const stats = await p
         .frames()[1]
         .evaluate(() => window.__rfStats?.() || {});
-      if (!data.limitSeconds)
+      if (task?.rules !== "game")
         await p.screenshot({
           path: base + "preview.jpg",
           quality: 90,
@@ -62,7 +64,7 @@ try {
       data.test = {
         ...stats,
         browser: "Chromium " + browser.version(),
-        canvasMs: ready,
+        ...(task?.rules === "art" ? { visibleMs: ready } : { canvasMs: ready }),
         errors: errors.length,
         ...(errors.length ? { firstError: errors[0].slice(0, 160) } : {}),
       };
