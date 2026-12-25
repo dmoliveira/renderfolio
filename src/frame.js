@@ -7,6 +7,14 @@ export function frame(html, vendor) {
     '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' +
     policy +
     '"><style>body{margin:0}</style><script>' +
+    `addEventListener("keydown",e=>{
+      if(!e.isTrusted||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||
+        e.target.closest?.("input,textarea,select,[contenteditable=true]"))return;
+      if(["f","ArrowLeft","ArrowRight"].includes(e.key)||(e.key==="x"&&window.name==="viewer")){
+        e.preventDefault();e.stopImmediatePropagation();
+        parent.postMessage({renderfolioKey:e.key},"*")
+      }
+    },true);` +
     safe +
     "</script>" +
     html

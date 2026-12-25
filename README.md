@@ -35,6 +35,25 @@ Choose runs to make a custom comparison. Switch between 2×1, 2×2, 3×2, 2×3 a
 
 Cards show static previews until you press play. **Play all** starts the visible frames together. Independent scripts can load at different speeds. Stop releases the frames. Expand a card to interact with it, enter fullscreen or inspect its statistics. A desktop GPU helps with larger grids.
 
+## ⌨️ Comparison shortcuts
+
+[Open the four GPT watches in 2×2](https://dmoliveira.github.io/renderfolio/?family=gpt&grid=2%C3%972). Switch prompt tabs to keep this filter and layout. Use **Share** to copy the current comparison.
+
+| Key | Action |
+| --- | --- |
+| **G** | Toggle GPT models while keeping your layout |
+| **Shift + G** | Show GPT models in 2×2 and clear run filters |
+| **L** | Cycle through layouts |
+| **1–9** | Open a card by its number on the current page |
+| **F** | Toggle fullscreen for the current result. From the grid, use the focused card or first playable result |
+| **Shift + F** | Toggle fullscreen for the whole grid |
+| **← / →** | Step through playable results in the current selection, wrapping across pages |
+| **X** | Close the result and return directly to the grid, including from fullscreen |
+| **Esc** | Leave fullscreen, then close the viewer |
+| **?** | Show shortcuts |
+
+The result viewer also has previous and next buttons. The arrows skip missing files and script errors. Those records remain available from their cards.
+
 ## 📊 First benchmark · 25 December 2026
 
 The parallel batch produced 18 files from 21 attempts. Fifteen scenes opened without an uncaught page error. Three files had JavaScript errors. Antigravity reached its weekly quota during the batch, interrupting all six Gemini runs. Three of those attempts saved files. Results include interrupted usage and exclude setup retries.

@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
+import { commands, useScreen } from "./controls";
 import { createRoot } from "react-dom/client";
 import { frame } from "./frame";
 import "./style.css";
@@ -74,7 +76,7 @@ async function read(url: string) {
   if (!r.ok) throw Error(url);
   return r.text();
 }
-function Live({ run }: { run: Run }) {
+function Live({ run, viewer = false }: { run: Run; viewer?: boolean }) {
   const [html, set] = useState("");
   useEffect(() => {
     let active = true;
@@ -89,6 +91,7 @@ function Live({ run }: { run: Run }) {
   }, [run]);
   return (
     <iframe
+      name={viewer ? "viewer" : undefined}
       sandbox="allow-scripts"
       referrerPolicy="no-referrer"
       title="Interactive render"
@@ -123,13 +126,17 @@ function App({ runs, prompts }: Archive) {
     [notice, say] = useState("");
   const q = new URLSearchParams(query),
     get = (k: string) => q.get(k) || "";
-  function go(values: Record<string, string>, reset = false) {
+  function go(values: Record<string, string>, reset = false, replace = false) {
     const next = reset ? new URLSearchParams() : new URLSearchParams(query);
     next.delete("page");
     next.delete("detail");
     for (const [k, v] of Object.entries(values))
       v ? next.set(k, v) : next.delete(k);
-    history.pushState({}, "", location.pathname + "?" + next);
+    history[replace ? "replaceState" : "pushState"](
+      {},
+      "",
+      location.pathname + "?" + next,
+    );
     setQuery(location.search);
     play([]);
     say("");
@@ -152,7 +159,11 @@ function App({ runs, prompts }: Archive) {
   const size = +layout[0] * +layout[2],
     blind = get("blind") === "1";
   const selected = unique(get("pick").split(",").filter(Boolean));
-  const all = runs.filter((r) => !compare || r.prompt === prompt.id);
+  const gpt = get("family") === "gpt";
+  const all = runs.filter(
+    (r) =>
+      (!compare || r.prompt === prompt.id) && (!gpt || /^gpt-/i.test(r.model)),
+  );
   const fields: Record<string, (r: Run) => string> = {
     company: (r) => r.company,
     model: (r) => r.model,
@@ -207,13 +218,14 @@ function App({ runs, prompts }: Archive) {
     <select
       aria-label={title}
       value={value}
-      onChange={(e) =>
+      onChange={(e) => {
+        e.currentTarget.blur();
         go({
           [field]: e.target.value,
           ...(field === "grid" ? {} : { pick: "" }),
           ...(field === "company" ? { model: "" } : {}),
-        })
-      }
+        });
+      }}
     >
       {!required && <option value="">{title}</option>}
       {options.map((s) => (
@@ -221,12 +233,145 @@ function App({ runs, prompts }: Archive) {
       ))}
     </select>
   );
-  const open = (r: Run) => go({ detail: r.id, page: String(page) });
+  const modal = get("detail");
+  const { screen, toggle, clear } = useScreen();
+  const matrix = compare || tab === "Explore";
+  const sequence = filtered.filter(canPlay);
+  const index = sequence.findIndex((r) => r.id === detail?.id);
+  function open(r: Run) {
+    const n = Math.floor(filtered.indexOf(r) / size) + 1;
+    go({ detail: r.id, page: String(n) }, false, !!detail);
+  }
+  function step(delta: number) {
+    if (!sequence.length) return;
+    const start = index >= 0 ? index : delta > 0 ? -1 : 0;
+    open(sequence[(start + delta + sequence.length) % sequence.length]);
+  }
+  async function close() {
+    if (screen === "viewer") {
+      if (document.fullscreenElement?.matches(".stage"))
+        await document.exitFullscreen().catch(() => {});
+      clear();
+    }
+    go({ page: String(page) }, false, true);
+  }
+  function family(square = false) {
+    go({
+      family: square || !gpt ? "gpt" : "",
+      company: "",
+      model: "",
+      pick: "",
+      ...(square ? { grid: "2×2", year: "", iteration: "", effort: "" } : {}),
+    });
+  }
+  function full() {
+    if (!detail) {
+      const card = document.activeElement?.closest("article");
+      const target =
+        playable.find((r) => r.id === card?.dataset.id) ??
+        playable[0] ??
+        sequence[0];
+      if (!target) return;
+      flushSync(() => open(target));
+    } else if (!canPlay(detail)) return;
+    void toggle("viewer");
+  }
+  useEffect(() => {
+    function key(k: string, shift = false, inside = false) {
+      if (k === "Escape" && screen && !document.fullscreenElement) {
+        clear();
+        return true;
+      }
+      if (modal && !detail) return false;
+      if (!matrix && !detail) return false;
+      if (k === "x" && detail) void close();
+      else if (k === "f") {
+        if (shift && !detail) void toggle("grid");
+        else full();
+      } else if (k === "ArrowRight" || k === "ArrowLeft") {
+        if (!detail && !sequence.length) return false;
+        if (!detail && playable.length)
+          open(k === "ArrowRight" ? playable[0] : playable.at(-1)!);
+        else step(k === "ArrowRight" ? 1 : -1);
+      } else if (detail || inside) return false;
+      else if (k === "g" && !blind) family(shift);
+      else if (k === "l")
+        go({ grid: layouts[(layouts.indexOf(layout) + 1) % layouts.length] });
+      else if (k === "?") go({ detail: "help", page: String(page) });
+      else if (/^[1-9]$/.test(k) && shown[Number(k) - 1])
+        open(shown[Number(k) - 1]);
+      else return false;
+      return true;
+    }
+    function onKey(e: KeyboardEvent) {
+      if (
+        e.metaKey ||
+        e.altKey ||
+        e.ctrlKey ||
+        e.repeat ||
+        e.defaultPrevented ||
+        e.isComposing
+      )
+        return;
+      if (
+        (e.target as HTMLElement)?.closest?.(
+          "input,textarea,select,[contenteditable=true]",
+        )
+      )
+        return;
+      if (key(e.key.length === 1 ? e.key.toLowerCase() : e.key, e.shiftKey))
+        e.preventDefault();
+    }
+    function onMessage(e: MessageEvent) {
+      const el = document.activeElement;
+      if (
+        !(el instanceof HTMLIFrameElement) ||
+        el.contentWindow !== e.source ||
+        e.origin !== "null"
+      )
+        return;
+      if (
+        !["f", "x", "ArrowLeft", "ArrowRight"].includes(e.data?.renderfolioKey)
+      )
+        return;
+      key(e.data.renderfolioKey, false, true);
+    }
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("message", onMessage);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("message", onMessage);
+    };
+  });
+  const navigation = (
+    <div className="viewer-nav">
+      <button
+        disabled={(sequence.length < 2 && index >= 0) || !sequence.length}
+        aria-label="Previous result"
+        title="Previous result (←)"
+        onClick={() => step(-1)}
+      >
+        ←
+      </button>
+      <small aria-live="polite">
+        {index < 0 ? "—" : index + 1} / {sequence.length}
+      </small>
+      <button
+        disabled={(sequence.length < 2 && index >= 0) || !sequence.length}
+        aria-label="Next result"
+        title="Next result (→)"
+        onClick={() => step(1)}
+      >
+        →
+      </button>
+    </div>
+  );
+
   const render = (r: Run, i: number) => {
     const [icon, color] = icons[r.company] || ["◆", "#fff"];
     const on = live.includes(r.id);
     return (
-      <article key={r.id}>
+      <article key={r.id} data-id={r.id}>
         <div className="art">
           {!canPlay(r) ? (
             <button className="issue" onClick={() => open(r)}>
@@ -253,8 +398,9 @@ function App({ runs, prompts }: Archive) {
               play(on ? live.filter((x) => x !== r.id) : [...live, r.id])
             }
           >
-            {on ? "■ Stop" : String(i + 1 + (page - 1) * size).padStart(2, "0")}
+            {on ? "■ Stop" : String(i + 1).padStart(2, "0")}
           </button>
+          {!blind && <small className="version">{r.model}</small>}
           <button
             className="zoom"
             aria-label="Expand render"
@@ -303,7 +449,7 @@ function App({ runs, prompts }: Archive) {
       say("Copy the URL from your address bar");
     }
   };
-  const modal = get("detail");
+
   return (
     <>
       <header>
@@ -330,7 +476,7 @@ function App({ runs, prompts }: Archive) {
           GitHub ↗
         </a>
       </header>
-      <main>
+      <main className={screen === "grid" ? "wide-grid" : ""}>
         <div className="row">
           <div>
             <div className="eyebrow">
@@ -363,7 +509,7 @@ function App({ runs, prompts }: Archive) {
               <button
                 key={p.id}
                 className={p === prompt ? "active" : ""}
-                onClick={() => go({ tab, prompt: p.id, grid: layout }, true)}
+                onClick={() => go({ prompt: p.id, pick: "" })}
               >
                 {p.id}　{p.name}
               </button>
@@ -406,6 +552,16 @@ function App({ runs, prompts }: Archive) {
         ) : (
           <>
             <div className="tools">
+              {matrix && !blind && (
+                <button
+                  className="preset"
+                  aria-pressed={gpt}
+                  title="GPT only (G) · GPT in 2×2 (Shift G)"
+                  onClick={(e) => family(e.shiftKey)}
+                >
+                  GPT only <kbd>G</kbd>
+                </button>
+              )}
               {!blind &&
                 !selected.length &&
                 Object.entries(fields).map(([k, f], i) => (
@@ -483,6 +639,20 @@ function App({ runs, prompts }: Archive) {
                     </>
                   )}
                   {picker("grid", "Grid", layouts, layout, true)}
+                  <button
+                    title="Fullscreen grid (Shift F)"
+                    aria-label="Fullscreen grid"
+                    onClick={() => toggle("grid")}
+                  >
+                    {screen === "grid" ? "Exit ⤡" : "⛶"}
+                  </button>
+                  <button
+                    title="Keyboard shortcuts (?)"
+                    aria-label="Keyboard shortcuts"
+                    onClick={() => go({ detail: "help", page: String(page) })}
+                  >
+                    ?
+                  </button>
                   <button
                     aria-pressed={blind}
                     onClick={() =>
@@ -657,7 +827,11 @@ function App({ runs, prompts }: Archive) {
           ref={(d) => {
             if (d && !d.open) d.showModal();
           }}
-          onCancel={() => go({ page: String(page) })}
+          onCancel={(e) => {
+            e.preventDefault();
+            if (screen === "viewer") void toggle("viewer");
+            else close();
+          }}
         >
           <div className="row">
             <h2>
@@ -665,13 +839,29 @@ function App({ runs, prompts }: Archive) {
                 ? blind
                   ? "Blind comparison"
                   : detail.model
-                : modal === "select"
-                  ? "Choose runs"
-                  : prompt.name}
+                : modal === "help"
+                  ? "Keyboard shortcuts"
+                  : modal === "select"
+                    ? "Choose runs"
+                    : prompt.name}
             </h2>
-            <button onClick={() => go({ page: String(page) })}>Close ×</button>
+            {detail && navigation}
+            <button onClick={close}>Close ×</button>
           </div>
-          {detail ? (
+          {modal === "help" ? (
+            <div className="keys">
+              {commands.map(([k, v]) => (
+                <div key={k}>
+                  <kbd>{k}</kbd>
+                  {v}
+                </div>
+              ))}
+              <p>
+                Arrows wrap across pages in the current selection and skip
+                unavailable scenes.
+              </p>
+            </div>
+          ) : detail ? (
             <>
               {detail.interruption && (
                 <p>
@@ -685,18 +875,39 @@ function App({ runs, prompts }: Archive) {
                 <p>Runtime error · {detail.test.firstError}</p>
               )}
               {canPlay(detail) && (
-                <div className="stage">
-                  <Live run={detail} />
+                <div
+                  className={screen === "viewer" ? "stage expanded" : "stage"}
+                >
+                  <Live viewer key={detail.id} run={detail} />
+                  {screen === "viewer" && (
+                    <div className="screen-bar">
+                      <strong>
+                        {blind ? "Blind comparison" : detail.model}
+                      </strong>
+                      <span>{label(detail)}</span>
+                      {navigation}
+                      <button
+                        onClick={full}
+                        title="Leave fullscreen and keep this result open (F)"
+                        aria-label="Leave fullscreen"
+                      >
+                        ⤡ <kbd>F</kbd>
+                      </button>
+                      <button
+                        onClick={close}
+                        title="Close result and return to grid (X)"
+                        aria-label="Close result"
+                      >
+                        Close × <kbd>X</kbd>
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
               <div className="tools">
                 {canPlay(detail) && (
-                  <button
-                    onClick={() =>
-                      document.querySelector(".stage")?.requestFullscreen()
-                    }
-                  >
-                    Fullscreen ⤢
+                  <button onClick={full}>
+                    Fullscreen ⤢ <kbd>F</kbd>
                   </button>
                 )}
                 <button onClick={share}>{notice || "Share ↗"}</button>
