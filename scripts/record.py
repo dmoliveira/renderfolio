@@ -29,8 +29,11 @@ models = {
 }
 
 
+GAME_IDS = {"004", "005", "006", "007", "008", "009"}
+
+
 def instructions(num):
-    rules = "game" if num in {"004", "005", "006"} else "common"
+    rules = "game" if num in GAME_IDS else "common"
     return "\n".join((ROOT / "prompts" / (x + ".md")).read_text() for x in [num, rules])
 
 
@@ -49,7 +52,7 @@ def run(key, num):
     work.mkdir(parents=True)
     shutil.copy(ROOT / "public/three.js", work)
     prompt = instructions(num)
-    game = num in {"004", "005", "006"}
+    game = num in GAME_IDS
     (folder / "prompt.txt").write_text(prompt)
     if model.startswith("gpt"):
         cmd = [

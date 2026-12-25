@@ -1,6 +1,6 @@
 # Contributing a render
 
-1. Read an existing challenge in `prompts/` and append `common.md` with a blank line. For 004–006 use `game.md` instead, which includes the common rules. Freeze a new prompt ID for a changed challenge. Keep older prompts reproducible.
+1. Read an existing challenge in `prompts/` and append `common.md` with a blank line. For 004–009 use `game.md` instead, which includes the common rules. Freeze a new prompt ID for a changed challenge. Keep older prompts reproducible.
 2. For the built-in providers, authenticate locally and review the command and expected usage first. **The next example consumes model quota.** Run `npm ci && node scripts/vendor.mjs`, then `python3 scripts/record.py luna 001` for a single attempt. The first argument also accepts comma-separated keys or `all`. Additional numeric arguments select more prompts. The runner starts up to nine sessions in parallel. Game sessions have a 300-second limit and save a local Codex session for partial usage recovery. Private logs remain under `~/.cache/renderfolio/v1/`. Existing directories are skipped.
 3. Review the generated file locally for private data, network access, navigation, unexpected scripts and resource use. Keep failures and report missing metrics. Never patch an output to improve its appearance.
 4. Run `python3 scripts/catalog.py` to import finished runs, then `npx playwright install chromium`, `node scripts/capture.mjs` and `python3 scripts/catalog.py` again. Inspect each preview and check `npm run check && npm run build`.

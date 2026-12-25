@@ -3,7 +3,7 @@ import hashlib
 import json
 import pathlib
 
-from record import ITERATION, PRIVATE, ROOT, instructions, models
+from record import GAME_IDS, ITERATION, PRIVATE, ROOT, instructions, models
 
 P = pathlib.Path
 names = [
@@ -13,6 +13,9 @@ names = [
     "Neon Stack",
     "Echo Chamber",
     "Polarity Rush",
+    "Mirror Heist",
+    "Tether Trouble",
+    "Moonshot",
 ]
 prompts = []
 for i, name in enumerate(names, 1):
@@ -22,7 +25,7 @@ for i, name in enumerate(names, 1):
         {
             "id": num,
             "name": name,
-            "game": i >= 4,
+            "game": num in GAME_IDS,
             "text": prompt,
             "hash": hashlib.sha256(prompt.encode()).hexdigest(),
         }

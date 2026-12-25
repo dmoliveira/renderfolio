@@ -37,13 +37,16 @@ Cards show static previews until you press play. **Play all** starts the visible
 
 ## 🎮 Five-minute games
 
-Each model had 300 seconds to build each game. [The three prompts](prompts/) share [the game rules](prompts/game.md). Click inside a scene to play. Hold **Shift** for viewer shortcuts during play. Use **Shift + ← / →** to switch results, **Shift + F** for fullscreen and **Shift + X** to close.
+Each model had 300 seconds to build each game. [The six game prompts](prompts/) share [the game rules](prompts/game.md). Click inside a scene to play. Hold **Shift** for viewer shortcuts during play. Use **Shift + ← / →** to switch results, **Shift + F** for fullscreen and **Shift + X** to close.
 
 | Challenge | Try it |
 | --- | --- |
 | [Neon Stack](https://dmoliveira.github.io/renderfolio/?prompt=004) | Press Space to drop a platform. Check how the game cuts away overhangs and handles a miss. |
 | [Echo Chamber](https://dmoliveira.github.io/renderfolio/?prompt=005) | Move onto a pressure plate and wait for the five-second loop. Watch whether the ghost holds the door open. |
 | [Polarity Rush](https://dmoliveira.github.io/renderfolio/?prompt=006) | Switch polarity with Space to move between floor and ceiling. Watch the score and try a restart after a collision. |
+| [Mirror Heist](https://dmoliveira.github.io/renderfolio/?prompt=007) | Turn a mirror 45° and follow both branches of the beam to the sensors. |
+| [Tether Trouble](https://dmoliveira.github.io/renderfolio/?prompt=008) | Steer with WASD around a rock, then reverse and watch the tether unwind. |
+| [Moonshot](https://dmoliveira.github.io/renderfolio/?prompt=009) | Drag to aim, then release. Compare the predicted arc with the ball’s flight. |
 
 The game previews show the first second of play. A time-limit label means the runner stopped the CLI and preserved the last saved file. An asterisk indicates usage from the latest available Codex token report. These counts and their cost estimates can omit the final in-progress request.
 
@@ -86,7 +89,7 @@ The batch took about 25 minutes of wall time, with an estimated **$19.89** in AP
 
 ## Methodology
 
-- Each run receives its challenge followed by [identical delivery instructions](prompts/common.md) and the same locally bundled Three.js r188 with OrbitControls. Each starts in a fresh working directory. No manual repairs are applied to generated HTML.
+- Each run receives its challenge followed by the shared instructions for [scenes](prompts/common.md) or [games](prompts/game.md) and the same locally bundled Three.js r188 with OrbitControls. Each starts in a fresh working directory. No manual repairs are applied to generated HTML.
 - The first collection requests **xhigh** from Codex (Luna, Terra, Sol, Astra), Grok Build (Grok 4.7) and Antigravity (Gemini Helium and Hydrogen). See [the runner](scripts/record.py) for exact IDs. Reasoning labels, system prompts, permissions, token accounting and tools differ among providers. These are model-and-agent results.
 - Elapsed time is wall time from CLI launch to exit, including tool use, checks and service delays. The final save time records the last HTML modification relative to launch when available. Runs can overlap, so summed elapsed time measures combined agent time. An unsuccessful setup attempt without a file is excluded from the completed run's duration and tokens.
 - Token counts come from the CLI. Total uses the reported total when available, otherwise input plus output. Cached and reasoning counts are shown separately and may already be included. A dash means unavailable, including when a subscription exposes no per-run price. No fictional zero-dollar runs.

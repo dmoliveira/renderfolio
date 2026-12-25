@@ -11,7 +11,7 @@ try {
     const base = file.slice(0, -11);
     if (
       process.argv.includes("--games") &&
-      !/^public\/runs\/00[456]\//.test(file)
+      !/^public\/runs\/00[4-9]\//.test(file)
     )
       continue;
     if (
