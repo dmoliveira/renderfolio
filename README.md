@@ -121,6 +121,8 @@ Chat models receive the same prompt and assets. Each model gets one draft and on
 
 The output allowance per stage is up to 65,536 tokens for 3D and sprites and 49,152 for games and art, including reasoning. The runner reserves space for input and respects the reported context limit. The reasoning budget is up to 24,576 tokens for the draft and 8,192 for the follow-up. Each stage gets time based on observed throughput. Check the run details for the actual limits and displayed version.
 
+Use **All variants** to compare matched runs. The watch and island trials use the same task, assets, output cap and two stages. **Lower reasoning** changes the draft reasoning budget to 8,192 tokens. **Browser feedback** reuses the standard draft and gives the reviewer brightness, motion and contrast measurements across nine regions of the rendered scene. **Screenshot feedback** adds the actual frames for models with confirmed image support. Each variant includes its draft in the reported totals. Only revisions that pass browser checks appear as separate variants.
+
 Compare chat runs with the same protocol for a matched test. Earlier single-response runs and coding agents used different opportunities for revision. **Direct** means the request disabled reasoning. Costs require a published billable rate.
 
 ## Methodology

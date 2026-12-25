@@ -26,6 +26,8 @@ type Run = {
   reasoning: number | null;
   calls: number | null;
   protocol?: string;
+  variant?: string;
+  sharedDraft?: string;
   selectedStage?: string;
   requestBudgets?: { stage: string; tokenLimit: number; thinkingBudget: number }[];
   cost: number | null;
@@ -308,6 +310,13 @@ function App({ runs, prompts }: Archive) {
     year,
     iteration: (r) => "Run " + r.iteration,
     effort: (r) => r.effort,
+    variant: (r) =>
+      r.variant ??
+      (r.protocol === "draft-review-v1"
+        ? "Standard review"
+        : r.agent === "Chat completions"
+          ? "Single response"
+          : "Coding agent"),
   };
   let filtered = all.filter((r) =>
     Object.entries(fields).every(([k, f]) => !get(k) || get(k) === f(r)),
@@ -399,7 +408,7 @@ function App({ runs, prompts }: Archive) {
       company: "",
       model: "",
       pick: "",
-      ...(square ? { grid: "2×2", year: "", iteration: "", effort: "" } : {}),
+      ...(square ? { grid: "2×2", year: "", iteration: "", effort: "", variant: "" } : {}),
     });
   }
   function full() {
@@ -588,11 +597,11 @@ function App({ runs, prompts }: Archive) {
               {r.partialUsage ? "*" : ""}
             </small>
             <small>
-              {r.protocol === "draft-review-v1"
+              {r.variant ?? (r.protocol === "draft-review-v1"
                 ? "Draft + " + r.requestBudgets?.at(-1)?.stage
                 : r.agent === "Chat completions"
                   ? "Single response"
-                  : "Run " + r.iteration}{" "}
+                  : "Run " + r.iteration)}{" "}
               · {r.started.slice(0, 10)}
             </small>
           </div>
@@ -832,7 +841,7 @@ function App({ runs, prompts }: Archive) {
                 !selected.length &&
                 Object.entries(fields).map(([k, f], i) =>
                   !get(k) &&
-                  ["effort", "iteration", "year"].includes(k) &&
+                  ["effort", "iteration", "year", "variant"].includes(k) &&
                   unique(all.map(f)).length < 2 ? null : (
                     <React.Fragment key={k}>
                       {picker(
@@ -843,6 +852,7 @@ function App({ runs, prompts }: Archive) {
                           "All years",
                           "All runs",
                           "All efforts",
+                          "All variants",
                         ][i],
                         unique(
                           all
@@ -961,7 +971,7 @@ function App({ runs, prompts }: Archive) {
             {tab === "Statistics" ? (
               <>
                 <p className="summary">
-                  {filtered.length} attempts　·　
+                  {filtered.length} runs　·　
                   {filtered.filter(canPlay).length} playable　·　
                   {fmt(
                     filtered.reduce((sum, r) => sum + (r.total || 0), 0),
@@ -979,6 +989,9 @@ function App({ runs, prompts }: Archive) {
                     ? " (priced runs only)"
                     : ""}
                 </p>
+                {filtered.some((r) => r.sharedDraft) && (
+                  <p>Totals include the shared draft once per variant.</p>
+                )}
                 <details className="totals">
                   <summary>Totals by model</summary>
                   <div className="table">
@@ -1228,6 +1241,7 @@ function App({ runs, prompts }: Archive) {
                 <>
                   {detail.protocol === "draft-review-v1" && (
                     <p>
+                      {detail.sharedDraft && "This review reused the standard draft. "}
                       Time and tokens cover the draft and the second request,
                       including a failed revision when the draft is displayed.
                     </p>
@@ -1266,6 +1280,7 @@ function App({ runs, prompts }: Archive) {
                         fmt(detail.calls),
                       ...(detail.protocol === "draft-review-v1"
                         ? {
+                            Variant: fields.variant(detail),
                             "Displayed version": detail.selectedStage,
                             "Output limits": detail.requestBudgets?.map((b) => fmt(b.tokenLimit)).join(" / "),
                             "Reasoning limits": detail.requestBudgets?.map((b) => fmt(b.thinkingBudget)).join(" / "),
