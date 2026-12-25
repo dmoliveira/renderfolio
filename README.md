@@ -13,6 +13,16 @@ What does a model do when you ask for a working escapement in one sentence? Comp
 
 **[🎛 Compare](https://dmoliveira.github.io/renderfolio/) · [🖼 Explore](https://dmoliveira.github.io/renderfolio/?tab=Explore) · [📊 Statistics](https://dmoliveira.github.io/renderfolio/?tab=Statistics) · [⏳ History](https://dmoliveira.github.io/renderfolio/?tab=History)**
 
+## 🔍 Same prompt, four watches
+
+| [Astra](https://dmoliveira.github.io/renderfolio/?detail=001/astra/01) | [Sol](https://dmoliveira.github.io/renderfolio/?detail=001/sol/01) |
+| --- | --- |
+| [![Astra mechanical watch](public/runs/001/astra/01/preview.jpg)](https://dmoliveira.github.io/renderfolio/?detail=001/astra/01) | [![Sol mechanical watch](public/runs/001/sol/01/preview.jpg)](https://dmoliveira.github.io/renderfolio/?detail=001/sol/01) |
+| **[Luna](https://dmoliveira.github.io/renderfolio/?detail=001/luna/01)** | **[Terra](https://dmoliveira.github.io/renderfolio/?detail=001/terra/01)** |
+| [![Luna mechanical watch](public/runs/001/luna/01/preview.jpg)](https://dmoliveira.github.io/renderfolio/?detail=001/luna/01) | [![Terra mechanical watch](public/runs/001/terra/01/preview.jpg)](https://dmoliveira.github.io/renderfolio/?detail=001/terra/01) |
+
+[Open this 2×2 comparison ↗](https://dmoliveira.github.io/renderfolio/?grid=2%C3%972&pick=001/astra/01,001/sol/01,001/luna/01,001/terra/01) · [All seven attempts ↗](https://dmoliveira.github.io/renderfolio/?prompt=001&grid=3%C3%973)
+
 ## 🧪 First collection
 
 | Challenge | What to look for |
