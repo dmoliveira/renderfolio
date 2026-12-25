@@ -1,0 +1,58 @@
+{
+  "started": "2026-12-25T05:49:52.738799+00:00",
+  "model": "Qwen4-35B-A3B-4bit",
+  "prompt": "002",
+  "effort": "xhigh",
+  "stage": "review",
+  "tokenLimit": 65536,
+  "thinkingBudget": 8192,
+  "limitSeconds": 1185,
+  "referenceSeconds": 473,
+  "promptHash": "81c889336e14e7dbf93be3bbfc615f5bbce9031127f412f4acf8d0c236ebf57d",
+  "calls": 2,
+  "cost": null,
+  "seconds": 368.23,
+  "exit": 0,
+  "input": 9212,
+  "output": 50128,
+  "total": 59340,
+  "cached": 8400,
+  "reasoning": 32766,
+  "sha256": "5ce47618f954d73f206c5a4d3d3bfc95c5dc36d9ef66215f7744222ce822de17",
+  "bytes": 23137,
+  "lines": 670,
+  "protocol": "draft-review-v1",
+  "variant": "Browser feedback",
+  "selectedStage": "review",
+  "reviewed": true,
+  "requestBudgets": [
+    {
+      "stage": "draft",
+      "tokenLimit": 65536,
+      "thinkingBudget": 24576,
+      "effort": "xhigh"
+    },
+    {
+      "stage": "review",
+      "tokenLimit": 65536,
+      "thinkingBudget": 8192,
+      "effort": "xhigh"
+    }
+  ],
+  "sharedDraft": "6e14d1c6cfaca160a6c0dd7f5b00104f619c2c97aca9629f9da1ff6e9b611faa",
+  "company": "Qwen",
+  "agent": "Chat completions",
+  "name": "Qwen4 35B",
+  "id": "002/qwen/04",
+  "iteration": 4,
+  "test": {
+    "errors": 0,
+    "visibleMs": 1235,
+    "frames": 104,
+    "fps": 23.4,
+    "minFps": 20,
+    "draws": 291,
+    "triangles": 102785,
+    "browser": "Chromium 161.0.8219.4"
+  }
+}
