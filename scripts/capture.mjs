@@ -10,11 +10,17 @@ try {
   for (const file of fs.globSync("public/runs/*/*/*/source.json")) {
     const base = file.slice(0, -11);
     if (
+      process.argv.includes("--games") &&
+      !/^public\/runs\/00[456]\//.test(file)
+    )
+      continue;
+    if (
       fs.existsSync(base + "preview.jpg") &&
       !process.argv.includes("--refresh")
     )
       continue;
     const html = JSON.parse(fs.readFileSync(file));
+    const data = JSON.parse(fs.readFileSync(base + "metadata.json"));
     const errors = [];
     const p = await browser.newPage({ viewport: { width: 960, height: 540 } });
     try {
@@ -34,16 +40,25 @@ try {
         () => false,
       );
       const ready = visible ? Date.now() - start : null;
-      await p.waitForTimeout(3600);
+      if (data.limitSeconds) {
+        await p.waitForTimeout(950);
+        await p.screenshot({
+          path: base + "preview.jpg",
+          quality: 90,
+          timeout: 25000,
+        });
+      }
+      await p.waitForTimeout(data.limitSeconds ? 2650 : 3600);
       const stats = await p
         .frames()[1]
         .evaluate(() => window.__rfStats?.() || {});
-      await p.screenshot({
-        path: base + "preview.jpg",
-        quality: 90,
-        timeout: 25000,
-      });
-      const data = JSON.parse(fs.readFileSync(base + "metadata.json"));
+      if (!data.limitSeconds)
+        await p.screenshot({
+          path: base + "preview.jpg",
+          quality: 90,
+          timeout: 25000,
+        });
+
       data.test = {
         ...stats,
         browser: "Chromium " + browser.version(),

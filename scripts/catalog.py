@@ -3,20 +3,26 @@ import hashlib
 import json
 import pathlib
 
-from record import ITERATION, PRIVATE, ROOT, models
+from record import ITERATION, PRIVATE, ROOT, instructions, models
 
 P = pathlib.Path
-names = ["Mechanical Watch", "Tropical Island", "Marble Machine"]
+names = [
+    "Mechanical Watch",
+    "Tropical Island",
+    "Marble Machine",
+    "Neon Stack",
+    "Echo Chamber",
+    "Polarity Rush",
+]
 prompts = []
 for i, name in enumerate(names, 1):
     num = f"{i:03}"
-    prompt = "\n".join(
-        (ROOT / "prompts" / (x + ".md")).read_text() for x in [num, "common"]
-    )
+    prompt = instructions(num)
     prompts.append(
         {
             "id": num,
             "name": name,
+            "game": i >= 4,
             "text": prompt,
             "hash": hashlib.sha256(prompt.encode()).hexdigest(),
         }
@@ -59,6 +65,21 @@ def extract(folder, key):
             and e["step_update"]["state"] == "DONE"
         ):
             calls += 1
+    if not usage and data.get("limitSeconds"):
+        thread = next(
+            (e["thread_id"] for e in events if e.get("type") == "thread.started"), None
+        )
+        if thread:
+            for session in (P.home() / ".codex/sessions").glob(
+                f"*/*/*/rollout-*-{thread}.jsonl"
+            ):
+                for line in session.open():
+                    if '"token_count"' not in line:
+                        continue
+                    payload = json.loads(line)["payload"]
+                    if payload.get("type") == "token_count" and payload.get("info"):
+                        usage = payload["info"]["total_token_usage"]
+                        data["partialUsage"] = True
     a, b = usage.get("input_tokens"), usage.get("output_tokens")
     data.update(
         input=a,

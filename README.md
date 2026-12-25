@@ -35,6 +35,18 @@ Choose runs to make a custom comparison. Switch between 2×1, 2×2, 3×2, 2×3 a
 
 Cards show static previews until you press play. **Play all** starts the visible frames together. Independent scripts can load at different speeds. Stop releases the frames. Expand a card to interact with it, enter fullscreen or inspect its statistics. A desktop GPU helps with larger grids.
 
+## 🎮 Five-minute games
+
+Each model had 300 seconds to build each game. [The three prompts](prompts/) share [the game rules](prompts/game.md). Click inside a scene to play. Use **Shift + ← / →** to switch results while the game has keyboard focus.
+
+| Challenge | Try it |
+| --- | --- |
+| [Neon Stack](https://dmoliveira.github.io/renderfolio/?prompt=004) | Press Space to drop a platform. Check how the game cuts away overhangs and handles a miss. |
+| [Echo Chamber](https://dmoliveira.github.io/renderfolio/?prompt=005) | Move onto a pressure plate and wait for the five-second loop. Watch whether the ghost holds the door open. |
+| [Polarity Rush](https://dmoliveira.github.io/renderfolio/?prompt=006) | Switch polarity with Space to move between floor and ceiling. Watch the score and try a restart after a collision. |
+
+The game previews show the first second of play. A time-limit label means the runner stopped the CLI and preserved the last saved file. An asterisk indicates usage from the latest available Codex token report. These counts and their cost estimates can omit the final in-progress request.
+
 ## ⌨️ Comparison shortcuts
 
 [Open the four GPT watches in 2×2](https://dmoliveira.github.io/renderfolio/?family=gpt&grid=2%C3%972). Switch prompt tabs to keep this filter and layout. Use **Share** to copy the current comparison.

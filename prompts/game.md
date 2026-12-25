@@ -1,0 +1,3 @@
+Five-minute wall-clock limit from CLI launch. Save a working game early. Include scoring, visible controls, keyboard play and restart. Keep the game compact. Skip browser checks and finish promptly.
+
+Deliver one responsive index.html in the current folder with inline CSS and JS. A local <script src="three.js"></script> provides global THREE (r188 including THREE.OrbitControls). Use only that library and procedural assets. No external requests, imports, audio, storage or additional files. Run automatically in a sandboxed iframe with scripts only. Work independently, without subagents or outside files. Finish by saving index.html, then reply briefly.

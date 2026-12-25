@@ -15,6 +15,8 @@ type Run = {
   prompt: string;
   iteration: number;
   seconds: number;
+  limitSeconds?: number;
+  partialUsage?: boolean;
   savedSeconds?: number;
   total: number | null;
   input: number | null;
@@ -40,7 +42,13 @@ type Run = {
     browser: string;
   };
 };
-type Prompt = { id: string; name: string; text: string; hash: string };
+type Prompt = {
+  game?: boolean;
+  id: string;
+  name: string;
+  text: string;
+  hash: string;
+};
 type Archive = { prompts: Prompt[]; runs: Run[] };
 const git = "https://github.com/dmoliveira/renderfolio";
 const pages = [
@@ -82,7 +90,7 @@ function Live({ run, viewer = false }: { run: Run; viewer?: boolean }) {
     let active = true;
     Promise.all([read(path(run) + "source.json"), (lib ??= read("./three.js"))])
       .then(([source, v]) => {
-        if (active) set(frame(JSON.parse(source), v));
+        if (active) set(frame(JSON.parse(source), v, !!run.limitSeconds));
       })
       .catch(() => set("Unable to load render."));
     return () => {
@@ -421,6 +429,7 @@ function App({ runs, prompts }: Archive) {
           <div className="foot">
             <small>
               {r.effort} · {duration(r)} · {fmt(r.total)} tokens
+              {r.partialUsage ? "*" : ""}
             </small>
             <small>
               Run {r.iteration} · {r.started.slice(0, 10)}
@@ -482,7 +491,11 @@ function App({ runs, prompts }: Archive) {
             <div className="eyebrow">
               ◈　
               {compare
-                ? "PROMPT " + prompt.id + "　 /　 3D　 /　 V1.0"
+                ? "PROMPT " +
+                  prompt.id +
+                  (prompt.game
+                    ? "　 /　 3D GAME　 /　 5 MIN"
+                    : "　 /　 3D　 /　 V1.0")
                 : "ARCHIVE　 /　 " + runs.length + " RUNS"}
             </div>
             <h1>{compare ? prompt.name : tab}</h1>
@@ -520,7 +533,9 @@ function App({ runs, prompts }: Archive) {
           <div className="shelf">
             {prompts.map((p) => (
               <article key={p.id}>
-                <small>3D / {p.id}</small>
+                <small>
+                  {p.game ? "3D game" : "3D"} / {p.id}
+                </small>
                 <h2>{p.name}</h2>
                 <p>{p.text.split("\n")[0]}</p>
                 <button onClick={() => go({ prompt: p.id }, true)}>
@@ -681,7 +696,11 @@ function App({ runs, prompts }: Archive) {
                   {fmt(
                     filtered.reduce((sum, r) => sum + (r.total || 0), 0),
                   )}{" "}
-                  reported tokens　·　≈ $
+                  reported tokens
+                  {filtered.some((r) => r.partialUsage)
+                    ? " (includes partial counts)"
+                    : ""}
+                  　·　≈ $
                   {filtered
                     .reduce((sum, r) => sum + (r.cost || 0), 0)
                     .toFixed(3)}{" "}
@@ -820,6 +839,7 @@ function App({ runs, prompts }: Archive) {
       <footer>
         {runs.length} runs · {unique(runs.map((r) => r.model)).length} models ·
         ≈ estimated API cost · — unavailable ·{" "}
+        {runs.some((r) => r.partialUsage) ? "* partial usage · " : ""}
         <a href={git + "#methodology"}>Methodology ↗</a>
       </footer>
       {modal && (
@@ -858,11 +878,18 @@ function App({ runs, prompts }: Archive) {
               ))}
               <p>
                 Arrows wrap across pages in the current selection and skip
-                unavailable scenes.
+                unavailable scenes. When a game has focus, use Shift + ← / → to
+                switch results.
               </p>
             </div>
           ) : detail ? (
             <>
+              {detail.partialUsage && (
+                <p>
+                  Token counts and cost use the last recorded usage before the
+                  time limit.
+                </p>
+              )}
               {detail.interruption && (
                 <p>
                   {detail.interruption} ·{" "}
@@ -905,6 +932,12 @@ function App({ runs, prompts }: Archive) {
                 </div>
               )}
               <div className="tools">
+                {detail.limitSeconds && canPlay(detail) && (
+                  <small>
+                    Click the game to play. Shift + ← / → switches results while
+                    playing.
+                  </small>
+                )}
                 {canPlay(detail) && (
                   <button onClick={full}>
                     Fullscreen ⤢ <kbd>F</kbd>

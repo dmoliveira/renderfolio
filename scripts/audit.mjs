@@ -19,7 +19,7 @@ try {
   );
   for (const prompt of catalog.prompts) {
     await p.goto(site + "?prompt=" + prompt.id + "&grid=3×3");
-    await p.waitForSelector(".poster");
+    await p.waitForSelector("article");
     const rows = catalog.runs.filter((r) => r.prompt === prompt.id);
     assert.equal(await p.locator("article").count(), Math.min(rows.length, 9));
     await p.evaluate(() =>

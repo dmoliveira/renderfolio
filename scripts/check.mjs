@@ -9,7 +9,9 @@ for (const p of prompts) {
   assert.match(p.id, /^\d{3}$/);
   assert.equal(
     p.text,
-    read("prompts/" + p.id + ".md") + "\n" + read("prompts/common.md"),
+    read("prompts/" + p.id + ".md") +
+      "\n" +
+      read(p.game ? "prompts/game.md" : "prompts/common.md"),
   );
   assert.equal(p.hash, hash(p.text));
 }
