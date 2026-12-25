@@ -117,7 +117,11 @@ The batch took about 25 minutes of wall time, with an estimated **$19.89** in AP
 
 The [model statistics](https://dmoliveira.github.io/renderfolio/?tab=Statistics) group results by model. A model family can have multiple weight variants. The archived model ID identifies the variant that produced each result. Infrastructure addresses and routing details stay private.
 
-The chat runs reuse the exact prompt, shared assets, and time limits for games and art. The model returns a complete HTML document in a single response. The archive records the requested reasoning setting. **Direct** means the retry requested no reasoning. These runs use a different harness from the coding agents. Token counts describe the accepted response. Costs remain unavailable without a published billable rate.
+Chat models receive the same prompt and assets. Each model gets one draft and one follow-up at requested **xhigh**. A working draft gets a review. An incomplete draft gets a repair. A rejected HTTP request can be retried once. The viewer displays the last version that passed browser checks. Time and tokens include both stages even when the draft is retained. Missing usage stays unknown.
+
+The output allowance per stage is up to 65,536 tokens for 3D and sprites and 49,152 for games and art, including reasoning. The runner reserves space for input and respects the reported context limit. The reasoning budget is up to 24,576 tokens for the draft and 8,192 for the follow-up. Each stage gets time based on observed throughput. Check the run details for the actual limits and displayed version.
+
+Compare chat runs with the same protocol for a matched test. Earlier single-response runs and coding agents used different opportunities for revision. **Direct** means the request disabled reasoning. Costs require a published billable rate.
 
 ## Methodology
 

@@ -25,6 +25,9 @@ type Run = {
   cached: number | null;
   reasoning: number | null;
   calls: number | null;
+  protocol?: string;
+  selectedStage?: string;
+  requestBudgets?: { stage: string; tokenLimit: number; thinkingBudget: number }[];
   cost: number | null;
   estimate?: string;
   missing?: boolean;
@@ -585,7 +588,12 @@ function App({ runs, prompts }: Archive) {
               {r.partialUsage ? "*" : ""}
             </small>
             <small>
-              Run {r.iteration} · {r.started.slice(0, 10)}
+              {r.protocol === "draft-review-v1"
+                ? "Draft + " + r.requestBudgets?.at(-1)?.stage
+                : r.agent === "Chat completions"
+                  ? "Single response"
+                  : "Run " + r.iteration}{" "}
+              · {r.started.slice(0, 10)}
             </small>
           </div>
         )}
@@ -1218,6 +1226,12 @@ function App({ runs, prompts }: Archive) {
               </div>
               {!blind && (
                 <>
+                  {detail.protocol === "draft-review-v1" && (
+                    <p>
+                      Time and tokens cover the draft and the second request,
+                      including a failed revision when the draft is displayed.
+                    </p>
+                  )}
                   {detail.estimate && (
                     <p>
                       Estimated API cost uses{" "}
@@ -1248,7 +1262,15 @@ function App({ runs, prompts }: Archive) {
                       Reasoning: fmt(detail.reasoning),
                       Total: fmt(detail.total),
                       "Est. API cost": price(detail),
-                      "Tool calls": fmt(detail.calls),
+                      [detail.agent === "Chat completions" ? "Requests" : "Tool calls"]:
+                        fmt(detail.calls),
+                      ...(detail.protocol === "draft-review-v1"
+                        ? {
+                            "Displayed version": detail.selectedStage,
+                            "Output limits": detail.requestBudgets?.map((b) => fmt(b.tokenLimit)).join(" / "),
+                            "Reasoning limits": detail.requestBudgets?.map((b) => fmt(b.thinkingBudget)).join(" / "),
+                          }
+                        : {}),
                       HTML: fmt(detail.bytes) + " bytes",
                       Lines: detail.lines,
                       [detail.test?.visibleMs != null
