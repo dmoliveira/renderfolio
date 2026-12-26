@@ -82,6 +82,13 @@ export type Matrix = {
   models: Record<Family, string>;
   states: Record<string, Partial<Record<Family, ProgressState>>>;
   retries: number;
+  firstDelivery?: {
+    prompts: string[];
+    outcomes: Record<
+      Family,
+      { finished: number; deadline: number; held: number }
+    >;
+  };
   attempts?: Record<
     Family,
     {

@@ -75,6 +75,37 @@ def main():
         ],
         rows,
     )
+    first = matrix.get("firstDelivery")
+    if first and first["prompts"]:
+        size = len(first["prompts"])
+        print("## First attempts with a five-minute limit\n")
+        print(
+            f"All four models received the same inputs on **{size} shared prompts** in the expanded suite. Each had five minutes at xhigh. This comparison retains timeouts and held first attempts even if a later retry passed. It excludes incomplete groups, mismatched settings and collection errors. A file can pass the browser check even if time ran out while its author was working.\n"
+        )
+        rows = []
+        for f in FAMILIES:
+            result = first["outcomes"][f]
+            assert sum(result.values()) == size
+            passed = result["finished"] + result["deadline"]
+            rows.append(
+                [
+                    models[f],
+                    result["finished"],
+                    result["deadline"],
+                    result["held"],
+                    f"{passed}/{size} ({passed / size:.1%})",
+                ]
+            )
+        table(
+            [
+                "Model",
+                "Verified on normal exit",
+                "Verified at limit",
+                "Held",
+                "Verified total",
+            ],
+            rows,
+        )
     print("## Work across all finished attempts\n")
     print(
         "Counts below include failed and superseded attempts. An interrupted run can still have a working file. Elapsed hours add the individual clocks, which overlap in real time. A partial count ends at the last usage report. Missing measurements are excluded. USD values apply the [rate card](../public/prices-2026-12-25.json) to reported usage and may differ from subscription charges.\n"

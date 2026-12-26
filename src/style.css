@@ -1770,14 +1770,106 @@ main:fullscreen {
   margin-bottom: 14px;
   max-width: 100ch;
 }
+.delivery section {
+  padding: clamp(14px, 2vw, 26px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.delivery h2 {
+  font: 750 19px var(--display);
+  letter-spacing: -0.035em;
+  margin-bottom: 6px;
+}
+.delivery p {
+  max-width: 100ch;
+  line-height: 1.65;
+  font-size: 13px;
+  color: var(--mut);
+}
+.delivery ul {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+}
+.delivery li {
+  display: grid;
+  grid-template-columns: 9em minmax(80px, 1fr) auto 9em;
+  align-items: center;
+  column-gap: 2vw;
+  row-gap: 9px;
+  font-size: 13px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.delivery li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.delivery li > b {
+  text-align: right;
+  grid-area: 1 / 4;
+}
+.delivery .distribution {
+  height: 10px;
+  display: flex;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.delivery .finished {
+  background: var(--hi);
+}
+.delivery .deadline {
+  background: var(--blue);
+}
+.delivery .held {
+  background: var(--warning);
+}
+.delivery-counts {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 1.3vw;
+  color: var(--mut);
+  font-size: 12px;
+}
+.delivery-counts span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.delivery-counts b {
+  color: var(--fg);
+}
+.delivery-counts i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+@media (max-width: 910px) {
+  .delivery li {
+    grid-template-columns: 1fr auto;
+  }
+  .delivery li > b {
+    grid-area: 1/2;
+  }
+  .delivery .distribution,
+  .delivery-counts {
+    grid-column: 1/-1;
+  }
+}
+.delivery summary,
 .attempts summary {
   color: var(--mut);
   font-size: 13px;
   width: fit-content;
 }
+.delivery summary svg,
 .attempts summary svg {
   margin: 0 3px 1px 4px;
 }
+.delivery summary:hover,
 .attempts summary:hover {
   color: var(--fg);
 }

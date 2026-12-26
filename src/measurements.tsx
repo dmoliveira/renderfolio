@@ -1,4 +1,4 @@
-import { Download, Equal, History } from "lucide-react";
+import { Download, Equal, History, Timer } from "lucide-react";
 import { families, type Matrix, type Run, type Prompt } from "./types";
 
 export const playable = (run: Run) => !run.missing && !run.test?.errors;
@@ -231,6 +231,66 @@ export function Measurements({
         <p>Totals include the shared draft once per variant.</p>
       )}
     </>
+  );
+}
+
+export function FirstDelivery({ matrix }: { matrix: Matrix }) {
+  const sample = matrix.firstDelivery;
+  const n = sample?.prompts.length ?? 0;
+  if (!sample || !n) return null;
+  const segments = [
+    ["finished", "Finished"],
+    ["deadline", "At limit"],
+    ["held", "Held"],
+  ] as const;
+  return (
+    <details className="delivery">
+      <summary>
+        <Timer size={15} /> First attempts · 5 minutes · {count(n)} shared
+        prompts
+      </summary>
+      <section>
+        <h2>What passed on the first try?</h2>
+        <p>
+          Each model had five minutes at xhigh with the same inputs. The
+          percentage shows how often the first file passed the browser check. A
+          later retry never changes this score.
+        </p>
+        <ul>
+          {families.map((key) => {
+            const row = sample.outcomes[key];
+            const passed = row.finished + row.deadline;
+            return (
+              <li key={key}>
+                <strong>{matrix.models[key]}</strong>
+                <b>{((100 * passed) / n).toFixed(1)}% verified</b>
+                <div className="distribution" aria-hidden="true">
+                  {segments.map(([id]) => (
+                    <i key={id} className={id} style={{ flexGrow: row[id] }} />
+                  ))}
+                </div>
+                <div className="delivery-counts">
+                  {segments.map(([id, label]) => (
+                    <span key={id}>
+                      <i className={id} />
+                      {label} <b>{row[id]}</b>
+                    </span>
+                  ))}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <p>
+          <strong>Finished</strong> and <strong>At limit</strong> both passed.
+          The first group finished normally. The second saved a working file
+          before time ran out.
+          <strong> Held</strong> means no file passed. We exclude groups with
+          missing attempts, different settings or collection errors. Open the
+          results to judge quality.
+        </p>
+      </section>
+    </details>
   );
 }
 

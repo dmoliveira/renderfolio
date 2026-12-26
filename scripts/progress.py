@@ -1,13 +1,14 @@
 """Snapshot the four-model matrix and write a private, per-attempt audit trail."""
 
 import csv
+import hashlib
 import json
 import os
 from collections import Counter
 from datetime import datetime, timezone
 
-from catalog import extract, price_run
-from record import ITERATION, PRIVATE, ROOT, TASKS, models
+from catalog import extract, price_run, prompts
+from record import ENGINE_HASH, ITERATION, PRIVATE, ROOT, TASKS, models
 
 CARDS = sorted((ROOT / "public").glob("prices-????-??-??.json"), reverse=True)
 FAMILIES = ("luna", "terra", "sol", "astra")
@@ -43,6 +44,11 @@ def inspect(num, key, folder, archived=None):
     if not archived and "exit" in data and (folder / "events").exists():
         data = extract(folder, key)
         price_run(data, CARDS)
+        # Older private records predate the engine digest. Failed attempts
+        # never reached the importer, so verify their preserved runtime here.
+        engine = folder / "work/three.js"
+        if not data.get("engineHash") and engine.is_file() and not engine.is_symlink():
+            data["engineHash"] = hashlib.sha256(engine.read_bytes()).hexdigest()
         if (folder / "held.json").is_file():
             data["sha256"] = read(folder / "held.json").get("sha256")
     reason = ""
@@ -127,6 +133,47 @@ def attempt_summary(rows):
     }
 
 
+def first_delivery(rows):
+    """Show outcomes on the same five-minute tasks, even when the clock ran out."""
+    first = {
+        (r["prompt"], r["model"]): r
+        for r in rows
+        if r["attempt"] == 1 and r["status"] in ("verified", "held")
+    }
+    summary = {f: {"finished": 0, "deadline": 0, "held": 0} for f in FAMILIES}
+    ids = []
+    for p in prompts:
+        if p["rules"] != "benchmark":
+            continue
+        group = {f: first.get((p["id"], models[f])) for f in FAMILIES}
+        if not all(
+            r
+            and r["limitSeconds"] == 300
+            and r["effort"] == "xhigh"
+            and r["exit"] in (0, -9)
+            and r["reason"] != "browser capture"
+            and r["promptHash"] == p["hash"]
+            and r["assetHash"] == p.get("assetHash")
+            and r["engineHash"] == ENGINE_HASH
+            for r in group.values()
+        ):
+            continue
+        if any(
+            len({r[k] for r in group.values()}) != 1
+            for k in ("capture", "agentVersion")
+        ):
+            continue
+        ids.append(p["id"])
+        for family, r in group.items():
+            if r["status"] == "held":
+                summary[family]["held"] += 1
+            elif r["exit"] == -9:
+                summary[family]["deadline"] += 1
+            else:
+                summary[family]["finished"] += 1
+    return {"prompts": ids, "outcomes": summary}
+
+
 def snapshot():
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     rows = []
@@ -140,7 +187,8 @@ def snapshot():
             folder = PRIVATE / num / key
             meta = read(ROOT / f"public/runs/{num}/{key}/{ITERATION:02d}/metadata.json")
             row = inspect(num, key, folder, meta)
-            rows.append({**row, "attempt": len(attempts) + 1})
+            attempt = max(len(attempts) + 1, meta.get("attempt", 1))
+            rows.append({**row, "attempt": attempt})
             status = row["status"]
             counts[key][status] += 1
             if status != "queued":
@@ -157,6 +205,7 @@ def snapshot():
         "updated": now,
         "models": {k: models[k] for k in FAMILIES},
         "states": states,
+        "firstDelivery": first_delivery(rows),
         "attempts": {
             key: attempt_summary([r for r in rows if r["model"] == models[key]])
             for key in FAMILIES

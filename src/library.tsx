@@ -1,4 +1,4 @@
-import { AttemptSummary } from "./measurements";
+import { AttemptSummary, FirstDelivery } from "./measurements";
 import React, { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -629,6 +629,7 @@ export function LibraryPage({
               );
             })}
           </div>
+          <FirstDelivery matrix={matrix} />
           <AttemptSummary matrix={matrix} />
         </>
       )}

@@ -194,4 +194,32 @@ for (const [family, v] of Object.entries(progress.attempts)) {
   retries += v.retried;
 }
 assert(retries <= progress.retries);
+const sample = progress.firstDelivery;
+assert.equal(new Set(sample.prompts).size, sample.prompts.length);
+const results = new Map(runs.map((r) => [r.id, r]));
+for (const family of Object.keys(progress.models)) {
+  const expected = { finished: 0, deadline: 0, held: 0 };
+  for (const num of sample.prompts) {
+    assert.equal(byID.get(num)?.rules, "benchmark");
+    const first = results.get(num + "/" + family + "/01");
+    if (!first || first.attempt > 1) {
+      expected.held++;
+      continue;
+    }
+    assert.equal(first.limitSeconds, 300);
+    assert.equal(first.effort, "xhigh");
+    assert.equal(first.test.errors, 0);
+    assert.equal(first.engineHash, engine.files["three.js"]);
+    if (first.exit === -9) expected.deadline++;
+    else {
+      assert.equal(first.exit, 0);
+      expected.finished++;
+    }
+  }
+  assert.deepEqual(
+    sample.outcomes[family],
+    expected,
+    family + " first attempts",
+  );
+}
 console.log(prompts.length, "prompts,", ids.size, "archived records");

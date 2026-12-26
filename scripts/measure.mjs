@@ -83,6 +83,32 @@ try {
     .getByRole("navigation")
     .getByText("Progress", { exact: true })
     .click();
+  const first = progress.firstDelivery;
+  if (first?.prompts.length) {
+    await p.locator(".delivery summary").click();
+    assert.equal(await p.locator(".delivery li").count(), 4);
+    for (const [index, f] of families.entries()) {
+      const r = first.outcomes[f];
+      const row = p.locator(".delivery li").nth(index);
+      const values = await row.locator(".delivery-counts b").allTextContents();
+      assert.deepEqual(values.map(Number), [r.finished, r.deadline, r.held]);
+      assert.equal(
+        await row.locator(":scope > b").textContent(),
+        (((r.finished + r.deadline) * 100) / first.prompts.length).toFixed(1) +
+          "% verified",
+      );
+    }
+    for (const width of [360, 768, 1280]) {
+      await p.setViewportSize({ width, height: 800 });
+      assert(
+        await p
+          .locator(".delivery")
+          .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+      );
+    }
+    await p.locator(".delivery summary").click();
+    await p.setViewportSize({ width: 390, height: 844 });
+  }
   await p.locator(".attempts summary").click();
   assert.equal(await p.locator(".attempts tbody tr").count(), 4);
   assert(await p.evaluate(() => document.body.scrollWidth <= innerWidth));

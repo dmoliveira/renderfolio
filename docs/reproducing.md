@@ -73,6 +73,8 @@ A submission may contain the entire input encoded inline. For a supplied contact
 
 ## Private review
 
+The **First attempts** chart on Progress uses expanded five-minute prompts only. All four initial attempts need the recorded xhigh setting, matching recorder and CLI version fields, original prompt and input digests, and the pinned engine. A missing version can match only another missing version. Groups with a CLI failure, an unresolved browser capture or a pending first attempt are excluded. A normal exit and a saved file at the deadline count separately when they pass the browser check. Held first attempts remain in the denominator after retries. The public snapshot lists the eligible prompt IDs and aggregate outcomes. Statistics uses a stricter sample for token and cost comparisons because time-limited runs can have incomplete usage.
+
 `python3 scripts/progress.py` records per-attempt status in `.private/runs.csv` and produces a sanitized first-iteration snapshot in `public/progress.json`. Keep the CSV, command logs and working folders outside the public archive. Inspect validation errors locally before choosing a retry.
 
 ```sh
