@@ -1,6 +1,9 @@
 import { strToU8, zipSync } from "fflate";
 import engine from "../prompts/engine.json";
-import type { Matrix, Prompt } from "./types";
+import frameScript from "./frame.js?raw";
+import template from "./viewer.html?raw";
+import { sourceText } from "./source";
+import type { Matrix, Prompt, Run } from "./types";
 
 async function digest(bytes: Uint8Array) {
   const data = await crypto.subtle.digest("SHA-256", new Uint8Array(bytes));
@@ -9,7 +12,21 @@ async function digest(bytes: Uint8Array) {
   ).join("");
 }
 
-export async function downloadPrompt(prompt: Prompt, models: Matrix["models"]) {
+function dataURI(name: string, bytes: Uint8Array) {
+  const mime = name.endsWith(".wav") ? "audio/wav" : "image/png";
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(new Blob([new Uint8Array(bytes)], { type: mime }));
+  });
+}
+
+export async function downloadPrompt(
+  prompt: Prompt,
+  models: Matrix["models"],
+  run?: Run,
+) {
   const files: Record<string, Uint8Array> = {
     "prompt.md": strToU8(prompt.text),
   };
@@ -39,8 +56,49 @@ export async function downloadPrompt(prompt: Prompt, models: Matrix["models"]) {
     : prompt.rules === "common"
       ? null
       : 300;
+  const image = asset ? await dataURI(asset, files[asset]) : undefined;
+  let submission;
+  if (run) {
+    if (run.prompt !== prompt.id || run.missing || run.test?.errors)
+      throw Error("No verified source");
+    const res = await fetch("./runs/" + run.id + "/source.json");
+    if (!res.ok) throw Error("Could not load source");
+    const source = sourceText(await res.json(), image);
+    const bytes = strToU8(source);
+    if ((await digest(bytes)) !== run.sha256)
+      throw Error("Checksum failed for index.html");
+    files["submission/index.html.txt"] = bytes;
+    hashes["submission/index.html.txt"] = run.sha256;
+    files["submission/metadata.json"] = strToU8(
+      JSON.stringify(run, null, 2) + "\n",
+    );
+    hashes["submission/metadata.json"] = await digest(
+      files["submission/metadata.json"],
+    );
+    submission = { name: run.model + " · Run " + run.iteration, source };
+  }
+  const payload = JSON.stringify({
+    title: prompt.id + " · " + prompt.name,
+    asset: image,
+    filename: asset,
+    vendor: new TextDecoder().decode(files["three.js"]),
+    controls: Boolean(prompt.controls || prompt.game),
+    run: submission,
+  }).replace(/</g, "\\u003c");
+  const frameCode = frameScript
+    .replace("export function frame", "function frame")
+    .replace(/<\/script/gi, "<\\/script");
+  // Replacement callbacks preserve literal dollar signs in user and engine code.
+  files["viewer.html"] = strToU8(
+    template
+      .replace("__FRAME__", () => frameCode)
+      .replace("__KIT__", () => payload),
+  );
+  hashes["viewer.html"] = await digest(files["viewer.html"]);
   const manifest = {
-    format: 1,
+    format: 2,
+    viewer: "viewer.html",
+    submission: run?.id,
     prompt: prompt.id,
     title: prompt.name,
     idea: prompt.idea,
@@ -88,7 +146,13 @@ export async function downloadPrompt(prompt: Prompt, models: Matrix["models"]) {
           ? "Use the " + limit + "-second wall clock."
           : "The original prompt did not set a wall clock.") +
         " Record the exact model, reasoning effort, time and reported usage.",
-      "4. Inspect the generated file in a scripts-only iframe. Use the Renderfolio repository viewer to inject local assets and test at 960 × 540.",
+      "4. Open viewer.html in a browser and choose Open HTML to inspect the saved index.html at 960 × 540. The scripts-only frame uses the included runtime and inputs. No web server is needed.",
+      ...(run
+        ? [
+            "",
+            "Choose Play in viewer.html to replay the saved result. Its exact source is in submission/index.html.txt. Keep the submission and the viewer away from models during fresh trials.",
+          ]
+        : []),
       "",
       "manifest.json records SHA-256 digests of the prompt, input and pinned Three.js runtime. The prompt already includes the shared rules. Generation is stochastic.",
       "",
@@ -96,12 +160,24 @@ export async function downloadPrompt(prompt: Prompt, models: Matrix["models"]) {
     ].join("\n") + "\n",
   );
   const blob = new Blob(
-    [new Uint8Array(zipSync(files, { level: 6, mtime: new Date(2026, 0, 1) }))],
+    [
+      new Uint8Array(
+        zipSync(
+          Object.fromEntries(
+            Object.entries(files).sort(([a], [b]) =>
+              a < b ? -1 : a > b ? 1 : 0,
+            ),
+          ),
+          { level: 6, mtime: new Date(2026, 0, 1) },
+        ),
+      ),
+    ],
     { type: "application/zip" },
   );
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "renderfolio-" + prompt.id + ".zip";
+  a.download =
+    "renderfolio-" + (run ? run.id.replaceAll("/", "-") : prompt.id) + ".zip";
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }

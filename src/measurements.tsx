@@ -1,0 +1,297 @@
+import { Download, Equal, History } from "lucide-react";
+import { families, type Matrix, type Run, type Prompt } from "./types";
+
+export const playable = (run: Run) => !run.missing && !run.test?.errors;
+const count = (n: number) =>
+  n.toLocaleString("en-US", { maximumFractionDigits: 1 });
+const dollars = (n: number) =>
+  "≈ $" +
+  n.toLocaleString("en-US", {
+    minimumFractionDigits: 3,
+    maximumFractionDigits: 3,
+  });
+const hours = (s: number) =>
+  s < 3600 ? count(s / 60) + " min" : count(s / 3600) + " h";
+const median = (values: number[]) => {
+  if (!values.length) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2
+    ? sorted[middle]
+    : (sorted[middle - 1] + sorted[middle]) / 2;
+};
+const sum = (runs: Run[], k: "total" | "cost" | "seconds") =>
+  runs.reduce((s, r) => s + (r[k] ?? 0), 0);
+
+export function matchedIDs(
+  lookup: Map<string, Run>,
+  prompts: Prompt[],
+  matrix: Matrix,
+) {
+  const included = new Set<string>();
+  for (const p of prompts) {
+    const set = families.map((k) => lookup.get(p.id + "/" + k + "/01"));
+    if (
+      set.every(
+        (r, i) =>
+          r &&
+          r.model === matrix.models[families[i]] &&
+          r.effort === "xhigh" &&
+          (r.attempt ?? 1) === 1 &&
+          r.exit === 0 &&
+          !r.interruption &&
+          !r.partialUsage &&
+          r.cost != null &&
+          r.total != null &&
+          r.input != null &&
+          r.output != null &&
+          r.cached != null &&
+          r.test?.errors === 0 &&
+          playable(r) &&
+          r.promptHash === p.hash &&
+          r.assetHash === p.assetHash &&
+          r.limitSeconds === set[0]?.limitSeconds &&
+          r.capture === set[0]?.capture &&
+          r.agent === set[0]?.agent,
+      )
+    )
+      set.forEach((r) => included.add(r!.id));
+  }
+  return included;
+}
+
+function exportRows(rows: Run[], tasks: Map<string, Prompt>) {
+  const fields: (keyof Run)[] = [
+    "id",
+    "prompt",
+    "model",
+    "company",
+    "agent",
+    "capture",
+    "effort",
+    "started",
+    "iteration",
+    "attempt",
+    "protocol",
+    "variant",
+    "limitSeconds",
+    "seconds",
+    "savedSeconds",
+    "input",
+    "cached",
+    "output",
+    "reasoning",
+    "total",
+    "calls",
+    "usageReports",
+    "partialUsage",
+    "cost",
+    "estimate",
+    "interruption",
+    "exit",
+    "bytes",
+    "lines",
+    "promptHash",
+    "assetHash",
+    "sha256",
+  ];
+  const table = [
+    ["title", "area", "topic", "playable", "browser_errors", "fps", ...fields],
+    ...rows.map((r) => {
+      const p = tasks.get(r.prompt)!;
+      return [
+        p.name,
+        p.class,
+        p.subclass,
+        playable(r),
+        r.test?.errors,
+        r.test?.fps,
+        ...fields.map((k) =>
+          k === "attempt" && r.agent === "Codex" ? (r.attempt ?? 1) : r[k],
+        ),
+      ];
+    }),
+  ];
+  const escape = (v: unknown) => {
+    const value = String(v ?? "");
+    const text =
+      typeof v === "string" && /^[\s]*[=+\-@]/.test(value)
+        ? "'" + value
+        : value;
+    return '"' + text.replaceAll('"', '""') + '"';
+  };
+  const csv =
+    table.map((row) => row.map(escape).join(",")).join("\r\n") + "\r\n";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob([csv], { type: "text/csv;charset=utf-8" }),
+  );
+  a.download = "renderfolio-runs.csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+
+export function Measurements({
+  runs,
+  matched,
+  toggle,
+  tasks,
+  matrix,
+}: {
+  runs: Run[];
+  matched: boolean;
+  toggle: () => void;
+  tasks: Map<string, Prompt>;
+  matrix: Matrix;
+}) {
+  const reported = runs.filter((r) => r.total != null);
+  const partial = reported.filter((r) => r.partialUsage).length;
+  const priced = runs.filter((r) => r.cost != null);
+  const distinct = new Set(runs.map((r) => r.prompt)).size;
+  const cards = [
+    [
+      "Submissions",
+      count(runs.length),
+      count(runs.filter(playable).length) +
+        " playable · " +
+        count(distinct) +
+        " prompts",
+    ],
+    ["Generation time", hours(sum(runs, "seconds")), "Combined across runs"],
+    [
+      "Reported tokens",
+      reported.length ? count(sum(reported, "total")) : "—",
+      count(reported.length) + " reported · " + count(partial) + " partial",
+    ],
+    [
+      "Estimated API cost",
+      priced.length ? dollars(sum(priced, "cost")) : "—",
+      count(priced.length) + " of " + count(runs.length) + " priced",
+    ],
+  ];
+  return (
+    <>
+      <div className="measure-actions">
+        <button aria-pressed={matched} onClick={toggle}>
+          <Equal size={16} />
+          Matched four-way
+        </button>
+        <span>
+          {matched
+            ? "First attempts only · exact inputs, clock and recorder · complete usage"
+            : "All selected submissions, including repeated and partial runs"}
+        </span>
+        <button disabled={!runs.length} onClick={() => exportRows(runs, tasks)}>
+          <Download size={15} />
+          Export CSV
+        </button>
+      </div>
+      <div className="measure-cards">
+        {cards.map(([title, value, note]) => (
+          <div key={title}>
+            <small>{title}</small>
+            <strong>{value}</strong>
+            <small>{note}</small>
+          </div>
+        ))}
+      </div>
+      {matched && (
+        <section className="matched-summary">
+          <h2>Median per prompt</h2>
+          <p>
+            Each model finished the same {distinct} prompts at xhigh. This
+            sample excludes timeouts, retries, missing prices and browser
+            failures. It measures resource use among successful deliveries. It
+            does not score quality.
+          </p>
+          {runs.length > 0 && (
+            <div className="medians">
+              {families.map((f) => {
+                const model = matrix.models[f];
+                const group = runs.filter((r) => r.model === model);
+                return (
+                  <div key={f}>
+                    <strong>{model}</strong>
+                    <span>{count(median(group.map((r) => r.seconds))!)} s</span>
+                    <span>
+                      {count(median(group.map((r) => r.output!))!)} output
+                      tokens
+                    </span>
+                    <span>{dollars(median(group.map((r) => r.cost!))!)}</span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      )}
+      {runs.some((r) => r.sharedDraft) && (
+        <p>Totals include the shared draft once per variant.</p>
+      )}
+    </>
+  );
+}
+
+export function AttemptSummary({ matrix }: { matrix: Matrix }) {
+  if (!matrix.attempts) return null;
+  return (
+    <details className="attempts">
+      <summary>
+        <History size={15} /> All attempts and retry costs
+      </summary>
+      <p>
+        Totals cover every finished attempt in the four-model track, including
+        held results and earlier attempts. Time is the sum of individual runs.
+        Partial counts stop at the last usage report. Missing usage and prices
+        are excluded.
+      </p>
+      <div className="table">
+        <table>
+          <thead>
+            <tr>
+              {[
+                "Model",
+                "Finished",
+                "First try verified",
+                "Retries",
+                "Held attempts",
+                "At time limit",
+                "Elapsed",
+                "Tokens",
+                "Partial",
+                "Priced",
+                "Est. USD",
+              ].map((t) => (
+                <th key={t}>{t}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {families.map((f) => {
+              const v = matrix.attempts![f];
+              return (
+                <tr key={f}>
+                  <td>{matrix.models[f]}</td>
+                  <td>{v.finished}</td>
+                  <td>{v.firstPass}</td>
+                  <td>{v.retried}</td>
+                  <td>{v.failed}</td>
+                  <td>{v.timedOut}</td>
+                  <td>{hours(v.seconds)}</td>
+                  <td>{v.reported ? count(v.tokens) : "—"}</td>
+                  <td>
+                    {v.partial} / {v.reported}
+                  </td>
+                  <td>
+                    {v.priced} / {v.finished}
+                  </td>
+                  <td>{v.priced ? dollars(v.cost) : "—"}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  );
+}

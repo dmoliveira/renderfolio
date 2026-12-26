@@ -1,3 +1,4 @@
+import { embeddedReference } from "./asset-check.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
@@ -25,6 +26,12 @@ try {
   await page.addInitScript(probe);
   await page.route("**/*", (route) => route.abort());
   const errors = new Set();
+  const embedded =
+    task.asset?.endsWith(".png") &&
+    !source.includes(path.basename(task.asset)) &&
+    !source.includes(image.split(",")[1])
+      ? await embeddedReference(page, image, task.panel, source)
+      : null;
   page.on("pageerror", (e) => errors.add(e.message.slice(0, 300)));
   page.on("console", (msg) => {
     if (
@@ -115,6 +122,7 @@ try {
         errors: errors.size,
       },
       errors: [...errors],
+      embedded,
       colors,
     }),
   );

@@ -55,9 +55,13 @@ def inspect(num, key, folder, archived=None):
         )
         reason = archived.get("interruption", "")
     elif "exit" in data:
-        if (folder / "held.json").exists() or not (
-            folder / "work/index.html"
-        ).is_file():
+        file = folder / "work/index.html"
+        if (
+            (folder / "held.json").exists()
+            or file.is_symlink()
+            or not file.is_file()
+            or not file.stat().st_size
+        ):
             status = "held"
             reason = failure(folder)
         else:
@@ -97,6 +101,30 @@ def inspect(num, key, folder, archived=None):
     return row
 
 
+def attempt_summary(rows):
+    """Count all finished submissions including failures superseded by retries."""
+    attempts = [r for r in rows if r["status"] in ("verified", "saved", "held")]
+    priced = [r for r in attempts if r["cost"] is not None]
+    reported = [r for r in attempts if r["total"] is not None]
+    return {
+        "finished": len(attempts),
+        "firstPass": sum(
+            r["attempt"] == 1 and r["status"] == "verified" for r in attempts
+        ),
+        "failed": sum(r["status"] == "held" for r in attempts),
+        "retried": sum(r["attempt"] > 1 for r in attempts),
+        "timedOut": sum(
+            r.get("exit") == -9 and r.get("limitSeconds") is not None for r in attempts
+        ),
+        "seconds": round(sum(r["seconds"] or 0 for r in attempts), 2),
+        "reported": len(reported),
+        "partial": sum(bool(r["partialUsage"]) for r in reported),
+        "tokens": sum(r["total"] for r in reported),
+        "priced": len(priced),
+        "cost": round(sum(r["cost"] for r in priced), 8),
+    }
+
+
 def snapshot():
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     rows = []
@@ -127,7 +155,11 @@ def snapshot():
         "updated": now,
         "models": {k: models[k] for k in FAMILIES},
         "states": states,
-        "retries": len(rows) - len(TASKS) * len(FAMILIES),
+        "attempts": {
+            key: attempt_summary([r for r in rows if r["model"] == models[key]])
+            for key in FAMILIES
+        },
+        "retries": sum(r["attempt"] > 1 and r["status"] != "queued" for r in rows),
     }
     path = (
         ROOT / "public/progress.json"

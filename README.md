@@ -24,7 +24,13 @@ The four-model track pairs **Luna, Terra, Sol and Astra** with 893 prompts at **
 | [Creative challenges](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Creative%20challenges) | 96 | Adaptive creatures, reverse engineering and broken animations |
 | [Capability map](docs/capability-map.md) | 770 | Eleven areas from visual art and physical simulation to software engineering and sound |
 
-Press **/** to jump to a prompt by name, number, idea ID or keyword. Use the library to switch areas and topics. Open **View prompt → Download kit** to get the exact combined prompt, input files, a SHA-256 manifest, Three.js and its license. [Reproduction guide](docs/reproducing.md) · [Images](https://dmoliveira.github.io/renderfolio/?tab=Prompts&inputs=image) · [Audio files](https://dmoliveira.github.io/renderfolio/?tab=Prompts&inputs=audio) · [All 770 idea IDs](docs/challenge-ideas.md).
+Press **/** to jump to a prompt by name, number, idea ID or keyword. Use the library to switch areas and topics. Open **View prompt → Download kit** to get the exact combined prompt, input files, a SHA-256 manifest, Three.js, its license and a portable viewer. Use **Download run** in the result viewer to include a verified submission, its measurements and offline playback. [Reproduction guide](docs/reproducing.md) · [Images](https://dmoliveira.github.io/renderfolio/?tab=Prompts&inputs=image) · [Audio files](https://dmoliveira.github.io/renderfolio/?tab=Prompts&inputs=audio) · [All 770 idea IDs](docs/challenge-ideas.md).
+
+### Compare results
+
+- Select two or more cards in [Models](https://dmoliveira.github.io/renderfolio/?tab=Models), then choose a shared prompt and a grid. The selection follows you across prompts with a playable result for each model. Try [Luna and Astra on Mount Fuji](https://dmoliveira.github.io/renderfolio/?tab=Compare&prompt=011&versus=gpt-6-luna,gpt-6.3-astra&grid=2%C3%971).
+- [Matched four-way statistics](https://dmoliveira.github.io/renderfolio/?tab=Statistics&matched=1) compare the same questions and first-attempt conditions across all four GPT models. Use **Export CSV** for every filtered run. The medians describe delivery time, output tokens and estimated API cost among successful runs with complete usage.
+- Open **All attempts and retry costs** in [Progress](https://dmoliveira.github.io/renderfolio/?tab=Progress) to include failed and superseded attempts. A verified submission passed a browser smoke test. Check the actual output to assess quality and correctness.
 
 ## 🔍 Same prompt, four watches
 
@@ -44,7 +50,7 @@ Press **/** to jump to a prompt by name, number, idea ID or keyword. Use the lib
 | [🏝 Tropical Island](https://dmoliveira.github.io/renderfolio/?prompt=002) · [prompt](prompts/002.md) | Where do the waves meet the beach? How does the light change? |
 | [🔵 Marble Machine](https://dmoliveira.github.io/renderfolio/?prompt=003) · [prompt](prompts/003.md) | Can you follow one marble through a full cycle without a jump? |
 
-Choose runs to make a custom comparison. Switch between 2×1, 2×2, 3×2, 2×3 and 3×3. Try **Blind** before checking the labels. Share copies the current URL. The grid adapts to narrow screens.
+Choose runs to make a custom comparison. Switch between 2×1, 2×2, 3×2, 2×3 and 3×3. Choose **Blind** to shuffle the visible results and hide model names. **Reveal** restores labels without moving the cards. Pick a sort order to return to the normal sequence. Share copies the current URL. The grid adapts to narrow screens.
 
 Cards show static previews until you press play. **Play all** starts the visible frames together. Independent scripts can load at different speeds. Stop releases the frames. Expand a card to interact with it, enter fullscreen or inspect its statistics. A desktop GPU helps with larger grids.
 
@@ -101,6 +107,8 @@ The default **Model capacity** order groups vendors, starting with OpenAI (Luna,
 | **G** | Toggle GPT models while keeping your layout |
 | **Shift + G** | Show GPT models in 2×2 and clear run filters |
 | **L** | Cycle through layouts |
+| **V** | Switch between responsive cards and a fixed 960 × 540 rendering area |
+| **R** | Restart playing cards when focus is outside the render |
 | **1–9** | Open a card by its number on the current page |
 | **F** | Toggle fullscreen for the current result. From the grid, use the focused card or first playable result |
 | **Shift + F** | Toggle fullscreen for the whole grid |
@@ -146,7 +154,7 @@ Compare chat runs with the same protocol for a matched test. Earlier single-resp
 - Elapsed time is wall time from CLI launch to exit, including tool use, checks and service delays. The final save time records the last HTML modification relative to launch when available. Runs can overlap, so summed elapsed time measures combined agent time. An unsuccessful setup attempt without a file is excluded from the completed run's duration and tokens.
 - Token counts come from the CLI. Total uses the reported total when available, otherwise input plus output. Cached and reasoning counts are shown separately and may already be included. A dash means unavailable, including when a subscription exposes no per-run price. No fictional zero-dollar runs.
 - The capture harness checks a 960×540 Chromium frame. A capture-only probe samples WebGL draws during a short startup window, excluding the first two intervals. FPS is based on animation frames with draw calls. Minimum FPS reflects the slowest interval. Triangles and draw calls include additional render passes. Browser load, software rendering and parallel work can affect these samples. Canvas visibility and uncaught page errors are diagnostic signals. They do not establish visual quality or physical accuracy.
-- Each run has a prompt hash, source hash, UTC start time, versioned model ID and iteration. The exact HTML is stored as a JSON string to prevent direct execution as a page on the site origin. The viewer supplies the local library and runs the scene in a sandboxed frame without same-origin privileges. Treat submissions as untrusted code and review before publishing.
+- Each run has a prompt hash, source hash, UTC start time, versioned model ID and iteration. The exact HTML is stored as [reversible JSON](docs/reproducing.md#measurements) to prevent direct execution as a page on the site origin. The viewer supplies the local library and runs the scene in a sandboxed frame without same-origin privileges. Treat submissions as untrusted code and review before publishing.
 
 ## 💵 Cost estimates
 

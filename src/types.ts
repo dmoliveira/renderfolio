@@ -1,5 +1,9 @@
 export type Run = {
   capture?: string;
+  inputMode?: string;
+  exit?: number;
+  promptHash: string;
+  assetHash?: string;
   usageReports?: number;
   attempt?: number;
   id: string;
@@ -76,5 +80,21 @@ export type Matrix = {
   models: Record<Family, string>;
   states: Record<string, Partial<Record<Family, ProgressState>>>;
   retries: number;
+  attempts?: Record<
+    Family,
+    {
+      finished: number;
+      firstPass: number;
+      failed: number;
+      retried: number;
+      timedOut: number;
+      seconds: number;
+      reported: number;
+      partial: number;
+      tokens: number;
+      priced: number;
+      cost: number;
+    }
+  >;
 };
 export type Archive = { prompts: Prompt[]; runs: Run[]; progress: Matrix };

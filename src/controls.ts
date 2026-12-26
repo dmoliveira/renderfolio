@@ -40,6 +40,8 @@ export const commands = [
   ["Shift G", "Show GPT models in 2×2"],
   ["[ ]", "Previous or next prompt in this group"],
   ["L", "Cycle layouts"],
+  ["V", "Toggle a fixed 960 × 540 viewport for all grid cards"],
+  ["R", "Restart all playing cards when focus is outside a render"],
   ["1–9", "Open a visible card"],
   ["F", "Fullscreen the focused or first playable result"],
   ["Shift F", "Fullscreen the comparison grid"],

@@ -202,8 +202,25 @@ def build():
                 else "CLI interrupted"
             )
         price_run(item, cards)
+        if (
+            item.get("assetHash")
+            and not item.get("inputMode")
+            and not item.get("missing")
+        ):
+            with (path.parent / "source.json").open() as source:
+                if source.read(1) == "{":
+                    item["inputMode"] = "Exact input embedded"
         number, key, _ = item["id"].split("/")
         if item["iteration"] == ITERATION and key in models:
+            if item.get("capture") == "Codex CLI stream" and "usageReports" not in item:
+                folder = PRIVATE / number / key
+                if (folder / "events").is_file() and (folder / "record.json").is_file():
+                    measured = extract(folder, key)
+                    if measured.get("usageReports") and all(
+                        measured.get(k) == item.get(k)
+                        for k in ("model", "started", "promptHash", "total")
+                    ):
+                        item["usageReports"] = measured["usageReports"]
             attempts = list((PRIVATE / "attempts" / number / key).glob("*"))
             if attempts:
                 item["attempt"] = len(attempts) + 1

@@ -5,6 +5,7 @@ export function frame(
   game = false,
   asset,
   assetName = "forest.png",
+  shortcuts = true,
 ) {
   // Keep the original game source and the shared PNG separate in the archive.
   // An opaque iframe can load data URLs without network or same-origin access.
@@ -23,7 +24,7 @@ export function frame(
     policy +
     '"><style>body{margin:0}</style><script>' +
     `addEventListener("keydown",e=>{
-      if(!e.isTrusted||e.repeat||e.ctrlKey||e.metaKey||e.altKey||
+      if(!${shortcuts}||!e.isTrusted||e.repeat||e.ctrlKey||e.metaKey||e.altKey||
         e.target.closest?.("input,textarea,select,[contenteditable=true]"))return;
       const key=e.key.length===1?e.key.toLowerCase():e.key;
       if(e.shiftKey!==${game})return;

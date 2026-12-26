@@ -1,0 +1,102 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { chromium } from "playwright";
+
+const base = process.argv[2] || "http://127.0.0.1:4285/";
+const browser = await chromium.launch();
+try {
+  const p = await browser.newPage({
+    acceptDownloads: true,
+    viewport: { width: 1440, height: 940 },
+  });
+  const errors = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  const { prompts, runs } = await (
+    await p.request.get(base + "catalog.json")
+  ).json();
+  const progress = await (await p.request.get(base + "progress.json")).json();
+  const byID = new Map(runs.map((r) => [r.id, r]));
+  const families = Object.keys(progress.models);
+  const selected = [];
+  for (const task of prompts) {
+    const matches = families.map((key) =>
+      byID.get([task.id, key, "01"].join("/")),
+    );
+    if (
+      matches.every(
+        (r, i) =>
+          r &&
+          !r.missing &&
+          r.exit === 0 &&
+          r.effort === "xhigh" &&
+          r.model === progress.models[families[i]] &&
+          r.test?.errors === 0 &&
+          !r.partialUsage &&
+          r.total != null &&
+          r.input != null &&
+          r.output != null &&
+          r.cost != null &&
+          r.cached != null &&
+          r.promptHash === task.hash &&
+          r.assetHash === task.assetHash &&
+          (!r.attempt || r.attempt === 1) &&
+          !r.interruption &&
+          r.agent === matches[0].agent &&
+          r.capture === matches[0].capture &&
+          r.limitSeconds === matches[0].limitSeconds,
+      )
+    ) {
+      selected.push(...matches);
+    }
+  }
+  await p.goto(base + "?tab=Statistics&model=gpt-6.2-sol");
+  const toggle = p.getByRole("button", { name: "Matched four-way" });
+  await toggle.click();
+  assert.equal(await toggle.getAttribute("aria-pressed"), "true");
+  assert.equal(await p.locator(".medians>div").count(), 4);
+  assert.equal(
+    await p.locator(".measure-cards strong").first().textContent(),
+    selected.length.toLocaleString("en-US"),
+  );
+  const [download] = await Promise.all([
+    p.waitForEvent("download"),
+    p.getByRole("button", { name: "Export CSV" }).click(),
+  ]);
+  const csv = fs
+    .readFileSync(await download.path(), "utf8")
+    .trim()
+    .split("\r\n");
+  await download.delete();
+  assert.equal(csv.length, selected.length + 1);
+  assert.match(csv[0], /promptHash.*assetHash.*sha256/);
+  const exportedIDs = csv
+    .slice(1)
+    .map((line) => line.match(/"(\d{3}\/[a-z]+\/01)"/)[1]);
+  assert.deepEqual(new Set(exportedIDs), new Set(selected.map((r) => r.id)));
+  await p.reload();
+  await p.waitForSelector(".medians");
+  await p.locator(".totals summary").click();
+  assert.equal(await p.locator(".totals tbody tr").count(), 4);
+  await p.setViewportSize({ width: 390, height: 844 });
+  assert(await p.evaluate(() => document.body.scrollWidth <= innerWidth));
+  await p
+    .getByRole("navigation")
+    .getByText("Progress", { exact: true })
+    .click();
+  await p.locator(".attempts summary").click();
+  assert.equal(await p.locator(".attempts tbody tr").count(), 4);
+  assert(await p.evaluate(() => document.body.scrollWidth <= innerWidth));
+  const totals = await p
+    .locator(".attempts tbody tr td:nth-child(2)")
+    .allTextContents();
+  for (const [i, f] of families.entries())
+    assert.equal(Number(totals[i]), progress.attempts[f].finished);
+  assert.deepEqual(errors, []);
+  console.log(
+    "Matched",
+    selected.length / 4,
+    "sets, checked every CSV row, mobile overflow and attempt totals.",
+  );
+} finally {
+  await browser.close();
+}

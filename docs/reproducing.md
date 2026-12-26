@@ -7,9 +7,13 @@
 1. Open a challenge, choose **View prompt**, then **Download kit**. The site verifies SHA-256 checksums before creating the ZIP. The kit contains the complete combined `prompt.md`, the pinned Three.js bundle, its license, a manifest and any required PNG or WAV. The full names, dimensions and crop instructions belong to the prompt.
 2. Create a fresh working directory for each model. Put only `three.js` and the supplied input file, if any, in it. Preserve file names. Give the model the exact text of `prompt.md` as one turn. Attach the same PNG as an image when present. WAV inputs are local files that the model can inspect and process. Keep reference answers, previous submissions, assessments and example renders outside the working directory.
 3. Record the model ID, reasoning effort, agent version, start time, elapsed time, token usage and timeout status. Save the unmodified `index.html`. A regenerated answer may differ even when every input byte is identical.
-4. Use the sandboxed viewer described below. Test the same viewport and the same user actions before drawing conclusions. Save a separate iteration for any change to a passing submission.
+4. Open the extracted `viewer.html` in a browser and choose **Open HTML**. The viewer supplies the runtime and registered inputs to a scripts-only frame at 960 × 540. It works offline. Test the same viewport and the same user actions before drawing conclusions. Save a separate iteration for any change to a passing submission.
 
 The Git files behind a prompt are `prompts/NNN.md`, a single newline and `prompts/<rules>.md`, all encoded in UTF-8. The archive records the digest of that exact concatenation. Each task names its rules in the [index](../prompts/index.json). Keep the trailing newlines. The ZIP already contains this combined text. All inline datasets and starter fragments are included there.
+
+### Replay a submission
+
+Open a result and choose **Download run**. Extract the ZIP and open `viewer.html`. Select **Play** to run the archived submission or **Open HTML** to inspect your own. The supplied reference and runtime are built into the viewer. **Stop** removes the active frame. The ZIP includes the unmodified HTML as inert text in `submission/index.html.txt`, alongside the measurements in `submission/metadata.json`. Verify these files with the SHA-256 hashes in `manifest.json`. Use a prompt-only kit during an independent trial.
 
 ### Assets
 
@@ -55,8 +59,17 @@ To test a locally generated `index.html` without submitting it, place the file i
 - Expanded runs use a single independent Codex turn, with isolated files and no web search, saved memories or subagents. The initial recordings use `codex exec`. The live-usage option uses the same Codex CLI over stdio, checks the requested model and xhigh, and saves incremental usage counters. The run details identify this recorder. Sessions can finish between reports.
 - The timer starts at process launch. Inputs are pinned before launch. The browser check occurs after generation. A file saved before a timeout can be displayed if it passes. A partial usage figure is marked with an asterisk and can exclude the unfinished request. Missing counts stay empty. Costs use [the rate card](../public/prices-2026-12-25.json) and are estimates of API equivalents.
 - Source, prompt and input digests support content verification. The HTML is stored as JSON and displayed inside a scripts-only frame with no same-origin access. For PNGs and WAVs the viewer replaces quoted local file names with data URLs. The capture browser aborts external requests.
+- Most `source.json` files contain an HTML string. When a model embeds the exact input as base64, the file contains `assetBase64Parts`. Join those strings with the base64 encoding of the registered input, without a prefix or line breaks. This reconstructs the submitted HTML byte for byte. The [decoder](../src/source.js) is shared by the checks and gallery. Every source is checked against the original SHA-256.
 - The browser loads each new render at 960 × 540, checks for exceptions and a nonblank preview, and exercises basic game input. A passing render can still have incorrect calculations, incomplete interactions, a poor composition or missing sounds. Evaluate the actual result against the prompt.
 - Public progress is a timestamped snapshot of the first four-model matrix. A held attempt has no playable submission. Prior historical records may include failed runs in History and Statistics. The public comparison grid excludes those errors. A retry uses the same task in a fresh folder. Its attempt number is shown separately from the iteration. A selected result’s time and cost describe that attempt.
+
+### Matched measurements
+
+The [matched view](https://dmoliveira.github.io/renderfolio/?tab=Statistics&matched=1) uses the first iteration and first attempt of each exact model. Every model must have the same prompt and asset digests, time limit, agent, recorder and xhigh setting. All four must exit normally, pass browser checks and have complete usage and cost estimates. This subset can overrepresent easier tasks. Read it with the attempt totals on the Progress page.
+
+The [measurement exporter](../scripts/matched.py) uses the subset recorded with incremental counters. Run `python3 scripts/matched.py --baseline luna --candidate sol` for comparison JSON. The unit in `turns` is a distinct cumulative usage update, an estimate of model requests within one user turn. Counts can differ from tool calls. The pass flag measures browser eligibility only. A model that uses more requests at the same pass rate warrants further inspection of the actual work. Costs are API equivalents for the selected attempt.
+
+A submission may contain the entire input encoded inline. For a supplied contact sheet, the harness can also identify an embedded panel by comparing each decoded pixel against the registered region. The result viewer marks this delivery mode. An exact precomputed panel can pass a load test even when the brief asks for cropping at runtime. Such instruction-following details still need review.
 
 ## Private review
 

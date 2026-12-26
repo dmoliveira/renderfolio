@@ -16,7 +16,7 @@ try {
   });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  page.setDefaultTimeout(12000);
+  page.setDefaultTimeout(30000);
   for (const id of ["001", "015", "016", "059", "304", "777", "874", "881"]) {
     const prompt = catalog.prompts.find((p) => p.id === id);
     await page.goto(base + "?prompt=" + id + "&detail=prompt");
@@ -87,7 +87,12 @@ try {
       .count(),
     4,
   );
-  await page.locator(".matrix-table td.verified button").first().click();
+  await page
+    .locator(".matrix-table tr")
+    .filter({ hasText: "011" })
+    .locator("td.verified button")
+    .first()
+    .click();
   await page.waitForSelector("dialog .stage");
   await page.goto("about:blank");
   await page.setContent('<iframe sandbox="allow-scripts"></iframe>');

@@ -1,3 +1,6 @@
+import { ModelBrowser, firstResults } from "./models";
+import { Measurements, matchedIDs, playable as canPlay } from "./measurements";
+import { sourceText } from "./source";
 import React, { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { commands, useScreen } from "./controls";
@@ -9,6 +12,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock3,
+  Download,
   Eye,
   EyeOff,
   FileText,
@@ -23,6 +27,8 @@ import {
   Play,
   Search,
   Share2,
+  RotateCcw,
+  Shuffle,
   SlidersHorizontal,
   Square,
   Zap,
@@ -122,15 +128,53 @@ function loadAsset(path?: string) {
   }
   return pending;
 }
+// Shuffle only within a grid page, keeping the compared set unchanged.
+// Keeping the seed in the URL preserves the presentation through a reveal.
+function shuffled(rows: Run[], pageSize: number, seed: number) {
+  const result = [...rows];
+  let state = seed >>> 0;
+  for (let start = 0; start < rows.length; start += pageSize) {
+    for (
+      let end = Math.min(start + pageSize, rows.length) - 1;
+      end > start;
+      end--
+    ) {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      const i = start + Math.floor((state / 4294967296) * (end - start + 1));
+      [result[end], result[i]] = [result[i], result[end]];
+    }
+  }
+  return result;
+}
+const newSeed = () => String(1 + Math.floor(Math.random() * 4294967294));
 function Live({
   run,
   task,
   viewer = false,
+  fixed = false,
 }: {
   run: Run;
   task: Prompt;
   viewer?: boolean;
+  fixed?: boolean;
 }) {
+  const target = React.useRef<HTMLIFrameElement>(null);
+  React.useLayoutEffect(() => {
+    const el = target.current;
+    const parent = el?.parentElement;
+    if (!el || !parent || !fixed) return;
+    const fit = () => {
+      const scale = Math.min(
+        parent.clientWidth / 960,
+        parent.clientHeight / 540,
+      );
+      el.style.setProperty("--fit", String(scale));
+    };
+    const observer = new ResizeObserver(fit);
+    fit();
+    observer.observe(parent);
+    return () => observer.disconnect();
+  }, [fixed]);
   const [html, set] = useState("");
   const game = Boolean(task.game || task.controls),
     asset = task.asset;
@@ -144,7 +188,13 @@ function Live({
       .then(([source, v, image]) => {
         if (active)
           set(
-            frame(JSON.parse(source), v, game, image, asset?.split("/").pop()),
+            frame(
+              sourceText(JSON.parse(source), image),
+              v,
+              game,
+              image,
+              asset?.split("/").pop(),
+            ),
           );
       })
       .catch(() => set("Unable to load render."));
@@ -154,8 +204,14 @@ function Live({
   }, [run, game, asset]);
   return (
     <iframe
+      ref={target}
       data-game={game}
-      className={asset && task.game && !viewer ? "sprite-game" : undefined}
+      className={[
+        asset && task.game && !viewer ? "sprite-game" : "",
+        fixed ? "fixed-view" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
       name={viewer ? "viewer" : undefined}
       sandbox="allow-scripts"
       referrerPolicy="no-referrer"
@@ -165,6 +221,39 @@ function Live({
       }}
       srcDoc={html}
     />
+  );
+}
+function RunKit({
+  task,
+  run,
+  models,
+}: {
+  task: Prompt;
+  run: Run;
+  models: Archive["progress"]["models"];
+}) {
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const download = async () => {
+    setBusy(true);
+    setMessage("");
+    try {
+      const { downloadPrompt } = await import("./pack");
+      await downloadPrompt(task, models, run);
+    } catch (e) {
+      setMessage(e instanceof Error ? e.message : "Download failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <>
+      <button disabled={busy} onClick={download}>
+        <Download size={15} />
+        {busy ? "Checking files…" : "Download run"}
+      </button>
+      {message && <small role="alert">{message}</small>}
+    </>
   );
 }
 const ga = import.meta.env.VITE_GA_ID;
@@ -217,6 +306,13 @@ function App({ runs, prompts, progress }: Archive) {
     const next = reset ? new URLSearchParams() : new URLSearchParams(query);
     next.delete("page");
     next.delete("detail");
+    if (
+      !get("blind") &&
+      ["grid", "prompt", "order", "family", "pick", "versus"].some(
+        (k) => k in values,
+      )
+    )
+      next.delete("mix");
     for (const [k, v] of Object.entries(values))
       v ? next.set(k, v) : next.delete(k);
     history[replace ? "replaceState" : "pushState"](
@@ -254,16 +350,38 @@ function App({ runs, prompts, progress }: Archive) {
         (nav.clientWidth - active.offsetWidth) / 2;
     }
   }, [tab]);
-  const prompt = byId.get(get("prompt")) || prompts[0];
+  const earliest = React.useMemo(
+    () =>
+      new Map(
+        prompts.map((p) => [p.id, firstResults(byPrompt.get(p.id) ?? [])]),
+      ),
+    [byPrompt, prompts],
+  );
+  const versions = React.useMemo(
+    () => new Set(ordered.map((r) => r.model)),
+    [ordered],
+  );
+  const chosen = unique(
+    get("versus")
+      .split(",")
+      .filter((m) => versions.has(m)),
+  ).slice(0, 9);
+  const overlap =
+    chosen.length > 1
+      ? prompts.filter((p) => chosen.every((m) => earliest.get(p.id)!.has(m)))
+      : [];
+  const comparingModels = tab === "Compare" && overlap.length > 0;
+  const library = comparingModels ? overlap : prompts;
+  const prompt = library.find((p) => p.id === get("prompt")) || library[0];
   const task = (r: Run) => byId.get(r.prompt)!;
   const label = (r: Run) => task(r).name;
-  const classes = unique(prompts.map((p) => p.class));
+  const classes = unique(library.map((p) => p.class));
   const category = compare
     ? prompt.class
     : classes.includes(get("class"))
       ? get("class")
       : "";
-  const inClass = prompts.filter((p) => !category || p.class === category);
+  const inClass = library.filter((p) => !category || p.class === category);
   const subclasses = unique(inClass.map((p) => p.subclass));
   const sub =
     subclasses.length === 1
@@ -301,7 +419,7 @@ function App({ runs, prompts, progress }: Archive) {
   function chooseClass(value: string) {
     if (compare)
       choosePrompt(
-        prompts.find((p) => p.class === value)!,
+        library.find((p) => p.class === value)!,
         "",
       );
     else go({ class: value, subclass: "", challenge: "" });
@@ -320,9 +438,17 @@ function App({ runs, prompts, progress }: Archive) {
     layouts.find((l) => l === get("grid")) ||
     (tab === "History" ? "2×1" : compare ? "2×2" : "3×2");
   const size = +layout[0] * +layout[2],
-    blind = get("blind") === "1";
+    blind = (compare || tab === "Explore") && get("blind") === "1";
+  const fixed = get("viewport") === "960";
+  const [epoch, restart] = useState(0);
+  const mix = (compare || tab === "Explore") && get("mix");
   const selected = unique(get("pick").split(",").filter(Boolean));
-  const gpt = get("family") === "gpt";
+  const matched = tab === "Statistics" && get("matched") === "1";
+  const identical = React.useMemo(
+    () => matchedIDs(lookup, prompts, progress),
+    [lookup, prompts, progress],
+  );
+  const gpt = !matched && get("family") === "gpt";
   const all = (compare ? (byPrompt.get(prompt.id) ?? []) : ordered).filter(
     (r) =>
       (compare || groupIds.has(r.prompt)) &&
@@ -344,12 +470,18 @@ function App({ runs, prompts, progress }: Archive) {
           ? "Single response"
           : "Coding agent"),
   };
-  let filtered = all.filter((r) =>
-    Object.entries(fields).every(([k, f]) => !get(k) || get(k) === f(r)),
-  );
-  if (compare && selected.length)
+  let filtered = matched
+    ? all.filter((r) => identical.has(r.id))
+    : all.filter((r) =>
+        Object.entries(fields).every(([k, f]) => !get(k) || get(k) === f(r)),
+      );
+  if (comparingModels)
+    filtered = all.filter(
+      (r) =>
+        chosen.includes(r.model) && earliest.get(r.prompt)?.get(r.model) === r,
+    );
+  else if (compare && selected.length)
     filtered = selected.flatMap((id) => all.filter((r) => r.id === id));
-  const canPlay = (r: Run) => !r.missing && !r.test?.errors;
 
   if (!compare && get("challenge"))
     filtered = filtered.filter((r) => label(r) === get("challenge"));
@@ -366,10 +498,15 @@ function App({ runs, prompts, progress }: Archive) {
   if (sort && Object.hasOwn(sorters, get("order")))
     filtered.sort((a, b) => sort(a) - sort(b) || byCapacity(a, b));
   else if (selected.length) filtered.sort(byCapacity);
+  if (mix || blind)
+    filtered = shuffled(filtered, size, (Number(mix) || 1) ^ Number(prompt.id));
   const count = Math.max(1, Math.ceil(filtered.length / size)),
-    page = Math.max(1, Math.min(count, Number(get("page")) || 1)),
+    page = Math.max(1, Math.min(count, parseInt(get("page")) || 1)),
     shown = filtered.slice((page - 1) * size, page * size);
-  const detail = lookup.get(get("detail"));
+  const detail =
+    blind && /^slot-[1-9]\d*$/.test(get("detail"))
+      ? filtered[Number(get("detail").slice(5)) - 1]
+      : lookup.get(get("detail"));
   const playable = shown.filter(canPlay);
   const playing =
     playable.length > 0 && playable.every((r) => live.includes(r.id));
@@ -413,7 +550,14 @@ function App({ runs, prompts, progress }: Archive) {
   const index = sequence.findIndex((r) => r.id === detail?.id);
   function open(r: Run) {
     const n = Math.floor(filtered.indexOf(r) / size) + 1;
-    go({ detail: r.id, page: String(n) }, false, !!detail);
+    go(
+      {
+        detail: blind ? "slot-" + (filtered.indexOf(r) + 1) : r.id,
+        page: String(n),
+      },
+      false,
+      !!detail,
+    );
   }
   function step(delta: number, from = index) {
     if (!sequence.length) return;
@@ -428,9 +572,14 @@ function App({ runs, prompts, progress }: Archive) {
     }
     go({ page: String(page) }, false, true);
   }
+  function viewport() {
+    go({ viewport: fixed ? "" : "960", page: String(page) });
+    play(live);
+  }
   function family(square = false) {
     go({
       family: square || !gpt ? "gpt" : "",
+      versus: "",
       company: "",
       model: "",
       pick: "",
@@ -481,6 +630,8 @@ function App({ runs, prompts, progress }: Archive) {
         else step(k === "ArrowRight" ? 1 : -1);
       } else if (detail || inside) return false;
       else if (k === "g" && !blind) family(shift);
+      else if (k === "v") viewport();
+      else if (k === "r" && live.length) restart((v) => v + 1);
       else if (compare && group.length > 1 && (k === "[" || k === "]"))
         movePrompt(k === "[" ? -1 : 1);
       else if (k === "l")
@@ -591,7 +742,7 @@ function App({ runs, prompts, progress }: Archive) {
               <small>View run ↗</small>
             </button>
           ) : on ? (
-            <Live task={task(r)} run={r} />
+            <Live key={epoch} task={task(r)} run={r} fixed={fixed} />
           ) : (
             <button
               className="poster"
@@ -651,7 +802,7 @@ function App({ runs, prompts, progress }: Archive) {
             </small>
           </div>
         )}
-        {r.interruption && !r.missing && (
+        {!blind && r.interruption && !r.missing && (
           <div className="warning">{r.interruption} · saved artifact</div>
         )}
         {!compare && (
@@ -719,7 +870,8 @@ function App({ runs, prompts, progress }: Archive) {
       "One row per prompt. Only runs that pass browser checks are available to play.",
     Explore:
       "Browse individual results across prompts, models and run conditions.",
-    Models: "Choose a model to explore its implementations across the archive.",
+    Models:
+      "Select models to compare their shared prompts, or explore one model’s results.",
     Statistics: "Compare generation time, token usage and estimated API cost.",
   };
   const statsPage = Math.max(
@@ -784,11 +936,12 @@ function App({ runs, prompts, progress }: Archive) {
           screen === "grid" ? "wide-grid" : "",
           compare ? "studio" : "archive",
           collapsed ? "collapsed" : "",
+          blind ? "concealed" : "",
         ].join(" ")}
       >
         {compare && (
           <Sidebar
-            prompts={prompts}
+            prompts={library}
             prompt={prompt}
             classes={classes}
             group={group}
@@ -891,32 +1044,61 @@ function App({ runs, prompts, progress }: Archive) {
               progress={tab === "Progress"}
             />
           ) : tab === "Models" ? (
-            <div className="shelf">
-              {unique(ordered.map((r) => r.model)).map((m) => {
-                const matches = runs.filter((r) => r.model === m),
-                  r = matches[0];
-                return (
-                  <article key={m}>
-                    <small>
-                      {r.company} / {r.agent}
-                    </small>
-                    <h2>{m}</h2>
-                    <button
-                      onClick={() => go({ tab: "Explore", model: m }, true)}
-                    >
-                      Explore {matches.length} runs ↗
-                    </button>
-                  </article>
-                );
-              })}
-            </div>
+            <ModelBrowser
+              ordered={ordered}
+              tasks={byId}
+              chosen={chosen}
+              overlap={overlap}
+              first={get("prompt")}
+              layouts={layouts}
+              layout={get("grid")}
+              go={go}
+            />
           ) : (
             <>
+              {comparingModels && (
+                <div className="active-set">
+                  <strong>
+                    {chosen.length} models · {overlap.length} shared prompts
+                  </strong>
+                  <span>First playable run per model</span>
+                  <select
+                    aria-label="Shared prompt"
+                    value={prompt.id}
+                    onChange={(e) =>
+                      choosePrompt(byId.get(e.target.value)!, "")
+                    }
+                  >
+                    {overlap.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.id} · {p.name}
+                      </option>
+                    ))}
+                  </select>
+                  {!blind && (
+                    <button
+                      onClick={() => go({ tab: "Models", prompt: prompt.id })}
+                    >
+                      Edit models
+                    </button>
+                  )}
+                  <button
+                    onClick={() =>
+                      go(
+                        { tab: "Compare", prompt: prompt.id, grid: layout },
+                        true,
+                      )
+                    }
+                  >
+                    Show all
+                  </button>
+                </div>
+              )}
               <div
                 className={"tools control-bar" + (extra ? " show-filters" : "")}
               >
                 {!compare && areas}
-                {matrix && !blind && (
+                {matrix && !blind && !comparingModels && (
                   <button
                     className="filter-toggle"
                     aria-pressed={extra || activeCount > 0}
@@ -926,7 +1108,7 @@ function App({ runs, prompts, progress }: Archive) {
                     {activeCount || null}
                   </button>
                 )}
-                {matrix && !blind && (
+                {matrix && !blind && !comparingModels && (
                   <button
                     className="preset"
                     aria-pressed={gpt}
@@ -937,6 +1119,8 @@ function App({ runs, prompts, progress }: Archive) {
                   </button>
                 )}
                 {(!matrix || extra) &&
+                  !matched &&
+                  !comparingModels &&
                   !blind &&
                   !selected.length &&
                   Object.entries(fields).map(([k, f], i) =>
@@ -1007,8 +1191,12 @@ function App({ runs, prompts, progress }: Archive) {
                   picker(
                     "order",
                     "Sort by",
-                    ["Model capacity", ...Object.keys(sorters)],
-                    get("order") || "Model capacity",
+                    [
+                      ...(mix ? ["Shuffled"] : []),
+                      "Model capacity",
+                      ...Object.keys(sorters),
+                    ],
+                    mix ? "Shuffled" : get("order") || "Model capacity",
                     true,
                   )}
                 <span className="push" />
@@ -1058,11 +1246,46 @@ function App({ runs, prompts, progress }: Archive) {
                     >
                       <Keyboard size={16} />
                     </button>
+                    {(live.length > 0 || extra || fixed || blind) && (
+                      <button
+                        aria-pressed={fixed}
+                        onClick={viewport}
+                        title="Render each card at 960 × 540 (V)"
+                        aria-label="Fixed viewport"
+                      >
+                        960×540
+                      </button>
+                    )}
+                    {live.length > 0 && (
+                      <button
+                        title="Restart playing cards (R)"
+                        aria-label="Restart playing cards"
+                        onClick={() => restart((v) => v + 1)}
+                      >
+                        <RotateCcw size={15} />
+                      </button>
+                    )}
+                    {blind && (
+                      <button
+                        title="Shuffle again"
+                        aria-label="Shuffle again"
+                        onClick={() =>
+                          go({ mix: newSeed(), page: String(page) })
+                        }
+                      >
+                        <Shuffle size={15} />
+                      </button>
+                    )}
                     <button
                       aria-pressed={blind}
-                      onClick={() =>
-                        go({ blind: blind ? "" : "1", page: String(page) })
-                      }
+                      onClick={() => {
+                        go({
+                          blind: blind ? "" : "1",
+                          mix: blind ? String(mix || 1) : newSeed(),
+                          page: String(page),
+                        });
+                        if (blind) play(live);
+                      }}
                     >
                       {blind ? <Eye size={16} /> : <EyeOff size={16} />}
                       {blind ? "Reveal" : "Blind"}
@@ -1086,28 +1309,25 @@ function App({ runs, prompts, progress }: Archive) {
               </div>
               {tab === "Statistics" ? (
                 <>
-                  <p className="summary">
-                    {filtered.length} runs　·　
-                    {filtered.filter(canPlay).length} playable　·　
-                    {fmt(
-                      filtered.reduce((sum, r) => sum + (r.total || 0), 0),
-                    )}{" "}
-                    reported tokens
-                    {filtered.some((r) => r.partialUsage)
-                      ? " (includes partial counts)"
-                      : ""}
-                    　·　≈ $
-                    {filtered
-                      .reduce((sum, r) => sum + (r.cost || 0), 0)
-                      .toFixed(3)}{" "}
-                    estimated API cost
-                    {filtered.some((r) => r.cost == null)
-                      ? " (priced runs only)"
-                      : ""}
-                  </p>
-                  {filtered.some((r) => r.sharedDraft) && (
-                    <p>Totals include the shared draft once per variant.</p>
-                  )}
+                  <Measurements
+                    runs={filtered}
+                    tasks={byId}
+                    matrix={progress}
+                    matched={matched}
+                    toggle={() =>
+                      go({
+                        matched: matched ? "" : "1",
+                        company: "",
+                        model: "",
+                        pick: "",
+                        year: "",
+                        effort: "",
+                        iteration: "",
+                        variant: "",
+                        family: "",
+                      })
+                    }
+                  />
                   <details className="totals">
                     <summary>Totals by model</summary>
                     <div className="table">
@@ -1124,6 +1344,9 @@ function App({ runs, prompts, progress }: Archive) {
                               "Output",
                               "Total tokens",
                               "Est. USD",
+                              "Reported",
+                              "Partial",
+                              "Priced",
                             ].map((h) => (
                               <th key={h}>{h}</th>
                             ))}
@@ -1143,7 +1366,7 @@ function App({ runs, prompts, progress }: Archive) {
                                 | "cost"
                                 | "seconds",
                             ) =>
-                              rows.some((r) => r[key] == null)
+                              rows.every((r) => r[key] == null)
                                 ? null
                                 : rows.reduce((n, r) => n + (r[key] || 0), 0);
                             return (
@@ -1159,6 +1382,17 @@ function App({ runs, prompts, progress }: Archive) {
                                 <td>{fmt(sum("output"))}</td>
                                 <td>{fmt(sum("total"))}</td>
                                 <td>{fmt(sum("cost"))}</td>
+                                <td>
+                                  {rows.filter((r) => r.total != null).length} /{" "}
+                                  {rows.length}
+                                </td>
+                                <td>
+                                  {rows.filter((r) => r.partialUsage).length}
+                                </td>
+                                <td>
+                                  {rows.filter((r) => r.cost != null).length} /{" "}
+                                  {rows.length}
+                                </td>
                               </tr>
                             );
                           })}
@@ -1209,7 +1443,12 @@ function App({ runs, prompts, progress }: Archive) {
                                     : ""}
                               </td>
                               <td>{r.started.slice(0, 10)}</td>
-                              <td>{r.iteration}</td>
+                              <td>
+                                {r.iteration}
+                                {r.attempt &&
+                                  r.attempt > 1 &&
+                                  " · Try " + r.attempt}
+                              </td>
                               <td>{r.effort}</td>
                               <td>{duration(r)}</td>
                               {[
@@ -1327,7 +1566,7 @@ function App({ runs, prompts, progress }: Archive) {
           </div>
           {modal === "find" ? (
             <Find
-              prompts={prompts}
+              prompts={library}
               byPrompt={byPrompt}
               matrix={progress}
               choose={(next) => choosePrompt(next, "")}
@@ -1348,13 +1587,13 @@ function App({ runs, prompts, progress }: Archive) {
             </div>
           ) : detail ? (
             <>
-              {detail.partialUsage && (
+              {!blind && detail.partialUsage && (
                 <p>
                   Token counts and cost use the last recorded usage before the
                   time limit.
                 </p>
               )}
-              {detail.interruption && (
+              {!blind && detail.interruption && (
                 <p>
                   {detail.interruption} ·{" "}
                   {detail.missing
@@ -1409,6 +1648,14 @@ function App({ runs, prompts, progress }: Archive) {
                     Fullscreen ⤢ <kbd>{modifier}F</kbd>
                   </button>
                 )}
+                {!blind && canPlay(detail) && (
+                  <RunKit
+                    key={detail.id}
+                    task={task(detail)}
+                    run={detail}
+                    models={progress.models}
+                  />
+                )}
                 <button onClick={share}>{notice || "Share ↗"}</button>
                 {!blind && (
                   <a href={git + "/tree/main/public/runs/" + detail.id}>
@@ -1439,6 +1686,12 @@ function App({ runs, prompts, progress }: Archive) {
                   <dl>
                     {Object.entries({
                       Harness: detail.agent,
+                      ...(detail.assetHash
+                        ? {
+                            "Input delivery":
+                              detail.inputMode ?? "Local file reference",
+                          }
+                        : {}),
                       ...(detail.capture ? { Recorder: detail.capture } : {}),
                       ...(detail.usageReports
                         ? { "Usage reports": detail.usageReports }

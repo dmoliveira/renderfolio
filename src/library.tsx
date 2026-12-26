@@ -1,3 +1,4 @@
+import { AttemptSummary } from "./measurements";
 import React, { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -389,8 +390,8 @@ export function PromptPanel({
       <div className="prompt-text">{p.text}</div>
       <h3>Reproduction kit</h3>
       <p>
-        Exact instructions, a file manifest with SHA-256 checksums, Three.js
-        r188 with OrbitControls and its license
+        Exact instructions, an offline viewer, a file manifest with SHA-256
+        checksums, Three.js r188 with OrbitControls and its license
         {p.asset ? ", plus the original input below" : ""}.
       </p>
       {p.asset && (
@@ -609,6 +610,7 @@ export function LibraryPage({
               );
             })}
           </div>
+          <AttemptSummary matrix={matrix} />
         </>
       )}
       <div className="filter-bar">

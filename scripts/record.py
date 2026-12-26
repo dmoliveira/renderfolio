@@ -5,6 +5,7 @@ import concurrent.futures
 import datetime
 import hashlib
 import json
+import math
 import os
 import pathlib
 import shutil
@@ -19,6 +20,9 @@ ITERATION = int(os.getenv("RENDERFOLIO_ITERATION", "1"))
 if ITERATION < 1:
     raise ValueError("Iteration must be positive")
 PRIVATE = P.home() / ".cache" / "renderfolio" / f"v{ITERATION}"
+FREE_RESERVE = float(os.environ.get("RENDERFOLIO_RESERVE_GIB", "3"))
+if not math.isfinite(FREE_RESERVE) or FREE_RESERVE < 0:
+    raise ValueError("Invalid free disk reserve")
 models = {
     "luna": "gpt-6-luna",
     "terra": "gpt-6.1-terra",
@@ -220,7 +224,7 @@ def batch(keys, numbers, workers, live_usage=False):
                 key, num = pair
                 if (PRIVATE / num / key).exists():
                     continue
-                if shutil.disk_usage(PRIVATE.parent).free < 3 * 1024**3:
+                if shutil.disk_usage(PRIVATE.parent).free < FREE_RESERVE * 1024**3:
                     print("Paused for disk space", flush=True)
                     interrupted = True
                     break

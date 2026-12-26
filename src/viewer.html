@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self' about:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<title>Renderfolio · Offline viewer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101214;color:#f5f7f7;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1060px;padding:min(5vw,46px);margin:auto}
+header,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+header{justify-content:space-between}
+strong{font-size:16px;letter-spacing:-.3px;color:#bdfa77}
+small,p,output{color:#b5bcc0}h1{margin:26px 0 8px;font-size:clamp(22px,3.4vw,34px);letter-spacing:-1px}
+p{max-width:70ch;margin:0 0 22px}
+button{display:inline-flex;align-items:center;padding:10px 16px;background:#272b31;color:inherit;border:1px solid #3c4248;border-radius:10px;cursor:pointer;font:600 14px system-ui}
+button:hover{border-color:#bcfb77}button:focus-visible{outline:2px solid #bcfb77;outline-offset:4px}
+button:disabled{opacity:.45;cursor:default}
+[hidden]{display:none}button.primary{background:#bcfb77;color:#111810;border-color:transparent}
+#screen{position:relative;overflow:hidden;aspect-ratio:16/9;width:min(100%,960px);border-radius:14px;background:#080a0d;box-shadow:0 0 0 1px #373b40;margin-top:22px}
+#screen:empty:before{content:"Awaiting a submission";position:absolute;inset:0;display:grid;place-items:center;color:#929da4}
+iframe{border:0;display:block;transform-origin:0 0;background:#fff}
+output{display:block;margin-top:12px;font-size:13px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<header><strong>◈ Renderfolio</strong><small>OFFLINE VIEWER　 /　960 × 540</small></header>
+<h1></h1>
+<p>The runtime and assigned inputs are built in. Select a single HTML submission. It runs inside a separate, scripts-only frame.</p>
+<div class="tools">
+<button id="play" class="primary" hidden>Play saved result</button>
+<button id="open">Open HTML…</button>
+<input hidden type="file" accept=".html,.htm,.txt" id="file">
+<button id="restart" disabled>Restart</button>
+<button id="stop" disabled>Stop</button>
+</div>
+<div id="screen"></div>
+<output role="status">Ready for local playback.</output>
+</main>
+<script type="application/json" id="kit">__KIT__</script>
+<script>
+"use strict";
+__FRAME__
+const kit=JSON.parse(document.getElementById("kit").textContent);
+const q=s=>document.querySelector(s);
+const stage=q("#screen");
+const statusText=q("output");
+q("h1").textContent=kit.title;
+document.title=kit.title+" · Renderfolio";
+let active=null;
+function resize(){
+  if (stage.firstElementChild) stage.firstElementChild.style.transform="scale("+stage.clientWidth/960+")";
+}
+new ResizeObserver(resize).observe(stage);
+function stop(){
+  stage.replaceChildren();
+  q("#stop").disabled=true;
+  statusText.textContent="Playback stopped.";
+}
+function start(source,name){
+  stop();
+  active={source,name};
+  const view=document.createElement("iframe");
+  view.title="Interactive render";
+  view.width=960;
+  view.height=540;
+  view.setAttribute("sandbox","allow-scripts");
+  view.referrerPolicy="no-referrer";
+  view.srcdoc=frame(source,kit.vendor,kit.controls,kit.asset,kit.filename,false);
+  stage.append(view);
+  resize();
+  q("#stop").disabled=false;
+  q("#restart").disabled=false;
+  statusText.textContent=name+"   ·   Click inside the frame to use controls.";
+}
+if(kit.run){
+  q("#play").hidden=false;
+  q("#play").textContent="Play "+kit.run.name;
+  q("#play").onclick=()=>start(kit.run.source,kit.run.name);
+} else q("#open").classList.add("primary");
+q("#open").onclick=()=>q("#file").click();
+q("#file").onchange=async e=>{
+  const selected=e.target.files[0];
+  if(!selected)return;
+  e.target.value="";
+  try{start(await selected.text(),selected.name)}
+  catch{statusText.textContent="Unable to read the selected file."}
+};
+q("#restart").onclick=()=>active&&start(active.source,active.name);
+q("#stop").onclick=stop;
+</script>
+</body>
+</html>

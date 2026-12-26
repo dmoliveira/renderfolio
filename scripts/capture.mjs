@@ -1,3 +1,4 @@
+import { sourceText } from "../src/source.js";
 import { probe } from "./probe.js";
 import { chromium } from "playwright";
 import fs from "node:fs";
@@ -24,13 +25,14 @@ try {
       !process.argv.includes("--refresh")
     )
       continue;
-    const html = JSON.parse(fs.readFileSync(file));
+    const record = JSON.parse(fs.readFileSync(file));
     const asset = task?.asset
       ? (task.asset.endsWith(".wav")
           ? "data:audio/wav;base64,"
           : "data:image/png;base64,") +
         fs.readFileSync("public/" + task.asset).toString("base64")
       : undefined;
+    const html = sourceText(record, asset);
     const data = JSON.parse(fs.readFileSync(base + "metadata.json"));
     const errors = [];
     const p = await browser.newPage({ viewport: { width: 960, height: 540 } });

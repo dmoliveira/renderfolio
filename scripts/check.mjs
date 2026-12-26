@@ -1,3 +1,4 @@
+import { sourceText } from "../src/source.js";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -105,7 +106,17 @@ for (const r of runs) {
     assert(r.interruption && r.bytes === 0);
     continue;
   }
-  const html = JSON.parse(read(path + "source.json"));
+  const source = JSON.parse(read(path + "source.json"));
+  const html = sourceText(
+    source,
+    typeof source === "string"
+      ? undefined
+      : "data:;base64," +
+          fs
+            .readFileSync("public/" + byID.get(r.prompt).asset)
+            .toString("base64"),
+  );
+  assert.equal(Buffer.byteLength(html), r.bytes, r.id);
   assert.equal(hash(html), r.sha256);
   assert(!/\/Users\/|BEGIN PRIVATE KEY|ghp_[a-zA-Z0-9]{30}/.test(html), path);
   assert(fs.statSync(path + "preview.jpg").size > 500);
@@ -142,4 +153,29 @@ for (const r of runs) {
       r.id + " missing from progress snapshot",
     );
 }
+assert.deepEqual(Object.keys(progress.models), [
+  "luna",
+  "terra",
+  "sol",
+  "astra",
+]);
+assert(Number.isFinite(Date.parse(progress.updated)));
+let retries = 0;
+for (const [family, v] of Object.entries(progress.attempts)) {
+  const states = Object.values(progress.states).map((row) => row[family]);
+  const n = (state) => states.filter((s) => s === state).length;
+  for (const [metric, x] of Object.entries(v))
+    assert(Number.isFinite(x) && x >= 0, family + " " + metric);
+  assert.equal(
+    v.finished,
+    n("verified") + n("saved") + v.failed,
+    family + " finished attempts",
+  );
+  assert(v.firstPass <= n("verified"));
+  assert(v.failed >= n("held") && v.failed <= v.finished);
+  assert(v.priced <= v.reported && v.reported <= v.finished);
+  assert(v.partial <= v.reported && v.timedOut <= v.finished);
+  retries += v.retried;
+}
+assert(retries <= progress.retries);
 console.log(prompts.length, "prompts,", ids.size, "archived records");

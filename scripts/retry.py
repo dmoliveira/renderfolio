@@ -17,6 +17,7 @@ def archive(numbers, keys):
                 continue
             if (
                 not (folder / "held.json").exists()
+                and not (folder / "work/index.html").is_symlink()
                 and (folder / "work/index.html").is_file()
                 and (folder / "work/index.html").stat().st_size
             ):

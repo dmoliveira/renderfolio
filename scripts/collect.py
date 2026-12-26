@@ -1,6 +1,7 @@
 """Verify completed benchmark attempts before importing their unmodified artifacts."""
 
 import argparse
+import base64
 import concurrent.futures
 import hashlib
 import json
@@ -49,8 +50,22 @@ def check(folder, task, key, refresh):
 
     if RESTRICTED.search(text):
         return hold("source review")
-    if task.get("asset") and Path(task["asset"]).name not in text:
-        return hold("asset reference")
+    source = text
+    inspect_embedded = False
+    if task.get("asset"):
+        asset = ROOT / "public" / task["asset"]
+        content = asset.read_bytes()
+        if hashlib.sha256(content).hexdigest() != task["assetHash"]:
+            raise ValueError(f"Input has changed {num}")
+        encoded = base64.b64encode(content).decode("ascii")
+        if encoded in text:
+            source = {"assetBase64Parts": text.split(encoded)}
+            data["inputMode"] = "Exact input embedded"
+        elif asset.name not in text:
+            if asset.suffix == ".png" and "data:image/png;base64," in text:
+                inspect_embedded = True
+            else:
+                return hold("asset reference")
     if (
         refresh
         or not validation.exists()
@@ -71,6 +86,10 @@ def check(folder, task, key, refresh):
     report = json.loads(validation.read_text())
     if report["errors"]:
         return hold("browser errors")
+    if inspect_embedded:
+        if not report.get("embedded"):
+            return hold("asset reference")
+        data["inputMode"] = report["embedded"]
     if data["exit"] and not data.get("interruption"):
         return hold("CLI interrupted")
     if file.read_bytes() != raw:
@@ -91,7 +110,7 @@ def check(folder, task, key, refresh):
         output = Path(staging) / "run"
         output.mkdir()
         (output / "metadata.json").write_text(json.dumps(data, indent=2) + "\n")
-        (output / "source.json").write_text(json.dumps(text))
+        (output / "source.json").write_text(json.dumps(source))
         shutil.copyfile(folder / "preview.jpg", output / "preview.jpg")
         output.rename(dest)
     (folder / "held.json").unlink(missing_ok=True)
