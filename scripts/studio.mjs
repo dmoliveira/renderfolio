@@ -143,6 +143,9 @@ try {
   await click("Quick preview 1");
   assert(!(await p.locator(".quick-preview").innerText()).includes("gpt-"));
   await click("Close preview");
+  const beforeReveal = await article(0).getAttribute("data-id");
+  await click("Reveal");
+  assert.equal(await article(0).getAttribute("data-id"), beforeReveal);
   await p.close();
   console.log(
     "Palette persistence, system mode, motion, preview, layouts, three ways to swap live cards, blind order and fullscreen restart passed.",

@@ -20,3 +20,5 @@ Follow the [reproduction guide](docs/reproducing.md) to generate, verify and col
 Run `node scripts/sound-check.mjs` from the repository root to test **Splinter** and **Footfall Library** across all four models. It uses a muted browser and measures the Web Audio signal before Play, during playback and after Stop. No microphone, server, model quota or audible playback is required. This checks transport behavior only. Listen separately to judge the material and timing.
 
 With a local site running, use `node scripts/studio.mjs http://localhost:5173/` to test theme persistence, motion, keyboard and touch swaps, previews, fullscreen and mobile layouts. `node scripts/touch.mjs http://localhost:5173/` checks key delivery, concurrent contacts and landscape sizing. The tests use Chromium emulation. Test a real touch device for browser-specific gesture behavior.
+
+After installing Playwright’s WebKit and Firefox builds, use `node scripts/portable.mjs http://localhost:5173/` to verify library navigation, appearance, quick previews, restart and blind comparisons in both engines. Add `webkit` or `firefox` as a second argument to run one engine.

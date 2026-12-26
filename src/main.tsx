@@ -1491,6 +1491,7 @@ function App({ runs, prompts, progress }: Archive) {
                         go({
                           blind: blind ? "" : "1",
                           mix: blind ? String(mix || 1) : newSeed(),
+                          arrange: blind ? get("arrange") : "",
                           page: String(page),
                         });
                         if (blind) play(live);
