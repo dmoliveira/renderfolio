@@ -1,7 +1,8 @@
+import { browserArgs } from "./browser-args.mjs";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 const site = process.argv[2] || "http://127.0.0.1:4285/";
-const b = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
+const b = await chromium.launch({ args: browserArgs });
 try {
   const p = await b.newPage({ viewport: { width: 1440, height: 920 } });
   const errors = [];
@@ -48,6 +49,18 @@ try {
         (f) => f.srcdoc.length > 1000,
       ).length === 4,
   );
+  const ready = () =>
+    Promise.all(
+      Array.from({ length: 4 }, (_, i) =>
+        p
+          .frameLocator(".art iframe")
+          .nth(i)
+          .locator("canvas,svg")
+          .first()
+          .waitFor({ state: "attached" }),
+      ),
+    );
+  await ready();
   const sizes = () =>
     Promise.all(
       p
@@ -64,6 +77,7 @@ try {
         (f) => f.srcdoc.length > 1000,
       ).length === 4,
   );
+  await ready();
   assert(previous.every((f) => f.isDetached()));
   await p.setViewportSize({ width: 1010, height: 740 });
   await p.waitForTimeout(200);

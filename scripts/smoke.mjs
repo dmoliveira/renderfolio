@@ -1,7 +1,8 @@
+import { browserArgs } from "./browser-args.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const browser = await chromium.launch({
-  args: ["--enable-unsafe-swiftshader"],
+  args: browserArgs,
 });
 try {
   const p = await browser.newPage({ viewport: { width: 1440, height: 990 } });

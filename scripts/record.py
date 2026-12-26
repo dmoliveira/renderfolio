@@ -34,6 +34,9 @@ models = {
 }
 
 
+ENGINE_HASH = json.loads((ROOT / "prompts/engine.json").read_text())["files"][
+    "three.js"
+]
 TASKS = {
     item["id"]: item for item in json.loads((ROOT / "prompts/index.json").read_text())
 }
@@ -42,6 +45,17 @@ TASKS = {
 def instructions(num):
     rules = TASKS[num]["rules"]
     return "\n".join((ROOT / "prompts" / (x + ".md")).read_text() for x in [num, rules])
+
+
+def copy_input(file, work):
+    # Share copy-on-write storage when the filesystem supports it.
+    if (
+        sys.platform != "darwin"
+        or subprocess.run(
+            ["cp", "-c", file, work], capture_output=True, check=False
+        ).returncode
+    ):
+        shutil.copy(file, work / file.name)
 
 
 def run(key, num, live_usage=False):
@@ -55,19 +69,20 @@ def run(key, num, live_usage=False):
         return
     if folder.exists():
         return
+    vendor = ROOT / "public/three.js"
+    if hashlib.sha256(vendor.read_bytes()).hexdigest() != ENGINE_HASH:
+        raise ValueError(
+            "Runtime digest mismatch. Rebuild with node scripts/vendor.mjs"
+        )
+    task = TASKS[num]
+    if "asset" in task:
+        asset = ROOT / "public" / task["asset"]
+        if hashlib.sha256(asset.read_bytes()).hexdigest() != task["assetHash"]:
+            raise ValueError("Asset digest mismatch")
     work = folder / "work"
     work.mkdir(parents=True)
-    # Share copy-on-write storage when the filesystem supports it.
-    vendor = ROOT / "public/three.js"
-    if (
-        sys.platform != "darwin"
-        or subprocess.run(
-            ["cp", "-c", vendor, work], capture_output=True, check=False
-        ).returncode
-    ):
-        shutil.copy(vendor, work)
+    copy_input(vendor, work)
     prompt = instructions(num)
-    task = TASKS[num]
     limit = {
         "game": 300,
         "art": 300,
@@ -76,16 +91,7 @@ def run(key, num, live_usage=False):
         "grand": 600,
     }.get(task["rules"])
     if "asset" in task:
-        asset = ROOT / "public" / task["asset"]
-        if hashlib.sha256(asset.read_bytes()).hexdigest() != task["assetHash"]:
-            raise ValueError("Asset digest mismatch")
-        if (
-            sys.platform != "darwin"
-            or subprocess.run(
-                ["cp", "-c", asset, work], capture_output=True, check=False
-            ).returncode
-        ):
-            shutil.copy(asset, work / asset.name)
+        copy_input(asset, work)
     (folder / "prompt.txt").write_text(prompt)
     if model.startswith("gpt"):
         cmd = [
@@ -175,6 +181,7 @@ def run(key, num, live_usage=False):
         "prompt": num,
         "started": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "promptHash": hashlib.sha256(prompt.encode()).hexdigest(),
+        "engineHash": ENGINE_HASH,
     }
     if capture:
         meta["capture"] = "Codex CLI stream"

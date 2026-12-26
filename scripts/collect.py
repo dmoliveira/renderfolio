@@ -13,7 +13,7 @@ import tempfile
 from pathlib import Path
 
 from catalog import build, extract, prompts
-from record import ITERATION, PRIVATE, ROOT, models
+from record import ENGINE_HASH, ITERATION, PRIVATE, ROOT, models
 
 RESTRICTED = re.compile(
     r"/Users/|192\.168\.|127\.0\.0\.1|localhost|BEGIN PRIVATE KEY|ghp_[a-zA-Z0-9]{30}|"
@@ -39,7 +39,6 @@ def check(folder, task, key, refresh):
         raise ValueError(f"Asset mismatch {num}/{key}")
     raw = file.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
-    text = raw.decode()
     validation = folder / "validation.json"
 
     def hold(reason):
@@ -48,6 +47,24 @@ def check(folder, task, key, refresh):
         )
         print("hold", num, key, reason, flush=True)
 
+    expected = {
+        folder / "prompt.txt": task["hash"],
+        folder / "work/three.js": ENGINE_HASH,
+    }
+    if task.get("asset"):
+        expected[folder / "work" / Path(task["asset"]).name] = task["assetHash"]
+    for candidate, pinned in expected.items():
+        if (
+            candidate.is_symlink()
+            or not candidate.is_file()
+            or hashlib.sha256(candidate.read_bytes()).hexdigest() != pinned
+        ):
+            return hold("changed input")
+    data["engineHash"] = ENGINE_HASH
+    try:
+        text = raw.decode()
+    except UnicodeDecodeError:
+        return hold("invalid UTF-8")
     if RESTRICTED.search(text):
         return hold("source review")
     source = text
@@ -125,6 +142,11 @@ if __name__ == "__main__":
     args = parser.parse_args()
     os.umask(0o077)
     (ROOT / ".private").mkdir(exist_ok=True)
+    if (
+        hashlib.sha256((ROOT / "public/three.js").read_bytes()).hexdigest()
+        != ENGINE_HASH
+    ):
+        raise ValueError("Rebuild the pinned Three.js runtime before capture")
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
         jobs = []
         for task in prompts:

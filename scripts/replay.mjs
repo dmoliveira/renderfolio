@@ -1,3 +1,4 @@
+import { browserArgs } from "./browser-args.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
@@ -11,7 +12,7 @@ const base = process.argv[2] || "http://127.0.0.1:4285/";
 const catalog = JSON.parse(fs.readFileSync("public/catalog.json"));
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "renderfolio-replay-"));
 const browser = await chromium.launch({
-  args: ["--enable-unsafe-swiftshader", "--mute-audio"],
+  args: [...browserArgs, "--mute-audio"],
 });
 try {
   const p = await browser.newPage({ acceptDownloads: true });

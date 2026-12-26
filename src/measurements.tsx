@@ -67,6 +67,7 @@ function exportRows(rows: Run[], tasks: Map<string, Prompt>) {
     "model",
     "company",
     "agent",
+    "agentVersion",
     "capture",
     "effort",
     "started",
@@ -92,6 +93,7 @@ function exportRows(rows: Run[], tasks: Map<string, Prompt>) {
     "bytes",
     "lines",
     "promptHash",
+    "engineHash",
     "assetHash",
     "sha256",
   ];

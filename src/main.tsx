@@ -1685,7 +1685,9 @@ function App({ runs, prompts, progress }: Archive) {
                   )}
                   <dl>
                     {Object.entries({
-                      Harness: detail.agent,
+                      Harness: [detail.agent, detail.agentVersion]
+                        .filter(Boolean)
+                        .join(" "),
                       ...(detail.assetHash
                         ? {
                             "Input delivery":

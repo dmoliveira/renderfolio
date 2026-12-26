@@ -1,3 +1,4 @@
+import { browserArgs } from "./browser-args.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
@@ -8,7 +9,7 @@ import { frame } from "../src/frame.js";
 const base = process.argv[2] || "http://127.0.0.1:4285/";
 const catalog = JSON.parse(fs.readFileSync("public/catalog.json"));
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: browserArgs });
 try {
   const page = await browser.newPage({
     viewport: { width: 1280, height: 820 },
@@ -17,10 +18,23 @@ try {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.setDefaultTimeout(30000);
-  for (const id of ["001", "015", "016", "059", "304", "777", "874", "881"]) {
+  const every = process.argv.includes("--all");
+  const ids = every
+    ? catalog.prompts.map((p) => p.id)
+    : ["001", "015", "016", "059", "304", "777", "874", "881"];
+  for (const [index, id] of ids.entries()) {
     const prompt = catalog.prompts.find((p) => p.id === id);
-    await page.goto(base + "?prompt=" + id + "&detail=prompt");
-    await page.waitForSelector(".brief");
+    const url = base + "?prompt=" + id + "&detail=prompt";
+    if (!every || index % 30 === 0) await page.goto(url);
+    else
+      await page.evaluate((next) => {
+        history.replaceState({}, "", next);
+        dispatchEvent(new PopStateEvent("popstate"));
+      }, url);
+    await page.waitForFunction(
+      (text) => document.querySelector(".prompt-text")?.textContent === text,
+      prompt.text,
+    );
     assert.equal(await page.locator(".prompt-text").textContent(), prompt.text);
     if (prompt.panel) assert.equal(await page.locator(".sheet b").count(), 1);
     if (prompt.asset?.endsWith(".wav"))
@@ -47,7 +61,25 @@ try {
       hash(fs.readFileSync("public/three.js")),
     );
     assert.ok(archive["README.md"] && archive["three-LICENSE.txt"]);
+    assert.equal(manifest.viewer, "viewer.html");
+    const viewer = strFromU8(archive["viewer.html"]);
+    const payload = JSON.parse(
+      viewer.split('id="kit">')[1].split("</script>")[0],
+    );
+    assert(!payload.run);
+    assert.equal(hash(payload.vendor), hash(archive["three.js"]));
+    assert.equal(payload.title, id + " · " + prompt.name);
+    if (prompt.asset) {
+      assert.equal(payload.filename, manifest.input);
+      assert.equal(
+        hash(Buffer.from(payload.asset.split(",")[1], "base64")),
+        prompt.assetHash,
+      );
+    } else assert.equal(payload.asset, undefined);
+    assert(!Object.keys(archive).some((k) => k.startsWith("submission/")));
     await download.delete();
+    if (every && ((index + 1) % 50 === 0 || index + 1 === ids.length))
+      console.log(index + 1, "of", ids.length, "kits checked");
   }
   await page.route("**/assets/777/input.png", (r) =>
     r.fulfill({ body: "broken" }),
@@ -122,7 +154,8 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    "8 verified ZIPs, corrupt asset rejection, library search, progress links and sandboxed PNG/WAV inputs passed.",
+    ids.length +
+      " verified ZIPs, corrupt asset rejection, library search, progress links and sandboxed PNG/WAV inputs passed.",
   );
 } finally {
   await browser.close();

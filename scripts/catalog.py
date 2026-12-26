@@ -30,6 +30,12 @@ def extract(folder, key):
     usage = {}
     calls = 0
     for e in events:
+        if (
+            e.get("type") == "thread.started"
+            and e.get("agent_version")
+            and data.get("capture") == "Codex CLI stream"
+        ):
+            data["agentVersion"] = e["agent_version"]
         if e.get("type") == "turn.completed":
             usage = e.get("usage") or {}
         if e.get("event") == "result":

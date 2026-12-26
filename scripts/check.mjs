@@ -1,3 +1,4 @@
+import { promptDirectory } from "./prompt-index.mjs";
 import { sourceText } from "../src/source.js";
 import fs from "node:fs";
 import assert from "node:assert/strict";
@@ -7,6 +8,11 @@ const read = (f) => fs.readFileSync(f, "utf8");
 const { prompts, runs } = JSON.parse(read("public/catalog.json"));
 const ids = new Set();
 const tasks = JSON.parse(read("prompts/index.json"));
+assert.equal(
+  read("prompts/README.md"),
+  promptDirectory(tasks),
+  "Refresh the prompt directory with node scripts/prompt-index.mjs",
+);
 const byID = new Map(prompts.map((p) => [p.id, p]));
 const ideas = tasks.flatMap((p) => (p.idea ? [p.idea] : []));
 assert.equal(new Set(ideas).size, ideas.length, "Duplicate idea code");
@@ -15,6 +21,11 @@ assert.equal(
   tasks.length,
   "Duplicate prompt name",
 );
+const engine = JSON.parse(read("prompts/engine.json"));
+for (const [file, digest] of Object.entries(engine.files)) {
+  if (file === "three.js" && !fs.existsSync("public/three.js")) continue; // CI bundles it during prebuild.
+  assert.equal(hash(fs.readFileSync("public/" + file)), digest, file);
+}
 const registry = new Set(
   [...read("docs/challenge-ideas.md").matchAll(/^- \*\*(\d+-\d+)\*\*/gm)].map(
     (m) => m[1],
@@ -86,6 +97,11 @@ for (const r of runs) {
   assert.equal(r.assetHash, byID.get(r.prompt).assetHash);
   const path = "public/runs/" + r.id + "/";
   assert.deepEqual(JSON.parse(read(path + "metadata.json")), r);
+  if (r.agent === "Codex" && /^gpt-/.test(r.model))
+    assert.equal(r.engineHash, engine.files["three.js"], r.id);
+  if (r.agentVersion)
+    assert.match(r.agentVersion, /^\d+\.\d+\.\d+(?:[-.][a-zA-Z0-9]+)*$/);
+  if (r.inputMode) assert.ok(r.assetHash);
   if (r.estimate) {
     const rates = JSON.parse(read("public/prices-" + r.estimate + ".json"))
       .rates[r.model];

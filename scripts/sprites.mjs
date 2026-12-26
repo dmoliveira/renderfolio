@@ -1,9 +1,10 @@
+import { browserArgs } from "./browser-args.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 const site = process.argv[2] || "http://localhost:4189/";
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: browserArgs });
 try {
   const page = await browser.newPage({
     viewport: { width: 1440, height: 900 },

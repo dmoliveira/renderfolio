@@ -1,8 +1,9 @@
+import { browserArgs } from "./browser-args.mjs";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 const browser = await chromium.launch({
-  args: ["--enable-unsafe-swiftshader"],
+  args: browserArgs,
 });
 try {
   const site = process.argv[2] || "http://localhost:4173/";

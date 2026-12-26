@@ -11,6 +11,8 @@ export type Run = {
   model: string;
   name: string;
   agent: string;
+  agentVersion?: string;
+  engineHash?: string;
   started: string;
   effort: string;
   prompt: string;

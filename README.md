@@ -24,7 +24,7 @@ The four-model track pairs **Luna, Terra, Sol and Astra** with 893 prompts at **
 | [Creative challenges](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Creative%20challenges) | 96 | Adaptive creatures, reverse engineering and broken animations |
 | [Capability map](docs/capability-map.md) | 770 | Eleven areas from visual art and physical simulation to software engineering and sound |
 
-Press **/** to jump to a prompt by name, number, idea ID or keyword. Use the library to switch areas and topics. Open **View prompt → Download kit** to get the exact combined prompt, input files, a SHA-256 manifest, Three.js, its license and a portable viewer. Use **Download run** in the result viewer to include a verified submission, its measurements and offline playback. [Reproduction guide](docs/reproducing.md) · [Images](https://dmoliveira.github.io/renderfolio/?tab=Prompts&inputs=image) · [Audio files](https://dmoliveira.github.io/renderfolio/?tab=Prompts&inputs=audio) · [All 770 idea IDs](docs/challenge-ideas.md).
+Press **/** to jump to a prompt by name, number, idea ID or keyword. Use the library to switch areas and topics. Open **View prompt → Download kit** to get the exact combined prompt, input files, a SHA-256 manifest, Three.js, its license and a portable viewer. Use **Download run** in the result viewer to include a verified submission, its measurements and offline playback. [Reproduction guide](docs/reproducing.md) · [Prompt and file directory](prompts/README.md) · [Images](https://dmoliveira.github.io/renderfolio/?tab=Prompts&inputs=image) · [Audio files](https://dmoliveira.github.io/renderfolio/?tab=Prompts&inputs=audio) · [All 770 idea IDs](docs/challenge-ideas.md).
 
 ### Compare results
 
@@ -32,15 +32,29 @@ Press **/** to jump to a prompt by name, number, idea ID or keyword. Use the lib
 - [Matched four-way statistics](https://dmoliveira.github.io/renderfolio/?tab=Statistics&matched=1) compare the same questions and first-attempt conditions across all four GPT models. Use **Export CSV** for every filtered run. The medians describe delivery time, output tokens and estimated API cost among successful runs with complete usage.
 - Open **All attempts and retry costs** in [Progress](https://dmoliveira.github.io/renderfolio/?tab=Progress) to include failed and superseded attempts. A verified submission passed a browser smoke test. Check the actual output to assess quality and correctness.
 
+### A few starting points
+
+| Comparison | What to inspect |
+| --- | --- |
+| [Gear train from a reference](https://dmoliveira.github.io/renderfolio/?prompt=059&family=gpt&viewport=960) | Compare the tooth counts, axle placement and motion to the supplied picture. |
+| [Sketch to Reality](https://dmoliveira.github.io/renderfolio/?prompt=061&family=gpt&viewport=960) | Return each 3D lantern to the camera angle in the original sketch. |
+| [Plaid to Linen](https://dmoliveira.github.io/renderfolio/?prompt=304&family=gpt&viewport=960) | Zoom in on buttons, sleeves and fabric shading after the plaid is removed. |
+| [Break Point](https://dmoliveira.github.io/renderfolio/?prompt=374&family=gpt&viewport=960) | Step through the first collision and inspect momentum transfer. |
+| [Updraft Valley](https://dmoliveira.github.io/renderfolio/?prompt=545&family=gpt&viewport=960) | Enter a thermal, stall the glider, recover and attempt a landing. |
+| [Five Chairs](https://dmoliveira.github.io/renderfolio/?prompt=744&family=gpt&viewport=960) | Check the seating order and the argument for uniqueness. |
+| [Splinter](https://dmoliveira.github.io/renderfolio/?prompt=844&family=gpt&viewport=960) | Listen to the impact, fracture and settling sounds separately. |
+
+The [model report](docs/measurement-summary.md) includes work across all attempts and matched first deliveries.
+
 ## 🔍 Same prompt, four watches
 
-| [Astra](https://dmoliveira.github.io/renderfolio/?detail=001/astra/01) | [Sol](https://dmoliveira.github.io/renderfolio/?detail=001/sol/01) |
-| --- | --- |
-| [![Astra mechanical watch](public/runs/001/astra/01/preview.jpg)](https://dmoliveira.github.io/renderfolio/?detail=001/astra/01) | [![Sol mechanical watch](public/runs/001/sol/01/preview.jpg)](https://dmoliveira.github.io/renderfolio/?detail=001/sol/01) |
 | **[Luna](https://dmoliveira.github.io/renderfolio/?detail=001/luna/01)** | **[Terra](https://dmoliveira.github.io/renderfolio/?detail=001/terra/01)** |
+| --- | --- |
 | [![Luna mechanical watch](public/runs/001/luna/01/preview.jpg)](https://dmoliveira.github.io/renderfolio/?detail=001/luna/01) | [![Terra mechanical watch](public/runs/001/terra/01/preview.jpg)](https://dmoliveira.github.io/renderfolio/?detail=001/terra/01) |
+| **[Sol](https://dmoliveira.github.io/renderfolio/?detail=001/sol/01)** | **[Astra](https://dmoliveira.github.io/renderfolio/?detail=001/astra/01)** |
+| [![Sol mechanical watch](public/runs/001/sol/01/preview.jpg)](https://dmoliveira.github.io/renderfolio/?detail=001/sol/01) | [![Astra mechanical watch](public/runs/001/astra/01/preview.jpg)](https://dmoliveira.github.io/renderfolio/?detail=001/astra/01) |
 
-[Open this 2×2 comparison ↗](https://dmoliveira.github.io/renderfolio/?grid=2%C3%972&pick=001/astra/01,001/sol/01,001/luna/01,001/terra/01) · [Full watch gallery ↗](https://dmoliveira.github.io/renderfolio/?prompt=001&grid=3%C3%973)
+[Open this 2×2 comparison ↗](https://dmoliveira.github.io/renderfolio/?grid=2%C3%972&pick=001/luna/01,001/terra/01,001/sol/01,001/astra/01) · [Full watch gallery ↗](https://dmoliveira.github.io/renderfolio/?prompt=001&grid=3%C3%973)
 
 ## 🧪 First collection
 

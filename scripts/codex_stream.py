@@ -5,6 +5,7 @@ control events. Never persist reasoning, raw RPC messages or account details.
 """
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -63,7 +64,7 @@ def main(model, asset=None):
                 return msg["result"]
 
     try:
-        call(
+        server = call(
             1,
             "initialize",
             clientInfo={
@@ -71,6 +72,9 @@ def main(model, asset=None):
                 "title": "Renderfolio",
                 "version": "1.0",
             },
+        )
+        version = re.match(
+            r"[^/]+/(\d+\.\d+\.\d+(?:[-.][a-zA-Z0-9]+)*)", server.get("userAgent", "")
         )
         send(method="initialized")
         result = call(
@@ -90,6 +94,7 @@ def main(model, asset=None):
             "thread.started",
             thread_id=tid,
             model=result["model"],
+            agent_version=version.group(1) if version else None,
             effort=result["reasoningEffort"],
         )
         inputs = [{"type": "text", "text": prompt}]

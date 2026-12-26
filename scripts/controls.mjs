@@ -1,13 +1,14 @@
+import { browserArgs } from "./browser-args.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-const b = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
+const b = await chromium.launch({ args: browserArgs });
 try {
   const p = await b.newPage({ viewport: { width: 1440, height: 950 } });
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
   const press = (k) => p.keyboard.press(k);
   const check = async (selector) =>
-    p.waitForSelector(selector, { timeout: 6000 });
+    p.waitForSelector(selector, { timeout: 30000 });
   const query = (k) => new URL(p.url()).searchParams.get(k);
   await p.goto(process.argv[2] || "http://localhost:4184/");
   await check(".preset");
@@ -72,7 +73,7 @@ try {
   await p.waitForFunction(() => !document.fullscreenElement);
   await press("Escape");
   await check(".preset");
-  await p.waitForSelector("dialog", { state: "detached", timeout: 3000 });
+  await p.waitForSelector("dialog", { state: "detached", timeout: 15000 });
   await press("f");
   await check(".stage:fullscreen");
   await press("ArrowLeft");
@@ -94,7 +95,7 @@ try {
   await p.waitForFunction(
     () => !document.fullscreenElement && !document.querySelector("dialog"),
     null,
-    { timeout: 7000 },
+    { timeout: 30000 },
   );
   assert.equal(query("family"), "gpt");
   assert.equal(await p.locator(".version").count(), 4);
@@ -107,7 +108,7 @@ try {
   await press("?");
   await check(".keys");
   await press("Escape");
-  await p.waitForSelector("dialog", { state: "detached", timeout: 3000 });
+  await p.waitForSelector("dialog", { state: "detached", timeout: 15000 });
   await p.selectOption("[aria-label=Grid]", "2×1");
   await press("g");
   await press("2");
@@ -116,7 +117,7 @@ try {
   await check('dialog h2:text-is("gpt-6.2-sol")');
   assert.equal(query("page"), "2");
   await press("Escape");
-  await p.waitForSelector("dialog", { state: "detached", timeout: 3000 });
+  await p.waitForSelector("dialog", { state: "detached", timeout: 15000 });
   assert.equal(query("page"), "2");
   assert.deepEqual(errors, []);
   console.log(

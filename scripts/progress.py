@@ -96,6 +96,8 @@ def inspect(num, key, folder, archived=None):
         "assetHash",
         "capture",
         "usageReports",
+        "agentVersion",
+        "engineHash",
     ):
         row[field] = data.get(field)
     return row
