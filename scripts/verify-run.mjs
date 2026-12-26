@@ -59,7 +59,9 @@ try {
     ),
   );
   const view = page.frames()[1];
-  await view.locator("body").waitFor({ state: "attached", timeout: 8000 });
+  // Complex scenes can block the main thread on their first software-rendered
+  // frame. Allow setup to finish before the unchanged observation window.
+  await view.locator("body").waitFor({ state: "attached", timeout: 24000 });
   await view.waitForFunction(
     () =>
       document.querySelector("canvas,svg,img") ||
@@ -72,7 +74,7 @@ try {
   const preview = await page.screenshot({
     type: "jpeg",
     quality: 86,
-    timeout: 16000,
+    timeout: 27000,
   });
   const colors = await page.evaluate(async (data) => {
     const picture = new Image();

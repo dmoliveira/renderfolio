@@ -64,9 +64,15 @@ The [model report](docs/measurement-summary.md) includes work across all attempt
 | [🏝 Tropical Island](https://dmoliveira.github.io/renderfolio/?prompt=002) · [prompt](prompts/002.md) | Where do the waves meet the beach? How does the light change? |
 | [🔵 Marble Machine](https://dmoliveira.github.io/renderfolio/?prompt=003) · [prompt](prompts/003.md) | Can you follow one marble through a full cycle without a jump? |
 
-Choose runs to make a custom comparison. Switch between 2×1, 2×2, 3×2, 2×3 and 3×3. Choose **Blind** to shuffle the visible results and hide model names. **Reveal** restores labels without moving the cards. Pick a sort order to return to the normal sequence. Share copies the current URL. The grid adapts to narrow screens.
+## 🧭 Using the gallery
 
-Cards show static previews until you press play. **Play all** starts the visible frames together. Independent scripts can load at different speeds. Stop releases the frames. Expand a card to interact with it, enter fullscreen or inspect its statistics. A desktop GPU helps with larger grids.
+- Choose **Appearance** in the header for [Night, Day, Tide or Bloom](docs/gallery-art.md). Follow the device theme, hide the illustrations or reduce motion. These preferences apply to the gallery and stay on your device.
+- In **Prompts**, use the eye on a thumbnail to preview a full-sized still before starting a simulation. Swipe the preview or use its arrows to compare the other results. Choose **Play result** or the fullscreen icon when ready.
+- In **Compare**, open the grid icon to choose one of nine layouts, from a single result to 3×3, including 4×1 and 4×2. Phones stack cards for reading. Fullscreen keeps the selected grid. Use the menu on a small screen to jump directly to any section.
+- Drag the dotted handle next to a name onto another card to swap them. You can also tap two handles, or focus one and press an arrow key. Use the undo icon to restore the starting order. **Share** copies the URL with the arrangement.
+- Choose **Blind** to shuffle results and hide model names. **Reveal** restores labels without moving the cards. Pick a sort order to return to the normal sequence.
+
+Cards show static previews until you press play. **Play all** starts the visible frames together. Independent scripts can load at different speeds. Stop releases the frames. Select the model name to inspect statistics. The corner controls open fullscreen or restart just that experiment. In fullscreen, swipe the bottom toolbar to change results without dragging the scene. A desktop GPU helps with larger grids.
 
 ## 🎨 Famous places
 
@@ -94,6 +100,8 @@ Luna, Terra, Sol and Astra each received the [same story and gameplay brief](pro
 
 Click a game to play. Hold Shift for viewer shortcuts. The sheet contains suggested sound filenames and no audio files.
 
+For games and keyboard-driven demos, open a result and choose **Touch controls**. The gamepad button also works in fullscreen. Switch between arrows and WASD, then use the settings icon to change the four action keys. Vesper starts with the bindings above, plus Enter. The optional pad sends keyboard events into the sandbox. Games that require trusted hardware input, pointer lock or a different control scheme may need a keyboard or mouse.
+
 ## 🎮 Five-minute games
 
 Each model had 300 seconds to build each game. [The six game prompts](prompts/) share [the game rules](prompts/game.md). Click inside a scene to play. Hold **Shift** for viewer shortcuts during play. Use **Shift + ← / →** to switch results, **Shift + F** for fullscreen and **Shift + X** to close.
@@ -117,12 +125,15 @@ The default **Model capacity** order groups vendors, starting with OpenAI (Luna,
 
 | Key | Action |
 | --- | --- |
-| **/** | Find a prompt anywhere in the library |
+| **/** or **⌘/Ctrl + K** | Find a prompt anywhere in the library |
+| **Q** or **Space** | Quick preview of the focused or first card |
+| **P** | Play or stop the visible cards, or launch a preview |
 | **G** | Toggle GPT models while keeping your layout |
 | **Shift + G** | Show GPT models in 2×2 and clear run filters |
 | **L** | Cycle through layouts |
 | **V** | Switch between responsive cards and a fixed 960 × 540 rendering area |
-| **R** | Restart playing cards when focus is outside the render |
+| **R** | Restart the open viewer or all playing cards from the grid |
+| **Shift + R** | Restart the focused game or interactive card |
 | **1–9** | Open a card by its number on the current page |
 | **F** | Toggle fullscreen for the current result. From the grid, use the focused card or first playable result |
 | **Shift + F** | Toggle fullscreen for the whole grid |
@@ -130,6 +141,8 @@ The default **Model capacity** order groups vendors, starting with OpenAI (Luna,
 | **X** | Close the result and return directly to the grid, including from fullscreen |
 | **Esc** | Leave fullscreen, then close the viewer |
 | **?** | Show shortcuts |
+
+The viewer keeps a live card running across fullscreen changes on browsers with state-preserving DOM moves. Other browsers can reload the experiment when switching between the grid and the viewer. Opening one result stops other running cards.
 
 The result viewer also has previous and next buttons. The arrows skip missing files and script errors. Older incomplete records remain available in History and Statistics.
 

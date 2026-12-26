@@ -18,7 +18,7 @@ try {
   await p.click("text=Blind");
   assert((await p.locator("text=Reveal").count()) > 0);
   await p.click('button:text-is("Reveal")');
-  await p.locator(".zoom").first().click();
+  await p.locator(".grid article .info").first().click();
   await p
     .frameLocator("iframe")
     .locator("canvas")
@@ -28,9 +28,9 @@ try {
     await p.locator("iframe").getAttribute("sandbox"),
     "allow-scripts",
   );
-  await p.click("text=Close ×");
+  await p.getByRole("button", { name: "Close", exact: true }).click();
   await p.click("text=Choose runs");
-  await p.locator("input").first().check();
+  await p.locator("dialog input[name=runs]").first().check();
   await p.click("text=Compare selected");
   assert.equal(await p.locator("article").count(), 1);
   await p.reload();

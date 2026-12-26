@@ -1,3 +1,12 @@
+import { TouchKeys } from "./touch";
+import { Experiment } from "./experiment";
+import { Appearance, LayoutChooser, TabIcon, layouts } from "./appearance";
+import {
+  QuickPreview,
+  useMoveCards,
+  arrangement,
+  useSwipe,
+} from "./interaction";
 import { ModelBrowser, firstResults } from "./models";
 import { Measurements, matchedIDs, playable as canPlay } from "./measurements";
 import { sourceText } from "./source";
@@ -16,7 +25,10 @@ import {
   Eye,
   EyeOff,
   FileText,
-  Grid2X2,
+  ScanEye,
+  Gamepad2,
+  X,
+  Undo2,
   Keyboard,
   Layers3,
   Maximize2,
@@ -46,6 +58,7 @@ import {
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/inter";
 import "./style.css";
+import "./studio.css";
 import { type Run, type Prompt, type Archive } from "./types";
 const git = "https://github.com/dmoliveira/renderfolio";
 const pages = [
@@ -57,7 +70,7 @@ const pages = [
   "History",
   "Progress",
 ];
-const layouts = ["2×1", "2×2", "3×2", "2×3", "3×3"];
+
 const root = createRoot(document.querySelector("#root")!);
 const fmt = (n: number | null | undefined) =>
   n == null ? "—" : n.toLocaleString("en-US");
@@ -158,68 +171,31 @@ function Live({
   viewer?: boolean;
   fixed?: boolean;
 }) {
-  const target = React.useRef<HTMLIFrameElement>(null);
-  React.useLayoutEffect(() => {
-    const el = target.current;
-    const parent = el?.parentElement;
-    if (!el || !parent || !fixed) return;
-    const fit = () => {
-      const scale = Math.min(
-        parent.clientWidth / 960,
-        parent.clientHeight / 540,
-      );
-      el.style.setProperty("--fit", String(scale));
-    };
-    const observer = new ResizeObserver(fit);
-    fit();
-    observer.observe(parent);
-    return () => observer.disconnect();
-  }, [fixed]);
-  const [html, set] = useState("");
-  const game = Boolean(task.game || task.controls),
-    asset = task.asset;
-  useEffect(() => {
-    let active = true;
-    Promise.all([
+  const game = Boolean(task.game || task.controls);
+  async function load() {
+    const [source, v, image] = await Promise.all([
       read(path(run) + "source.json"),
-      (lib ??= read("./three.js")),
-      loadAsset(asset),
-    ])
-      .then(([source, v, image]) => {
-        if (active)
-          set(
-            frame(
-              sourceText(JSON.parse(source), image),
-              v,
-              game,
-              image,
-              asset?.split("/").pop(),
-            ),
-          );
-      })
-      .catch(() => set("Unable to load render."));
-    return () => {
-      active = false;
-    };
-  }, [run, game, asset]);
+      (lib ??= read("./three.js").catch((error) => {
+        lib = undefined;
+        throw error;
+      })),
+      loadAsset(task.asset),
+    ]);
+    return frame(
+      sourceText(JSON.parse(source), image),
+      v,
+      game,
+      image,
+      task.asset?.split("/").pop(),
+    );
+  }
   return (
-    <iframe
-      ref={target}
-      data-game={game}
-      className={[
-        asset && task.game && !viewer ? "sprite-game" : "",
-        fixed ? "fixed-view" : "",
-      ]
-        .filter(Boolean)
-        .join(" ")}
-      name={viewer ? "viewer" : undefined}
-      sandbox="allow-scripts"
-      referrerPolicy="no-referrer"
-      title="Interactive render"
-      onLoad={(e) => {
-        if (viewer && game && html) e.currentTarget.focus();
-      }}
-      srcDoc={html}
+    <Experiment
+      id={run.id}
+      viewer={viewer}
+      game={game}
+      fixed={fixed}
+      load={load}
     />
   );
 }
@@ -280,6 +256,11 @@ function track() {
 function App({ runs, prompts, progress }: Archive) {
   const [collapsed, collapse] = useState(false);
   const [extra, showFilters] = useState(false);
+  const [pad, showPad] = useState(false);
+  const [peek, preview] = useState<{ initial: Run; rows: Run[] }>();
+  const [restartIDs, setIDs] = useState<Record<string, number>>({});
+  const restartOne = (r: Run) =>
+    setIDs((t) => ({ ...t, [r.id]: (t[r.id] || 0) + 1 }));
   const byId = React.useMemo(
     () => new Map(prompts.map((p) => [p.id, p])),
     [prompts],
@@ -307,6 +288,13 @@ function App({ runs, prompts, progress }: Archive) {
     next.delete("page");
     next.delete("detail");
     if (
+      Object.keys(values).some(
+        (k) => !["detail", "page", "arrange", "viewport"].includes(k),
+      )
+    )
+      next.delete("arrange");
+    preview(undefined);
+    if (
       !get("blind") &&
       ["grid", "prompt", "order", "family", "pick", "versus"].some(
         (k) => k in values,
@@ -332,6 +320,7 @@ function App({ runs, prompts, progress }: Archive) {
   }
   useEffect(() => {
     const back = () => {
+      preview(undefined);
       setQuery(location.search);
       play([]);
     };
@@ -500,9 +489,37 @@ function App({ runs, prompts, progress }: Archive) {
   else if (selected.length) filtered.sort(byCapacity);
   if (mix || blind)
     filtered = shuffled(filtered, size, (Number(mix) || 1) ^ Number(prompt.id));
+  const natural = filtered;
+  if (get("arrange")) filtered = arrangement(natural, get("arrange"), size);
   const count = Math.max(1, Math.ceil(filtered.length / size)),
     page = Math.max(1, Math.min(count, parseInt(get("page")) || 1)),
-    shown = filtered.slice((page - 1) * size, page * size);
+    shown = filtered.slice((page - 1) * size, page * size),
+    original = natural.slice((page - 1) * size, page * size);
+  const reorder = (from: number, to: number) => {
+    const positions = shown.map((r) => original.indexOf(r) + 1);
+    [positions[from], positions[to]] = [positions[to], positions[from]];
+    const arrange = positions.every((v, i) => v === i + 1)
+      ? ""
+      : page + "-" + positions.join(".");
+    go({ arrange, page: String(page) });
+    play(live);
+  };
+  const move = useMoveCards(
+    shown,
+    reorder,
+    [prompt.id, tab, page, layout, original.map((r) => r.id).join("/")].join(
+      "|",
+    ),
+  );
+  function chooseLayout(grid: string) {
+    if (grid === layout) return;
+    const nextSize = Number(grid[0]) * Number(grid[2]);
+    const first = Math.max(natural.indexOf(shown[0]), 0);
+    const nextPage = Math.floor(first / nextSize);
+    const keep = natural.slice(nextPage * nextSize, (nextPage + 1) * nextSize);
+    go({ grid, page: String(nextPage + 1) });
+    play(live.filter((id) => keep.some((r) => r.id === id)));
+  }
   const detail =
     blind && /^slot-[1-9]\d*$/.test(get("detail"))
       ? filtered[Number(get("detail").slice(5)) - 1]
@@ -544,11 +561,18 @@ function App({ runs, prompts, progress }: Archive) {
     </select>
   );
   const modal = get("detail");
-  const { screen, toggle, clear } = useScreen();
+  const { screen, current: currentScreen, toggle, clear } = useScreen();
+  React.useLayoutEffect(() => {
+    document
+      .querySelectorAll(".grid article")
+      .forEach((card) => card.getAnimations().forEach((a) => a.cancel()));
+  }, [screen, layout]);
   const matrix = compare || tab === "Explore";
   const sequence = filtered.filter(canPlay);
   const index = sequence.findIndex((r) => r.id === detail?.id);
+  const returnLive = React.useRef<string | null>(null);
   function open(r: Run) {
+    returnLive.current = live.includes(r.id) ? r.id : null;
     const n = Math.floor(filtered.indexOf(r) / size) + 1;
     go(
       {
@@ -565,12 +589,15 @@ function App({ runs, prompts, progress }: Archive) {
     open(sequence[(start + delta + sequence.length) % sequence.length]);
   }
   async function close() {
-    if (screen === "viewer") {
+    if (currentScreen() === "viewer") {
       if (document.fullscreenElement?.matches(".stage"))
         await document.exitFullscreen().catch(() => {});
       clear();
     }
     go({ page: String(page) }, false, true);
+    if (detail && returnLive.current === detail.id && shown.includes(detail))
+      play([detail.id]);
+    returnLive.current = null;
   }
   function viewport() {
     go({ viewport: fixed ? "" : "960", page: String(page) });
@@ -588,13 +615,17 @@ function App({ runs, prompts, progress }: Archive) {
         : {}),
     });
   }
-  function full() {
+  function focusCard() {
+    const card = document.activeElement?.closest("article");
+    return (
+      playable.find((r) => r.id === card?.dataset.id) ??
+      playable[0] ??
+      sequence[0]
+    );
+  }
+  function full(specific?: Run) {
     if (!detail) {
-      const card = document.activeElement?.closest("article");
-      const target =
-        playable.find((r) => r.id === card?.dataset.id) ??
-        playable[0] ??
-        sequence[0];
+      const target = specific ?? focusCard();
       if (!target) return;
       flushSync(() => open(target));
     } else if (!canPlay(detail)) return;
@@ -602,7 +633,18 @@ function App({ runs, prompts, progress }: Archive) {
   }
   useEffect(() => {
     function key(k: string, shift = false, inside = false) {
-      if (k === "Escape" && screen && !document.fullscreenElement) {
+      if (peek || document.querySelector(".floating-panel:popover-open"))
+        return false;
+      if (move.active && k === "Escape") {
+        move.cancel();
+        return true;
+      }
+      if (
+        k === "Escape" &&
+        currentScreen() &&
+        !document.fullscreenElement &&
+        (!modal || currentScreen() === "viewer")
+      ) {
         clear();
         return true;
       }
@@ -619,7 +661,8 @@ function App({ runs, prompts, progress }: Archive) {
         !inside
       )
         return false;
-      if (k === "x" && detail) void close();
+      if (k === "r" && detail && canPlay(detail)) restartOne(detail);
+      else if (k === "x" && detail) void close();
       else if (k === "f") {
         if (shift && !detail) void toggle("grid");
         else full();
@@ -631,11 +674,16 @@ function App({ runs, prompts, progress }: Archive) {
       } else if (detail || inside) return false;
       else if (k === "g" && !blind) family(shift);
       else if (k === "v") viewport();
-      else if (k === "r" && live.length) restart((v) => v + 1);
+      else if (k === "p" && playable.length)
+        play(playing ? [] : playable.map((r) => r.id));
+      else if ((k === "q" || k === " ") && playable.length) {
+        const current = focusCard();
+        if (current) preview({ initial: current, rows: sequence });
+      } else if (k === "r" && live.length) restart((v) => v + 1);
       else if (compare && group.length > 1 && (k === "[" || k === "]"))
         movePrompt(k === "[" ? -1 : 1);
       else if (k === "l")
-        go({ grid: layouts[(layouts.indexOf(layout) + 1) % layouts.length] });
+        chooseLayout(layouts[(layouts.indexOf(layout) + 1) % layouts.length]);
       else if (k === "?") go({ detail: "help", page: String(page) });
       else if (/^[1-9]$/.test(k) && shown[Number(k) - 1])
         open(shown[Number(k) - 1]);
@@ -643,6 +691,23 @@ function App({ runs, prompts, progress }: Archive) {
       return true;
     }
     function onKey(e: KeyboardEvent) {
+      if (
+        (e.ctrlKey || e.metaKey) &&
+        e.key.toLowerCase() === "k" &&
+        !e.altKey &&
+        !e.repeat &&
+        !modal &&
+        !peek &&
+        !e.isComposing &&
+        !e.defaultPrevented
+      ) {
+        e.preventDefault();
+        document
+          .querySelector<HTMLElement>(".floating-panel:popover-open")
+          ?.hidePopover();
+        quickFind();
+        return;
+      }
       if (
         e.metaKey ||
         e.altKey ||
@@ -658,6 +723,11 @@ function App({ runs, prompts, progress }: Archive) {
         )
       )
         return;
+      if (
+        e.key === " " &&
+        (e.target as HTMLElement)?.closest?.("button,a,summary")
+      )
+        return;
       if (key(e.key.length === 1 ? e.key.toLowerCase() : e.key, e.shiftKey))
         e.preventDefault();
     }
@@ -670,15 +740,21 @@ function App({ runs, prompts, progress }: Archive) {
       )
         return;
       if (
-        !["f", "x", "ArrowLeft", "ArrowRight"].includes(e.data?.renderfolioKey)
+        !["f", "x", "r", "ArrowLeft", "ArrowRight"].includes(
+          e.data?.renderfolioKey,
+        )
       )
         return;
       const game = el.dataset.game === "true";
-      if (game && !detail) {
+      if (!detail) {
         const current = playable.find(
           (r) => r.id === el.closest("article")?.dataset.id,
         );
         if (!current) return;
+        if (e.data.renderfolioKey === "r") {
+          restartOne(current);
+          return;
+        }
         if (e.data.renderfolioKey === "x") {
           play(live.filter((id) => id !== current.id));
           return;
@@ -705,6 +781,19 @@ function App({ runs, prompts, progress }: Archive) {
   });
   const gameDetail = detail && (task(detail).game || task(detail).controls);
   const modifier = gameDetail ? "Shift + " : "";
+  const swipe = useSwipe(step);
+  const padButton = gameDetail && detail && canPlay(detail) && (
+    <button
+      className="pad-toggle"
+      aria-label="Touch controls"
+      title="Touch controls"
+      aria-pressed={pad}
+      onClick={() => showPad(!pad)}
+    >
+      <Gamepad2 size={18} />
+      {screen !== "viewer" && "Touch controls"}
+    </button>
+  );
   const navigation = (
     <div className="viewer-nav">
       <button
@@ -713,7 +802,7 @@ function App({ runs, prompts, progress }: Archive) {
         title={modifier + "← · Previous result"}
         onClick={() => step(-1)}
       >
-        ←
+        <ChevronLeft size={18} />
       </button>
       <small aria-live="polite">
         {index < 0 ? "—" : index + 1} / {sequence.length}
@@ -724,16 +813,23 @@ function App({ runs, prompts, progress }: Archive) {
         title={modifier + "→ · Next result"}
         onClick={() => step(1)}
       >
-        →
+        <ChevronRight size={18} />
       </button>
     </div>
   );
 
   const render = (r: Run, i: number) => {
-    const [icon, color] = icons[r.company] || ["◆", "#fff"];
+    const [icon, color] = icons[r.company] || ["◆", "currentColor"];
     const on = live.includes(r.id);
     return (
-      <article key={r.id} data-id={r.id}>
+      <article
+        key={r.id}
+        data-id={r.id}
+        data-slot={i}
+        style={{ order: i }}
+        className={move.className(i)}
+        aria-label={"Position " + (i + 1) + (blind ? "" : " · " + r.model)}
+      >
         <div className="art">
           {!canPlay(r) ? (
             <button className="issue" onClick={() => open(r)}>
@@ -742,7 +838,12 @@ function App({ runs, prompts, progress }: Archive) {
               <small>View run ↗</small>
             </button>
           ) : on ? (
-            <Live key={epoch} task={task(r)} run={r} fixed={fixed} />
+            <Live
+              key={epoch + "." + (restartIDs[r.id] ?? 0)}
+              task={task(r)}
+              run={r}
+              fixed={fixed}
+            />
           ) : (
             <button
               className="poster"
@@ -765,23 +866,61 @@ function App({ runs, prompts, progress }: Archive) {
             {on ? "■ Stop" : String(i + 1).padStart(2, "0")}
           </button>
           {!blind && <small className="version">{r.model}</small>}
+          {canPlay(r) && (
+            <div className="art-controls">
+              {on ? (
+                <button
+                  className="zoom"
+                  aria-label={"Restart card " + (i + 1)}
+                  title="Restart this experiment"
+                  onClick={() => restartOne(r)}
+                >
+                  <RotateCcw size={16} />
+                </button>
+              ) : (
+                <button
+                  className="zoom"
+                  aria-label={"Quick preview " + (i + 1)}
+                  title="Quick preview (Q)"
+                  onClick={() => preview({ initial: r, rows: sequence })}
+                >
+                  <ScanEye size={17} />
+                </button>
+              )}
+              <button
+                className="zoom"
+                aria-label={"Fullscreen card " + (i + 1)}
+                title="Open fullscreen (F)"
+                onClick={() => full(r)}
+              >
+                <Maximize2 size={16} />
+              </button>
+            </div>
+          )}
+        </div>
+        <div className="card-line">
+          {move.grip(i)}
           <button
-            className="zoom"
-            aria-label="Expand render"
+            className="info"
+            title="Expand render and view run details"
             onClick={() => open(r)}
           >
-            <Maximize2 size={15} />
+            <b
+              className="symbol"
+              style={
+                {
+                  "--brand": blind ? "currentColor" : color,
+                } as React.CSSProperties
+              }
+            >
+              {blind ? "◇" : icon}
+            </b>
+            <strong>{blind ? "Render " + (i + 1) : r.name}</strong>
+            {!blind && <span>{r.company}</span>}
+            {!blind && <em>{r.effort}</em>}
+            <div className="price">{blind ? "Inspect ↗" : price(r)}</div>
           </button>
         </div>
-        <button className="info" onClick={() => open(r)}>
-          <b className="symbol" style={{ color: blind ? "white" : color }}>
-            {blind ? "◇" : icon}
-          </b>
-          <strong>{blind ? "Render " + (i + 1) : r.name}</strong>
-          {!blind && <span>{r.company}</span>}
-          {!blind && <em>{r.effort}</em>}
-          <div className="price">{blind ? "Inspect ↗" : price(r)}</div>
-        </button>
         {!blind && (
           <div className="foot">
             <small>
@@ -907,12 +1046,57 @@ function App({ runs, prompts, progress }: Archive) {
                 className={tab === t ? "on" : ""}
                 onClick={() => goTab(t)}
               >
+                <TabIcon name={t} />
                 {t}
                 {t === "Progress" && <i />}
               </button>
             ))}
           </nav>
           <div className="global-tools">
+            <Appearance />
+            <button
+              className="site-jump"
+              aria-label="All sections"
+              popoverTarget="site-sections"
+            >
+              <Menu size={20} />
+            </button>
+            <div
+              className="floating-panel"
+              id="site-sections"
+              popover="auto"
+              role="group"
+              aria-label="Sections"
+            >
+              <div className="pop-title">
+                <strong>Browse</strong>
+                <button
+                  aria-label="Close sections"
+                  popoverTarget="site-sections"
+                  popoverTargetAction="hide"
+                >
+                  <X size={17} />
+                </button>
+              </div>
+              {pages.map((t) => (
+                <button
+                  key={t}
+                  className="jump-item"
+                  aria-current={t === tab ? "page" : undefined}
+                  onClick={(e) => {
+                    e.currentTarget.parentElement?.hidePopover();
+                    goTab(t);
+                  }}
+                >
+                  <TabIcon name={t} />
+                  {t}
+                  <ChevronRight size={16} />
+                </button>
+              ))}
+              <a href={git} target="_blank" rel="noreferrer">
+                GitHub <ArrowUpRight size={15} />
+              </a>
+            </div>
             <button
               aria-label="Search the library"
               title="Search the library (/)"
@@ -956,6 +1140,11 @@ function App({ runs, prompts, progress }: Archive) {
         )}
         <section className="content">
           <div className="headline">
+            <div aria-hidden="true" className="panorama">
+              <i />
+              <i />
+              <i />
+            </div>
             <div className="crumbs">
               {compare ? (
                 <>
@@ -1022,9 +1211,14 @@ function App({ runs, prompts, progress }: Archive) {
                     <FileText size={15} /> View prompt {prompt.asset && <i />}
                   </button>
                 )}
-                <button onClick={share} title="Copy link">
+                <button
+                  onClick={share}
+                  title="Copy link"
+                  aria-label={notice || "Share"}
+                  className={notice ? "has-notice" : ""}
+                >
                   <Share2 size={15} />
-                  {notice || "Share"}
+                  <span>{notice || "Share"}</span>
                 </button>
               </div>
             </div>
@@ -1041,6 +1235,7 @@ function App({ runs, prompts, progress }: Archive) {
               get={get}
               go={go}
               filters={areas}
+              preview={(rows) => preview({ initial: rows[0], rows })}
               progress={tab === "Progress"}
             />
           ) : tab === "Models" ? (
@@ -1209,7 +1404,7 @@ function App({ runs, prompts, progress }: Archive) {
                           disabled={page === 1}
                           onClick={() => go({ page: String(page - 1) })}
                         >
-                          ‹
+                          <ChevronLeft size={16} />
                         </button>
                         <small>
                           {page} / {count}
@@ -1219,14 +1414,28 @@ function App({ runs, prompts, progress }: Archive) {
                           disabled={page === count}
                           onClick={() => go({ page: String(page + 1) })}
                         >
-                          ›
+                          <ChevronRight size={16} />
                         </button>
                       </>
                     )}
-                    <span className="layout">
-                      <Grid2X2 size={15} />
-                      {picker("grid", "Grid", layouts, layout, true)}
-                    </span>
+                    <LayoutChooser
+                      layout={layout}
+                      choose={chooseLayout}
+                      fixed={fixed}
+                      viewport={viewport}
+                    />
+                    {original.some((r, i) => r !== shown[i]) && (
+                      <button
+                        title="Restore original order"
+                        aria-label="Reset arrangement"
+                        onClick={() => {
+                          go({ arrange: "", page: String(page) });
+                          play(live);
+                        }}
+                      >
+                        <Undo2 size={15} />
+                      </button>
+                    )}
                     <button
                       title="Fullscreen grid (Shift F)"
                       aria-label="Fullscreen grid"
@@ -1478,7 +1687,7 @@ function App({ runs, prompts, progress }: Archive) {
                 </>
               ) : (
                 <div
-                  className="grid"
+                  className={"grid" + (move.active ? " rearranging" : "")}
                   style={
                     {
                       "--n": +layout[0],
@@ -1486,7 +1695,8 @@ function App({ runs, prompts, progress }: Archive) {
                     } as React.CSSProperties
                   }
                 >
-                  {shown.map(render)}
+                  {original.map((r) => render(r, shown.indexOf(r)))}
+                  {move.overlay}
                 </div>
               )}
               {!filtered.length && (
@@ -1536,6 +1746,23 @@ function App({ runs, prompts, progress }: Archive) {
         {runs.some((r) => r.partialUsage) ? "* partial usage · " : ""}
         <a href={git + "#methodology"}>Methodology ↗</a>
       </footer>
+      {peek && (
+        <QuickPreview
+          {...peek}
+          blind={blind}
+          close={() => preview(undefined)}
+          label={label}
+          launch={(r, expand) => {
+            if (!matrix) {
+              flushSync(() =>
+                go({ tab: "Compare", prompt: r.prompt, detail: r.id }, true),
+              );
+              if (expand) void toggle("viewer");
+            } else if (expand) full(r);
+            else open(r);
+          }}
+        />
+      )}
       {modal && (
         <dialog
           ref={(d) => {
@@ -1543,11 +1770,11 @@ function App({ runs, prompts, progress }: Archive) {
           }}
           onCancel={(e) => {
             e.preventDefault();
-            if (screen === "viewer") void toggle("viewer");
+            if (currentScreen() === "viewer") void toggle("viewer");
             else close();
           }}
         >
-          <div className="row">
+          <div className="row dialog-top" {...(detail ? swipe : {})}>
             <h2>
               {detail
                 ? blind
@@ -1562,7 +1789,9 @@ function App({ runs, prompts, progress }: Archive) {
                       : prompt.name}
             </h2>
             {detail && navigation}
-            <button onClick={close}>Close ×</button>
+            <button className="dismiss" aria-label="Close" onClick={close}>
+              Close <X size={16} />
+            </button>
           </div>
           {modal === "find" ? (
             <Find
@@ -1582,7 +1811,9 @@ function App({ runs, prompts, progress }: Archive) {
               <p>
                 Arrows wrap across pages in the current selection and skip
                 unavailable scenes. In games and interactive tools, hold Shift
-                for ← / →, F and X.
+                for ← / →, F, R and X. Drag a card handle to switch positions,
+                tap two handles or focus a handle and use the arrow keys. Swipe
+                a preview or viewer toolbar to navigate.
               </p>
             </div>
           ) : detail ? (
@@ -1611,29 +1842,42 @@ function App({ runs, prompts, progress }: Archive) {
                   <Live
                     viewer
                     task={task(detail)}
-                    key={detail.id}
+                    key={detail.id + "." + (restartIDs[detail.id] ?? 0)}
                     run={detail}
                   />
+                  {gameDetail && pad && (
+                    <TouchKeys
+                      identity={detail.id + "." + (restartIDs[detail.id] ?? 0)}
+                    />
+                  )}
                   {screen === "viewer" && (
-                    <div className="screen-bar">
+                    <div className="screen-bar" {...swipe}>
                       <strong>
                         {blind ? "Blind comparison" : detail.model}
                       </strong>
                       <span>{label(detail)}</span>
                       {navigation}
+                      {padButton}
                       <button
-                        onClick={full}
+                        onClick={() => restartOne(detail)}
+                        title={modifier + "R · Restart"}
+                        aria-label="Restart fullscreen"
+                      >
+                        <RotateCcw size={17} />
+                      </button>
+                      <button
+                        onClick={() => full()}
                         title={modifier + "F · Leave fullscreen"}
                         aria-label="Leave fullscreen"
                       >
-                        ⤡ <kbd>{modifier}F</kbd>
+                        <Minimize2 size={17} /> <kbd>{modifier}F</kbd>
                       </button>
                       <button
                         onClick={close}
                         title={modifier + "X · Close result"}
                         aria-label="Close result"
                       >
-                        Close × <kbd>{modifier}X</kbd>
+                        <X size={19} /> <kbd>{modifier}X</kbd>
                       </button>
                     </div>
                   )}
@@ -1641,13 +1885,26 @@ function App({ runs, prompts, progress }: Archive) {
               )}
               <div className="tools">
                 {gameDetail && canPlay(detail) && (
-                  <small>Click to play. Hold Shift for ← / →, F and X.</small>
+                  <small>
+                    Hold Shift for ← / →, F, R and X. Touch controls send keys
+                    to the game. Use the sliders icon to change the four action
+                    keys.
+                  </small>
                 )}
                 {canPlay(detail) && (
-                  <button onClick={full}>
-                    Fullscreen ⤢ <kbd>{modifier}F</kbd>
-                  </button>
+                  <>
+                    <button onClick={() => full()}>
+                      <Maximize2 size={16} /> Fullscreen <kbd>{modifier}F</kbd>
+                    </button>
+                    <button
+                      aria-label="Restart result"
+                      onClick={() => restartOne(detail)}
+                    >
+                      <RotateCcw size={15} /> Restart <kbd>{modifier}R</kbd>
+                    </button>
+                  </>
                 )}
+                {screen !== "viewer" && padButton}
                 {!blind && canPlay(detail) && (
                   <RunKit
                     key={detail.id}

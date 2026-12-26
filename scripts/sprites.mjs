@@ -44,7 +44,7 @@ try {
   }
   await page.waitForTimeout(1600);
   await page.screenshot({ path: "/tmp/vesper-comparison.png", fullPage: true });
-  await page.locator(".zoom").first().click();
+  await page.locator(".grid article .info").first().click();
   await page.frameLocator("dialog iframe").locator("canvas").first().waitFor();
   await page.waitForTimeout(800);
   await page.keyboard.down("d");

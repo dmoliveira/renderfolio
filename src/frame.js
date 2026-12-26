@@ -27,12 +27,22 @@ export function frame(
       if(!${shortcuts}||!e.isTrusted||e.repeat||e.ctrlKey||e.metaKey||e.altKey||
         e.target.closest?.("input,textarea,select,[contenteditable=true]"))return;
       const key=e.key.length===1?e.key.toLowerCase():e.key;
-      if(e.shiftKey!==${game})return;
-      if(["ArrowLeft","ArrowRight","f"].includes(key)||(key==="x"&&(${game}||window.name==="viewer"))){
+      if(key==="r" ? !e.shiftKey : e.shiftKey!==${game})return;
+      if(["ArrowLeft","ArrowRight","f","r"].includes(key)||(key==="x"&&(${game}||window.name==="viewer"))){
         e.preventDefault();e.stopImmediatePropagation();
         parent.postMessage({renderfolioKey:key},"*")
       }
-    },true);` +
+    },true);
+    if(${game} && ${shortcuts}) addEventListener("message",e=>{
+      const code=e.data?.renderfolioPad;
+      if(e.source!==parent || typeof code!=="string" || typeof e.data.down!=="boolean")return;
+      if(!/^(Arrow(Up|Left|Right|Down)|Key[A-Z]|Space|Enter|ShiftLeft)$/.test(code))return;
+      const key=code==="Space"?" ":code==="ShiftLeft"?"Shift":code.startsWith("Key")?code[3].toLowerCase():code;
+      const target=document.activeElement||document.body;
+      target?.dispatchEvent(new KeyboardEvent(e.data.down?"keydown":"keyup",{
+        code,key,bubbles:true,cancelable:true,shiftKey:code==="ShiftLeft"&&e.data.down
+      }));
+    });` +
     safe +
     "</script>" +
     html

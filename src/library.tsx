@@ -28,6 +28,7 @@ import {
   Network,
   Palette,
   Search,
+  ScanEye,
   Sparkles,
   X,
   type LucideIcon,
@@ -163,7 +164,23 @@ export function Sidebar({
           <Search size={16} /> Find a prompt <kbd>/</kbd>
         </button>
         <div className="side-title">
-          <b>Library</b>
+          <label className="area-jump">
+            Library <ChevronDown size={12} />
+            <select
+              aria-label="Jump to area"
+              value={prompt.class}
+              onChange={(e) => {
+                e.currentTarget.blur();
+                chooseClass(e.target.value);
+              }}
+            >
+              {classes.map((c) => (
+                <option key={c} value={c}>
+                  {areaLabel[c] ?? c}
+                </option>
+              ))}
+            </select>
+          </label>
           <button onClick={browse}>
             All {prompts.length} <ArrowUpRight size={13} />
           </button>
@@ -461,6 +478,7 @@ type PageProps = {
   go: (v: Record<string, string>, reset?: boolean, replace?: boolean) => void;
   filters: React.ReactNode;
   progress: boolean;
+  preview: (rows: Run[]) => void;
 };
 export function Pager({
   page,
@@ -511,6 +529,7 @@ export function LibraryPage({
   lookup,
   filters,
   progress,
+  preview,
 }: PageProps) {
   const collection = get("collection"),
     status = get("status"),
@@ -744,6 +763,9 @@ export function LibraryPage({
         <div className="shelf prompt-shelf">
           {visible.map((p) => {
             const n = tally(p, matrix);
+            const ready = (byPrompt.get(p.id) ?? []).filter(
+              (r) => !r.missing && !r.test?.errors,
+            );
             return (
               <article key={p.id}>
                 <button className="open-brief" onClick={() => view(p)}>
@@ -756,6 +778,16 @@ export function LibraryPage({
                   <strong>{p.name}</strong>
                   <span className="task-line">{p.text.split("\n")[0]}</span>
                 </button>
+                {ready.length > 0 && (
+                  <button
+                    className="shelf-preview"
+                    title="Quick preview"
+                    aria-label={"Preview " + p.name}
+                    onClick={() => preview(ready)}
+                  >
+                    <ScanEye size={18} />
+                  </button>
+                )}
                 <div className="shelf-foot">
                   <button
                     onClick={() => view(p, "prompt")}

@@ -349,7 +349,7 @@ For a manual trial, join the raw UTF-8 brief and rules with one additional newli
 | 134 | [One Shape Festival](134.md) | [benchmark](benchmark.md) | Inline | [Open ↗](https://dmoliveira.github.io/renderfolio/?prompt=134&detail=prompt) |
 | 135 | [Flip the Sleeve](135.md) | [benchmark](benchmark.md) | Inline | [Open ↗](https://dmoliveira.github.io/renderfolio/?prompt=135&detail=prompt) |
 | 136 | [Cloudport Signs](136.md) | [benchmark](benchmark.md) | Inline | [Open ↗](https://dmoliveira.github.io/renderfolio/?prompt=136&detail=prompt) |
-| 137 | [Moth Atlas](137.md) | [benchmark](benchmark.md) | Inline | [Open ↗](https://dmoliveira.github.io/renderfolio/?prompt=137&detail=prompt) |
+| 137 | [Illustrated Field Guide](137.md) | [benchmark](benchmark.md) | Inline | [Open ↗](https://dmoliveira.github.io/renderfolio/?prompt=137&detail=prompt) |
 | 138 | [Admit Two](138.md) | [benchmark](benchmark.md) | Inline | [Open ↗](https://dmoliveira.github.io/renderfolio/?prompt=138&detail=prompt) |
 | 139 | [Wish You Were Here](139.md) | [benchmark](benchmark.md) | Inline | [Open ↗](https://dmoliveira.github.io/renderfolio/?prompt=139&detail=prompt) |
 | 140 | [Tea House Trio](140.md) | [benchmark](benchmark.md) | Inline | [Open ↗](https://dmoliveira.github.io/renderfolio/?prompt=140&detail=prompt) |
