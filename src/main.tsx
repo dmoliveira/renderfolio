@@ -1,3 +1,6 @@
+import { PromptNav, type PromptGroups } from "./prompt-nav";
+import { SaveButton, useBookmarks } from "./bookmarks";
+import { SplitView } from "./split";
 import { TouchKeys } from "./touch";
 import { Experiment } from "./experiment";
 import { Appearance, LayoutChooser, TabIcon, layouts } from "./appearance";
@@ -19,9 +22,14 @@ import { frame } from "./frame";
 import {
   ArrowUpRight,
   ArrowRight,
+  ArrowDownWideNarrow,
+  Columns2,
+  ChevronDown,
+  Check,
   ChevronLeft,
   ChevronRight,
   Clock3,
+  CircleAlert,
   Download,
   Eye,
   EyeOff,
@@ -60,6 +68,7 @@ import "@fontsource-variable/manrope";
 import "@fontsource-variable/inter";
 import "./style.css";
 import "./studio.css";
+import "./gallery.css";
 import { type Run, type Prompt, type Archive } from "./types";
 const git = "https://github.com/dmoliveira/renderfolio";
 const pages = [
@@ -253,6 +262,7 @@ function track() {
 function App({ runs, prompts, progress }: Archive) {
   const [collapsed, collapse] = useState(false);
   const [extra, showFilters] = useState(false);
+  const [split, setSplit] = useState(false);
   const [pad, showPad] = useState(false);
   const [peek, preview] = useState<{ initial: Run; rows: Run[] }>();
   const [restartIDs, setIDs] = useState<Record<string, number>>({});
@@ -262,6 +272,7 @@ function App({ runs, prompts, progress }: Archive) {
     () => new Map(prompts.map((p) => [p.id, p])),
     [prompts],
   );
+  const bookmarks = useBookmarks(byId);
   const lookup = React.useMemo(
     () => new Map(runs.map((r) => [r.id, r])),
     [runs],
@@ -291,6 +302,8 @@ function App({ runs, prompts, progress }: Archive) {
     )
       next.delete("arrange");
     preview(undefined);
+    setSplit(false);
+    if (reset || (values.tab && values.tab !== tab)) showFilters(false);
     if (
       !get("blind") &&
       ["grid", "prompt", "order", "family", "pick", "versus"].some(
@@ -312,12 +325,25 @@ function App({ runs, prompts, progress }: Archive) {
     )
       window.scrollTo(0, 0);
     setQuery(location.search);
-    play([]);
+    // Looking up a prompt or checking shortcuts must not restart a game.
+    const utility = ["find", "help", "prompt", "select"];
+    if (
+      reset ||
+      !(
+        utility.includes(values.detail) ||
+        (utility.includes(get("detail")) &&
+          !values.detail &&
+          Object.keys(values).every((k) => k === "page"))
+      )
+    )
+      play([]);
     say("");
   }
   useEffect(() => {
     const back = () => {
       preview(undefined);
+      setSplit(false);
+      showFilters(false);
       setQuery(location.search);
       play([]);
     };
@@ -377,8 +403,11 @@ function App({ runs, prompts, progress }: Archive) {
         : get("subclass");
   const group = inClass.filter((p) => !sub || p.subclass === sub);
   const groupIds = new Set(group.map((p) => p.id));
-  const taskIndex = group.indexOf(prompt);
-  function choosePrompt(next: Prompt, subclass = sub) {
+  function choosePrompt(
+    next: Prompt,
+    subclass = sub,
+    browse: keyof PromptGroups = "",
+  ) {
     const pickedModels = selected.map((id) => lookup.get(id)?.model);
     const nextSelection = runs.filter(
       (r) => r.prompt === next.id && pickedModels.includes(r.model),
@@ -387,6 +416,7 @@ function App({ runs, prompts, progress }: Archive) {
     go({
       tab: compare ? tab : "Compare",
       prompt: next.id,
+      browse,
       subclass,
       pick: nextSelection.map((r) => r.id).join(","),
       model: runs.some((r) => r.prompt === next.id && r.model === get("model"))
@@ -398,9 +428,6 @@ function App({ runs, prompts, progress }: Archive) {
         ? get("company")
         : "",
     });
-  }
-  function movePrompt(delta: number) {
-    choosePrompt(group[(taskIndex + delta + group.length) % group.length]);
   }
   function chooseClass(value: string) {
     if (compare)
@@ -456,11 +483,46 @@ function App({ runs, prompts, progress }: Archive) {
           ? "Single response"
           : "Coding agent"),
   };
+  const selectedModels = new Set(selected.map((id) => lookup.get(id)?.model));
+  const activeFields = Object.entries(fields).filter(([k]) => get(k));
+  const matchesRun = (r: Run) =>
+    activeFields.every(([k, f]) => get(k) === f(r));
+  const available = (p: Prompt) =>
+    byPrompt
+      .get(p.id)
+      ?.some(
+        (r) =>
+          canPlay(r) &&
+          (!gpt || /^gpt-/i.test(r.model)) &&
+          (comparingModels
+            ? chosen.includes(r.model)
+            : selected.length
+              ? selectedModels.has(r.model)
+              : matchesRun(r)),
+      );
+  const ready = compare ? library.filter(available) : [];
+  const groups: PromptGroups = {
+    "": group,
+    ready,
+    complete: ready.filter((p) => tally(p, progress) === 4),
+    saved: library.filter((p) => bookmarks.saved.has(p.id)),
+  };
+  const scope = get("browse") as keyof PromptGroups;
+  const activeScope =
+    Object.hasOwn(groups, scope) && groups[scope].includes(prompt) ? scope : "";
+  const browsing = groups[activeScope];
+  function movePrompt(delta: number) {
+    choosePrompt(
+      browsing[
+        (browsing.indexOf(prompt) + delta + browsing.length) % browsing.length
+      ],
+      activeScope ? "" : sub,
+      activeScope,
+    );
+  }
   let filtered = matched
     ? all.filter((r) => identical.has(r.id))
-    : all.filter((r) =>
-        Object.entries(fields).every(([k, f]) => !get(k) || get(k) === f(r)),
-      );
+    : all.filter(matchesRun);
   if (comparingModels)
     filtered = all.filter(
       (r) =>
@@ -560,12 +622,14 @@ function App({ runs, prompts, progress }: Archive) {
   const modal = get("detail");
   const { screen, current: currentScreen, toggle, clear } = useScreen();
   React.useLayoutEffect(() => {
+    if (screen === "grid") showFilters(false);
     document
       .querySelectorAll(".grid article")
       .forEach((card) => card.getAnimations().forEach((a) => a.cancel()));
   }, [screen, layout]);
   const matrix = compare || tab === "Explore";
   const sequence = filtered.filter(canPlay);
+  const canSplit = compare && sequence.length > 1;
   const index = sequence.findIndex((r) => r.id === detail?.id);
   const returnLive = React.useRef<string | null>(null);
   function open(r: Run) {
@@ -630,7 +694,11 @@ function App({ runs, prompts, progress }: Archive) {
   }
   useEffect(() => {
     function key(k: string, shift = false, inside = false) {
-      if (peek || document.querySelector(".floating-panel:popover-open"))
+      if (
+        peek ||
+        split ||
+        document.querySelector(".floating-panel:popover-open")
+      )
         return false;
       if (move.active && k === "Escape") {
         move.cancel();
@@ -646,8 +714,8 @@ function App({ runs, prompts, progress }: Archive) {
         return true;
       }
       if (modal && !detail) return false;
-      if (!modal && k === "/") {
-        go({ detail: "find", page: String(page) });
+      if (!modal && (k === "/" || k === "?")) {
+        go({ detail: k === "/" ? "find" : "help", page: String(page) });
         return true;
       }
       if (!matrix && !detail) return false;
@@ -670,6 +738,8 @@ function App({ runs, prompts, progress }: Archive) {
         else step(k === "ArrowRight" ? 1 : -1);
       } else if (detail || inside) return false;
       else if (k === "g" && !blind) family(shift);
+      else if (k === "b" && compare) bookmarks.toggle(prompt.id);
+      else if (k === "s" && canSplit) setSplit(true);
       else if (k === "v") viewport();
       else if (k === "p" && playable.length)
         play(playing ? [] : playable.map((r) => r.id));
@@ -677,11 +747,10 @@ function App({ runs, prompts, progress }: Archive) {
         const current = focusCard();
         if (current) preview({ initial: current, rows: sequence });
       } else if (k === "r" && live.length) restart((v) => v + 1);
-      else if (compare && group.length > 1 && (k === "[" || k === "]"))
+      else if (compare && browsing.length > 1 && (k === "[" || k === "]"))
         movePrompt(k === "[" ? -1 : 1);
       else if (k === "l")
         chooseLayout(layouts[(layouts.indexOf(layout) + 1) % layouts.length]);
-      else if (k === "?") go({ detail: "help", page: String(page) });
       else if (/^[1-9]$/.test(k) && shown[Number(k) - 1])
         open(shown[Number(k) - 1]);
       else return false;
@@ -695,6 +764,7 @@ function App({ runs, prompts, progress }: Archive) {
         !e.repeat &&
         !modal &&
         !peek &&
+        !split &&
         !e.isComposing &&
         !e.defaultPrevented
       ) {
@@ -818,6 +888,13 @@ function App({ runs, prompts, progress }: Archive) {
   const render = (r: Run, i: number) => {
     const [icon, color] = icons[r.company] || ["◆", "currentColor"];
     const on = live.includes(r.id);
+    const repeated =
+      !blind &&
+      byPrompt
+        .get(r.prompt)
+        ?.some(
+          (other) => other !== r && other.model === r.model && canPlay(other),
+        );
     return (
       <article
         key={r.id}
@@ -853,18 +930,60 @@ function App({ runs, prompts, progress }: Archive) {
               </b>
             </button>
           )}
+        </div>
+        <div className="card-line">
+          {move.grip(i)}
           <button
-            disabled={!canPlay(r)}
-            className="num"
-            onClick={() =>
-              play(on ? live.filter((x) => x !== r.id) : [...live, r.id])
+            className="info"
+            title={
+              "Open " +
+              (blind ? "result" : r.model) +
+              " and view details (" +
+              (i + 1) +
+              ")"
             }
+            onClick={() => open(r)}
           >
-            {on ? "■ Stop" : String(i + 1).padStart(2, "0")}
+            <b
+              className="symbol"
+              style={
+                {
+                  "--brand": blind ? "currentColor" : color,
+                } as React.CSSProperties
+              }
+            >
+              {blind ? "◇" : icon}
+            </b>
+            <strong>{blind ? "Render " + (i + 1) : r.name}</strong>
+            {repeated && (
+              <sup
+                className="run-number"
+                title={"Run " + r.iteration + " · " + fields.variant(r)}
+              >
+                #{r.iteration}
+              </sup>
+            )}
+            {!blind && <span>{screen === "grid" ? r.model : r.company}</span>}
+            {!blind && <em>{r.effort}</em>}
+            <div className="price">{blind ? "Inspect ↗" : price(r)}</div>
           </button>
-          {!blind && <small className="version">{r.model}</small>}
           {canPlay(r) && (
             <div className="art-controls">
+              <button
+                className="card-play"
+                aria-label={(on ? "Stop card " : "Play card ") + (i + 1)}
+                aria-pressed={on}
+                onClick={() =>
+                  play(on ? live.filter((id) => id !== r.id) : [...live, r.id])
+                }
+                title={on ? "Stop this render" : "Play this render"}
+              >
+                {on ? (
+                  <Square size={13} fill="currentColor" />
+                ) : (
+                  <Play size={15} fill="currentColor" />
+                )}
+              </button>
               {on ? (
                 <button
                   className="zoom"
@@ -895,51 +1014,42 @@ function App({ runs, prompts, progress }: Archive) {
             </div>
           )}
         </div>
-        <div className="card-line">
-          {move.grip(i)}
-          <button
-            className="info"
-            title="Expand render and view run details"
-            onClick={() => open(r)}
-          >
-            <b
-              className="symbol"
-              style={
-                {
-                  "--brand": blind ? "currentColor" : color,
-                } as React.CSSProperties
-              }
-            >
-              {blind ? "◇" : icon}
-            </b>
-            <strong>{blind ? "Render " + (i + 1) : r.name}</strong>
-            {!blind && <span>{r.company}</span>}
-            {!blind && <em>{r.effort}</em>}
-            <div className="price">{blind ? "Inspect ↗" : price(r)}</div>
-          </button>
-        </div>
         {!blind && (
           <div className="foot">
-            <small>
+            <small className="version" title={r.model}>
+              {r.model}
+            </small>
+            {(!r.interruption || r.missing) && (
+              <small className="run-date">
+                {r.variant ??
+                  (r.protocol === "draft-review-v1"
+                    ? "Draft + " + r.requestBudgets?.at(-1)?.stage
+                    : r.agent === "Chat completions"
+                      ? "Single response"
+                      : "Run " + r.iteration)}{" "}
+                {r.attempt && r.attempt > 1 ? " · Try " + r.attempt : ""} ·{" "}
+                {r.started.slice(0, 10)}
+              </small>
+            )}
+            <small className="run-usage">
+              {r.interruption && !r.missing && (
+                <span
+                  className="limit"
+                  title={r.interruption + " · saved artifact"}
+                >
+                  <CircleAlert
+                    size={13}
+                    aria-label={r.interruption + " · saved artifact"}
+                  />
+                  <span aria-hidden="true">{r.interruption}</span>
+                </span>
+              )}
               <Clock3 size={12} />
               {duration(r)} <i /> <Zap size={12} />
               {fmt(r.total)} tokens
               {r.partialUsage ? "*" : ""}
             </small>
-            <small>
-              {r.variant ??
-                (r.protocol === "draft-review-v1"
-                  ? "Draft + " + r.requestBudgets?.at(-1)?.stage
-                  : r.agent === "Chat completions"
-                    ? "Single response"
-                    : "Run " + r.iteration)}{" "}
-              {r.attempt && r.attempt > 1 ? " · Try " + r.attempt : ""} ·{" "}
-              {r.started.slice(0, 10)}
-            </small>
           </div>
-        )}
-        {!blind && r.interruption && !r.missing && (
-          <div className="warning">{r.interruption} · saved artifact</div>
         )}
         {!compare && (
           <button
@@ -952,6 +1062,7 @@ function App({ runs, prompts, progress }: Archive) {
       </article>
     );
   };
+  const allPrompts = () => go({ tab: "Prompts", prompt: prompt.id }, true);
   const quickFind = () => go({ detail: "find", page: String(page) });
   const libraryPage = tab === "Prompts" || tab === "Progress";
   const subPicker = (
@@ -969,52 +1080,90 @@ function App({ runs, prompts, progress }: Archive) {
       ))}
     </select>
   );
+  const classPicker = (
+    <select
+      aria-label="Class"
+      value={category}
+      onChange={(e) => chooseClass(e.target.value)}
+    >
+      {!compare && <option value="">All areas</option>}
+      {classes.map((c) => (
+        <option key={c}>{c}</option>
+      ))}
+    </select>
+  );
   const areas = (
     <>
-      <select
-        aria-label="Class"
-        value={category}
-        onChange={(e) => chooseClass(e.target.value)}
-      >
-        <option value="">All areas</option>
-        {classes.map((c) => (
-          <option key={c}>{c}</option>
-        ))}
-      </select>
+      {classPicker}
       {category && subPicker}
     </>
   );
-  const activeCount =
-    Object.keys(fields).filter((k) => get(k)).length +
-    Number(!!get("challenge"));
+  const activeCount = activeFields.length + Number(!!get("challenge"));
 
-  const goTab = (t: string) =>
+  // Keep the last comparison and library page in this tab. Explicit links
+  // to a prompt, model or filter take priority over this shortcut.
+  const tabViews = React.useRef(new Map<string, Record<string, string>>());
+  useEffect(() => {
+    if (!modal && (tab === "Compare" || tab === "Prompts"))
+      tabViews.current.set(tab, {
+        ...Object.fromEntries(q),
+        tab,
+        prompt: prompt.id,
+      });
+  }, [tab, query]);
+  function goTab(t: string) {
+    showFilters(false);
+    if (tab === t) {
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    const last = tabViews.current.get(t);
+    if (last) {
+      go(last, true);
+      return;
+    }
     go(
       {
         tab: t,
         prompt: prompt.id,
-        ...(t === "Compare" || t === "History"
+        ...(compare && (t === "Compare" || t === "History")
           ? { subclass: sub, grid: layout }
           : {}),
       },
       true,
     );
+  }
+  const turnPage = (n: number) => {
+    go({ page: String(n) });
+    if (screen !== "grid")
+      requestAnimationFrame(() => {
+        const grid = document.querySelector(".grid");
+        const bar = document.querySelector(".control-bar");
+        if (grid && bar && grid.getBoundingClientRect().top < bar.clientHeight)
+          window.scrollBy(
+            0,
+            grid.getBoundingClientRect().top - bar.clientHeight - 10,
+          );
+      });
+  };
   const tabDescriptions: Record<string, string> = {
-    Prompts:
-      "Browse the complete briefs, download their inputs and compare implementations.",
+    Prompts: "Find a prompt, preview results or download its files.",
     Progress: progress.paused
-      ? "Generation paused. Browse the verified results or download a prompt to try it yourself."
+      ? "Generation paused. Verified results remain available."
       : "One row per prompt. Only runs that pass browser checks are available to play.",
-    Explore:
-      "Browse individual results across prompts, models and run conditions.",
-    Models:
-      "Select models to compare their shared prompts, or explore one model’s results.",
+    Explore: "Browse individual renders by model, topic or run.",
+    Models: "Choose models to compare on the same prompts.",
     Statistics: "Compare generation time, token usage and estimated API cost.",
   };
   const statsPage = Math.max(
     1,
     Math.min(Math.ceil(filtered.length / 75) || 1, parseInt(get("page")) || 1),
   );
+  useEffect(() => {
+    if (!notice) return;
+    const id = window.setTimeout(() => say(""), 2400);
+    return () => window.clearTimeout(id);
+  }, [notice]);
   const share = async () => {
     try {
       await navigator.clipboard.writeText(location.href);
@@ -1027,6 +1176,12 @@ function App({ runs, prompts, progress }: Archive) {
   return (
     <>
       <header>
+        <button
+          className="skip-gallery"
+          onClick={() => document.getElementById("gallery-content")?.focus()}
+        >
+          Skip to content
+        </button>
         <div className="mast">
           <a className="mark" href="./">
             <div className="logo" aria-hidden="true">
@@ -1042,15 +1197,25 @@ function App({ runs, prompts, progress }: Archive) {
                 key={t}
                 aria-current={tab === t ? "page" : undefined}
                 className={tab === t ? "on" : ""}
+                title={t}
+                aria-label={t}
                 onClick={() => goTab(t)}
               >
                 <TabIcon name={t} />
-                {t}
+                <span>{t}</span>
                 {t === "Progress" && !progress.paused && <i />}
               </button>
             ))}
           </nav>
           <div className="global-tools">
+            <button
+              aria-label="Keyboard shortcuts"
+              className="help-button"
+              title="Keyboard shortcuts (?)"
+              onClick={() => go({ detail: "help", page: String(page) })}
+            >
+              <Keyboard size={18} />
+            </button>
             <Appearance />
             <button
               className="site-jump"
@@ -1091,6 +1256,16 @@ function App({ runs, prompts, progress }: Archive) {
                   <ChevronRight size={16} />
                 </button>
               ))}
+              <button
+                className="jump-help"
+                onClick={(e) => {
+                  e.currentTarget.parentElement?.hidePopover();
+                  go({ detail: "help", page: String(page) });
+                }}
+              >
+                <Keyboard size={16} />
+                Keyboard shortcuts
+              </button>
               <a href={git} target="_blank" rel="noreferrer">
                 GitHub <ArrowUpRight size={15} />
               </a>
@@ -1125,18 +1300,27 @@ function App({ runs, prompts, progress }: Archive) {
           <Sidebar
             prompts={library}
             prompt={prompt}
+            bookmarks={bookmarks}
+            showSaved={() =>
+              go({ tab: "Prompts", saved: "1", prompt: prompt.id }, true)
+            }
             classes={classes}
             group={group}
             byPrompt={byPrompt}
             chooseClass={chooseClass}
             choosePrompt={(p) => choosePrompt(p)}
             subPicker={subPicker}
-            browse={() => goTab("Prompts")}
+            browse={allPrompts}
             find={quickFind}
             matrix={progress}
           />
         )}
-        <section className="content">
+        <section className="content" id="gallery-content" tabIndex={-1}>
+          {bookmarks.temporary && (
+            <small role="status">
+              Storage is unavailable. Bookmarks will only last in this tab.
+            </small>
+          )}
           <div className="headline">
             <div aria-hidden="true" className="panorama">
               <i />
@@ -1158,10 +1342,51 @@ function App({ runs, prompts, progress }: Archive) {
                       <PanelLeftClose size={17} />
                     )}
                   </button>
-                  <button className="mobile-find" onClick={quickFind}>
-                    <Menu size={17} /> Library
+                  <button
+                    className="mobile-find"
+                    popoverTarget="mobile-library"
+                    aria-label="Browse library"
+                  >
+                    <Layers3 size={16} /> Library <ChevronDown size={13} />
                   </button>
-                  <span className="eyebrow">Prompt {prompt.id}</span>
+                  <div
+                    className="floating-panel"
+                    id="mobile-library"
+                    popover="auto"
+                    role="group"
+                    aria-label="Browse library"
+                  >
+                    <div className="pop-title">
+                      <strong>Prompt library</strong>
+                      <button
+                        aria-label="Close library"
+                        popoverTarget="mobile-library"
+                        popoverTargetAction="hide"
+                      >
+                        <X size={17} />
+                      </button>
+                    </div>
+                    <label>Area {classPicker}</label>
+                    <label>Topic {subPicker}</label>
+                    <button
+                      className="browse-choice"
+                      onClick={(e) => {
+                        e.currentTarget.parentElement?.hidePopover();
+                        quickFind();
+                      }}
+                    >
+                      <Search size={16} />
+                      Find a prompt
+                    </button>
+                    <button className="browse-choice" onClick={allPrompts}>
+                      All prompts
+                      <ArrowRight size={15} />
+                    </button>
+                  </div>
+                  <span className="eyebrow">
+                    <span>Prompt </span>
+                    {prompt.id}
+                  </span>
                   <ChevronRight size={13} />
                   <span className="location">{prompt.subclass}</span>
                   {prompt.style && (
@@ -1170,32 +1395,27 @@ function App({ runs, prompts, progress }: Archive) {
                       <span>{prompt.style}</span>
                     </>
                   )}
-                  <div className="prompt-nav">
-                    <button
-                      aria-label="Previous prompt"
-                      title="Previous prompt ["
-                      disabled={group.length < 2}
-                      onClick={() => movePrompt(-1)}
-                    >
-                      <ChevronLeft size={15} />
-                    </button>
-                    <small>
-                      {taskIndex + 1} / {group.length}
-                    </small>
-                    <button
-                      aria-label="Next prompt"
-                      title="Next prompt ]"
-                      disabled={group.length < 2}
-                      onClick={() => movePrompt(1)}
-                    >
-                      <ChevronRight size={15} />
-                    </button>
-                  </div>
+                  <PromptNav
+                    groups={groups}
+                    active={activeScope}
+                    prompt={prompt}
+                    choose={(next, scope) => {
+                      if (next === prompt) {
+                        go({
+                          browse: scope,
+                          page: String(page),
+                          arrange: get("arrange"),
+                        });
+                        play(live);
+                      } else choosePrompt(next, "", scope);
+                    }}
+                    move={movePrompt}
+                  />
                 </>
               ) : (
                 <span className="eyebrow">
-                  {prompts.length} prompts　·　{runs.length.toLocaleString()}{" "}
-                  runs　·　{unique(runs.map((r) => r.model)).length} models
+                  {prompts.length} prompts · {runs.length.toLocaleString()} runs
+                  · {versions.size} models
                 </span>
               )}
             </div>
@@ -1204,10 +1424,17 @@ function App({ runs, prompts, progress }: Archive) {
               <div className="actions">
                 {compare && (
                   <button
+                    title="View prompt and files"
+                    className="view-prompt"
+                    aria-label="View prompt"
                     onClick={() => go({ detail: "prompt", page: String(page) })}
                   >
-                    <FileText size={15} /> View prompt {prompt.asset && <i />}
+                    <FileText size={16} /> <span>View prompt</span>{" "}
+                    {prompt.asset && <i />}
                   </button>
+                )}
+                {compare && (
+                  <SaveButton prompt={prompt} bookmarks={bookmarks} current />
                 )}
                 <button
                   onClick={share}
@@ -1215,17 +1442,21 @@ function App({ runs, prompts, progress }: Archive) {
                   aria-label={notice || "Share"}
                   className={notice ? "has-notice" : ""}
                 >
-                  <Share2 size={15} />
-                  <span>{notice || "Share"}</span>
+                  {notice === "Link copied" ? (
+                    <Check size={16} />
+                  ) : (
+                    <Share2 size={16} />
+                  )}
+                  <span>Share</span>
                 </button>
               </div>
             </div>
             <p>{compare ? prompt.text.split("\n")[0] : tabDescriptions[tab]}</p>
-            {compare && <div className="mobile-areas">{areas}</div>}
           </div>
           {libraryPage ? (
             <LibraryPage
               prompts={prompts}
+              bookmarks={bookmarks}
               pool={group}
               matrix={progress}
               byPrompt={byPrompt}
@@ -1250,7 +1481,15 @@ function App({ runs, prompts, progress }: Archive) {
           ) : (
             <>
               {comparingModels && (
-                <div className="active-set">
+                <div className={"active-set" + (extra ? " active-open" : "")}>
+                  <button
+                    className="active-toggle"
+                    aria-expanded={extra}
+                    onClick={() => showFilters(!extra)}
+                  >
+                    {chosen.length} models · {overlap.length} shared prompts{" "}
+                    <ChevronDown size={15} />
+                  </button>
                   <strong>
                     {chosen.length} models · {overlap.length} shared prompts
                   </strong>
@@ -1287,234 +1526,284 @@ function App({ runs, prompts, progress }: Archive) {
                   </button>
                 </div>
               )}
-              <div
-                className={"tools control-bar" + (extra ? " show-filters" : "")}
-              >
-                {!compare && areas}
-                {matrix && !blind && !comparingModels && (
-                  <button
-                    className="filter-toggle"
-                    aria-pressed={extra || activeCount > 0}
-                    onClick={() => showFilters(!extra)}
-                  >
-                    <SlidersHorizontal size={15} /> Filters{" "}
-                    {activeCount || null}
-                  </button>
-                )}
-                {matrix && !blind && !comparingModels && (
-                  <button
-                    className="preset"
-                    aria-pressed={gpt}
-                    title="GPT only (G) · GPT in 2×2 (Shift G)"
-                    onClick={(e) => family(e.shiftKey)}
-                  >
-                    GPT only <kbd>G</kbd>
-                  </button>
-                )}
-                {(!matrix || extra) &&
-                  !matched &&
-                  !comparingModels &&
-                  !blind &&
-                  !selected.length &&
-                  Object.entries(fields).map(([k, f], i) =>
-                    !get(k) &&
-                    ["effort", "iteration", "year", "variant"].includes(k) &&
-                    unique(all.map(f)).length < 2 ? null : (
-                      <React.Fragment key={k}>
-                        {picker(
-                          k,
-                          [
-                            "All companies",
-                            "All models",
-                            "All years",
-                            "All runs",
-                            "All efforts",
-                            "All variants",
-                          ][i],
-                          unique(
-                            all
-                              .filter(
-                                (r) =>
-                                  k !== "model" ||
-                                  !get("company") ||
-                                  get("company") === r.company,
-                              )
-                              .map(f),
-                          ),
-                        )}
-                      </React.Fragment>
-                    ),
-                  )}
-                {compare && !blind && (
-                  <button
-                    onClick={() => go({ detail: "select", page: String(page) })}
-                  >
-                    <Layers3 size={15} />
-                    Choose runs {selected.length || ""}
-                  </button>
-                )}
-                {(selected.length > 0 ||
-                  Object.keys(fields).some((k) => get(k))) && (
-                  <button
-                    onClick={() =>
-                      go(
-                        {
-                          tab,
-                          prompt: prompt.id,
-                          grid: layout,
-                          class: compare ? "" : category,
-                          subclass: sub,
-                        },
-                        true,
-                      )
-                    }
-                  >
-                    Reset
-                  </button>
-                )}
-                {!compare &&
-                  (!matrix || extra) &&
-                  !blind &&
-                  picker(
-                    "challenge",
-                    "All prompts",
-                    group.filter((p) => byPrompt.has(p.id)).map((p) => p.name),
-                  )}
-                {!blind &&
-                  picker(
-                    "order",
-                    "Sort by",
-                    [
-                      ...(mix ? ["Shuffled"] : []),
-                      "Model capacity",
-                      ...Object.keys(sorters),
-                    ],
-                    mix ? "Shuffled" : get("order") || "Model capacity",
-                    true,
-                  )}
-                <span className="push" />
-                {tab !== "Statistics" && (
-                  <>
-                    {count > 1 && (
-                      <>
-                        <button
-                          aria-label="Previous"
-                          disabled={page === 1}
-                          onClick={() => go({ page: String(page - 1) })}
-                        >
-                          <ChevronLeft size={16} />
-                        </button>
-                        <small>
-                          {page} / {count}
-                        </small>
-                        <button
-                          aria-label="Next"
-                          disabled={page === count}
-                          onClick={() => go({ page: String(page + 1) })}
-                        >
-                          <ChevronRight size={16} />
-                        </button>
-                      </>
-                    )}
-                    <LayoutChooser
-                      layout={layout}
-                      choose={chooseLayout}
-                      fixed={fixed}
-                      viewport={viewport}
-                    />
-                    {original.some((r, i) => r !== shown[i]) && (
-                      <button
-                        title="Restore original order"
-                        aria-label="Reset arrangement"
-                        onClick={() => {
-                          go({ arrange: "", page: String(page) });
-                          play(live);
-                        }}
-                      >
-                        <Undo2 size={15} />
-                      </button>
-                    )}
+              {(!compare ||
+                !!byPrompt.get(prompt.id)?.length ||
+                screen === "grid") && (
+                <div
+                  className={
+                    "tools control-bar" +
+                    (matrix ? " matrix-bar" : " stats-bar") +
+                    (extra && !blind ? " show-filters" : "")
+                  }
+                >
+                  {!compare && <div className="area-filters">{areas}</div>}
+                  {!blind && !matched && (
                     <button
-                      title="Fullscreen grid (Shift F)"
-                      aria-label="Fullscreen grid"
-                      onClick={() => toggle("grid")}
+                      className="filter-toggle"
+                      aria-label="Filters"
+                      aria-expanded={extra}
+                      aria-controls="filter-drawer"
+                      title="Filters and sorting"
+                      aria-pressed={
+                        extra || activeCount > 0 || !!selected.length
+                      }
+                      onClick={() => showFilters(!extra)}
                     >
-                      {screen === "grid" ? (
-                        <Minimize2 size={16} />
-                      ) : (
-                        <Maximize2 size={16} />
-                      )}
+                      <SlidersHorizontal size={17} /> <span>Filters</span>
+                      {activeCount || selected.length || null}
                     </button>
-                    <button
-                      title="Keyboard shortcuts (?)"
-                      className="help-button"
-                      aria-label="Keyboard shortcuts"
-                      onClick={() => go({ detail: "help", page: String(page) })}
-                    >
-                      <Keyboard size={16} />
-                    </button>
-                    {(live.length > 0 || extra || fixed || blind) && (
+                  )}
+                  <div id="filter-drawer">
+                    {matrix && !blind && !comparingModels && (
                       <button
-                        aria-pressed={fixed}
-                        onClick={viewport}
-                        title="Render each card at 960 × 540 (V)"
-                        aria-label="Fixed viewport"
+                        className="preset"
+                        aria-pressed={gpt}
+                        title="GPT only (G) · GPT in 2×2 (Shift G)"
+                        onClick={(e) => family(e.shiftKey)}
                       >
-                        960×540
+                        GPT only <kbd>G</kbd>
                       </button>
                     )}
-                    {live.length > 0 && (
+                    {compare && !blind && !comparingModels && (
                       <button
-                        title="Restart playing cards (R)"
-                        aria-label="Restart playing cards"
-                        onClick={() => restart((v) => v + 1)}
-                      >
-                        <RotateCcw size={15} />
-                      </button>
-                    )}
-                    {blind && (
-                      <button
-                        title="Shuffle again"
-                        aria-label="Shuffle again"
+                        className="choose-runs"
                         onClick={() =>
-                          go({ mix: newSeed(), page: String(page) })
+                          go({ detail: "select", page: String(page) })
                         }
                       >
-                        <Shuffle size={15} />
+                        <Layers3 size={15} />
+                        Choose runs {selected.length || ""}
                       </button>
                     )}
-                    <button
-                      aria-pressed={blind}
-                      onClick={() => {
-                        go({
-                          blind: blind ? "" : "1",
-                          mix: blind ? String(mix || 1) : newSeed(),
-                          arrange: blind ? get("arrange") : "",
-                          page: String(page),
-                        });
-                        if (blind) play(live);
-                      }}
-                    >
-                      {blind ? <Eye size={16} /> : <EyeOff size={16} />}
-                      {blind ? "Reveal" : "Blind"}
-                    </button>
-                    <button
-                      disabled={!playable.length}
-                      className="play"
-                      onClick={() =>
-                        play(playing ? [] : playable.map((r) => r.id))
-                      }
-                    >
-                      {playing ? (
-                        <Square size={13} fill="currentColor" />
-                      ) : (
-                        <Play size={14} fill="currentColor" />
+                    {!blind && (
+                      <label
+                        className="sort-runs"
+                        title={
+                          "Sort by · " +
+                          (mix ? "Shuffled" : get("order") || "Model capacity")
+                        }
+                      >
+                        <ArrowDownWideNarrow size={17} />
+                        {picker(
+                          "order",
+                          "Sort by",
+                          [
+                            ...(mix ? ["Shuffled"] : []),
+                            "Model capacity",
+                            ...Object.keys(sorters),
+                          ],
+                          mix ? "Shuffled" : get("order") || "Model capacity",
+                          true,
+                        )}
+                      </label>
+                    )}
+                    {(!matrix || extra) &&
+                      !matched &&
+                      !comparingModels &&
+                      !blind &&
+                      !selected.length &&
+                      Object.entries(fields).map(([k, f], i) =>
+                        !get(k) &&
+                        ["effort", "iteration", "year", "variant"].includes(
+                          k,
+                        ) &&
+                        unique(all.map(f)).length < 2 ? null : (
+                          <React.Fragment key={k}>
+                            {picker(
+                              k,
+                              [
+                                "All companies",
+                                "All models",
+                                "All years",
+                                "All runs",
+                                "All efforts",
+                                "All variants",
+                              ][i],
+                              unique(
+                                all
+                                  .filter(
+                                    (r) =>
+                                      k !== "model" ||
+                                      !get("company") ||
+                                      get("company") === r.company,
+                                  )
+                                  .map(f),
+                              ),
+                            )}
+                          </React.Fragment>
+                        ),
                       )}
-                      {playing ? "Stop all" : "Play all"}
-                    </button>
-                  </>
-                )}
-              </div>
+                    {!blind && (selected.length > 0 || activeCount > 0) && (
+                      <button
+                        className="reset-filters"
+                        onClick={() =>
+                          go(
+                            {
+                              tab,
+                              prompt: prompt.id,
+                              grid: layout,
+                              class: compare ? "" : category,
+                              subclass: sub,
+                            },
+                            true,
+                          )
+                        }
+                      >
+                        Reset
+                      </button>
+                    )}
+                    {!compare &&
+                      (!matrix || extra) &&
+                      !blind &&
+                      picker(
+                        "challenge",
+                        "All prompts",
+                        group
+                          .filter((p) => byPrompt.has(p.id))
+                          .map((p) => p.name),
+                      )}
+                  </div>
+                  <span className="push" />
+                  {tab !== "Statistics" && (
+                    <>
+                      {count > 1 && (
+                        <div className="result-pager">
+                          <button
+                            aria-label="Previous"
+                            title="Previous page of results"
+                            disabled={page === 1}
+                            onClick={() => turnPage(page - 1)}
+                          >
+                            <ChevronLeft size={16} />
+                          </button>
+                          <small>
+                            {(page - 1) * size + 1}–
+                            {(page - 1) * size + shown.length} of{" "}
+                            {filtered.length}
+                          </small>
+                          <button
+                            aria-label="Next"
+                            title="Next page of results"
+                            disabled={page === count}
+                            onClick={() => turnPage(page + 1)}
+                          >
+                            <ChevronRight size={16} />
+                          </button>
+                        </div>
+                      )}
+                      <LayoutChooser
+                        layout={layout}
+                        choose={chooseLayout}
+                        fixed={fixed}
+                        viewport={viewport}
+                      />
+                      {original.some((r, i) => r !== shown[i]) && (
+                        <button
+                          title="Restore original order"
+                          aria-label="Reset arrangement"
+                          onClick={() => {
+                            go({ arrange: "", page: String(page) });
+                            play(live);
+                          }}
+                        >
+                          <Undo2 size={15} />
+                        </button>
+                      )}
+                      <button
+                        title="Fullscreen grid (Shift F)"
+                        aria-label="Fullscreen grid"
+                        onClick={() => toggle("grid")}
+                      >
+                        {screen === "grid" ? (
+                          <Minimize2 size={16} />
+                        ) : (
+                          <Maximize2 size={16} />
+                        )}
+                      </button>
+                      {fixed && (
+                        <button
+                          aria-pressed={fixed}
+                          onClick={viewport}
+                          title="Render each card at 960 × 540 (V)"
+                          className="fixed-screen"
+                          aria-label="Fixed viewport"
+                        >
+                          960×540
+                        </button>
+                      )}
+                      {live.length > 0 && (
+                        <button
+                          className="restart-playing"
+                          title="Restart playing cards (R)"
+                          aria-label="Restart playing cards"
+                          onClick={() => restart((v) => v + 1)}
+                        >
+                          <RotateCcw size={15} />
+                        </button>
+                      )}
+                      {blind && (
+                        <button
+                          title="Shuffle again"
+                          aria-label="Shuffle again"
+                          onClick={() =>
+                            go({ mix: newSeed(), page: String(page) })
+                          }
+                        >
+                          <Shuffle size={15} />
+                        </button>
+                      )}
+                      {canSplit && (
+                        <button
+                          title="Compare two previews (S)"
+                          className="split-action"
+                          aria-label="Split view"
+                          onClick={() => setSplit(true)}
+                        >
+                          <Columns2 size={17} />
+                          <span>Split view</span>
+                        </button>
+                      )}
+                      <button
+                        className="blind-toggle"
+                        title={
+                          blind
+                            ? "Reveal models"
+                            : "Hide model names and shuffle"
+                        }
+                        aria-label={blind ? "Reveal" : "Blind"}
+                        aria-pressed={blind}
+                        onClick={() => {
+                          go({
+                            blind: blind ? "" : "1",
+                            mix: blind ? String(mix || 1) : newSeed(),
+                            arrange: blind ? get("arrange") : "",
+                            page: String(page),
+                          });
+                          if (blind) play(live);
+                        }}
+                      >
+                        {blind ? <Eye size={16} /> : <EyeOff size={16} />}
+                        <span>{blind ? "Reveal" : "Blind"}</span>
+                      </button>
+                      <button
+                        disabled={!playable.length}
+                        className="play"
+                        aria-label={playing ? "Stop all" : "Play all"}
+                        onClick={() =>
+                          play(playing ? [] : playable.map((r) => r.id))
+                        }
+                      >
+                        {playing ? (
+                          <Square size={13} fill="currentColor" />
+                        ) : (
+                          <Play size={14} fill="currentColor" />
+                        )}
+                        <span>{playing ? "Stop all" : "Play all"}</span>
+                      </button>
+                    </>
+                  )}
+                </div>
+              )}
               {tab === "Statistics" ? (
                 <>
                   <Measurements
@@ -1608,7 +1897,12 @@ function App({ runs, prompts, progress }: Archive) {
                       </table>
                     </div>
                   </details>
-                  <div className="table">
+                  <div
+                    className="table run-table"
+                    role="region"
+                    aria-label="Run statistics"
+                    tabIndex={0}
+                  >
                     <table>
                       <thead>
                         <tr>
@@ -1680,7 +1974,10 @@ function App({ runs, prompts, progress }: Archive) {
                     <Pager
                       page={statsPage}
                       count={Math.ceil(filtered.length / 75)}
-                      change={(n) => go({ page: String(n) })}
+                      change={(n) => {
+                        go({ page: String(n) });
+                        document.querySelector(".run-table")?.scrollIntoView();
+                      }}
                     />
                   </div>
                 </>
@@ -1698,6 +1995,15 @@ function App({ runs, prompts, progress }: Archive) {
                   {move.overlay}
                 </div>
               )}
+              {matrix && count > 1 && (
+                <div className="bottom-pager">
+                  <small>
+                    {(page - 1) * size + 1}–{(page - 1) * size + shown.length}{" "}
+                    of {filtered.length} results
+                  </small>
+                  <Pager page={page} count={count} change={turnPage} />
+                </div>
+              )}
               {!filtered.length && (
                 <div className="empty">
                   {compare && !byPrompt.get(prompt.id)?.length ? (
@@ -1711,8 +2017,26 @@ function App({ runs, prompts, progress }: Archive) {
                       </p>
                       <div className="actions">
                         <button onClick={() => go({ detail: "prompt" })}>
-                          View prompt
+                          <Download size={16} /> Get prompt kit
                         </button>
+                        {groups.complete.length > 0 && (
+                          <button
+                            className="surprise"
+                            onClick={() =>
+                              choosePrompt(
+                                groups.complete[
+                                  Math.floor(
+                                    Math.random() * groups.complete.length,
+                                  )
+                                ],
+                                "",
+                                "complete",
+                              )
+                            }
+                          >
+                            <Shuffle size={15} /> Random complete set
+                          </button>
+                        )}
                         <button
                           onClick={() =>
                             go({ tab: "Prompts", status: "complete" }, true)
@@ -1739,12 +2063,26 @@ function App({ runs, prompts, progress }: Archive) {
           )}
         </section>
       </main>
+      {notice && !modal && (
+        <div className="copy-notice" role="status">
+          {notice}
+        </div>
+      )}
       <footer>
-        {runs.length} runs · {unique(runs.map((r) => r.model)).length} models ·
-        ≈ estimated API cost · — unavailable ·{" "}
+        {runs.length.toLocaleString()} runs · {versions.size} models · ≈
+        estimated API cost · — unavailable ·{" "}
         {runs.some((r) => r.partialUsage) ? "* partial usage · " : ""}
         <a href={git + "#methodology"}>Methodology ↗</a>
       </footer>
+      {split && canSplit && (
+        <SplitView
+          rows={sequence}
+          first={Math.max(0, sequence.indexOf(playable[0]))}
+          title={prompt.name}
+          blind={blind}
+          close={() => setSplit(false)}
+        />
+      )}
       {peek && (
         <QuickPreview
           {...peek}
@@ -1795,6 +2133,7 @@ function App({ runs, prompts, progress }: Archive) {
           {modal === "find" ? (
             <Find
               prompts={library}
+              bookmarks={bookmarks}
               byPrompt={byPrompt}
               matrix={progress}
               choose={(next) => choosePrompt(next, "")}
@@ -1959,6 +2298,7 @@ function App({ runs, prompts, progress }: Archive) {
                         ? detail.limitSeconds + " s"
                         : "Uncapped",
                       Company: detail.company,
+                      Run: detail.iteration,
                       Effort: detail.effort,
                       "UTC start": detail.started.slice(0, 19),
                       "Agent elapsed": detail.seconds + " s",

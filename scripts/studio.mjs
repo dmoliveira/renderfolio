@@ -203,6 +203,16 @@ try {
   ]) {
     await mobile.setViewportSize({ width, height });
     await touch.verify("Viewport " + width);
+    assert(
+      await mobile.locator("main.wide-grid .headline").isHidden(),
+      "The prompt should leave the fullscreen grid clear at " + width,
+    );
+    assert(
+      await mobile
+        .locator("main.wide-grid .control-bar")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+      "Grid controls overflowed at " + width,
+    );
     const fit = await mobile.evaluate(() =>
       [...document.querySelectorAll(".grid article")].every((el) => {
         const r = el.getBoundingClientRect();

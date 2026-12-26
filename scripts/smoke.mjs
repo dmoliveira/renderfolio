@@ -15,9 +15,10 @@ try {
     await p.selectOption("[aria-label=Grid]", layout);
     assert((await p.locator("article").count()) <= +layout[0] * +layout[2]);
   }
-  await p.click("text=Blind");
-  assert((await p.locator("text=Reveal").count()) > 0);
-  await p.click('button:text-is("Reveal")');
+  await p.getByRole("button", { name: "Blind", exact: true }).click();
+  const reveal = p.getByRole("button", { name: "Reveal", exact: true });
+  assert(await reveal.isVisible());
+  await reveal.click();
   await p.locator(".grid article .info").first().click();
   await p
     .frameLocator("iframe")

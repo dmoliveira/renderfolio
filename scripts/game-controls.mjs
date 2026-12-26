@@ -13,6 +13,15 @@ try {
   await p.locator(".poster").nth(1).click();
   await p.frameLocator("article iframe").locator("canvas").first().waitFor();
   await p.locator("article iframe").focus();
+  await p.keyboard.press("s");
+  await p.keyboard.press("b");
+  assert.equal(await p.locator(".split-view").count(), 0);
+  assert.equal(
+    await p
+      .getByRole("button", { name: "Bookmark prompt" })
+      .getAttribute("aria-pressed"),
+    "false",
+  );
   await p.keyboard.press("Shift+ArrowRight");
   await p.waitForSelector("dialog h2:text-is('gpt-6.2-sol')");
   await p.keyboard.press("Shift+x");

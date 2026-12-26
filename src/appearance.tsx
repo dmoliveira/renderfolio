@@ -212,25 +212,16 @@ export function GridGlyph({
     </svg>
   );
 }
-export function LayoutChooser({
-  layout,
-  choose,
-  fixed,
-  viewport,
-}: {
-  layout: string;
-  choose: (s: string) => void;
-  fixed: boolean;
-  viewport: () => void;
-}) {
+export function usePanelPosition() {
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = panel.current;
     if (!el) return;
     const position = () => {
+      if (!el.matches(":popover-open")) return;
       const rect = trigger.current?.getBoundingClientRect();
-      if (!rect || !el.matches(":popover-open")) return;
+      if (!rect) return;
       const maxTop = innerHeight - el.offsetHeight - 10;
       const top =
         rect.bottom + 8 <= maxTop
@@ -252,6 +243,21 @@ export function LayoutChooser({
       document.removeEventListener("scroll", position, true);
     };
   }, []);
+  return { trigger, panel };
+}
+
+export function LayoutChooser({
+  layout,
+  choose,
+  fixed,
+  viewport,
+}: {
+  layout: string;
+  choose: (s: string) => void;
+  fixed: boolean;
+  viewport: () => void;
+}) {
+  const { trigger, panel } = usePanelPosition();
   return (
     <>
       <span className="layout layout-control">

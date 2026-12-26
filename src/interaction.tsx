@@ -297,7 +297,14 @@ export function QuickPreview({
     if (!d.open) d.showModal();
     return () => d.close();
   }, []);
-  const name = blind ? "Result " + (index + 1) : run.model;
+  const repeated = rows.some(
+    (other) =>
+      other !== run && other.model === run.model && other.prompt === run.prompt,
+  );
+  const name = blind
+    ? "Result " + (index + 1)
+    : run.model +
+      (repeated ? " · " + (run.variant ?? "Run " + run.iteration) : "");
   return (
     <dialog
       ref={dialog}

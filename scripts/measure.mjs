@@ -79,9 +79,10 @@ try {
   assert.equal(await p.locator(".totals tbody tr").count(), 4);
   await p.setViewportSize({ width: 390, height: 844 });
   assert(await p.evaluate(() => document.body.scrollWidth <= innerWidth));
+  await p.getByRole("button", { name: "All sections" }).click();
   await p
-    .getByRole("navigation")
-    .getByText("Progress", { exact: true })
+    .locator("#site-sections")
+    .getByRole("button", { name: "Progress", exact: true })
     .click();
   const first = progress.firstDelivery;
   if (first?.prompts.length) {

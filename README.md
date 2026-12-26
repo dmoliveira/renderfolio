@@ -69,12 +69,15 @@ The [model report](docs/measurement-summary.md) includes work across all attempt
 ## 🧭 Using the gallery
 
 - Choose **Appearance** in the header for [Night, Day, Tide or Bloom](docs/gallery-art.md). Follow the device theme, hide the illustrations or reduce motion. These preferences apply to the gallery and stay on your device.
-- In **Prompts**, use the eye on a thumbnail to preview a full-sized still before starting a simulation. Swipe the preview or use its arrows to compare the other results. Choose **Play result** or the fullscreen icon when ready.
+- In **Prompts**, switch between [cards](https://dmoliveira.github.io/renderfolio/?tab=Prompts) and a [compact list](https://dmoliveira.github.io/renderfolio/?tab=Prompts&view=list). Choose **With results** to skip empty tasks or **All four verified** to find complete GPT sets. On phones, open the sliders for more filters.
+- Bookmark a prompt with **B** or its bookmark icon. Find it again under **Saved** in Prompts or quick search. Bookmarks stay in this browser. Switching tabs in the gallery keeps your comparison and prompt list.
+- Select the counter between the prompt arrows to browse a group, available results, complete sets or saved prompts. **Random complete set** opens a finished comparison. Use **[** and **]** to step through the list.
+- Use the eye on a thumbnail to preview a full-sized still. Swipe or use the arrows to move between results. In Compare, **Split view** overlays two static previews of the same prompt. Choose a pair, swap sides and drag the divider, or focus it and use the arrow keys. Blind mode keeps both labels anonymous.
 - In **Compare**, open the grid icon to choose one of nine layouts, from a single result to 3×3, including 4×1 and 4×2. Phones stack cards for reading. Fullscreen keeps the selected grid. Use the menu on a small screen to jump directly to any section.
 - Drag the dotted handle next to a name onto another card to swap them. You can also tap two handles, or focus one and press an arrow key. Use the undo icon to restore the starting order. **Share** copies the URL with the arrangement.
 - Choose **Blind** to shuffle results and hide model names. **Reveal** restores labels without moving the cards. Pick a sort order to return to the normal sequence.
 
-Cards show static previews until you press play. **Play all** starts the visible frames together. Independent scripts can load at different speeds. Stop releases the frames. Select the model name to inspect statistics. The corner controls open fullscreen or restart just that experiment. In fullscreen, swipe the bottom toolbar to change results without dragging the scene. A desktop GPU helps with larger grids.
+Cards show static previews until you press play. **Play all** starts the visible frames together. Independent scripts can load at different speeds. Stop releases the frames. Select the model name to inspect statistics. Use the buttons below each image to play, stop, preview, restart or open that experiment in fullscreen. In fullscreen, swipe the bottom toolbar to change results without dragging the scene. A desktop GPU helps with larger grids.
 
 ## 🎨 Famous places
 
@@ -128,6 +131,9 @@ The default **Model capacity** order groups vendors, starting with OpenAI (Luna,
 | Key | Action |
 | --- | --- |
 | **/** or **⌘/Ctrl + K** | Find a prompt anywhere in the library |
+| **B** | Save or remove the current prompt on this device |
+| **[** or **]** | Go to the previous or next prompt in the selected list |
+| **S** | Open or close split view for the current prompt |
 | **Q** or **Space** | Quick preview of the focused or first card |
 | **P** | Play or stop the visible cards, or launch a preview |
 | **G** | Toggle GPT models while keeping your layout |
@@ -214,7 +220,7 @@ npm run build
 npm run preview
 ```
 
-To test the preview, install Chromium with `npx playwright install chromium` and run `node scripts/smoke.mjs` while the preview server is running.
+To test the preview, install Chromium with `npx playwright install chromium` and run `node scripts/smoke.mjs` while the preview server is running. Test bookmarks, split view, navigation and mobile controls with `node scripts/gallery.mjs http://127.0.0.1:4173/`. Pass `webkit` or `firefox` after the URL to check another installed browser.
 
 ## 🌱 Add a run
 

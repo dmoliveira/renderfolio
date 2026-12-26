@@ -1,7 +1,7 @@
 /* Palette tokens apply only to the outer gallery. Each experiment has a fresh
    document and its own independent colors and interaction behavior. */
 :root {
-  --chrome: #131518;
+  --chrome: #131519;
   --secondary: #b9bdc6;
   --hover-line: color-mix(in srgb, var(--fg) 24%, var(--surface));
   --accent-line: color-mix(in srgb, var(--hi) 40%, var(--line));
@@ -425,24 +425,23 @@ dialog[open]:not(:has(.expanded)) {
   margin-top: 5px;
 }
 :root:not([data-art="off"]) .studio .headline {
-  --art-width: clamp(246px, 22vw, 377px);
-  padding-right: calc(var(--art-width) + 24px);
+  --art-width: clamp(224px, 22vw, 384px);
+  padding-right: calc(var(--art-width) + 15px);
 }
 .studio .panorama {
   right: 0;
   top: 0;
   bottom: 0;
-  max-height: 155px;
   width: var(--art-width);
-  border-radius: 14px;
-  box-shadow: inset 0 0 0 1px #ffffff20;
+  border-radius: 0 12px 12px 0;
+  mask-image: linear-gradient(90deg, transparent, black 32%);
 }
 .headline h1 {
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 .studio .headline h1 {
-  font-size: clamp(28px, 2.33vw, 39px);
+  font-size: clamp(26px, 2.1vw, 36px);
 }
 .crumbs .side-toggle {
   min-width: 24px;
@@ -457,6 +456,7 @@ dialog[open]:not(:has(.expanded)) {
   animation: pop 0.2s ease-out;
 }
 .tree .tabs .active {
+  border-color: transparent;
   box-shadow: inset 2px 0 0 var(--hi);
 }
 .crumbs .prompt-nav button {
@@ -485,14 +485,6 @@ dialog[open]:not(:has(.expanded)) {
 .grid article:focus-within {
   border-color: var(--accent-line);
 }
-.art-controls {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  display: flex;
-  gap: 6px;
-}
-.art-controls .zoom,
 .shelf-preview {
   position: static;
   border: 1px solid #ffffff33;
@@ -511,25 +503,11 @@ dialog[open]:not(:has(.expanded)) {
   right: 12px;
   top: 12px;
 }
-.art-controls .zoom:hover,
 .shelf-preview:hover,
-.art .num:hover,
 .peek-image button:hover {
   color: var(--ink);
   background: var(--hi);
   border-color: transparent;
-}
-.art .num {
-  top: 10px;
-  left: 10px;
-  min-height: 31px;
-}
-.art .version {
-  max-width: 90%;
-  text-overflow: ellipsis;
-  display: block;
-  overflow: hidden;
-  white-space: nowrap;
 }
 .grid article .info {
   padding: 0 0 0 6px;
@@ -541,7 +519,7 @@ dialog[open]:not(:has(.expanded)) {
 .card-line {
   display: flex;
   align-items: center;
-  padding: 8px 15px 4px 6px;
+  padding: 6px 9px 3px 6px;
   min-height: 40px;
 }
 .card-line .grip {
@@ -785,61 +763,6 @@ dialog:has(.stage) .tools button:first-of-type kbd {
 .stage iframe {
   color-scheme: normal;
 }
-@container (max-width:390px) {
-  .grid .card-line .info span {
-    display: none;
-  }
-  .grid .card-line .info strong {
-    font-size: 14px;
-  }
-  .grid .foot {
-    gap: 3px;
-  }
-  .grid .foot small {
-    font-size: 10px;
-  }
-}
-@container (max-width:295px) {
-  .grid .card-line .info em,
-  .grid .card-line .info .symbol,
-  .grid .foot small + small {
-    display: none;
-  }
-  .grid .card-line {
-    padding-right: 8px;
-    padding-left: 1px;
-  }
-  .grid .card-line .price {
-    font-size: 11px;
-  }
-  .grid .art-controls {
-    gap: 3px;
-    right: 6px;
-    top: 6px;
-  }
-  .grid .art-controls .zoom {
-    padding: 3px;
-    min-width: 27px;
-    min-height: 27px;
-    width: 27px;
-    height: 27px;
-  }
-  .grid .num {
-    left: 6px;
-    top: 6px;
-    min-height: 27px;
-  }
-  .grid .version {
-    font-size: 9px;
-    bottom: 6px;
-    right: 6px;
-  }
-  .grid .poster b {
-    width: 36px;
-    height: 36px;
-  }
-}
-
 @media (max-width: 1250px) {
   .mast {
     gap: 20px;
@@ -892,9 +815,6 @@ dialog:has(.stage) .tools button:first-of-type kbd {
   }
   .global-tools a {
     display: none;
-  }
-  .studio .headline .hero-row {
-    flex-wrap: wrap;
   }
   :root:not([data-art="off"]) .studio .headline {
     padding-right: 0;
@@ -1022,29 +942,6 @@ dialog:has(.stage) .tools button:first-of-type kbd {
   }
 }
 @media (max-width: 640px) {
-  .studio .headline h1 {
-    font-size: 27px;
-    margin: 8px 0 6px;
-  }
-  .studio .headline {
-    margin-bottom: 8px;
-  }
-  .studio .content {
-    padding-top: 12px;
-  }
-  .studio .hero-row .actions button {
-    min-height: 36px;
-    padding-inline: 12px;
-  }
-  .studio .headline .actions {
-    margin-top: 9px;
-  }
-  .studio .mobile-areas {
-    margin-top: 8px;
-  }
-  .studio .mobile-areas select {
-    font-size: 12px;
-  }
   .control-bar .layout-control {
     min-height: 36px;
   }
@@ -1065,9 +962,6 @@ dialog:has(.stage) .tools button:first-of-type kbd {
   .control-bar :is(button, select) {
     min-height: 36px;
     padding-inline: 8px;
-  }
-  .control-bar:not(.show-filters) .help-button {
-    display: flex;
   }
   .control-bar .play {
     margin-left: 0;
@@ -1197,7 +1091,6 @@ dialog:has(.stage) .tools button:first-of-type kbd {
   .screen-bar .viewer-nav {
     gap: 3px;
   }
-  .art-controls .zoom,
   .shelf-preview {
     min-width: 35px;
     min-height: 35px;
@@ -1221,32 +1114,6 @@ dialog:has(.stage) .tools button:first-of-type kbd {
     min-width: 20px;
     padding: 0;
   }
-  .wide-grid .grid article .art-controls {
-    display: grid;
-    grid-auto-flow: row;
-    gap: 3px;
-    right: 4px;
-    top: 4px;
-  }
-  .wide-grid .grid article .art-controls .zoom {
-    min-height: 24px;
-    height: 24px;
-    min-width: 24px;
-    width: 24px;
-  }
-  .wide-grid .grid article .num {
-    min-height: 22px;
-    height: 22px;
-    padding-inline: 4px;
-    font-size: 9px;
-    top: 4px;
-    left: 4px;
-  }
-  .wide-grid .grid article .version {
-    font-size: 8px;
-    max-width: 96%;
-    right: 2px;
-  }
 }
 @media (max-width: 360px) {
   .screen-bar small,
@@ -1268,28 +1135,6 @@ dialog:has(.stage) .tools button:first-of-type kbd {
   .wide-grid .grid .card-line .grip {
     min-height: 20px;
     padding: 0;
-  }
-  .wide-grid .grid .art-controls {
-    gap: 4px;
-    right: 3px;
-    top: 3px;
-  }
-  .wide-grid .grid .art-controls .zoom {
-    min-width: 23px;
-    width: 23px;
-    min-height: 23px;
-    height: 23px;
-    padding: 3px;
-  }
-  .wide-grid .grid article .version {
-    display: none;
-  }
-  .wide-grid .grid .num {
-    top: 3px;
-    left: 3px;
-    height: 22px;
-    min-height: 0;
-    font-size: 9px;
   }
   .wide-grid .grid .poster b {
     width: 26px;
@@ -1368,7 +1213,7 @@ dialog:has(.stage) .tools button:first-of-type kbd {
   width: min(272px, 93vw);
   max-height: calc(90dvh - 12px);
 }
-#site-sections :is(.jump-item, a) {
+#site-sections :is(.jump-item, .jump-help, a) {
   display: flex;
   width: 100%;
   font-size: 14px;
@@ -1382,7 +1227,7 @@ dialog:has(.stage) .tools button:first-of-type kbd {
 #site-sections .jump-item svg:last-child {
   margin-left: auto;
 }
-#site-sections .jump-item:is(:hover, [aria-current]) {
+#site-sections :is(.jump-item, .jump-help):is(:hover, [aria-current]) {
   background: var(--soft);
   color: var(--hi);
 }
@@ -1414,10 +1259,6 @@ dialog:has(.stage) .tools button:first-of-type kbd {
   }
   .studio .headline > p {
     -webkit-line-clamp: 2;
-  }
-  .studio .headline .actions button[title="Copy link"]:not(.has-notice) {
-    font-size: 12px;
-    gap: 5px;
   }
 }
 @media (max-width: 350px) {

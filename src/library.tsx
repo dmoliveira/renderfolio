@@ -1,4 +1,5 @@
-import { AttemptSummary, FirstDelivery } from "./measurements";
+import { SaveButton, type Bookmarks } from "./bookmarks";
+import { playable, AttemptSummary, FirstDelivery } from "./measurements";
 import React, { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -7,6 +8,7 @@ import {
   AudioLines,
   Binary,
   Box,
+  Bookmark,
   Boxes,
   Check,
   ChevronDown,
@@ -22,6 +24,9 @@ import {
   Globe2,
   Images,
   Layers3,
+  LayoutGrid,
+  List,
+  SlidersHorizontal,
   Lightbulb,
   LoaderCircle,
   Monitor,
@@ -94,7 +99,7 @@ function Cover({
   byPrompt: Index;
   small?: boolean;
 }) {
-  const r = byPrompt.get(p.id)?.find((v) => !v.missing && !v.test?.firstError);
+  const r = byPrompt.get(p.id)?.find(playable);
   return (
     <span
       aria-hidden="true"
@@ -120,6 +125,8 @@ function Cover({
   );
 }
 type SidebarProps = {
+  bookmarks: Bookmarks;
+  showSaved: () => void;
   prompts: Prompt[];
   prompt: Prompt;
   classes: string[];
@@ -133,6 +140,8 @@ type SidebarProps = {
   matrix: Matrix;
 };
 export function Sidebar({
+  bookmarks,
+  showSaved,
   prompts,
   prompt,
   classes,
@@ -146,23 +155,34 @@ export function Sidebar({
   matrix,
 }: SidebarProps) {
   const selected = useRef<HTMLButtonElement>(null);
+  const [folded, fold] = useState(false);
+  useEffect(() => fold(false), [prompt]);
   useEffect(() => {
     const el = selected.current;
     const list = el?.closest(".tree");
     if (el && list) {
       const bounds = el.getBoundingClientRect(),
         frame = list.getBoundingClientRect();
-      if (bounds.top < frame.top || bounds.bottom > frame.bottom)
+      // Allow space for the pinned area and topic selector.
+      if (bounds.top < frame.top + 78 || bounds.bottom > frame.bottom)
         list.scrollTop +=
-          bounds.top - frame.top - Math.min(124, frame.height / 3);
+          bounds.top -
+          frame.top -
+          Math.min(138, Math.max(83, frame.height / 3));
     }
-  }, [prompt]);
+  }, [prompt, folded]);
   return (
     <aside className="library">
       <div className="side-head">
         <button onClick={find} className="finder" aria-label="Find a prompt">
           <Search size={16} /> Find a prompt <kbd>/</kbd>
         </button>
+        {bookmarks.saved.size > 0 && (
+          <button onClick={showSaved} className="saved-link">
+            <Bookmark size={15} />
+            Saved prompts <small>{bookmarks.saved.size}</small>
+          </button>
+        )}
         <div className="side-title">
           <label className="area-jump">
             Library <ChevronDown size={12} />
@@ -171,6 +191,7 @@ export function Sidebar({
               value={prompt.class}
               onChange={(e) => {
                 e.currentTarget.blur();
+                fold(false);
                 chooseClass(e.target.value);
               }}
             >
@@ -193,19 +214,22 @@ export function Sidebar({
               className="area"
               aria-label={c}
               title={c}
-              aria-expanded={c === prompt.class}
+              aria-expanded={c === prompt.class && !folded}
               aria-pressed={c === prompt.class}
-              onClick={() => chooseClass(c)}
+              onClick={() => {
+                if (c === prompt.class) fold(!folded);
+                else chooseClass(c);
+              }}
             >
               <Glyph area={c} />
               <span>{areaLabel[c] ?? c}</span>
-              {c === prompt.class ? (
+              {c === prompt.class && !folded ? (
                 <ChevronDown size={15} />
               ) : (
                 <small>{prompts.filter((p) => p.class === c).length}</small>
               )}
             </button>
-            {c === prompt.class && (
+            {c === prompt.class && !folded && (
               <div className="branch">
                 {subPicker}
                 <div className="tabs">
@@ -221,7 +245,17 @@ export function Sidebar({
                       >
                         <Cover p={t} byPrompt={byPrompt} small />
                         <span>
-                          <strong>{t.name}</strong>
+                          <strong>
+                            {t.name}
+                            {bookmarks.saved.has(t.id) && (
+                              <Bookmark
+                                className="saved-mark"
+                                size={11}
+                                fill="currentColor"
+                                aria-label="Saved"
+                              />
+                            )}
+                          </strong>
                           <small>
                             #{t.id} <em>·</em> {n ? n + "/4 GPT" : "Pending"}
                           </small>
@@ -259,6 +293,7 @@ export function matches(p: Prompt, value: string) {
     .every((s) => search.includes(s));
 }
 export function Find({
+  bookmarks,
   prompts,
   byPrompt,
   choose,
@@ -268,14 +303,23 @@ export function Find({
   byPrompt: Index;
   choose: (p: Prompt) => void;
   matrix: Matrix;
+  bookmarks: Bookmarks;
 }) {
   const [query, set] = useState("");
+  const [mode, setMode] = useState("All");
   const [i, cursor] = useState(0);
   useEffect(() => {
     document.querySelector<HTMLInputElement>(".quick input")?.focus();
   }, []);
   const filtered = prompts
-    .filter((p) => matches(p, query))
+    .filter(
+      (p) =>
+        (mode === "All" ||
+          (mode === "Saved"
+            ? bookmarks.saved.has(p.id)
+            : byPrompt.get(p.id)?.some(playable))) &&
+        matches(p, query),
+    )
     .sort(
       (a, b) =>
         Number(b.id === query || b.idea === query) -
@@ -285,7 +329,7 @@ export function Find({
   const current = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     current.current?.scrollIntoView({ block: "nearest" });
-  }, [i]);
+  }, [i, query, mode]);
   return (
     <div className="quick">
       <label className="search">
@@ -314,10 +358,35 @@ export function Find({
           }}
         />
       </label>
+      <div className="quick-scope" role="group" aria-label="Search in">
+        {["All", "With results", "Saved"].map((item) => (
+          <button
+            key={item}
+            aria-pressed={item === mode}
+            onClick={(e) => {
+              setMode(item);
+              cursor(0);
+              e.currentTarget
+                .closest(".quick")
+                ?.querySelector("input")
+                ?.focus();
+            }}
+          >
+            {item === "Saved" && <Bookmark size={13} />} {item}
+          </button>
+        ))}
+      </div>
       <p>
         {filtered.length.toLocaleString()} matches{" "}
         {page.length < filtered.length ? "· Showing the first 60" : ""}
       </p>
+      {!page.length && (
+        <p className="no-matches">
+          {mode === "Saved" && !bookmarks.saved.size
+            ? "Bookmark a prompt to find it here on this device."
+            : "Try a different title, number or topic."}
+        </p>
+      )}
       <div className="quick-list">
         {page.map((p, k) => (
           <button
@@ -328,7 +397,17 @@ export function Find({
           >
             <Cover byPrompt={byPrompt} p={p} small />
             <span>
-              <strong>{p.name}</strong>
+              <strong>
+                {p.name}
+                {bookmarks.saved.has(p.id) && (
+                  <Bookmark
+                    className="saved-mark"
+                    size={12}
+                    fill="currentColor"
+                    aria-label="Saved"
+                  />
+                )}
+              </strong>
               <small>
                 #{p.id} · {p.subclass}
               </small>
@@ -469,6 +548,7 @@ export function PromptPanel({
 }
 
 type PageProps = {
+  bookmarks: Bookmarks;
   prompts: Prompt[];
   pool: Prompt[];
   matrix: Matrix;
@@ -520,6 +600,7 @@ const stateIcon: Record<ProgressState, LucideIcon> = {
   queued: Clock3,
 };
 export function LibraryPage({
+  bookmarks,
   prompts,
   pool,
   matrix,
@@ -535,7 +616,19 @@ export function LibraryPage({
     status = get("status"),
     query = get("q"),
     model = get("check");
+  const [expanded, expand] = useState(false);
+  const list = !progress && get("view") === "list";
+  const savedOnly = !progress && get("saved") === "1";
+  const activeFilters = [
+    collection,
+    get("inputs"),
+    model,
+    status,
+    get("class"),
+    get("subclass"),
+  ].filter(Boolean).length;
   const filtered = pool.filter((p) => {
+    if (savedOnly && !bookmarks.saved.has(p.id)) return false;
     if (collection && p.collection !== collection) return false;
     if (get("inputs") === "assets" && !p.asset) return false;
     if (get("inputs") === "image" && !p.asset?.endsWith(".png")) return false;
@@ -544,7 +637,7 @@ export function LibraryPage({
     if (query && !matches(p, query)) return false;
     if (!status) return true;
     if (status === "complete") return tally(p, matrix) === families.length;
-    if (status === "available") return Boolean(byPrompt.get(p.id)?.length);
+    if (status === "available") return byPrompt.get(p.id)?.some(playable);
     return families.some(
       (key) =>
         (!model || key === model) &&
@@ -568,7 +661,22 @@ export function LibraryPage({
   const set = (k: string) => (e: React.ChangeEvent<HTMLSelectElement>) =>
     go({ [k]: e.target.value });
   const view = (p: Prompt, detail = "") =>
-    go({ tab: "Compare", prompt: p.id, grid: "2×2", detail }, true);
+    go(
+      {
+        tab: "Compare",
+        prompt: p.id,
+        grid: "2×2",
+        detail,
+        browse: savedOnly
+          ? "saved"
+          : status === "complete"
+            ? "complete"
+            : status === "available"
+              ? "ready"
+              : "",
+      },
+      true,
+    );
   const nDone = prompts.reduce((sum, p) => sum + tally(p, matrix), 0);
   const nAll = prompts.length * families.length;
   return (
@@ -633,7 +741,7 @@ export function LibraryPage({
           <AttemptSummary matrix={matrix} />
         </>
       )}
-      <div className="filter-bar">
+      <div className={"filter-bar" + (expanded ? " expanded-filters" : "")}>
         <label className="search">
           <Search size={17} />
           <input
@@ -644,72 +752,139 @@ export function LibraryPage({
             onChange={(e) => go({ q: e.target.value }, false, true)}
           />
         </label>
-        {filters}
-        <select
-          aria-label="Collection"
-          value={collection}
-          onChange={set("collection")}
+        <button
+          className="library-filter"
+          aria-expanded={expanded}
+          aria-controls="library-filters"
+          aria-label="Prompt filters"
+          aria-pressed={expanded || activeFilters > 0}
+          onClick={() => expand(!expanded)}
         >
-          <option value="">All collections</option>
-          {[...new Set(prompts.map((p) => p.collection))].map((c) => (
-            <option key={c}>{c}</option>
-          ))}
-        </select>
-        <select
-          aria-label="Input type"
-          value={get("inputs")}
-          onChange={set("inputs")}
-        >
-          <option value="">All inputs</option>
-          <option value="assets">With files</option>
-          <option value="image">Images</option>
-          <option value="audio">Audio files</option>
-          <option value="inline">Text only</option>
-        </select>
-        <select aria-label="Run status" value={status} onChange={set("status")}>
-          <option value="">All statuses</option>
-          <option value="complete">All four verified</option>
-          <option value="available">Has results</option>
-          {Object.entries(titles).map(([k, label]) => (
-            <option value={k} key={k}>
-              {label}
-            </option>
-          ))}
-        </select>
-        {progress && (
+          <SlidersHorizontal size={17} /> {activeFilters || null}
+        </button>
+        <div id="library-filters">
+          {filters}
           <select
-            aria-label="Status for model"
-            value={model}
-            onChange={set("check")}
+            aria-label="Collection"
+            value={collection}
+            onChange={set("collection")}
           >
-            <option value="">Any model</option>
-            {families.map((k) => (
-              <option key={k} value={k}>
-                {matrix.models[k]}
+            <option value="">All collections</option>
+            {[...new Set(prompts.map((p) => p.collection))].map((c) => (
+              <option key={c}>{c}</option>
+            ))}
+          </select>
+          <select
+            aria-label="Input type"
+            value={get("inputs")}
+            onChange={set("inputs")}
+          >
+            <option value="">All inputs</option>
+            <option value="assets">With files</option>
+            <option value="image">Images</option>
+            <option value="audio">Audio files</option>
+            <option value="inline">Text only</option>
+          </select>
+          <select
+            aria-label="Run status"
+            value={status}
+            onChange={set("status")}
+          >
+            <option value="">All statuses</option>
+            <option value="complete">All four verified</option>
+            <option value="available">Has results</option>
+            {Object.entries(titles).map(([k, label]) => (
+              <option value={k} key={k}>
+                {label}
               </option>
             ))}
           </select>
-        )}
-        {(pool.length !== prompts.length ||
-          status ||
-          query ||
-          model ||
-          get("inputs") ||
-          collection) && (
-          <button
-            onClick={() => go({ tab: progress ? "Progress" : "Prompts" }, true)}
-          >
-            <X size={14} />
-            Reset
-          </button>
-        )}
+          {progress && (
+            <select
+              aria-label="Status for model"
+              value={model}
+              onChange={set("check")}
+            >
+              <option value="">Any model</option>
+              {families.map((k) => (
+                <option key={k} value={k}>
+                  {matrix.models[k]}
+                </option>
+              ))}
+            </select>
+          )}
+          {(savedOnly || query || activeFilters > 0) && (
+            <button
+              onClick={() =>
+                go(
+                  {
+                    tab: progress ? "Progress" : "Prompts",
+                    view: list ? "list" : "",
+                  },
+                  true,
+                )
+              }
+            >
+              <X size={14} />
+              Reset
+            </button>
+          )}
+        </div>
       </div>
       <div className="results-line">
-        <span>
+        {!progress && (
+          <div className="library-choices">
+            <button
+              aria-pressed={savedOnly}
+              onClick={() => go({ saved: savedOnly ? "" : "1" })}
+              title="Bookmarks on this device"
+            >
+              <Bookmark size={15} fill={savedOnly ? "currentColor" : "none"} />{" "}
+              Saved {bookmarks.saved.size}
+            </button>
+            <button
+              aria-pressed={status === "available"}
+              onClick={() =>
+                go({ status: status === "available" ? "" : "available" })
+              }
+            >
+              With results
+            </button>
+            <button
+              aria-pressed={status === "complete"}
+              onClick={() =>
+                go({ status: status === "complete" ? "" : "complete" })
+              }
+            >
+              All four verified
+            </button>
+          </div>
+        )}
+        <span aria-live="polite">
           {filtered.length.toLocaleString()}{" "}
           {filtered.length === 1 ? "prompt" : "prompts"}
         </span>
         {pager}
+        {!progress && (
+          <div className="shelf-modes" role="group" aria-label="Prompt view">
+            <button
+              aria-label="Card view"
+              title="Card view"
+              aria-pressed={!list}
+              onClick={() => go({ view: "", page: String(page) })}
+            >
+              <LayoutGrid size={16} />
+            </button>
+            <button
+              aria-label="List view"
+              title="Compact list"
+              aria-pressed={list}
+              onClick={() => go({ view: "list", page: String(page) })}
+            >
+              <List size={17} />
+            </button>
+          </div>
+        )}
       </div>
       {progress ? (
         <div className="table matrix-table">
@@ -761,12 +936,10 @@ export function LibraryPage({
           </table>
         </div>
       ) : (
-        <div className="shelf prompt-shelf">
+        <div className={"shelf prompt-shelf" + (list ? " prompt-list" : "")}>
           {visible.map((p) => {
             const n = tally(p, matrix);
-            const ready = (byPrompt.get(p.id) ?? []).filter(
-              (r) => !r.missing && !r.test?.errors,
-            );
+            const ready = (byPrompt.get(p.id) ?? []).filter(playable);
             return (
               <article key={p.id}>
                 <button className="open-brief" onClick={() => view(p)}>
@@ -790,14 +963,18 @@ export function LibraryPage({
                   </button>
                 )}
                 <div className="shelf-foot">
+                  <SaveButton prompt={p} bookmarks={bookmarks} />
                   <button
                     onClick={() => view(p, "prompt")}
+                    aria-label={"Instructions for " + p.name}
                     title={"Instructions for " + p.name}
                   >
                     {p.asset ? <Download size={14} /> : <FileText size={14} />}{" "}
-                    {p.asset
-                      ? "Kit + " + (p.asset.endsWith(".wav") ? "WAV" : "PNG")
-                      : "Prompt"}
+                    <span>
+                      {p.asset
+                        ? "Kit + " + (p.asset.endsWith(".wav") ? "WAV" : "PNG")
+                        : "Prompt"}
+                    </span>
                   </button>
                   <button onClick={() => view(p)}>
                     {n ? n + "/4 GPT" : "View task"} <ArrowRight size={15} />
@@ -809,7 +986,11 @@ export function LibraryPage({
         </div>
       )}
       {!filtered.length && (
-        <p className="empty">No prompts match these filters.</p>
+        <p className="empty">
+          {savedOnly && !bookmarks.saved.size
+            ? "Use the bookmark icon on any prompt to save it on this device."
+            : "No prompts match these filters."}
+        </p>
       )}
       <div className="results-line end">{pager}</div>
     </>
