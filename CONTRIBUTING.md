@@ -1,8 +1,18 @@
-# Contributing a render
+# Contributing to Renderfolio
 
-1. Add a prompt in `prompts/<id>.md` and register the ID, name, class, subclass and rules in `prompts/index.json`. The runner appends the chosen rules file with a blank line. Use `common` for scenes, `game` for games, `art` for animated illustrations and `sprites` for the sheet-based game. Freeze a new prompt ID for a changed challenge. Keep older prompts reproducible.
-2. For the built-in providers, authenticate locally and review the command and expected usage first. **The next example consumes model quota.** Run `npm ci && node scripts/vendor.mjs`, then `python3 scripts/record.py luna 001` for a single attempt. The first argument also accepts comma-separated keys or `all`. Additional numeric arguments select more prompts. The runner starts up to nine sessions in parallel. Game and art sessions have a 300-second limit and save a local Codex session for partial usage recovery. Sprite games have a 600-second limit. The runner copies the pinned PNG beside the game and attaches it as a visual input to Codex. The viewer resolves the local image inside its sandbox. Private logs remain under `~/.cache/renderfolio/v1/`. Existing directories are skipped.
-3. Review the generated file locally for private data, network access, navigation, unexpected scripts and resource use. Keep failures and report missing metrics. Never patch an output to improve its appearance.
-4. Run `python3 scripts/catalog.py` to import finished runs, then `npx playwright install chromium`, `node scripts/capture.mjs` and `python3 scripts/catalog.py` again. Inspect each preview and check `npm run check && npm run build`.
-5. For a later automated iteration, set `export RENDERFOLIO_ITERATION=2` before **both** recording and cataloging, increasing the number for each new iteration. For a manual contribution, add a fresh directory `public/runs/<prompt>/<model-key>/<iteration>/`. Copy the metadata schema of an existing run with a unique matching ID, exact model identifier, UTC time, SHA-256 digests and nullable usage fields. Save the unmodified HTML as a JSON string in `source.json`. Capture and catalog as above. Never overwrite a prior iteration.
-6. Submit only reviewed sources, previews, metadata and the refreshed catalog. Keep credentials, private logs, session identifiers and machine paths out of commits. Include any generation failures or differences from the protocol in the pull request.
+## A new prompt
+
+1. Add `prompts/NNN.md` and register the stable numeric ID, name, collection, class, subclass and rules in [prompts/index.json](prompts/index.json). Use a fresh ID if you change an existing question or input. Keep the previous version intact.
+2. Use [benchmark](prompts/benchmark.md) for a five-minute challenge or [grand](prompts/grand.md) for ten minutes. Existing prompts preserve their original rules. Set `controls` for keyboard interaction, and `game` for a playable game.
+3. Keep required images and WAVs in `public/assets`. Include their relative path in `asset` and SHA-256 in `assetHash`. Name a new per-task file `assets/NNN/input.png` or `assets/NNN/input.wav`. Specify the exact quoted relative filename in the brief. A reference sheet also records its one-based row and column in `panel`. Document provenance and make sure the input can be distributed publicly.
+4. Run `npm ci`, `node scripts/vendor.mjs`, `python3 scripts/catalog.py` and `npm run check`. Inspect the prompt and download kit locally with `npm run dev`. No model account is needed to test the gallery.
+
+## A model submission
+
+Follow the [reproduction guide](docs/reproducing.md) to generate, verify and collect a single run. The generation step consumes quota. The default matrix uses explicit model keys. The runner's separate `all` option includes additional providers.
+
+- Review the source and preview for unexpected code, network requests, identifying data and resource use. Keep failures in the private ledger. Preserve the model’s exact HTML.
+- Keep successful results in `public/runs/<prompt>/<model-key>/<iteration>/` with a unique ID, model version, UTC start, reasoning, elapsed time, nullable usage, digests and browser checks. The source is a JSON string in `source.json`. Include the preview, metadata, refreshed catalog and progress snapshot.
+- For a later iteration, set `RENDERFOLIO_ITERATION` to the next positive integer before recording and collecting. Never overwrite an earlier success. The progress page tracks iteration one. Additional ledgers stay in `.private/`.
+- Run `npm run check && npm run build`. With Chromium installed and the app running locally, use the browser tests under `scripts/` including `resources.mjs`, `browse.mjs`, `controls.mjs`, `game-controls.mjs`, `sprites.mjs`, `audit.mjs` and `smoke.mjs`. Supply the local base URL with its trailing slash as the first argument.
+- Describe any departures from the protocol in your pull request. Keep account details, private logs, session identifiers, credentials and personal machine paths out of commits.

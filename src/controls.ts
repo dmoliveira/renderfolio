@@ -35,6 +35,7 @@ export function useScreen() {
 }
 
 export const commands = [
+  ["/", "Find a prompt by name, number or keyword"],
   ["G", "Toggle GPT models in this layout"],
   ["Shift G", "Show GPT models in 2×2"],
   ["[ ]", "Previous or next prompt in this group"],

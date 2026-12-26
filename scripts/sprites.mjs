@@ -22,10 +22,10 @@ try {
     task.assetHash,
   );
   await page.waitForSelector(".poster");
-  assert.equal(await page.locator(".poster").count(), 3);
+  assert.equal(await page.locator(".poster").count(), 4);
   await page.locator("button.play").click();
   await page.waitForFunction(
-    () => document.querySelectorAll("iframe").length === 3,
+    () => document.querySelectorAll("iframe").length === 4,
   );
   await page.waitForFunction(() =>
     Array.from(document.querySelectorAll("iframe")).every(
@@ -56,7 +56,7 @@ try {
   await page.keyboard.press("Shift+x");
   await page.waitForSelector("dialog", { state: "detached" });
   assert.deepEqual(errors, []);
-  console.log("Sprite sheet, three games, viewer input and restart passed");
+  console.log("Sprite sheet, four games, viewer input and restart passed");
 } finally {
   await browser.close();
 }

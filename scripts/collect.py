@@ -1,0 +1,125 @@
+"""Verify completed benchmark attempts before importing their unmodified artifacts."""
+
+import argparse
+import concurrent.futures
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+from catalog import build, extract, prompts
+from record import ITERATION, PRIVATE, ROOT, models
+
+RESTRICTED = re.compile(
+    r"/Users/|192\.168\.|127\.0\.0\.1|localhost|BEGIN PRIVATE KEY|ghp_[a-zA-Z0-9]{30}|"
+    r"\b(?:sendBeacon|WebSocket|XMLHttpRequest)\s*\(|<script\b[^>]*src\s*=\s*[\"']https?:|"
+    r"<(?:iframe|object|embed|base)(?=[\s/>])|<meta\b[^>]*http-equiv|"
+    r"\b(?:parent|top)\.location|document\.cookie|\b(?:localStorage|sessionStorage)\b",
+    re.IGNORECASE,
+)
+
+
+def check(folder, task, key, refresh):
+    num = task["id"]
+    dest = ROOT / "public/runs" / num / key / f"{ITERATION:02d}"
+    if dest.exists():
+        return
+    file = folder / "work/index.html"
+    if not file.is_file() or file.is_symlink() or not file.stat().st_size:
+        return
+    data = extract(folder, key)
+    if data["model"] != models[key] or data["promptHash"] != task["hash"]:
+        raise ValueError(f"Run identity mismatch {num}/{key}")
+    if data.get("assetHash") != task.get("assetHash"):
+        raise ValueError(f"Asset mismatch {num}/{key}")
+    raw = file.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    text = raw.decode()
+    validation = folder / "validation.json"
+
+    def hold(reason):
+        (folder / "held.json").write_text(
+            json.dumps({"reason": reason, "sha256": digest})
+        )
+        print("hold", num, key, reason, flush=True)
+
+    if RESTRICTED.search(text):
+        return hold("source review")
+    if task.get("asset") and Path(task["asset"]).name not in text:
+        return hold("asset reference")
+    if (
+        refresh
+        or not validation.exists()
+        or validation.stat().st_mtime < file.stat().st_mtime
+    ):
+        try:
+            with (folder / "browser.log").open("w") as log:
+                subprocess.run(
+                    ["node", "scripts/verify-run.mjs", str(folder), num],
+                    cwd=ROOT,
+                    timeout=60,
+                    check=True,
+                    stdout=log,
+                    stderr=log,
+                )
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError):
+            return hold("browser capture")
+    report = json.loads(validation.read_text())
+    if report["errors"]:
+        return hold("browser errors")
+    if data["exit"] and not data.get("interruption"):
+        return hold("CLI interrupted")
+    if file.read_bytes() != raw:
+        raise RuntimeError("Source changed during capture")
+    data.update(
+        company="OpenAI",
+        agent="Codex",
+        name=key.title(),
+        id=f"{num}/{key}/{ITERATION:02d}",
+        iteration=ITERATION,
+        bytes=len(raw),
+        lines=len(raw.splitlines()),
+        sha256=digest,
+        test=report["test"],
+    )
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=ROOT / ".private") as staging:
+        output = Path(staging) / "run"
+        output.mkdir()
+        (output / "metadata.json").write_text(json.dumps(data, indent=2) + "\n")
+        (output / "source.json").write_text(json.dumps(text))
+        shutil.copyfile(folder / "preview.jpg", output / "preview.jpg")
+        output.rename(dest)
+    (folder / "held.json").unlink(missing_ok=True)
+    print("verified", num, key, flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("ids", nargs="*")
+    parser.add_argument("--refresh", action="store_true")
+    parser.add_argument("--workers", type=int, default=2)
+    args = parser.parse_args()
+    os.umask(0o077)
+    (ROOT / ".private").mkdir(exist_ok=True)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+        jobs = []
+        for task in prompts:
+            if args.ids and task["id"] not in args.ids:
+                continue
+            for key in ("luna", "terra", "sol", "astra"):
+                folder = PRIVATE / task["id"] / key
+                if (folder / "record.json").exists() and (
+                    args.refresh or not (folder / "held.json").exists()
+                ):
+                    jobs.append(pool.submit(check, folder, task, key, args.refresh))
+        for job in jobs:
+            job.result()
+    build()
+    from progress import snapshot
+
+    snapshot()

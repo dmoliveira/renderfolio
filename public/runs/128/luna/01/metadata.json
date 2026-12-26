@@ -1,0 +1,32 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "128",
+  "started": "2026-12-26T01:14:45.372849+00:00",
+  "promptHash": "5a3be252a63917c62e401753837ef0b03c5fac36a4bb4b6c32f5b1417b625c0f",
+  "limitSeconds": 300,
+  "seconds": 231.93,
+  "exit": 0,
+  "input": 206053,
+  "output": 11649,
+  "cached": 174919,
+  "reasoning": 4045,
+  "total": 217702,
+  "calls": 7,
+  "cost": 0.01068709,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "128/luna/01",
+  "iteration": 1,
+  "bytes": 18361,
+  "lines": 383,
+  "sha256": "9374489695baaf3eab1a92a75f63946e39a0fa5659fc93279fcf74c0c952a014",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "visibleMs": 303,
+    "errors": 0
+  },
+  "savedSeconds": 223.04,
+  "estimate": "2026-12-25"
+}

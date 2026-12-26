@@ -1,0 +1,33 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "060",
+  "started": "2026-12-26T01:30:09.812436+00:00",
+  "promptHash": "19636aba33ea07b2804b4f7db68113c5e30baeff2b9ba63ae4306d4c4d15e199",
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 285.3,
+  "exit": 0,
+  "input": 551758,
+  "output": 11486,
+  "cached": 522727,
+  "reasoning": 2488,
+  "total": 563244,
+  "calls": 36,
+  "cost": 0.2251947,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "060/sol/01",
+  "iteration": 1,
+  "bytes": 14780,
+  "lines": 307,
+  "sha256": "388b040c7f5ee9a01ececcc1f62b3a7bdece0e0863be21e272adb0394e76b6a4",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "visibleMs": 68,
+    "errors": 0
+  },
+  "savedSeconds": 259.99,
+  "estimate": "2026-12-25"
+}

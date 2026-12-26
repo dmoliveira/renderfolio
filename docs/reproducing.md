@@ -1,0 +1,71 @@
+# Reproduce a challenge
+
+[Browse the briefs](https://dmoliveira.github.io/renderfolio/?tab=Prompts) · [Four-model coverage](https://dmoliveira.github.io/renderfolio/?tab=Progress) · [Input index](../prompts/index.json)
+
+## Start with the same inputs
+
+1. Open a challenge, choose **View prompt**, then **Download kit**. The site verifies SHA-256 checksums before creating the ZIP. The kit contains the complete combined `prompt.md`, the pinned Three.js bundle, its license, a manifest and any required PNG or WAV. The full names, dimensions and crop instructions belong to the prompt.
+2. Create a fresh working directory for each model. Put only `three.js` and the supplied input file, if any, in it. Preserve file names. Give the model the exact text of `prompt.md` as one turn. Attach the same PNG as an image when present. WAV inputs are local files that the model can inspect and process. Keep reference answers, previous submissions, assessments and example renders outside the working directory.
+3. Record the model ID, reasoning effort, agent version, start time, elapsed time, token usage and timeout status. Save the unmodified `index.html`. A regenerated answer may differ even when every input byte is identical.
+4. Use the sandboxed viewer described below. Test the same viewport and the same user actions before drawing conclusions. Save a separate iteration for any change to a passing submission.
+
+The Git files behind a prompt are `prompts/NNN.md`, a single newline and `prompts/<rules>.md`, all encoded in UTF-8. The archive records the digest of that exact concatenation. Each task names its rules in the [index](../prompts/index.json). Keep the trailing newlines. The ZIP already contains this combined text. All inline datasets and starter fragments are included there.
+
+### Assets
+
+| Input | Location and use |
+| --- | --- |
+| Sprites | The [original fox and forest pack](../public/assets/015/forest.png) is the actual irregular 1536 × 1024 PNG. Suggested sound names printed on it are labels. |
+| Reference panels | The [four contact sheets](reference-sheets.md) contain 12 panels each. `panel` in the index gives the one-based row and column for the starting panel. All models receive the entire sheet. |
+| Visual reasoning | Questions 774–783 and 787 have individual PNGs. The mirror image is a synthetic photograph. The other ten diagrams come from [a vector drawing script](../scripts/diagrams.mjs). |
+| Audio | Questions 874–883 have individual 24 kHz PCM WAVs. The [audio notes](fixtures/README.md) describe the fixed recordings and the signal generator. |
+| Other tasks | Instructions contain the necessary data, constraints or directions to create original material. No separate reference asset is needed. |
+
+Use the distributed files for repeat trials. Regenerating stochastic media can produce different images, voices or acoustics. The generation notes support inspection and further experiments.
+
+## Run the benchmark locally
+
+Use Node 24 or later, Python 3.10 or later and a current authenticated Codex CLI with the required models. Use a clean checkout. Only the generation commands consume model quota.
+
+```sh
+npm ci
+node scripts/vendor.mjs
+npx playwright install chromium
+npm run check
+```
+
+The small example below starts four independent submissions for one prompt. The default iteration is 1. An existing local or published submission is skipped. Use a new positive iteration for a repeat and keep that value set while collecting.
+
+```sh
+export RENDERFOLIO_ITERATION=2
+python3 scripts/record.py --live-usage --workers 4 luna,terra,sol,astra 059
+python3 scripts/collect.py 059
+npm run check
+npm run dev
+```
+
+For a copy of the current matrix, leave the iteration at 1. For a new benchmark in a clean fork, pass an explicit list of IDs after the model keys. Process prompts in batches suited to the available quota, disk and memory. The runner skips existing attempts without issuing a second request. Check the logs before relaunching after any interruption.
+
+To test a locally generated `index.html` without submitting it, place the file in a fresh directory called `work` inside an empty temporary folder. Run `node scripts/verify-run.mjs /path/to/temporary-folder 059` from this checkout. This writes a private preview and validation report into that temporary folder. The viewer injects the registered input and engine for the given prompt. Open the temporary folder only in a trusted local environment.
+
+## Measurements
+
+- The four-model track uses GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol and GPT-6.3 Astra at xhigh. Display order is a browsing preference. The specific model IDs are in the [runner](../scripts/record.py) and per-run metadata. Future provider changes behind an ID can affect exact reproducibility.
+- Original prompts 001–003 have no fixed clock. 004–014 have five minutes and 015 has ten. Grand Challenges 016–027 have ten minutes. 028–893 have five minutes. A time limit is a ceiling. A model may finish early.
+- Expanded runs use a single independent Codex turn, with isolated files and no web search, saved memories or subagents. The initial recordings use `codex exec`. The live-usage option uses the same Codex CLI over stdio, checks the requested model and xhigh, and saves incremental usage counters. The run details identify this recorder. Sessions can finish between reports.
+- The timer starts at process launch. Inputs are pinned before launch. The browser check occurs after generation. A file saved before a timeout can be displayed if it passes. A partial usage figure is marked with an asterisk and can exclude the unfinished request. Missing counts stay empty. Costs use [the rate card](../public/prices-2026-12-25.json) and are estimates of API equivalents.
+- Source, prompt and input digests support content verification. The HTML is stored as JSON and displayed inside a scripts-only frame with no same-origin access. For PNGs and WAVs the viewer replaces quoted local file names with data URLs. The capture browser aborts external requests.
+- The browser loads each new render at 960 × 540, checks for exceptions and a nonblank preview, and exercises basic game input. A passing render can still have incorrect calculations, incomplete interactions, a poor composition or missing sounds. Evaluate the actual result against the prompt.
+- Public progress is a timestamped snapshot of the first four-model matrix. A held attempt has no playable submission. Prior historical records may include failed runs in History and Statistics. The public comparison grid excludes those errors. A retry uses the same task in a fresh folder. Its attempt number is shown separately from the iteration. A selected result’s time and cost describe that attempt.
+
+## Private review
+
+`python3 scripts/progress.py` records per-attempt status in `.private/runs.csv` and produces a sanitized first-iteration snapshot in `public/progress.json`. Keep the CSV, command logs and working folders outside the public archive. Inspect validation errors locally before choosing a retry.
+
+```sh
+python3 scripts/collect.py --refresh 059
+python3 scripts/retry.py --models sol --workers 1 --live-usage 059
+python3 scripts/collect.py 059
+```
+
+Retrying only applies to held attempts or attempts that saved no file. It moves the original into the private attempts directory. Never edit a submission by hand. A different prompt, different asset or feedback intervention belongs in a separately identified benchmark.

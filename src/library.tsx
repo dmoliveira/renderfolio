@@ -1,0 +1,782 @@
+import React, { useEffect, useRef, useState } from "react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Atom,
+  AudioLines,
+  Binary,
+  Box,
+  Boxes,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  CircleAlert,
+  Clock3,
+  Code2,
+  Copy,
+  Download,
+  FileText,
+  Gamepad2,
+  Globe2,
+  Images,
+  Layers3,
+  Lightbulb,
+  LoaderCircle,
+  Monitor,
+  Network,
+  Palette,
+  Search,
+  Sparkles,
+  X,
+  type LucideIcon,
+} from "lucide-react";
+import {
+  families,
+  type Matrix,
+  type Prompt,
+  type Run,
+  type ProgressState,
+} from "./types";
+
+export type Index = Map<string, Run[]>;
+const art: Record<string, [LucideIcon, string]> = {
+  "3D scenes": [Box, "#a9acfe"],
+  Games: [Gamepad2, "#ffaa84"],
+  Art: [Palette, "#eb95bf"],
+  "Grand Challenges": [Sparkles, "#ffce74"],
+  "Creative challenges": [Lightbulb, "#d996f9"],
+  "Visual art and motion": [Palette, "#fb92bf"],
+  "3D objects and materials": [Boxes, "#99b7f9"],
+  "3D worlds": [Globe2, "#8cd8e7"],
+  "Image editing and asset handling": [Images, "#b4a0fa"],
+  "Physical simulation": [Atom, "#70dfc7"],
+  "Visual applications": [Monitor, "#96d5ff"],
+  "Games and interactive systems": [Gamepad2, "#ffae80"],
+  "Diagrams and data visualization": [Network, "#d6afff"],
+  "Reasoning and problem solving": [Binary, "#ffd483"],
+  "Software engineering": [Code2, "#a7caf8"],
+  "Audio and music": [AudioLines, "#e9a3db"],
+};
+export const titles: Record<ProgressState, string> = {
+  verified: "Verified",
+  running: "Running",
+  held: "Held",
+  saved: "Awaiting checks",
+  queued: "Queued",
+};
+const areaLabel: Record<string, string> = {
+  Games: "Original games",
+  Art: "Famous places",
+  "3D scenes": "Original 3D scenes",
+  "Games and interactive systems": "Games",
+  "Diagrams and data visualization": "Diagrams & data",
+  "Image editing and asset handling": "Images & sprites",
+  "Reasoning and problem solving": "Reasoning",
+  "3D objects and materials": "Objects & materials",
+  "Visual art and motion": "Art & motion",
+};
+export function Glyph({ area, size = 16 }: { area: string; size?: number }) {
+  const [Icon, color] = art[area] ?? [Layers3, "currentColor"];
+  return <Icon size={size} color={color} aria-hidden="true" />;
+}
+export function tally(p: Prompt, matrix: Matrix) {
+  return families.filter((k) => matrix.states[p.id]?.[k] === "verified").length;
+}
+function Cover({
+  p,
+  byPrompt,
+  small = false,
+}: {
+  p: Prompt;
+  byPrompt: Index;
+  small?: boolean;
+}) {
+  const r = byPrompt.get(p.id)?.find((v) => !v.missing && !v.test?.firstError);
+  return (
+    <span
+      aria-hidden="true"
+      className={"cover" + (small ? " thumb" : "")}
+      style={
+        { "--accent": art[p.class]?.[1] ?? "#7adcc0" } as React.CSSProperties
+      }
+    >
+      {r ? (
+        <img
+          src={"./runs/" + r.id + "/preview.jpg"}
+          loading="lazy"
+          decoding="async"
+          alt=""
+        />
+      ) : (
+        <>
+          <i />
+          <Glyph area={p.class} size={small ? 20 : 42} />
+        </>
+      )}
+    </span>
+  );
+}
+type SidebarProps = {
+  prompts: Prompt[];
+  prompt: Prompt;
+  classes: string[];
+  group: Prompt[];
+  byPrompt: Index;
+  chooseClass: (c: string) => void;
+  choosePrompt: (p: Prompt) => void;
+  subPicker: React.ReactNode;
+  browse: () => void;
+  find: () => void;
+  matrix: Matrix;
+};
+export function Sidebar({
+  prompts,
+  prompt,
+  classes,
+  chooseClass,
+  choosePrompt,
+  group,
+  byPrompt,
+  subPicker,
+  browse,
+  find,
+  matrix,
+}: SidebarProps) {
+  const selected = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const el = selected.current;
+    const list = el?.closest(".tree");
+    if (el && list) {
+      const bounds = el.getBoundingClientRect(),
+        frame = list.getBoundingClientRect();
+      if (bounds.top < frame.top || bounds.bottom > frame.bottom)
+        list.scrollTop +=
+          bounds.top - frame.top - Math.min(124, frame.height / 3);
+    }
+  }, [prompt]);
+  return (
+    <aside className="library">
+      <div className="side-head">
+        <button onClick={find} className="finder" aria-label="Find a prompt">
+          <Search size={16} /> Find a prompt <kbd>/</kbd>
+        </button>
+        <div className="side-title">
+          <b>Library</b>
+          <button onClick={browse}>
+            All {prompts.length} <ArrowUpRight size={13} />
+          </button>
+        </div>
+      </div>
+      <div className="tree classes" role="group" aria-label="Class">
+        {classes.map((c) => (
+          <React.Fragment key={c}>
+            <button
+              className="area"
+              aria-label={c}
+              title={c}
+              aria-expanded={c === prompt.class}
+              aria-pressed={c === prompt.class}
+              onClick={() => chooseClass(c)}
+            >
+              <Glyph area={c} />
+              <span>{areaLabel[c] ?? c}</span>
+              {c === prompt.class ? (
+                <ChevronDown size={15} />
+              ) : (
+                <small>{prompts.filter((p) => p.class === c).length}</small>
+              )}
+            </button>
+            {c === prompt.class && (
+              <div className="branch">
+                {subPicker}
+                <div className="tabs">
+                  {group.map((t) => {
+                    const n = tally(t, matrix);
+                    return (
+                      <button
+                        key={t.id}
+                        ref={prompt === t ? selected : null}
+                        className={t === prompt ? "active" : ""}
+                        aria-current={t === prompt ? "page" : undefined}
+                        onClick={() => choosePrompt(t)}
+                      >
+                        <Cover p={t} byPrompt={byPrompt} small />
+                        <span>
+                          <strong>{t.name}</strong>
+                          <small>
+                            #{t.id} <em>·</em> {n ? n + "/4 GPT" : "Pending"}
+                          </small>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </React.Fragment>
+        ))}
+      </div>
+    </aside>
+  );
+}
+export function matches(p: Prompt, value: string) {
+  const search = [
+    p.id,
+    p.idea,
+    p.name,
+    p.class,
+    p.subclass,
+    p.collection,
+    p.text.split("\n\n").slice(0, 2).join(" "),
+    p.asset?.split("/").pop(),
+  ]
+    .join(" ")
+    .toLowerCase();
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/^#/, "")
+    .split(/\s+/)
+    .every((s) => search.includes(s));
+}
+export function Find({
+  prompts,
+  byPrompt,
+  choose,
+  matrix,
+}: {
+  prompts: Prompt[];
+  byPrompt: Index;
+  choose: (p: Prompt) => void;
+  matrix: Matrix;
+}) {
+  const [query, set] = useState("");
+  const [i, cursor] = useState(0);
+  useEffect(() => {
+    document.querySelector<HTMLInputElement>(".quick input")?.focus();
+  }, []);
+  const filtered = prompts
+    .filter((p) => matches(p, query))
+    .sort(
+      (a, b) =>
+        Number(b.id === query || b.idea === query) -
+        Number(a.id === query || a.idea === query),
+    );
+  const page = filtered.slice(0, 60);
+  const current = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    current.current?.scrollIntoView({ block: "nearest" });
+  }, [i]);
+  return (
+    <div className="quick">
+      <label className="search">
+        <Search size={18} />
+        <input
+          type="search"
+          aria-label="Search all prompts"
+          autoFocus
+          value={query}
+          placeholder="Name, number, topic, input file…"
+          onChange={(e) => {
+            set(e.target.value);
+            cursor(0);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && page[i]) choose(page[i]);
+            else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+              e.preventDefault();
+              cursor((prev) =>
+                page.length
+                  ? (prev + (e.key === "ArrowDown" ? 1 : -1) + page.length) %
+                    page.length
+                  : 0,
+              );
+            }
+          }}
+        />
+      </label>
+      <p>
+        {filtered.length.toLocaleString()} matches{" "}
+        {page.length < filtered.length ? "· Showing the first 60" : ""}
+      </p>
+      <div className="quick-list">
+        {page.map((p, k) => (
+          <button
+            className={i === k ? "current" : ""}
+            onClick={() => choose(p)}
+            key={p.id}
+            ref={i === k ? current : null}
+          >
+            <Cover byPrompt={byPrompt} p={p} small />
+            <span>
+              <strong>{p.name}</strong>
+              <small>
+                #{p.id} · {p.subclass}
+              </small>
+            </span>
+            <small>{tally(p, matrix)}/4</small>
+            <ArrowRight size={16} />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function PromptPanel({
+  p,
+  matrix,
+  git,
+}: {
+  p: Prompt;
+  matrix: Matrix;
+  git: string;
+}) {
+  const [busy, setBusy] = useState(false),
+    [notice, say] = useState("");
+  const wav = p.asset?.endsWith(".wav");
+  const inputName = p.asset?.split("/").pop();
+  async function download() {
+    setBusy(true);
+    say("");
+    try {
+      const { downloadPrompt } = await import("./pack");
+      await downloadPrompt(p, matrix.models);
+      say("Files verified. Download started.");
+    } catch (e) {
+      say(
+        e instanceof Error ? e.message : "Download failed. Please try again.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+  const copy = () =>
+    navigator.clipboard
+      .writeText(p.text)
+      .then(() => say("Prompt copied"))
+      .catch(() => say("Select and copy the prompt text above."));
+  return (
+    <div className="brief">
+      <div className="brief-actions">
+        <button className="play" onClick={download} disabled={busy}>
+          {busy ? <LoaderCircle size={16} /> : <Download size={16} />}Download
+          kit
+        </button>
+        <button onClick={copy}>
+          <Copy size={16} />
+          Copy prompt
+        </button>
+        <a
+          className="tag"
+          href={git + "/blob/main/prompts/" + p.id + ".md"}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Brief <ArrowUpRight size={14} />
+        </a>
+        <a
+          className="tag"
+          href={git + "/blob/main/prompts/" + p.rules + ".md"}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Rules <ArrowUpRight size={14} />
+        </a>
+      </div>
+      <p role="status">{notice}</p>
+      <div className="prompt-text">{p.text}</div>
+      <h3>Reproduction kit</h3>
+      <p>
+        Exact instructions, a file manifest with SHA-256 checksums, Three.js
+        r188 with OrbitControls and its license
+        {p.asset ? ", plus the original input below" : ""}.
+      </p>
+      {p.asset && (
+        <div className="asset-box">
+          {wav ? (
+            <audio controls preload="none" src={"./" + p.asset} />
+          ) : (
+            <a
+              target="_blank"
+              rel="noreferrer"
+              href={"./" + p.asset}
+              className="sheet"
+            >
+              <img alt={p.name + " reference"} src={"./" + p.asset} />
+              {p.panel && (
+                <b
+                  style={{
+                    top: ((p.panel[0] - 1) * 100) / 3 + "%",
+                    left: (p.panel[1] - 1) * 25 + "%",
+                  }}
+                />
+              )}
+            </a>
+          )}
+          <div>
+            <strong>{inputName}</strong>
+            {p.panel && (
+              <p>
+                Row {p.panel[0]}, column {p.panel[1]} from the top left
+              </p>
+            )}
+            <a download={inputName} href={"./" + p.asset}>
+              <Download size={15} /> Original {wav ? "WAV" : "PNG"}
+            </a>
+          </div>
+        </div>
+      )}
+      <details>
+        <summary>Verify files</summary>
+        <p>Prompt SHA-256</p>
+        <code>{p.hash}</code>
+        {p.assetHash && (
+          <>
+            <p>Input SHA-256</p>
+            <code>{p.assetHash}</code>
+          </>
+        )}
+        <a
+          href={git + "/blob/main/docs/reproducing.md"}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Reproduction guide ↗
+        </a>
+      </details>
+    </div>
+  );
+}
+
+type PageProps = {
+  prompts: Prompt[];
+  pool: Prompt[];
+  matrix: Matrix;
+  byPrompt: Index;
+  lookup: Map<string, Run>;
+  get: (k: string) => string;
+  go: (v: Record<string, string>, reset?: boolean, replace?: boolean) => void;
+  filters: React.ReactNode;
+  progress: boolean;
+};
+export function Pager({
+  page,
+  count,
+  change,
+}: {
+  page: number;
+  count: number;
+  change: (n: number) => void;
+}) {
+  if (count <= 1) return null;
+  return (
+    <div className="pager">
+      <button
+        aria-label="Previous page"
+        disabled={page <= 1}
+        onClick={() => change(page - 1)}
+      >
+        <ChevronLeft size={16} />
+      </button>
+      <span>
+        {page} / {count}
+      </span>
+      <button
+        aria-label="Next page"
+        disabled={page >= count}
+        onClick={() => change(page + 1)}
+      >
+        <ChevronRight size={16} />
+      </button>
+    </div>
+  );
+}
+const stateIcon: Record<ProgressState, LucideIcon> = {
+  verified: Check,
+  held: CircleAlert,
+  running: LoaderCircle,
+  saved: Clock3,
+  queued: Clock3,
+};
+export function LibraryPage({
+  prompts,
+  pool,
+  matrix,
+  byPrompt,
+  get,
+  go,
+  lookup,
+  filters,
+  progress,
+}: PageProps) {
+  const collection = get("collection"),
+    status = get("status"),
+    query = get("q"),
+    model = get("check");
+  const filtered = pool.filter((p) => {
+    if (collection && p.collection !== collection) return false;
+    if (get("inputs") === "assets" && !p.asset) return false;
+    if (get("inputs") === "image" && !p.asset?.endsWith(".png")) return false;
+    if (get("inputs") === "audio" && !p.asset?.endsWith(".wav")) return false;
+    if (get("inputs") === "inline" && p.asset) return false;
+    if (query && !matches(p, query)) return false;
+    if (!status) return true;
+    if (status === "complete") return tally(p, matrix) === families.length;
+    if (status === "available") return Boolean(byPrompt.get(p.id)?.length);
+    return families.some(
+      (key) =>
+        (!model || key === model) &&
+        (matrix.states[p.id]?.[key] ?? "queued") === status,
+    );
+  });
+  const per = progress ? 40 : 24,
+    count = Math.max(1, Math.ceil(filtered.length / per)),
+    page = Math.min(count, Math.max(1, parseInt(get("page")) || 1));
+  const visible = filtered.slice((page - 1) * per, page * per);
+  const pager = (
+    <Pager
+      page={page}
+      count={count}
+      change={(n) => {
+        go({ page: String(n) });
+        window.scrollTo({ top: 0 });
+      }}
+    />
+  );
+  const set = (k: string) => (e: React.ChangeEvent<HTMLSelectElement>) =>
+    go({ [k]: e.target.value });
+  const view = (p: Prompt, detail = "") =>
+    go({ tab: "Compare", prompt: p.id, grid: "2×2", detail }, true);
+  const nDone = prompts.reduce((sum, p) => sum + tally(p, matrix), 0);
+  const nAll = prompts.length * families.length;
+  return (
+    <>
+      {progress && (
+        <>
+          <div className="summary-bar">
+            <strong>
+              {nDone.toLocaleString()}{" "}
+              <span>/ {nAll.toLocaleString()} verified</span>
+            </strong>
+            <span>
+              {prompts.filter((p) => tally(p, matrix) === 4).length} complete
+              sets · {matrix.retries} retries
+            </span>
+            <small>
+              Snapshot {matrix.updated.slice(0, 16).replace("T", " ")} UTC
+            </small>
+          </div>
+          <div className="model-progress">
+            {families.map((key) => {
+              const n = (state: ProgressState) =>
+                prompts.filter(
+                  (p) => (matrix.states[p.id]?.[key] ?? "queued") === state,
+                ).length;
+              const passed = n("verified"),
+                ratio = passed / prompts.length;
+              return (
+                <button
+                  key={key}
+                  aria-pressed={model === key}
+                  onClick={() =>
+                    go({
+                      check: model === key ? "" : key,
+                      status:
+                        model === key
+                          ? ""
+                          : status && status in titles
+                            ? status
+                            : "verified",
+                    })
+                  }
+                >
+                  <div>
+                    <strong>{matrix.models[key]}</strong>
+                    <span>{(ratio * 100).toFixed(1)}%</span>
+                  </div>
+                  <div className="meter">
+                    <i style={{ width: 100 * ratio + "%" }} />
+                  </div>
+                  <div>
+                    <span>{passed} verified</span>
+                    <small>
+                      {n("running")} running · {n("held")} held
+                    </small>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </>
+      )}
+      <div className="filter-bar">
+        <label className="search">
+          <Search size={17} />
+          <input
+            type="search"
+            placeholder="Search name, ID or task…"
+            value={query}
+            aria-label="Search prompts"
+            onChange={(e) => go({ q: e.target.value }, false, true)}
+          />
+        </label>
+        {filters}
+        <select
+          aria-label="Collection"
+          value={collection}
+          onChange={set("collection")}
+        >
+          <option value="">All collections</option>
+          {[...new Set(prompts.map((p) => p.collection))].map((c) => (
+            <option key={c}>{c}</option>
+          ))}
+        </select>
+        <select
+          aria-label="Input type"
+          value={get("inputs")}
+          onChange={set("inputs")}
+        >
+          <option value="">All inputs</option>
+          <option value="assets">With files</option>
+          <option value="image">Images</option>
+          <option value="audio">Audio files</option>
+          <option value="inline">Text only</option>
+        </select>
+        <select aria-label="Run status" value={status} onChange={set("status")}>
+          <option value="">All statuses</option>
+          <option value="complete">All four verified</option>
+          <option value="available">Has results</option>
+          {Object.entries(titles).map(([k, label]) => (
+            <option value={k} key={k}>
+              {label}
+            </option>
+          ))}
+        </select>
+        {progress && (
+          <select
+            aria-label="Status for model"
+            value={model}
+            onChange={set("check")}
+          >
+            <option value="">Any model</option>
+            {families.map((k) => (
+              <option key={k} value={k}>
+                {matrix.models[k]}
+              </option>
+            ))}
+          </select>
+        )}
+        {(pool.length !== prompts.length ||
+          status ||
+          query ||
+          model ||
+          get("inputs") ||
+          collection) && (
+          <button
+            onClick={() => go({ tab: progress ? "Progress" : "Prompts" }, true)}
+          >
+            <X size={14} />
+            Reset
+          </button>
+        )}
+      </div>
+      <div className="results-line">
+        <span>
+          {filtered.length.toLocaleString()}{" "}
+          {filtered.length === 1 ? "prompt" : "prompts"}
+        </span>
+        {pager}
+      </div>
+      {progress ? (
+        <div className="table matrix-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Prompt</th>
+                {families.map((key) => (
+                  <th key={key}>{matrix.models[key]}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {visible.map((p) => (
+                <tr key={p.id}>
+                  <td>
+                    <button onClick={() => view(p)}>
+                      <Glyph area={p.class} />
+                      <small>{p.id}</small>
+                      {p.name}
+                    </button>
+                  </td>
+                  {families.map((key) => {
+                    const status = matrix.states[p.id]?.[key] ?? "queued";
+                    const entry = lookup.get(p.id + "/" + key + "/01"),
+                      Icon = stateIcon[status];
+                    const cell = (
+                      <>
+                        <Icon size={14} />
+                        {titles[status]}
+                      </>
+                    );
+                    return (
+                      <td key={key} className={status}>
+                        {entry && status === "verified" ? (
+                          <button onClick={() => view(p, entry.id)}>
+                            {cell}
+                            <ArrowUpRight size={13} />
+                          </button>
+                        ) : (
+                          <span>{cell}</span>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div className="shelf prompt-shelf">
+          {visible.map((p) => {
+            const n = tally(p, matrix);
+            return (
+              <article key={p.id}>
+                <button className="open-brief" onClick={() => view(p)}>
+                  <Cover p={p} byPrompt={byPrompt} />
+                  <span className="library-id">#{p.id}</span>
+                  <span className="library-meta">
+                    <Glyph area={p.class} size={14} />
+                    {p.subclass}
+                  </span>
+                  <strong>{p.name}</strong>
+                  <span className="task-line">{p.text.split("\n")[0]}</span>
+                </button>
+                <div className="shelf-foot">
+                  <button
+                    onClick={() => view(p, "prompt")}
+                    title={"Instructions for " + p.name}
+                  >
+                    {p.asset ? <Download size={14} /> : <FileText size={14} />}{" "}
+                    {p.asset
+                      ? "Kit + " + (p.asset.endsWith(".wav") ? "WAV" : "PNG")
+                      : "Prompt"}
+                  </button>
+                  <button onClick={() => view(p)}>
+                    {n ? n + "/4 GPT" : "View task"} <ArrowRight size={15} />
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+      {!filtered.length && (
+        <p className="empty">No prompts match these filters.</p>
+      )}
+      <div className="results-line end">{pager}</div>
+    </>
+  );
+}

@@ -1,0 +1,32 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "023",
+  "started": "2026-12-26T01:06:18.089030+00:00",
+  "promptHash": "20d56e96918d92311b646ab9d6c01648cab1953fb66d323ec7aef8d722a622ca",
+  "limitSeconds": 600,
+  "seconds": 185.33,
+  "exit": 0,
+  "input": 177021,
+  "output": 9255,
+  "cached": 157446,
+  "reasoning": 1616,
+  "total": 186276,
+  "calls": 6,
+  "cost": 0.0737223,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "023/terra/01",
+  "iteration": 1,
+  "bytes": 18902,
+  "lines": 36,
+  "sha256": "21adbe134794fc3315d22921dae0c6a7565982c844b554762ed08704062fb165",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "visibleMs": 244,
+    "errors": 0
+  },
+  "savedSeconds": 179.69,
+  "estimate": "2026-12-25"
+}

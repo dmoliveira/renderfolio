@@ -7,10 +7,19 @@ try {
   });
   const site = process.argv[2] || "http://localhost:4188/";
   const errors = [];
+  const data = await (await page.request.get(site + "catalog.json")).json();
+  const cases = data.runs.filter((r) => ["005", "007"].includes(r.prompt));
+  const available = cases.filter((r) => !r.missing && !r.test?.errors);
   page.on("pageerror", (e) => errors.push(e.message));
   const query = (key) => new URL(page.url()).searchParams.get(key);
-  const choose = (name) =>
-    page.locator(".classes").getByRole("button", { name, exact: true }).click();
+  const choose = async (name) => {
+    if (await page.locator(".classes").count())
+      await page
+        .locator(".classes")
+        .getByRole("button", { name, exact: true })
+        .click();
+    else await page.selectOption('select[aria-label="Class"]', name);
+  };
   await page.goto(site + "?family=gpt&grid=2×2");
   await page.click("text=Choose runs");
   await page.locator('input[value="001/luna/01"]').check();
@@ -64,7 +73,11 @@ try {
             : "article",
         )
         .count(),
-      tab === "Prompts" ? 2 : 6,
+      tab === "Prompts"
+        ? 2
+        : tab === "Statistics"
+          ? cases.length
+          : Math.min(6, available.length),
     );
   }
   assert.deepEqual(errors, []);

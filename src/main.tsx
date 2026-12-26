@@ -3,64 +3,44 @@ import { flushSync } from "react-dom";
 import { commands, useScreen } from "./controls";
 import { createRoot } from "react-dom/client";
 import { frame } from "./frame";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Clock3,
+  Eye,
+  EyeOff,
+  FileText,
+  Grid2X2,
+  Keyboard,
+  Layers3,
+  Maximize2,
+  Menu,
+  Minimize2,
+  PanelLeft,
+  PanelLeftClose,
+  Play,
+  Search,
+  Share2,
+  SlidersHorizontal,
+  Square,
+  Zap,
+} from "lucide-react";
+import {
+  Sidebar,
+  PromptPanel,
+  Find,
+  LibraryPage,
+  Pager,
+  Glyph,
+  tally,
+  type Index,
+} from "./library";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/inter";
 import "./style.css";
-type Run = {
-  id: string;
-  company: string;
-  model: string;
-  name: string;
-  agent: string;
-  started: string;
-  effort: string;
-  prompt: string;
-  iteration: number;
-  seconds: number;
-  limitSeconds?: number;
-  firstOutput?: number;
-  partialUsage?: boolean;
-  savedSeconds?: number;
-  total: number | null;
-  input: number | null;
-  output: number | null;
-  cached: number | null;
-  reasoning: number | null;
-  calls: number | null;
-  protocol?: string;
-  variant?: string;
-  sharedDraft?: string;
-  selectedStage?: string;
-  requestBudgets?: { stage: string; tokenLimit: number; thinkingBudget: number }[];
-  cost: number | null;
-  estimate?: string;
-  missing?: boolean;
-  interruption?: string;
-  lines: number;
-  bytes: number;
-  sha256: string;
-  test?: {
-    canvasMs?: number;
-    visibleMs?: number;
-    fps?: number;
-    minFps?: number;
-    draws?: number;
-    triangles?: number;
-    errors: number;
-    firstError?: string;
-    browser: string;
-  };
-};
-type Prompt = {
-  game: boolean;
-  asset?: string;
-  class: string;
-  subclass: string;
-  style?: string;
-  id: string;
-  name: string;
-  text: string;
-  hash: string;
-};
-type Archive = { prompts: Prompt[]; runs: Run[] };
+import { type Run, type Prompt, type Archive } from "./types";
 const git = "https://github.com/dmoliveira/renderfolio";
 const pages = [
   "Compare",
@@ -69,6 +49,7 @@ const pages = [
   "Models",
   "Statistics",
   "History",
+  "Progress",
 ];
 const layouts = ["2×1", "2×2", "3×2", "2×3", "3×3"];
 const root = createRoot(document.querySelector("#root")!);
@@ -151,7 +132,8 @@ function Live({
   viewer?: boolean;
 }) {
   const [html, set] = useState("");
-  const { game, asset } = task;
+  const game = Boolean(task.game || task.controls),
+    asset = task.asset;
   useEffect(() => {
     let active = true;
     Promise.all([
@@ -160,7 +142,10 @@ function Live({
       loadAsset(asset),
     ])
       .then(([source, v, image]) => {
-        if (active) set(frame(JSON.parse(source), v, game, image));
+        if (active)
+          set(
+            frame(JSON.parse(source), v, game, image, asset?.split("/").pop()),
+          );
       })
       .catch(() => set("Unable to load render."));
     return () => {
@@ -170,7 +155,7 @@ function Live({
   return (
     <iframe
       data-game={game}
-      className={asset && !viewer ? "sprite-game" : undefined}
+      className={asset && task.game && !viewer ? "sprite-game" : undefined}
       name={viewer ? "viewer" : undefined}
       sandbox="allow-scripts"
       referrerPolicy="no-referrer"
@@ -203,7 +188,26 @@ function track() {
     page_title: document.title,
   });
 }
-function App({ runs, prompts }: Archive) {
+function App({ runs, prompts, progress }: Archive) {
+  const [collapsed, collapse] = useState(false);
+  const [extra, showFilters] = useState(false);
+  const byId = React.useMemo(
+    () => new Map(prompts.map((p) => [p.id, p])),
+    [prompts],
+  );
+  const lookup = React.useMemo(
+    () => new Map(runs.map((r) => [r.id, r])),
+    [runs],
+  );
+  const ordered = React.useMemo(() => [...runs].sort(byCapacity), [runs]);
+  const byPrompt = React.useMemo(() => {
+    const result: Index = new Map();
+    for (const r of ordered) {
+      if (!result.has(r.prompt)) result.set(r.prompt, []);
+      result.get(r.prompt)!.push(r);
+    }
+    return result;
+  }, [ordered]);
   const [query, setQuery] = useState(location.search),
     [live, play] = useState<string[]>([]),
     [notice, say] = useState("");
@@ -220,6 +224,12 @@ function App({ runs, prompts }: Archive) {
       "",
       location.pathname + "?" + next,
     );
+    if (
+      ((values.tab && values.tab !== get("tab")) ||
+        (values.prompt && values.prompt !== get("prompt"))) &&
+      !values.detail
+    )
+      window.scrollTo(0, 0);
     setQuery(location.search);
     play([]);
     say("");
@@ -234,11 +244,25 @@ function App({ runs, prompts }: Archive) {
   }, []);
   const tab = pages.find((t) => t === get("tab")) || pages[0],
     compare = tab === "Compare" || tab === "History";
-  const prompt = prompts.find((p) => p.id === get("prompt")) || prompts[0];
-  const task = (r: Run) => prompts.find((p) => p.id === r.prompt)!;
+  useEffect(() => {
+    const active = document.querySelector<HTMLElement>("nav .on");
+    if (active && active.parentElement) {
+      const nav = active.parentElement;
+      nav.scrollLeft =
+        active.offsetLeft -
+        nav.offsetLeft -
+        (nav.clientWidth - active.offsetWidth) / 2;
+    }
+  }, [tab]);
+  const prompt = byId.get(get("prompt")) || prompts[0];
+  const task = (r: Run) => byId.get(r.prompt)!;
   const label = (r: Run) => task(r).name;
   const classes = unique(prompts.map((p) => p.class));
-  const category = compare ? prompt.class : get("class");
+  const category = compare
+    ? prompt.class
+    : classes.includes(get("class"))
+      ? get("class")
+      : "";
   const inClass = prompts.filter((p) => !category || p.class === category);
   const subclasses = unique(inClass.map((p) => p.subclass));
   const sub =
@@ -248,15 +272,16 @@ function App({ runs, prompts }: Archive) {
         ? ""
         : get("subclass");
   const group = inClass.filter((p) => !sub || p.subclass === sub);
+  const groupIds = new Set(group.map((p) => p.id));
   const taskIndex = group.indexOf(prompt);
   function choosePrompt(next: Prompt, subclass = sub) {
-    const pickedModels = selected.map(
-      (id) => runs.find((r) => r.id === id)?.model,
-    );
+    const pickedModels = selected.map((id) => lookup.get(id)?.model);
     const nextSelection = runs.filter(
       (r) => r.prompt === next.id && pickedModels.includes(r.model),
     );
+    window.scrollTo({ top: 0 });
     go({
+      tab: compare ? tab : "Compare",
       prompt: next.id,
       subclass,
       pick: nextSelection.map((r) => r.id).join(","),
@@ -293,15 +318,16 @@ function App({ runs, prompts }: Archive) {
   }
   const layout =
     layouts.find((l) => l === get("grid")) ||
-    (tab === "History" ? "2×1" : "3×2");
+    (tab === "History" ? "2×1" : compare ? "2×2" : "3×2");
   const size = +layout[0] * +layout[2],
     blind = get("blind") === "1";
   const selected = unique(get("pick").split(",").filter(Boolean));
   const gpt = get("family") === "gpt";
-  const ordered = React.useMemo(() => [...runs].sort(byCapacity), [runs]);
-  const all = ordered.filter(
+  const all = (compare ? (byPrompt.get(prompt.id) ?? []) : ordered).filter(
     (r) =>
-      (compare ? r.prompt === prompt.id : group.includes(task(r))) &&
+      (compare || groupIds.has(r.prompt)) &&
+      (!(tab === "Compare" || tab === "Explore") ||
+        (!r.missing && !r.test?.errors)) &&
       (!gpt || /^gpt-/i.test(r.model)),
   );
   const fields: Record<string, (r: Run) => string> = {
@@ -323,7 +349,7 @@ function App({ runs, prompts }: Archive) {
   );
   if (compare && selected.length)
     filtered = selected.flatMap((id) => all.filter((r) => r.id === id));
-  const canPlay = (r: Run) => !r.missing && !r.test?.firstError;
+  const canPlay = (r: Run) => !r.missing && !r.test?.errors;
 
   if (!compare && get("challenge"))
     filtered = filtered.filter((r) => label(r) === get("challenge"));
@@ -343,7 +369,7 @@ function App({ runs, prompts }: Archive) {
   const count = Math.max(1, Math.ceil(filtered.length / size)),
     page = Math.max(1, Math.min(count, Number(get("page")) || 1)),
     shown = filtered.slice((page - 1) * size, page * size);
-  const detail = runs.find((r) => r.id === get("detail"));
+  const detail = lookup.get(get("detail"));
   const playable = shown.filter(canPlay);
   const playing =
     playable.length > 0 && playable.every((r) => live.includes(r.id));
@@ -408,7 +434,9 @@ function App({ runs, prompts }: Archive) {
       company: "",
       model: "",
       pick: "",
-      ...(square ? { grid: "2×2", year: "", iteration: "", effort: "", variant: "" } : {}),
+      ...(square
+        ? { grid: "2×2", year: "", iteration: "", effort: "", variant: "" }
+        : {}),
     });
   }
   function full() {
@@ -430,8 +458,18 @@ function App({ runs, prompts }: Archive) {
         return true;
       }
       if (modal && !detail) return false;
+      if (!modal && k === "/") {
+        go({ detail: "find", page: String(page) });
+        return true;
+      }
       if (!matrix && !detail) return false;
-      if (detail && task(detail).game && !shift && !inside) return false;
+      if (
+        detail &&
+        (task(detail).game || task(detail).controls) &&
+        !shift &&
+        !inside
+      )
+        return false;
       if (k === "x" && detail) void close();
       else if (k === "f") {
         if (shift && !detail) void toggle("grid");
@@ -514,7 +552,7 @@ function App({ runs, prompts }: Archive) {
       window.removeEventListener("message", onMessage);
     };
   });
-  const gameDetail = detail && task(detail).game;
+  const gameDetail = detail && (task(detail).game || task(detail).controls);
   const modifier = gameDetail ? "Shift + " : "";
   const navigation = (
     <div className="viewer-nav">
@@ -561,7 +599,9 @@ function App({ runs, prompts }: Archive) {
               aria-label={"Play render " + (i + 1)}
             >
               <img loading="lazy" alt="" src={path(r) + "preview.jpg"} />
-              <b>▶</b>
+              <b>
+                <Play size={19} fill="currentColor" strokeWidth={1.6} />
+              </b>
             </button>
           )}
           <button
@@ -579,7 +619,7 @@ function App({ runs, prompts }: Archive) {
             aria-label="Expand render"
             onClick={() => open(r)}
           >
-            ⤢
+            <Maximize2 size={15} />
           </button>
         </div>
         <button className="info" onClick={() => open(r)}>
@@ -587,22 +627,27 @@ function App({ runs, prompts }: Archive) {
             {blind ? "◇" : icon}
           </b>
           <strong>{blind ? "Render " + (i + 1) : r.name}</strong>
-          <span>{blind ? "" : r.company}</span>
+          {!blind && <span>{r.company}</span>}
+          {!blind && <em>{r.effort}</em>}
           <div className="price">{blind ? "Inspect ↗" : price(r)}</div>
         </button>
         {!blind && (
           <div className="foot">
             <small>
-              {r.effort} · {duration(r)} · {fmt(r.total)} tokens
+              <Clock3 size={12} />
+              {duration(r)} <i /> <Zap size={12} />
+              {fmt(r.total)} tokens
               {r.partialUsage ? "*" : ""}
             </small>
             <small>
-              {r.variant ?? (r.protocol === "draft-review-v1"
-                ? "Draft + " + r.requestBudgets?.at(-1)?.stage
-                : r.agent === "Chat completions"
-                  ? "Single response"
-                  : "Run " + r.iteration)}{" "}
-              · {r.started.slice(0, 10)}
+              {r.variant ??
+                (r.protocol === "draft-review-v1"
+                  ? "Draft + " + r.requestBudgets?.at(-1)?.stage
+                  : r.agent === "Chat completions"
+                    ? "Single response"
+                    : "Run " + r.iteration)}{" "}
+              {r.attempt && r.attempt > 1 ? " · Try " + r.attempt : ""} ·{" "}
+              {r.started.slice(0, 10)}
             </small>
           </div>
         )}
@@ -620,6 +665,67 @@ function App({ runs, prompts }: Archive) {
       </article>
     );
   };
+  const quickFind = () => go({ detail: "find", page: String(page) });
+  const libraryPage = tab === "Prompts" || tab === "Progress";
+  const subPicker = (
+    <select
+      aria-label="Subclass"
+      value={sub}
+      onChange={(e) => {
+        e.currentTarget.blur();
+        chooseSub(e.target.value);
+      }}
+    >
+      {subclasses.length !== 1 && <option value="">All topics</option>}
+      {subclasses.map((c) => (
+        <option key={c}>{c}</option>
+      ))}
+    </select>
+  );
+  const areas = (
+    <>
+      <select
+        aria-label="Class"
+        value={category}
+        onChange={(e) => chooseClass(e.target.value)}
+      >
+        <option value="">All areas</option>
+        {classes.map((c) => (
+          <option key={c}>{c}</option>
+        ))}
+      </select>
+      {category && subPicker}
+    </>
+  );
+  const activeCount =
+    Object.keys(fields).filter((k) => get(k)).length +
+    Number(!!get("challenge"));
+
+  const goTab = (t: string) =>
+    go(
+      {
+        tab: t,
+        prompt: prompt.id,
+        ...(t === "Compare" || t === "History"
+          ? { subclass: sub, grid: layout }
+          : {}),
+      },
+      true,
+    );
+  const tabDescriptions: Record<string, string> = {
+    Prompts:
+      "Browse the complete briefs, download their inputs and compare implementations.",
+    Progress:
+      "One row per prompt. Only runs that pass browser checks are available to play.",
+    Explore:
+      "Browse individual results across prompts, models and run conditions.",
+    Models: "Choose a model to explore its implementations across the archive.",
+    Statistics: "Compare generation time, token usage and estimated API cost.",
+  };
+  const statsPage = Math.max(
+    1,
+    Math.min(Math.ceil(filtered.length / 75) || 1, parseInt(get("page")) || 1),
+  );
   const share = async () => {
     try {
       await navigator.clipboard.writeText(location.href);
@@ -632,495 +738,558 @@ function App({ runs, prompts }: Archive) {
   return (
     <>
       <header>
-        <a className="mark" href="./">
-          <div className="logo">
-            <i />
-            <i />
-            <i />
-          </div>
-          Renderfolio
-        </a>
-        <nav>
-          {pages.map((t) => (
-            <button
-              key={t}
-              className={tab === t ? "on" : ""}
-              onClick={() =>
-                go(
-                  {
-                    tab: t,
-                    prompt: prompt.id,
-                    ...(t === "Compare" || t === "History"
-                      ? { subclass: sub, grid: layout }
-                      : {}),
-                  },
-                  true,
-                )
-              }
-            >
-              {t}
-            </button>
-          ))}
-        </nav>
-        <a href={git} className="tag">
-          GitHub ↗
-        </a>
-      </header>
-      <main className={screen === "grid" ? "wide-grid" : ""}>
-        <div className="row">
-          <div>
-            <div className="eyebrow">
-              ◈　
-              {compare
-                ? "PROMPT " +
-                  prompt.id +
-                  "　 /　 " +
-                  prompt.class +
-                  "　 /　 " +
-                  prompt.subclass +
-                  (prompt.style ? "　 /　 " + prompt.style : "")
-                : "ARCHIVE　 /　 " + runs.length + " RUNS"}
+        <div className="mast">
+          <a className="mark" href="./">
+            <div className="logo" aria-hidden="true">
+              <i />
+              <i />
+              <i />
             </div>
-            <h1>{compare ? prompt.name : tab}</h1>
-            <p>
-              {compare
-                ? prompt.text.split("\n")[0]
-                : "Browse the archive by model, prompt and generation."}
-            </p>
-          </div>
-          <div className="actions">
-            {compare && (
+            Renderfolio
+          </a>
+          <nav aria-label="Main">
+            {pages.map((t) => (
               <button
-                onClick={() => go({ detail: "prompt", page: String(page) })}
+                key={t}
+                aria-current={tab === t ? "page" : undefined}
+                className={tab === t ? "on" : ""}
+                onClick={() => goTab(t)}
               >
-                〈 〉 View prompt
+                {t}
+                {t === "Progress" && <i />}
               </button>
-            )}
-            {compare && prompt.asset && (
-              <a
-                className="tag"
-                href={"./" + prompt.asset}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Sprite sheet ↗
-              </a>
-            )}
-            <button onClick={share}>{notice || "Share ↗"}</button>
+            ))}
+          </nav>
+          <div className="global-tools">
+            <button
+              aria-label="Search the library"
+              title="Search the library (/)"
+              onClick={quickFind}
+            >
+              <Search size={18} />
+            </button>
+            <a
+              href={git}
+              aria-label="Renderfolio on GitHub"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub <ArrowUpRight size={15} />
+            </a>
           </div>
         </div>
-        {tab !== "Models" && (
-          <div className="browse">
-            <div className="categories">
-              <div className="classes" role="group" aria-label="Class">
-                {!compare && (
-                  <button
-                    aria-pressed={!category}
-                    onClick={() => chooseClass("")}
-                  >
-                    All
-                  </button>
-                )}
-                {classes.map((c) => (
-                  <button
-                    key={c}
-                    aria-pressed={category === c}
-                    onClick={() => chooseClass(c)}
-                  >
-                    {c}
-                  </button>
-                ))}
-              </div>
-              <select
-                aria-label="Subclass"
-                value={sub}
-                onChange={(e) => {
-                  e.currentTarget.blur();
-                  chooseSub(e.target.value);
-                }}
-              >
-                {subclasses.length > 1 && (
-                  <option value="">All subclasses</option>
-                )}
-                {subclasses.map((c) => (
-                  <option key={c}>{c}</option>
-                ))}
-              </select>
-              {compare && (
-                <div className="prompt-nav">
-                  <button
-                    title="Previous prompt ["
-                    aria-label="Previous prompt"
-                    disabled={group.length < 2}
-                    onClick={() => movePrompt(-1)}
-                  >
-                    ‹
-                  </button>
-                  <small>
-                    {taskIndex + 1} / {group.length}
-                  </small>
-                  <button
-                    title="Next prompt ]"
-                    aria-label="Next prompt"
-                    disabled={group.length < 2}
-                    onClick={() => movePrompt(1)}
-                  >
-                    ›
-                  </button>
-                </div>
-              )}
-            </div>
-            {compare && (
-              <div className="tabs">
-                {group.map((p) => (
-                  <button
-                    key={p.id}
-                    className={p === prompt ? "active" : ""}
-                    aria-current={p === prompt ? "page" : undefined}
-                    onClick={() => choosePrompt(p)}
-                  >
-                    {p.id}　{p.name}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+      </header>
+      <main
+        className={[
+          screen === "grid" ? "wide-grid" : "",
+          compare ? "studio" : "archive",
+          collapsed ? "collapsed" : "",
+        ].join(" ")}
+      >
+        {compare && (
+          <Sidebar
+            prompts={prompts}
+            prompt={prompt}
+            classes={classes}
+            group={group}
+            byPrompt={byPrompt}
+            chooseClass={chooseClass}
+            choosePrompt={(p) => choosePrompt(p)}
+            subPicker={subPicker}
+            browse={() => goTab("Prompts")}
+            find={quickFind}
+            matrix={progress}
+          />
         )}
-        {tab === "Prompts" ? (
-          <div className="shelf">
-            {group.map((p) => (
-              <article key={p.id}>
-                <small>
-                  {p.class} / {p.subclass} / {p.id}
-                  {p.style && " / " + p.style}
-                </small>
-                <h2>{p.name}</h2>
-                <p>{p.text.split("\n")[0]}</p>
-                <button
-                  onClick={() => go({ prompt: p.id, subclass: sub }, true)}
-                >
-                  Compare runs ↗
-                </button>
-              </article>
-            ))}
-          </div>
-        ) : tab === "Models" ? (
-          <div className="shelf">
-            {unique(ordered.map((r) => r.model)).map((m) => {
-              const matches = runs.filter((r) => r.model === m),
-                r = matches[0];
-              return (
-                <article key={m}>
-                  <small>
-                    {r.company} / {r.agent}
-                  </small>
-                  <h2>{m}</h2>
-                  <button
-                    onClick={() => go({ tab: "Explore", model: m }, true)}
-                  >
-                    Explore {matches.length} runs ↗
-                  </button>
-                </article>
-              );
-            })}
-          </div>
-        ) : (
-          <>
-            <div className="tools">
-              {matrix && !blind && (
-                <button
-                  className="preset"
-                  aria-pressed={gpt}
-                  title="GPT only (G) · GPT in 2×2 (Shift G)"
-                  onClick={(e) => family(e.shiftKey)}
-                >
-                  GPT only <kbd>G</kbd>
-                </button>
-              )}
-              {!blind &&
-                !selected.length &&
-                Object.entries(fields).map(([k, f], i) =>
-                  !get(k) &&
-                  ["effort", "iteration", "year", "variant"].includes(k) &&
-                  unique(all.map(f)).length < 2 ? null : (
-                    <React.Fragment key={k}>
-                      {picker(
-                        k,
-                        [
-                          "All companies",
-                          "All models",
-                          "All years",
-                          "All runs",
-                          "All efforts",
-                          "All variants",
-                        ][i],
-                        unique(
-                          all
-                            .filter(
-                              (r) =>
-                                k !== "model" ||
-                                !get("company") ||
-                                get("company") === r.company,
-                            )
-                            .map(f),
-                        ),
-                      )}
-                    </React.Fragment>
-                  ),
-                )}
-              {compare && !blind && (
-                <button
-                  onClick={() => go({ detail: "select", page: String(page) })}
-                >
-                  Choose runs {selected.length || "+"}
-                </button>
-              )}
-              {(selected.length > 0 ||
-                Object.keys(fields).some((k) => get(k))) && (
-                <button
-                  onClick={() =>
-                    go(
-                      {
-                        tab,
-                        prompt: prompt.id,
-                        grid: layout,
-                        class: compare ? "" : category,
-                        subclass: sub,
-                      },
-                      true,
-                    )
-                  }
-                >
-                  Reset
-                </button>
-              )}
-              {!compare &&
-                !blind &&
-                picker(
-                  "challenge",
-                  "All prompts",
-                  group.map((p) => p.name),
-                )}
-              {!blind &&
-                picker(
-                  "order",
-                  "Sort by",
-                  ["Model capacity", ...Object.keys(sorters)],
-                  get("order") || "Model capacity",
-                  true,
-                )}
-              <span className="push" />
-              {tab !== "Statistics" && (
+        <section className="content">
+          <div className="headline">
+            <div className="crumbs">
+              {compare ? (
                 <>
-                  {count > 1 && (
+                  <button
+                    title="Toggle library"
+                    className="side-toggle"
+                    aria-label="Toggle library"
+                    onClick={() => collapse(!collapsed)}
+                  >
+                    {collapsed ? (
+                      <PanelLeft size={17} />
+                    ) : (
+                      <PanelLeftClose size={17} />
+                    )}
+                  </button>
+                  <button className="mobile-find" onClick={quickFind}>
+                    <Menu size={17} /> Library
+                  </button>
+                  <span className="eyebrow">Prompt {prompt.id}</span>
+                  <ChevronRight size={13} />
+                  <span className="location">{prompt.subclass}</span>
+                  {prompt.style && (
                     <>
-                      <button
-                        aria-label="Previous"
-                        disabled={page === 1}
-                        onClick={() => go({ page: String(page - 1) })}
-                      >
-                        ‹
-                      </button>
-                      <small>
-                        {page} / {count}
-                      </small>
-                      <button
-                        aria-label="Next"
-                        disabled={page === count}
-                        onClick={() => go({ page: String(page + 1) })}
-                      >
-                        ›
-                      </button>
+                      <ChevronRight size={13} />
+                      <span>{prompt.style}</span>
                     </>
                   )}
-                  {picker("grid", "Grid", layouts, layout, true)}
-                  <button
-                    title="Fullscreen grid (Shift F)"
-                    aria-label="Fullscreen grid"
-                    onClick={() => toggle("grid")}
-                  >
-                    {screen === "grid" ? "Exit ⤡" : "⛶"}
-                  </button>
-                  <button
-                    title="Keyboard shortcuts (?)"
-                    aria-label="Keyboard shortcuts"
-                    onClick={() => go({ detail: "help", page: String(page) })}
-                  >
-                    ?
-                  </button>
-                  <button
-                    aria-pressed={blind}
-                    onClick={() =>
-                      go({ blind: blind ? "" : "1", page: String(page) })
-                    }
-                  >
-                    {blind ? "Reveal" : "Blind"}
-                  </button>
-                  <button
-                    disabled={!playable.length}
-                    className="play"
-                    onClick={() =>
-                      play(playing ? [] : playable.map((r) => r.id))
-                    }
-                  >
-                    {playing ? "■　Stop all" : "▶　Play all"}
-                  </button>
+                  <div className="prompt-nav">
+                    <button
+                      aria-label="Previous prompt"
+                      title="Previous prompt ["
+                      disabled={group.length < 2}
+                      onClick={() => movePrompt(-1)}
+                    >
+                      <ChevronLeft size={15} />
+                    </button>
+                    <small>
+                      {taskIndex + 1} / {group.length}
+                    </small>
+                    <button
+                      aria-label="Next prompt"
+                      title="Next prompt ]"
+                      disabled={group.length < 2}
+                      onClick={() => movePrompt(1)}
+                    >
+                      <ChevronRight size={15} />
+                    </button>
+                  </div>
                 </>
+              ) : (
+                <span className="eyebrow">
+                  {prompts.length} prompts　·　{runs.length.toLocaleString()}{" "}
+                  runs　·　{unique(runs.map((r) => r.model)).length} models
+                </span>
               )}
             </div>
-            {tab === "Statistics" ? (
-              <>
-                <p className="summary">
-                  {filtered.length} runs　·　
-                  {filtered.filter(canPlay).length} playable　·　
-                  {fmt(
-                    filtered.reduce((sum, r) => sum + (r.total || 0), 0),
-                  )}{" "}
-                  reported tokens
-                  {filtered.some((r) => r.partialUsage)
-                    ? " (includes partial counts)"
-                    : ""}
-                  　·　≈ $
-                  {filtered
-                    .reduce((sum, r) => sum + (r.cost || 0), 0)
-                    .toFixed(3)}{" "}
-                  estimated API cost
-                  {filtered.some((r) => r.cost == null)
-                    ? " (priced runs only)"
-                    : ""}
-                </p>
-                {filtered.some((r) => r.sharedDraft) && (
-                  <p>Totals include the shared draft once per variant.</p>
+            <div className="row hero-row">
+              <h1>{compare ? prompt.name : tab}</h1>
+              <div className="actions">
+                {compare && (
+                  <button
+                    onClick={() => go({ detail: "prompt", page: String(page) })}
+                  >
+                    <FileText size={15} /> View prompt {prompt.asset && <i />}
+                  </button>
                 )}
-                <details className="totals">
-                  <summary>Totals by model</summary>
+                <button onClick={share} title="Copy link">
+                  <Share2 size={15} />
+                  {notice || "Share"}
+                </button>
+              </div>
+            </div>
+            <p>{compare ? prompt.text.split("\n")[0] : tabDescriptions[tab]}</p>
+            {compare && <div className="mobile-areas">{areas}</div>}
+          </div>
+          {libraryPage ? (
+            <LibraryPage
+              prompts={prompts}
+              pool={group}
+              matrix={progress}
+              byPrompt={byPrompt}
+              lookup={lookup}
+              get={get}
+              go={go}
+              filters={areas}
+              progress={tab === "Progress"}
+            />
+          ) : tab === "Models" ? (
+            <div className="shelf">
+              {unique(ordered.map((r) => r.model)).map((m) => {
+                const matches = runs.filter((r) => r.model === m),
+                  r = matches[0];
+                return (
+                  <article key={m}>
+                    <small>
+                      {r.company} / {r.agent}
+                    </small>
+                    <h2>{m}</h2>
+                    <button
+                      onClick={() => go({ tab: "Explore", model: m }, true)}
+                    >
+                      Explore {matches.length} runs ↗
+                    </button>
+                  </article>
+                );
+              })}
+            </div>
+          ) : (
+            <>
+              <div
+                className={"tools control-bar" + (extra ? " show-filters" : "")}
+              >
+                {!compare && areas}
+                {matrix && !blind && (
+                  <button
+                    className="filter-toggle"
+                    aria-pressed={extra || activeCount > 0}
+                    onClick={() => showFilters(!extra)}
+                  >
+                    <SlidersHorizontal size={15} /> Filters{" "}
+                    {activeCount || null}
+                  </button>
+                )}
+                {matrix && !blind && (
+                  <button
+                    className="preset"
+                    aria-pressed={gpt}
+                    title="GPT only (G) · GPT in 2×2 (Shift G)"
+                    onClick={(e) => family(e.shiftKey)}
+                  >
+                    GPT only <kbd>G</kbd>
+                  </button>
+                )}
+                {(!matrix || extra) &&
+                  !blind &&
+                  !selected.length &&
+                  Object.entries(fields).map(([k, f], i) =>
+                    !get(k) &&
+                    ["effort", "iteration", "year", "variant"].includes(k) &&
+                    unique(all.map(f)).length < 2 ? null : (
+                      <React.Fragment key={k}>
+                        {picker(
+                          k,
+                          [
+                            "All companies",
+                            "All models",
+                            "All years",
+                            "All runs",
+                            "All efforts",
+                            "All variants",
+                          ][i],
+                          unique(
+                            all
+                              .filter(
+                                (r) =>
+                                  k !== "model" ||
+                                  !get("company") ||
+                                  get("company") === r.company,
+                              )
+                              .map(f),
+                          ),
+                        )}
+                      </React.Fragment>
+                    ),
+                  )}
+                {compare && !blind && (
+                  <button
+                    onClick={() => go({ detail: "select", page: String(page) })}
+                  >
+                    <Layers3 size={15} />
+                    Choose runs {selected.length || ""}
+                  </button>
+                )}
+                {(selected.length > 0 ||
+                  Object.keys(fields).some((k) => get(k))) && (
+                  <button
+                    onClick={() =>
+                      go(
+                        {
+                          tab,
+                          prompt: prompt.id,
+                          grid: layout,
+                          class: compare ? "" : category,
+                          subclass: sub,
+                        },
+                        true,
+                      )
+                    }
+                  >
+                    Reset
+                  </button>
+                )}
+                {!compare &&
+                  (!matrix || extra) &&
+                  !blind &&
+                  picker(
+                    "challenge",
+                    "All prompts",
+                    group.filter((p) => byPrompt.has(p.id)).map((p) => p.name),
+                  )}
+                {!blind &&
+                  picker(
+                    "order",
+                    "Sort by",
+                    ["Model capacity", ...Object.keys(sorters)],
+                    get("order") || "Model capacity",
+                    true,
+                  )}
+                <span className="push" />
+                {tab !== "Statistics" && (
+                  <>
+                    {count > 1 && (
+                      <>
+                        <button
+                          aria-label="Previous"
+                          disabled={page === 1}
+                          onClick={() => go({ page: String(page - 1) })}
+                        >
+                          ‹
+                        </button>
+                        <small>
+                          {page} / {count}
+                        </small>
+                        <button
+                          aria-label="Next"
+                          disabled={page === count}
+                          onClick={() => go({ page: String(page + 1) })}
+                        >
+                          ›
+                        </button>
+                      </>
+                    )}
+                    <span className="layout">
+                      <Grid2X2 size={15} />
+                      {picker("grid", "Grid", layouts, layout, true)}
+                    </span>
+                    <button
+                      title="Fullscreen grid (Shift F)"
+                      aria-label="Fullscreen grid"
+                      onClick={() => toggle("grid")}
+                    >
+                      {screen === "grid" ? (
+                        <Minimize2 size={16} />
+                      ) : (
+                        <Maximize2 size={16} />
+                      )}
+                    </button>
+                    <button
+                      title="Keyboard shortcuts (?)"
+                      className="help-button"
+                      aria-label="Keyboard shortcuts"
+                      onClick={() => go({ detail: "help", page: String(page) })}
+                    >
+                      <Keyboard size={16} />
+                    </button>
+                    <button
+                      aria-pressed={blind}
+                      onClick={() =>
+                        go({ blind: blind ? "" : "1", page: String(page) })
+                      }
+                    >
+                      {blind ? <Eye size={16} /> : <EyeOff size={16} />}
+                      {blind ? "Reveal" : "Blind"}
+                    </button>
+                    <button
+                      disabled={!playable.length}
+                      className="play"
+                      onClick={() =>
+                        play(playing ? [] : playable.map((r) => r.id))
+                      }
+                    >
+                      {playing ? (
+                        <Square size={13} fill="currentColor" />
+                      ) : (
+                        <Play size={14} fill="currentColor" />
+                      )}
+                      {playing ? "Stop all" : "Play all"}
+                    </button>
+                  </>
+                )}
+              </div>
+              {tab === "Statistics" ? (
+                <>
+                  <p className="summary">
+                    {filtered.length} runs　·　
+                    {filtered.filter(canPlay).length} playable　·　
+                    {fmt(
+                      filtered.reduce((sum, r) => sum + (r.total || 0), 0),
+                    )}{" "}
+                    reported tokens
+                    {filtered.some((r) => r.partialUsage)
+                      ? " (includes partial counts)"
+                      : ""}
+                    　·　≈ $
+                    {filtered
+                      .reduce((sum, r) => sum + (r.cost || 0), 0)
+                      .toFixed(3)}{" "}
+                    estimated API cost
+                    {filtered.some((r) => r.cost == null)
+                      ? " (priced runs only)"
+                      : ""}
+                  </p>
+                  {filtered.some((r) => r.sharedDraft) && (
+                    <p>Totals include the shared draft once per variant.</p>
+                  )}
+                  <details className="totals">
+                    <summary>Totals by model</summary>
+                    <div className="table">
+                      <table>
+                        <thead>
+                          <tr>
+                            {[
+                              "Company",
+                              "Model",
+                              "Playable",
+                              "Elapsed",
+                              "Input",
+                              "Cache reads",
+                              "Output",
+                              "Total tokens",
+                              "Est. USD",
+                            ].map((h) => (
+                              <th key={h}>{h}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {unique(filtered.map((r) => r.model)).map((model) => {
+                            const rows = filtered.filter(
+                              (r) => r.model === model,
+                            );
+                            const sum = (
+                              key:
+                                | "input"
+                                | "output"
+                                | "cached"
+                                | "total"
+                                | "cost"
+                                | "seconds",
+                            ) =>
+                              rows.some((r) => r[key] == null)
+                                ? null
+                                : rows.reduce((n, r) => n + (r[key] || 0), 0);
+                            return (
+                              <tr key={model}>
+                                <td>{rows[0].company}</td>
+                                <td>{model}</td>
+                                <td>
+                                  {rows.filter(canPlay).length} / {rows.length}
+                                </td>
+                                <td>{fmt(sum("seconds"))} s</td>
+                                <td>{fmt(sum("input"))}</td>
+                                <td>{fmt(sum("cached"))}</td>
+                                <td>{fmt(sum("output"))}</td>
+                                <td>{fmt(sum("total"))}</td>
+                                <td>{fmt(sum("cost"))}</td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </details>
                   <div className="table">
                     <table>
                       <thead>
                         <tr>
                           {[
-                            "Company",
                             "Model",
-                            "Playable",
+                            "Prompt",
+                            "Date",
+                            "Run",
+                            "Effort",
                             "Elapsed",
                             "Input",
-                            "Cache reads",
+                            "Cached",
                             "Output",
-                            "Total tokens",
+                            "Reasoning",
+                            "Total",
                             "Est. USD",
-                          ].map((h) => (
-                            <th key={h}>{h}</th>
+                            "FPS",
+                            "Errors",
+                          ].map((k) => (
+                            <th key={k}>{k}</th>
                           ))}
                         </tr>
                       </thead>
                       <tbody>
-                        {unique(filtered.map((r) => r.model)).map((model) => {
-                          const rows = filtered.filter(
-                            (r) => r.model === model,
-                          );
-                          const sum = (
-                            key:
-                              | "input"
-                              | "output"
-                              | "cached"
-                              | "total"
-                              | "cost"
-                              | "seconds",
-                          ) =>
-                            rows.some((r) => r[key] == null)
-                              ? null
-                              : rows.reduce((n, r) => n + (r[key] || 0), 0);
-                          return (
-                            <tr key={model}>
-                              <td>{rows[0].company}</td>
-                              <td>{model}</td>
+                        {filtered
+                          .slice((statsPage - 1) * 75, statsPage * 75)
+                          .map((r) => (
+                            <tr key={r.id}>
                               <td>
-                                {rows.filter(canPlay).length} / {rows.length}
+                                <button onClick={() => open(r)}>
+                                  {r.model}
+                                </button>
                               </td>
-                              <td>{fmt(sum("seconds"))} s</td>
-                              <td>{fmt(sum("input"))}</td>
-                              <td>{fmt(sum("cached"))}</td>
-                              <td>{fmt(sum("output"))}</td>
-                              <td>{fmt(sum("total"))}</td>
-                              <td>{fmt(sum("cost"))}</td>
+                              <td>
+                                {label(r)}
+                                {!canPlay(r)
+                                  ? " · " + (r.missing ? "No file" : "Error")
+                                  : r.interruption
+                                    ? " · Partial"
+                                    : ""}
+                              </td>
+                              <td>{r.started.slice(0, 10)}</td>
+                              <td>{r.iteration}</td>
+                              <td>{r.effort}</td>
+                              <td>{duration(r)}</td>
+                              {[
+                                r.input,
+                                r.cached,
+                                r.output,
+                                r.reasoning,
+                                r.total,
+                                r.cost,
+                                r.test?.fps,
+                                r.test?.errors,
+                              ].map((v, i) => (
+                                <td key={i}>{fmt(v)}</td>
+                              ))}
                             </tr>
-                          );
-                        })}
+                          ))}
                       </tbody>
                     </table>
                   </div>
-                </details>
-                <div className="table">
-                  <table>
-                    <thead>
-                      <tr>
-                        {[
-                          "Model",
-                          "Prompt",
-                          "Date",
-                          "Run",
-                          "Effort",
-                          "Elapsed",
-                          "Input",
-                          "Cached",
-                          "Output",
-                          "Reasoning",
-                          "Total",
-                          "Est. USD",
-                          "FPS",
-                          "Errors",
-                        ].map((k) => (
-                          <th key={k}>{k}</th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {filtered.map((r) => (
-                        <tr key={r.id}>
-                          <td>
-                            <button onClick={() => open(r)}>{r.model}</button>
-                          </td>
-                          <td>
-                            {label(r)}
-                            {!canPlay(r)
-                              ? " · " + (r.missing ? "No file" : "Error")
-                              : r.interruption
-                                ? " · Partial"
-                                : ""}
-                          </td>
-                          <td>{r.started.slice(0, 10)}</td>
-                          <td>{r.iteration}</td>
-                          <td>{r.effort}</td>
-                          <td>{duration(r)}</td>
-                          {[
-                            r.input,
-                            r.cached,
-                            r.output,
-                            r.reasoning,
-                            r.total,
-                            r.cost,
-                            r.test?.fps,
-                            r.test?.errors,
-                          ].map((v, i) => (
-                            <td key={i}>{fmt(v)}</td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                  <div className="results-line end">
+                    <Pager
+                      page={statsPage}
+                      count={Math.ceil(filtered.length / 75)}
+                      change={(n) => go({ page: String(n) })}
+                    />
+                  </div>
+                </>
+              ) : (
+                <div
+                  className="grid"
+                  style={
+                    {
+                      "--n": +layout[0],
+                      "--rows": +layout[2],
+                    } as React.CSSProperties
+                  }
+                >
+                  {shown.map(render)}
                 </div>
-              </>
-            ) : (
-              <div
-                className="grid"
-                style={{ "--n": +layout[0] } as React.CSSProperties}
-              >
-                {shown.map(render)}
-              </div>
-            )}
-            {!filtered.length && <p>No matching runs in the archive yet.</p>}
-          </>
-        )}
+              )}
+              {!filtered.length && (
+                <div className="empty">
+                  {compare && !byPrompt.get(prompt.id)?.length ? (
+                    <>
+                      <Glyph area={prompt.class} size={35} />
+                      <h2>This prompt is ready to run</h2>
+                      <p>
+                        There are no verified results yet. Download its
+                        instructions and inputs, or explore a completed
+                        comparison.
+                      </p>
+                      <div className="actions">
+                        <button onClick={() => go({ detail: "prompt" })}>
+                          View prompt
+                        </button>
+                        <button
+                          onClick={() =>
+                            go({ tab: "Prompts", status: "complete" }, true)
+                          }
+                        >
+                          Complete comparisons
+                          <ArrowRight size={16} />
+                        </button>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <p>No results match these filters.</p>
+                      <button
+                        onClick={() => go({ tab, prompt: prompt.id }, true)}
+                      >
+                        Clear filters
+                      </button>
+                    </>
+                  )}
+                </div>
+              )}
+            </>
+          )}
+        </section>
       </main>
       <footer>
         {runs.length} runs · {unique(runs.map((r) => r.model)).length} models ·
@@ -1145,16 +1314,25 @@ function App({ runs, prompts }: Archive) {
                 ? blind
                   ? "Blind comparison"
                   : detail.model
-                : modal === "help"
-                  ? "Keyboard shortcuts"
-                  : modal === "select"
-                    ? "Choose runs"
-                    : prompt.name}
+                : modal === "find"
+                  ? "Find a prompt"
+                  : modal === "help"
+                    ? "Keyboard shortcuts"
+                    : modal === "select"
+                      ? "Choose runs"
+                      : prompt.name}
             </h2>
             {detail && navigation}
             <button onClick={close}>Close ×</button>
           </div>
-          {modal === "help" ? (
+          {modal === "find" ? (
+            <Find
+              prompts={prompts}
+              byPrompt={byPrompt}
+              matrix={progress}
+              choose={(next) => choosePrompt(next, "")}
+            />
+          ) : modal === "help" ? (
             <div className="keys">
               {commands.map(([k, v]) => (
                 <div key={k}>
@@ -1164,7 +1342,8 @@ function App({ runs, prompts }: Archive) {
               ))}
               <p>
                 Arrows wrap across pages in the current selection and skip
-                unavailable scenes. In games, hold Shift for ← / →, F and X.
+                unavailable scenes. In games and interactive tools, hold Shift
+                for ← / →, F and X.
               </p>
             </div>
           ) : detail ? (
@@ -1241,7 +1420,8 @@ function App({ runs, prompts }: Archive) {
                 <>
                   {detail.protocol === "draft-review-v1" && (
                     <p>
-                      {detail.sharedDraft && "This review reused the standard draft. "}
+                      {detail.sharedDraft &&
+                        "This review reused the standard draft. "}
                       Time and tokens cover the draft and the second request,
                       including a failed revision when the draft is displayed.
                     </p>
@@ -1259,6 +1439,14 @@ function App({ runs, prompts }: Archive) {
                   <dl>
                     {Object.entries({
                       Harness: detail.agent,
+                      ...(detail.capture ? { Recorder: detail.capture } : {}),
+                      ...(detail.usageReports
+                        ? { "Usage reports": detail.usageReports }
+                        : {}),
+                      ...(detail.attempt ? { Attempt: detail.attempt } : {}),
+                      "Time limit": detail.limitSeconds
+                        ? detail.limitSeconds + " s"
+                        : "Uncapped",
                       Company: detail.company,
                       Effort: detail.effort,
                       "UTC start": detail.started.slice(0, 19),
@@ -1276,14 +1464,19 @@ function App({ runs, prompts }: Archive) {
                       Reasoning: fmt(detail.reasoning),
                       Total: fmt(detail.total),
                       "Est. API cost": price(detail),
-                      [detail.agent === "Chat completions" ? "Requests" : "Tool calls"]:
-                        fmt(detail.calls),
+                      [detail.agent === "Chat completions"
+                        ? "Requests"
+                        : "Tool calls"]: fmt(detail.calls),
                       ...(detail.protocol === "draft-review-v1"
                         ? {
                             Variant: fields.variant(detail),
                             "Displayed version": detail.selectedStage,
-                            "Output limits": detail.requestBudgets?.map((b) => fmt(b.tokenLimit)).join(" / "),
-                            "Reasoning limits": detail.requestBudgets?.map((b) => fmt(b.thinkingBudget)).join(" / "),
+                            "Output limits": detail.requestBudgets
+                              ?.map((b) => fmt(b.tokenLimit))
+                              .join(" / "),
+                            "Reasoning limits": detail.requestBudgets
+                              ?.map((b) => fmt(b.thinkingBudget))
+                              .join(" / "),
                           }
                         : {}),
                       HTML: fmt(detail.bytes) + " bytes",
@@ -1341,24 +1534,15 @@ function App({ runs, prompts }: Archive) {
               <button className="play">Compare selected</button>
             </form>
           ) : (
-            <>
-              <p style={{ whiteSpace: "pre-line" }}>{prompt.text}</p>
-              <button
-                onClick={() =>
-                  navigator.clipboard
-                    .writeText(prompt.text)
-                    .then(() => say("Copied"))
-                }
-              >
-                {notice || "Copy prompt"}
-              </button>
-            </>
+            <PromptPanel p={prompt} matrix={progress} git={git} />
           )}
         </dialog>
       )}
     </>
   );
 }
-read("./catalog.json")
-  .then((data) => root.render(<App {...JSON.parse(data)} />))
+Promise.all([read("./catalog.json"), read("./progress.json")])
+  .then(([data, matrix]) =>
+    root.render(<App {...JSON.parse(data)} progress={JSON.parse(matrix)} />),
+  )
   .catch(() => root.render(<p>Archive could not load. Please refresh.</p>));

@@ -1,0 +1,976 @@
+# Renderfolio challenge ideas
+
+The 770 numbered ideas across 11 areas now have [executable prompts](../prompts/index.json) from 124 to 893. Use the original ID in [library search](https://dmoliveira.github.io/renderfolio/?tab=Prompts) to find the brief, rules and supplied inputs. These links preserve the original idea numbers even where a group was expanded.
+
+[Capability map](capability-map.md)
+
+## Contents
+
+- [Visual art and motion](#01-visual-art-and-motion)
+- [3D objects and materials](#02-3d-objects-and-materials)
+- [3D worlds](#03-3d-worlds)
+- [Image editing and asset handling](#04-image-editing-and-asset-handling)
+- [Physical simulation](#05-physical-simulation)
+- [Visual applications](#06-visual-applications)
+- [Games and interactive systems](#07-games-and-interactive-systems)
+- [Diagrams and data visualization](#08-diagrams-and-data-visualization)
+- [Reasoning and problem solving](#09-reasoning-and-problem-solving)
+- [Software engineering](#10-software-engineering)
+- [Audio and music](#11-audio-and-music)
+
+## 01 Visual art and motion
+
+### Illustration
+
+- **01-01** Render a rainy tram stop using only reflections in puddles. [Brief 124](../prompts/124.md)
+- **01-02** Draw a crowded harbor as a single continuous ink line. [Brief 125](../prompts/125.md)
+- **01-03** Paint a greenhouse at dusk with a three-color palette. [Brief 126](../prompts/126.md)
+- **01-04** Illustrate a market through the eyes of a child below counter height. [Brief 127](../prompts/127.md)
+- **01-05** Build a forest from overlapping translucent paper cutouts. [Brief 128](../prompts/128.md)
+- **01-06** Draw a bustling bakery in a strict two-point perspective. [Brief 129](../prompts/129.md)
+- **01-07** Show a solar eclipse using negative space and two flat colors. [Brief 130](../prompts/130.md)
+- **01-08** Depict a mountain village in a hand-carved woodcut style. [Brief 131](../prompts/131.md)
+- **01-09** Create a botanical plate with accurate cross-sections and fine hatching. [Brief 132](../prompts/132.md)
+- **01-10** Illustrate the same alley in summer heat and winter fog. [Brief 133](../prompts/133.md)
+
+### Graphic design
+
+- **01-11** Design a festival poster around one oversized geometric symbol. [Brief 134](../prompts/134.md)
+- **01-12** Compose a record sleeve with a hidden second reading when rotated. [Brief 135](../prompts/135.md)
+- **01-13** Build a coherent set of pictograms for a floating city. [Brief 136](../prompts/136.md)
+- **01-14** Design an illustrated field guide page with a strong reading order. [Brief 137](../prompts/137.md)
+- **01-15** Create a foldable concert ticket whose halves work independently. [Brief 138](../prompts/138.md)
+- **01-16** Make a travel postcard with a convincing printed halftone texture. [Brief 139](../prompts/139.md)
+- **01-17** Design a family of three tea packages with distinct flavor identities. [Brief 140](../prompts/140.md)
+- **01-18** Compose an editorial spread around a dramatic full-bleed image. [Brief 141](../prompts/141.md)
+- **01-19** Create a postage stamp series that forms a panorama when joined. [Brief 142](../prompts/142.md)
+- **01-20** Design a monochrome sports emblem legible at favicon size. [Brief 143](../prompts/143.md)
+
+### Typography
+
+- **01-21** Construct a display alphabet from folding strips of paper. [Brief 144](../prompts/144.md)
+- **01-22** Set a poem so the spacing conveys the rhythm of breathing. [Brief 145](../prompts/145.md)
+- **01-23** Make a bilingual book cover with equal visual weight for both languages. [Brief 146](../prompts/146.md)
+- **01-24** Design a typographic portrait using only a person's name. [Brief 147](../prompts/147.md)
+- **01-25** Typeset a narrow newspaper column with graceful line breaks. [Brief 148](../prompts/148.md)
+- **01-26** Animate a word from rigid lettering into fluid handwriting. [Brief 149](../prompts/149.md)
+- **01-27** Create a clock face with numerals that remain legible at every angle. [Brief 150](../prompts/150.md)
+- **01-28** Build a variable-width title that adapts to a changing frame. [Brief 151](../prompts/151.md)
+- **01-29** Make a wordmark that reads clearly upside down and upright. [Brief 152](../prompts/152.md)
+- **01-30** Arrange a circular caption around a complex silhouette. [Brief 153](../prompts/153.md)
+
+### Animation
+
+- **01-31** Loop a candle flame reflected in a moving spoon. [Brief 154](../prompts/154.md)
+- **01-32** Animate a flock of paper cranes folding and unfolding in sync. [Brief 155](../prompts/155.md)
+- **01-33** Create a seamless four-season transition around one tree. [Brief 156](../prompts/156.md)
+- **01-34** Make a pendulum swing with convincing anticipation and follow-through. [Brief 157](../prompts/157.md)
+- **01-35** Animate a watercolor wash spreading through wet paper. [Brief 158](../prompts/158.md)
+- **01-36** Turn a geometric city skyline into a musical waveform. [Brief 159](../prompts/159.md)
+- **01-37** Create a seamless walk cycle for a character carrying a heavy suitcase. [Brief 160](../prompts/160.md)
+- **01-38** Animate a ribbon weaving through a field of moving rings. [Brief 161](../prompts/161.md)
+- **01-39** Choreograph a dozen shapes to converge on one quiet focal point. [Brief 162](../prompts/162.md)
+- **01-40** Loop a hand-drawn cloud changing into a school of fish. [Brief 163](../prompts/163.md)
+
+### Visual storytelling
+
+- **01-41** Tell a reunion story in six panels without dialogue. [Brief 164](../prompts/164.md)
+- **01-42** Show a power outage through changing light in apartment windows. [Brief 165](../prompts/165.md)
+- **01-43** Depict a shipwreck through objects washed ashore over several days. [Brief 166](../prompts/166.md)
+- **01-44** Tell the history of a room using one fixed camera. [Brief 167](../prompts/167.md)
+- **01-45** Reveal a character's secret through the shadow they cast. [Brief 168](../prompts/168.md)
+- **01-46** Show a tiny repair crew restoring a broken pocket compass. [Brief 169](../prompts/169.md)
+- **01-47** Build a comic where panel size controls the pace of a chase. [Brief 170](../prompts/170.md)
+- **01-48** Convey a journey through changing contents of a suitcase. [Brief 171](../prompts/171.md)
+- **01-49** Illustrate a misunderstanding from two opposing viewpoints. [Brief 172](../prompts/172.md)
+- **01-50** Tell a mystery backwards through a trail of footprints. [Brief 173](../prompts/173.md)
+
+## 02 3D objects and materials
+
+### Geometry and construction
+
+- **02-01** Model a folding lantern with hinges that close flush. [Brief 174](../prompts/174.md)
+- **02-02** Construct a hollow lattice sphere with evenly spaced openings. [Brief 175](../prompts/175.md)
+- **02-03** Build a twisted vase with a continuous watertight shell. [Brief 176](../prompts/176.md)
+- **02-04** Model a braided basket with alternating over-under crossings. [Brief 177](../prompts/177.md)
+- **02-05** Create a bevelled interlocking wooden puzzle with separable pieces. [Brief 178](../prompts/178.md)
+- **02-06** Build a camera lens with nested barrels and adjustable aperture blades. [Brief 179](../prompts/179.md)
+- **02-07** Construct a spiral staircase with consistent tread spacing and railing. [Brief 180](../prompts/180.md)
+- **02-08** Model a violin with a curved body and correctly routed strings. [Brief 181](../prompts/181.md)
+- **02-09** Create a modular fountain pen with an exploded assembly view. [Brief 182](../prompts/182.md)
+- **02-10** Build a faceted gemstone with a precise symmetrical cut. [Brief 183](../prompts/183.md)
+
+### Organic forms
+
+- **02-11** Sculpt a curled sleeping fox with believable weight distribution. [Brief 184](../prompts/184.md)
+- **02-12** Model a hand gripping a ceramic mug with natural finger contact. [Brief 185](../prompts/185.md)
+- **02-13** Build a heron with articulated wings and layered feathers. [Brief 186](../prompts/186.md)
+- **02-14** Create a horse head with recognizable muscle and bone landmarks. [Brief 187](../prompts/187.md)
+- **02-15** Model a ripe pear with subtle asymmetry and a recessed stem. [Brief 188](../prompts/188.md)
+- **02-16** Sculpt a face that remains expressive in profile. [Brief 189](../prompts/189.md)
+- **02-17** Build a beetle with a jointed exoskeleton and folding wing covers. [Brief 190](../prompts/190.md)
+- **02-18** Create a blooming orchid with curled petals and a detailed throat. [Brief 191](../prompts/191.md)
+- **02-19** Model a sea turtle with distinct shell plates and flexible flippers. [Brief 192](../prompts/192.md)
+- **02-20** Sculpt a crumpled jacket hanging from a single hook. [Brief 193](../prompts/193.md)
+
+### Mechanisms
+
+- **02-21** Build a transparent combination lock with aligned gates. [Brief 194](../prompts/194.md)
+- **02-22** Model a typewriter key linked to its striking arm. [Brief 195](../prompts/195.md)
+- **02-23** Construct an articulated desk lamp that holds any pose. [Brief 196](../prompts/196.md)
+- **02-24** Build a hand-cranked music box with visible pins and comb teeth. [Brief 197](../prompts/197.md)
+- **02-25** Create a working four-bar linkage with correct joint placement. [Brief 198](../prompts/198.md)
+- **02-26** Model a bicycle derailleur with a continuous chain path. [Brief 199](../prompts/199.md)
+- **02-27** Build a folding umbrella with synchronized ribs. [Brief 200](../prompts/200.md)
+- **02-28** Construct a mechanical iris with overlapping blades. [Brief 201](../prompts/201.md)
+- **02-29** Create a miniature steam engine with a sliding piston and flywheel. [Brief 202](../prompts/202.md)
+- **02-30** Model a retractable measuring tape with a visible internal spool. [Brief 203](../prompts/203.md)
+
+### Materials and surface detail
+
+- **02-31** Render a chipped enamel mug with exposed metal at the rim. [Brief 204](../prompts/204.md)
+- **02-32** Make a cut orange with translucent pulp and rough rind. [Brief 205](../prompts/205.md)
+- **02-33** Model a wet cobblestone with water collecting in its crevices. [Brief 206](../prompts/206.md)
+- **02-34** Render a leather boot with seams, abrasion and creasing. [Brief 207](../prompts/207.md)
+- **02-35** Create a frosted glass bottle with a clear embossed label. [Brief 208](../prompts/208.md)
+- **02-36** Reproduce the directional grain of brushed aluminum on a dial. [Brief 209](../prompts/209.md)
+- **02-37** Model a cracked glaze over a painted ceramic bowl. [Brief 210](../prompts/210.md)
+- **02-38** Create a velvet cushion with changing sheen around the folds. [Brief 211](../prompts/211.md)
+- **02-39** Render a sandwich with porous bread and layered ingredients. [Brief 212](../prompts/212.md)
+- **02-40** Model a polished wooden instrument with grain following its curves. [Brief 213](../prompts/213.md)
+
+### Lighting and cameras
+
+- **02-41** Photograph a chrome kettle in a procedural studio with softbox reflections. [Brief 214](../prompts/214.md)
+- **02-42** Show caustic patterns beneath a glass prism. [Brief 215](../prompts/215.md)
+- **02-43** Light a miniature theater with practical lamps and deep shadows. [Brief 216](../prompts/216.md)
+- **02-44** Create a rotating product shot with consistent exposure. [Brief 217](../prompts/217.md)
+- **02-45** Reveal a sculpture's fine detail with adjustable grazing light. [Brief 218](../prompts/218.md)
+- **02-46** Stage a macro photograph with a controlled focus pull. [Brief 219](../prompts/219.md)
+- **02-47** Show the same object under daylight, candlelight and fluorescent light. [Brief 220](../prompts/220.md)
+- **02-48** Make a translucent alabaster lamp glow from within. [Brief 221](../prompts/221.md)
+- **02-49** Render a dark object against black with a precise rim light. [Brief 222](../prompts/222.md)
+- **02-50** Create an interactive cutaway camera that exposes internal layers. [Brief 223](../prompts/223.md)
+
+## 03 3D worlds
+
+### Terrain and water
+
+- **03-01** Build a volcanic caldera with navigable ridges and a crater lake. [Brief 224](../prompts/224.md)
+- **03-02** Create a braided river valley with gravel bars and floodplains. [Brief 225](../prompts/225.md)
+- **03-03** Model a coral lagoon with a visible transition into deep water. [Brief 226](../prompts/226.md)
+- **03-04** Build a karst landscape with caves connecting separate valleys. [Brief 227](../prompts/227.md)
+- **03-05** Create a desert with wind-shaped dunes and a hidden oasis. [Brief 228](../prompts/228.md)
+- **03-06** Design a glacial valley with hanging waterfalls and moraine deposits. [Brief 229](../prompts/229.md)
+- **03-07** Construct a rocky coast with tidal pools revealed at low water. [Brief 230](../prompts/230.md)
+- **03-08** Create a canyon whose strata remain coherent around bends. [Brief 231](../prompts/231.md)
+- **03-09** Build a mountain watershed where streams converge downhill. [Brief 232](../prompts/232.md)
+- **03-10** Design a mangrove delta navigable by a small boat. [Brief 233](../prompts/233.md)
+- **03-51** Carve a fjord with hanging valleys and a navigable channel. [Brief 234](../prompts/234.md)
+- **03-52** Build a salt flat that mirrors the sky after a shallow flood. [Brief 235](../prompts/235.md)
+- **03-53** Model a terraced rice valley fed by a single mountain stream. [Brief 236](../prompts/236.md)
+- **03-54** Create a volcanic island chain with distinct stages of erosion. [Brief 237](../prompts/237.md)
+- **03-55** Build a sinkhole with a subterranean river and a daylight shaft. [Brief 238](../prompts/238.md)
+
+### Architecture and interiors
+
+- **03-11** Build a hillside town with connected stairs and rooftop terraces. [Brief 239](../prompts/239.md)
+- **03-12** Create a library whose galleries are visible from the central atrium. [Brief 240](../prompts/240.md)
+- **03-13** Design an underground railway station with readable wayfinding. [Brief 241](../prompts/241.md)
+- **03-14** Model a greenhouse with functional paths, vents and planting beds. [Brief 242](../prompts/242.md)
+- **03-15** Create a museum where each gallery frames a different sculpture. [Brief 243](../prompts/243.md)
+- **03-16** Build a lighthouse with a continuous route from dock to lantern. [Brief 244](../prompts/244.md)
+- **03-17** Design a compact apartment with plausible storage and circulation. [Brief 245](../prompts/245.md)
+- **03-18** Construct a courtyard house with seasonal sun and shade. [Brief 246](../prompts/246.md)
+- **03-19** Create a market hall with loading areas and public passages. [Brief 247](../prompts/247.md)
+- **03-20** Build a mountain observatory with a rotating dome and accessible control room. [Brief 248](../prompts/248.md)
+- **03-56** Design a canal district with entrances at street and boat level. [Brief 249](../prompts/249.md)
+- **03-57** Build a desert trading post around a shaded public courtyard. [Brief 250](../prompts/250.md)
+- **03-58** Create a floating village whose bridges accommodate changing water levels. [Brief 251](../prompts/251.md)
+- **03-59** Model a converted factory with visible traces of its original layout. [Brief 252](../prompts/252.md)
+- **03-60** Build a hilltop fortress with sightlines across every approach. [Brief 253](../prompts/253.md)
+
+### Ecology and natural detail
+
+- **03-21** Create a kelp forest with moving fronds and schools of fish. [Brief 254](../prompts/254.md)
+- **03-22** Build a woodland with distinct layers of canopy and undergrowth. [Brief 255](../prompts/255.md)
+- **03-23** Design a meadow that changes with elevation and soil moisture. [Brief 256](../prompts/256.md)
+- **03-24** Populate a marsh with birds that forage near the waterline. [Brief 257](../prompts/257.md)
+- **03-25** Create a savanna with animal trails and scattered shade trees. [Brief 258](../prompts/258.md)
+- **03-26** Build a cliffside colony of nesting seabirds. [Brief 259](../prompts/259.md)
+- **03-27** Design a desert canyon with vegetation concentrated near springs. [Brief 260](../prompts/260.md)
+- **03-28** Create a forest recovering after a storm with fallen trees and new growth. [Brief 261](../prompts/261.md)
+- **03-29** Build a bioluminescent cave with clustered fungi and reflected light. [Brief 262](../prompts/262.md)
+- **03-30** Model a seasonal orchard with different stages of fruit growth. [Brief 263](../prompts/263.md)
+- **03-61** Create a tidal marsh with distinct vegetation bands along the shore. [Brief 264](../prompts/264.md)
+- **03-62** Build a mountain forest that thins into alpine grassland. [Brief 265](../prompts/265.md)
+- **03-63** Design a reef with different organisms on its sheltered and exposed sides. [Brief 266](../prompts/266.md)
+- **03-64** Create an abandoned railway gradually reclaimed by plants. [Brief 267](../prompts/267.md)
+- **03-65** Build a forest canopy with a navigable network of animal trails. [Brief 268](../prompts/268.md)
+
+### Atmosphere and changing conditions
+
+- **03-31** Create a city harbor that transitions from clear weather to dense fog. [Brief 269](../prompts/269.md)
+- **03-32** Build a snowy village with visible tracks and accumulating snow. [Brief 270](../prompts/270.md)
+- **03-33** Show a valley through a full day of changing shadow directions. [Brief 271](../prompts/271.md)
+- **03-34** Design a coastal town during a passing thunderstorm. [Brief 272](../prompts/272.md)
+- **03-35** Create an alpine landscape with cloud shadows sweeping across peaks. [Brief 273](../prompts/273.md)
+- **03-36** Build a desert campsite under a rotating night sky. [Brief 274](../prompts/274.md)
+- **03-37** Show a rainy square with puddles growing and drying. [Brief 275](../prompts/275.md)
+- **03-38** Create a foggy forest where visibility changes with altitude. [Brief 276](../prompts/276.md)
+- **03-39** Design a festival street that gradually lights up after sunset. [Brief 277](../prompts/277.md)
+- **03-40** Build an ice-covered lake with changing reflections at dawn. [Brief 278](../prompts/278.md)
+- **03-66** Show a mountain settlement emerging from a cloud inversion. [Brief 279](../prompts/279.md)
+- **03-67** Create a harbor where a rising tide changes the accessible paths. [Brief 280](../prompts/280.md)
+- **03-68** Build a moonlit snowfield with shifting aurora reflections. [Brief 281](../prompts/281.md)
+- **03-69** Show a city skyline through a passing dust storm. [Brief 282](../prompts/282.md)
+- **03-70** Create a riverside park that changes from dry season to flood season. [Brief 283](../prompts/283.md)
+
+### Exploration and scale
+
+- **03-41** Create a miniature world explorable from insect and human viewpoints. [Brief 284](../prompts/284.md)
+- **03-42** Build a city block with recognizable landmarks from every entrance. [Brief 285](../prompts/285.md)
+- **03-43** Design a cave system with a readable loop back to the surface. [Brief 286](../prompts/286.md)
+- **03-44** Build a space station with connected rooms and a consistent exterior. [Brief 287](../prompts/287.md)
+- **03-45** Create a playable walking tour of a hillside vineyard. [Brief 288](../prompts/288.md)
+- **03-46** Design a vertical village connected by bridges and lifts. [Brief 289](../prompts/289.md)
+- **03-47** Build an underwater research base with an accessible exterior route. [Brief 290](../prompts/290.md)
+- **03-48** Create a navigable world that streams terrain as the viewer travels. [Brief 291](../prompts/291.md)
+- **03-49** Build a mountain village with a continuous route from valley to summit. [Brief 292](../prompts/292.md)
+- **03-50** Design a town that can be explored from street level and a moving airship. [Brief 293](../prompts/293.md)
+- **03-71** Navigate a giant clockwork city from the perspective of a tiny mechanic. [Brief 294](../prompts/294.md)
+- **03-72** Explore a treehouse network using a map engraved into the trunk. [Brief 295](../prompts/295.md)
+- **03-73** Follow a river from a mountain spring to its estuary without a scene cut. [Brief 296](../prompts/296.md)
+- **03-74** Descend a mine through shafts that connect to the same surface landmarks. [Brief 297](../prompts/297.md)
+- **03-75** Explore a castle whose secret passages fit within the visible walls. [Brief 298](../prompts/298.md)
+- **03-76** Travel through a model railway landscape at miniature and full scale. [Brief 299](../prompts/299.md)
+- **03-77** Navigate a planet using a globe that matches the terrain underfoot. [Brief 300](../prompts/300.md)
+- **03-78** Explore a maze of rooftops with distant landmarks visible between buildings. [Brief 301](../prompts/301.md)
+- **03-79** Walk from inside a ship's cabin to the bridge and out onto the deck. [Brief 302](../prompts/302.md)
+- **03-80** Explore a city in a bottle with a camera that can cross the glass boundary. [Brief 303](../prompts/303.md)
+
+## 04 Image editing and asset handling
+
+### Selective edits
+
+- **04-01** Replace a patterned shirt while preserving folds and shadows. [Brief 304](../prompts/304.md)
+- **04-02** Change a room's wall color without tinting the furniture. [Brief 305](../prompts/305.md)
+- **04-03** Remove a foreground pedestrian and reconstruct the pavement. [Brief 306](../prompts/306.md)
+- **04-04** Turn a summer garden into autumn while preserving the buildings. [Brief 307](../prompts/307.md)
+- **04-05** Swap a sign's lettering while retaining its perspective and wear. [Brief 308](../prompts/308.md)
+- **04-06** Move a lamp across a room and update its cast shadow. [Brief 309](../prompts/309.md)
+- **04-07** Change the expression of a portrait while preserving identity. [Brief 310](../prompts/310.md)
+- **04-08** Replace a dull sky while retaining fine branches and wires. [Brief 311](../prompts/311.md)
+- **04-09** Remove glare from a framed drawing without altering its colors. [Brief 312](../prompts/312.md)
+- **04-10** Change the material of a tabletop while preserving reflections. [Brief 313](../prompts/313.md)
+
+### Restoration
+
+- **04-11** Repair torn edges of a scanned family photograph. [Brief 314](../prompts/314.md)
+- **04-12** Recover faded ink from an unevenly lit handwritten note. [Brief 315](../prompts/315.md)
+- **04-13** Remove dust and scratches from a textured film scan. [Brief 316](../prompts/316.md)
+- **04-14** Correct the exposure of a face against a bright window. [Brief 317](../prompts/317.md)
+- **04-15** Restore a faded color print using a supplied reference palette. [Brief 318](../prompts/318.md)
+- **04-16** Remove compression artifacts from a small illustrated icon. [Brief 319](../prompts/319.md)
+- **04-17** Straighten a curved book scan while preserving diagrams. [Brief 320](../prompts/320.md)
+- **04-18** Clean up a noisy night photograph without losing stars. [Brief 321](../prompts/321.md)
+- **04-19** Reconstruct a missing corner of a repeating tile pattern. [Brief 322](../prompts/322.md)
+- **04-20** Reduce motion blur in a photograph of a passing train. [Brief 323](../prompts/323.md)
+
+### Masks and compositing
+
+- **04-21** Extract wispy hair from a background of similar brightness. [Brief 324](../prompts/324.md)
+- **04-22** Composite a translucent glass onto a patterned table. [Brief 325](../prompts/325.md)
+- **04-23** Place a miniature figure into a landscape with matching scale and light. [Brief 326](../prompts/326.md)
+- **04-24** Blend two overlapping street photographs into one panorama. [Brief 327](../prompts/327.md)
+- **04-25** Combine differently exposed frames into a natural window-lit interior. [Brief 328](../prompts/328.md)
+- **04-26** Insert a poster onto a curved wall with realistic occlusion. [Brief 329](../prompts/329.md)
+- **04-27** Replace the view through a rainy window while preserving droplets. [Brief 330](../prompts/330.md)
+- **04-28** Create a layered parallax scene from a single photograph. [Brief 331](../prompts/331.md)
+- **04-29** Separate a bicycle's spokes and frame from a busy backdrop. [Brief 332](../prompts/332.md)
+- **04-30** Place a virtual rug beneath furniture with correct contact shadows. [Brief 333](../prompts/333.md)
+
+### Sprites and animation
+
+- **04-31** Extract irregularly spaced fox frames from the Vesper sheet. [Brief 334](../prompts/334.md)
+- **04-32** Align an uneven walk cycle to a consistent ground line. [Brief 335](../prompts/335.md)
+- **04-33** Recover transparent edges around glowing attack effects. [Brief 336](../prompts/336.md)
+- **04-34** Build a compact sprite atlas from differently sized frames. [Brief 337](../prompts/337.md)
+- **04-35** Separate overlapping props on a scanned asset sheet. [Brief 338](../prompts/338.md)
+- **04-36** Create a four-direction walk cycle from a supplied character reference. [Brief 339](../prompts/339.md)
+- **04-37** Animate a supplied character collecting an item with matching hand positions. [Brief 340](../prompts/340.md)
+- **04-38** Recolor a sprite costume without changing skin or outline colors. [Brief 341](../prompts/341.md)
+- **04-39** Build seamless playable terrain using mixed tile sizes. [Brief 342](../prompts/342.md)
+- **04-40** Make a character previewer that switches animations without positional jumps. [Brief 343](../prompts/343.md)
+- **04-51** Recover a consistent walk cycle from frames arranged in random order. [Brief 344](../prompts/344.md)
+- **04-52** Animate a character turning around while keeping a shoulder bag on the same side. [Brief 345](../prompts/345.md)
+- **04-53** Attach interchangeable tools to a moving sprite's grip. [Brief 346](../prompts/346.md)
+- **04-54** Build a layered character with independently animated hair and clothing. [Brief 347](../prompts/347.md)
+- **04-55** Make a sprite climb a ladder with hands and feet aligned to the rungs. [Brief 348](../prompts/348.md)
+- **04-56** Animate a running character stopping on a precise footfall. [Brief 349](../prompts/349.md)
+- **04-57** Build a sprite-based dialogue scene with expressions synchronized to speech cues. [Brief 350](../prompts/350.md)
+- **04-58** Convert a side-view character sheet into a top-down movement set. [Brief 351](../prompts/351.md)
+- **04-59** Animate a character moving behind and in front of foreground foliage. [Brief 352](../prompts/352.md)
+- **04-60** Build a miniature weather display using only supplied sprite fragments. [Brief 353](../prompts/353.md)
+
+### Asset transformation
+
+- **04-41** Convert a hand-drawn logo into clean editable vector paths. [Brief 354](../prompts/354.md)
+- **04-42** Create a seamless fabric texture from a perspective photograph. [Brief 355](../prompts/355.md)
+- **04-43** Produce a coherent icon family from several inconsistent sketches. [Brief 356](../prompts/356.md)
+- **04-44** Turn a supplied drawing into a layered paper puppet. [Brief 357](../prompts/357.md)
+- **04-45** Generate a normal map from an embossed surface photograph. [Brief 358](../prompts/358.md)
+- **04-46** Convert a full-color illustration to a limited print palette. [Brief 359](../prompts/359.md)
+- **04-47** Reframe a landscape for portrait, square and widescreen layouts. [Brief 360](../prompts/360.md)
+- **04-48** Turn a scanned map into a layered interactive asset. [Brief 361](../prompts/361.md)
+- **04-49** Build a searchable sticker sheet from a folder of illustrations. [Brief 362](../prompts/362.md)
+- **04-50** Create a pixel-art portrait that preserves the source silhouette. [Brief 363](../prompts/363.md)
+- **04-61** Turn a photographed relief into a height map and a shaded preview. [Brief 364](../prompts/364.md)
+- **04-62** Extract a reusable pattern from a folded piece of wrapping paper. [Brief 365](../prompts/365.md)
+- **04-63** Convert a flat character illustration into a set of interchangeable poses. [Brief 366](../prompts/366.md)
+- **04-64** Create a scalable nine-slice panel from a decorative frame. [Brief 367](../prompts/367.md)
+- **04-65** Convert a photo into a printable two-color stencil with connected islands. [Brief 368](../prompts/368.md)
+- **04-66** Build a monochrome icon set from detailed product photographs. [Brief 369](../prompts/369.md)
+- **04-67** Turn a watercolor landscape into a layered scrolling background. [Brief 370](../prompts/370.md)
+- **04-68** Extract a clean material palette from a photograph under colored lighting. [Brief 371](../prompts/371.md)
+- **04-69** Convert a building facade into a repeatable modular texture. [Brief 372](../prompts/372.md)
+- **04-70** Reconstruct a symmetrical ornament from a damaged half-image. [Brief 373](../prompts/373.md)
+
+## 05 Physical simulation
+
+### Rigid bodies and collisions
+
+- **05-01** Simulate a billiards break with measurable momentum transfer. [Brief 374](../prompts/374.md)
+- **05-02** Stack irregular blocks and test stability under a moving base. [Brief 375](../prompts/375.md)
+- **05-03** Model spinning coins losing energy on a tabletop. [Brief 376](../prompts/376.md)
+- **05-04** Compare elastic and inelastic collisions between unequal masses. [Brief 377](../prompts/377.md)
+- **05-05** Simulate a rolling cylinder on adjustable slopes with friction. [Brief 378](../prompts/378.md)
+- **05-06** Build a domino cascade with gaps and variable block heights. [Brief 379](../prompts/379.md)
+- **05-07** Model a ball bouncing between moving paddles at high speed. [Brief 380](../prompts/380.md)
+- **05-08** Simulate a rocking chair returning to equilibrium. [Brief 381](../prompts/381.md)
+- **05-09** Build a conveyor that sorts rolling objects by size. [Brief 382](../prompts/382.md)
+- **05-10** Show a gyroscope precessing under gravity. [Brief 383](../prompts/383.md)
+- **05-51** Simulate a spinning top striking a wall at different angles. [Brief 384](../prompts/384.md)
+- **05-52** Model a seesaw with movable loads and a sliding pivot. [Brief 385](../prompts/385.md)
+- **05-53** Simulate a falling ladder with friction at both contact points. [Brief 386](../prompts/386.md)
+- **05-54** Drop nested bowls onto a table and track their settling time. [Brief 387](../prompts/387.md)
+- **05-55** Measure the rebound angle of a spinning ball hitting a rough floor. [Brief 388](../prompts/388.md)
+- **05-56** Simulate a tray of loose objects on a braking cart. [Brief 389](../prompts/389.md)
+- **05-57** Model a rolling hoop passing over a step of variable height. [Brief 390](../prompts/390.md)
+- **05-58** Test whether a fast projectile passes through thin moving barriers. [Brief 391](../prompts/391.md)
+- **05-59** Simulate a tumbling box with an off-center mass. [Brief 392](../prompts/392.md)
+- **05-60** Compare the stability of two towers with identical mass distributions and different bases. [Brief 393](../prompts/393.md)
+
+### Constraints and mechanisms
+
+- **05-11** Simulate a jointed robotic arm carrying a swinging payload. [Brief 394](../prompts/394.md)
+- **05-12** Model a crankshaft with adjustable stroke and speed. [Brief 395](../prompts/395.md)
+- **05-13** Build a block-and-tackle with variable loads and pulley counts. [Brief 396](../prompts/396.md)
+- **05-14** Simulate a chain draped over two rotating sprockets. [Brief 397](../prompts/397.md)
+- **05-15** Model a suspension bridge under moving traffic. [Brief 398](../prompts/398.md)
+- **05-16** Create a spring-loaded door with adjustable damping. [Brief 399](../prompts/399.md)
+- **05-17** Simulate a double pendulum with reproducible initial conditions. [Brief 400](../prompts/400.md)
+- **05-18** Build a differential gear turning two wheels at different rates. [Brief 401](../prompts/401.md)
+- **05-19** Model a flexible cable supporting a suspended platform. [Brief 402](../prompts/402.md)
+- **05-20** Simulate a vehicle suspension crossing uneven terrain. [Brief 403](../prompts/403.md)
+- **05-61** Model a Geneva drive with intermittent rotation and dwell periods. [Brief 404](../prompts/404.md)
+- **05-62** Simulate a scissor lift under an uneven load. [Brief 405](../prompts/405.md)
+- **05-63** Build a rack-and-pinion steering system with linked wheel angles. [Brief 406](../prompts/406.md)
+- **05-64** Model a cam follower that can lose contact at high speeds. [Brief 407](../prompts/407.md)
+- **05-65** Simulate a folding bridge with synchronized hinges. [Brief 408](../prompts/408.md)
+- **05-66** Build a cable-driven crane with a moving trolley and suspended load. [Brief 409](../prompts/409.md)
+- **05-67** Model a planetary gear train with selectable fixed members. [Brief 410](../prompts/410.md)
+- **05-68** Simulate a slider constrained to a moving curved track. [Brief 411](../prompts/411.md)
+- **05-69** Build a hydraulic press with adjustable piston areas. [Brief 412](../prompts/412.md)
+- **05-70** Model a mechanical escapement and measure its tick intervals. [Brief 413](../prompts/413.md)
+
+### Gravity and fields
+
+- **05-21** Compare circular, elliptical and escape trajectories around a planet. [Brief 414](../prompts/414.md)
+- **05-22** Model tidal forces on a deformable satellite. [Brief 415](../prompts/415.md)
+- **05-23** Simulate a three-body system and track energy drift. [Brief 416](../prompts/416.md)
+- **05-24** Build a gravitational slingshot with configurable approach angles. [Brief 417](../prompts/417.md)
+- **05-25** Model a projectile in varying wind and air resistance. [Brief 418](../prompts/418.md)
+- **05-26** Show charged particles moving through crossed electric and magnetic fields. [Brief 419](../prompts/419.md)
+- **05-27** Simulate magnetic dipoles aligning with an external field. [Brief 420](../prompts/420.md)
+- **05-28** Model the motion of a pendulum on a rotating planet. [Brief 421](../prompts/421.md)
+- **05-29** Compare gravitational acceleration inside and outside a spherical body. [Brief 422](../prompts/422.md)
+- **05-30** Simulate a spinning space habitat with apparent gravity. [Brief 423](../prompts/423.md)
+- **05-71** Compare orbital decay under several atmospheric drag profiles. [Brief 424](../prompts/424.md)
+- **05-72** Simulate a satellite changing altitude through two timed burns. [Brief 425](../prompts/425.md)
+- **05-73** Show how a rotating reference frame changes the apparent path of a ball. [Brief 426](../prompts/426.md)
+- **05-74** Model a binary star system with a test planet at different distances. [Brief 427](../prompts/427.md)
+- **05-75** Compare electric field lines around conductors of different shapes. [Brief 428](../prompts/428.md)
+- **05-76** Simulate a charged particle entering a finite magnetic field region. [Brief 429](../prompts/429.md)
+- **05-77** Map gravitational potential around a pair of unequal bodies. [Brief 430](../prompts/430.md)
+- **05-78** Model a lunar landing with variable thrust and decreasing mass. [Brief 431](../prompts/431.md)
+- **05-79** Track a comet's speed and angular momentum through periapsis. [Brief 432](../prompts/432.md)
+- **05-80** Simulate a satellite releasing a payload at different points in its orbit. [Brief 433](../prompts/433.md)
+
+### Fluids and deformable matter
+
+- **05-31** Model water flowing between connected vessels. [Brief 434](../prompts/434.md)
+- **05-32** Simulate a wave tank with adjustable barriers and reflections. [Brief 435](../prompts/435.md)
+- **05-33** Show buoyancy as cargo is added to a floating hull. [Brief 436](../prompts/436.md)
+- **05-34** Model a fabric flag responding to gusts and changing tension. [Brief 437](../prompts/437.md)
+- **05-35** Simulate a soft ball compressing and rebounding against a wall. [Brief 438](../prompts/438.md)
+- **05-36** Model a curtain gathering along a curved rail. [Brief 439](../prompts/439.md)
+- **05-37** Simulate flowing sand forming a stable pile. [Brief 440](../prompts/440.md)
+- **05-38** Model a rising bubble changing shape in a viscous liquid. [Brief 441](../prompts/441.md)
+- **05-39** Simulate a flexible fishing rod under changing load. [Brief 442](../prompts/442.md)
+- **05-40** Show smoke moving around obstacles with controllable airflow. [Brief 443](../prompts/443.md)
+- **05-81** Model a dam breach with a moving flood front. [Brief 444](../prompts/444.md)
+- **05-82** Simulate a liquid sloshing in a partially filled tank. [Brief 445](../prompts/445.md)
+- **05-83** Compare the flow of two liquids down the same incline. [Brief 446](../prompts/446.md)
+- **05-84** Model a flexible sheet draped over a moving sphere. [Brief 447](../prompts/447.md)
+- **05-85** Simulate a water jet striking a rotating paddle wheel. [Brief 448](../prompts/448.md)
+- **05-86** Show a droplet spreading across surfaces with different wettability. [Brief 449](../prompts/449.md)
+- **05-87** Model a rubber membrane stretched around an irregular frame. [Brief 450](../prompts/450.md)
+- **05-88** Simulate a rope knot tightening under tension. [Brief 451](../prompts/451.md)
+- **05-89** Track mixing between two colored streams at a junction. [Brief 452](../prompts/452.md)
+- **05-90** Model a floating raft bending under distributed cargo. [Brief 453](../prompts/453.md)
+
+### Waves, heat and numerical stability
+
+- **05-41** Visualize standing waves on a string with movable boundary points. [Brief 454](../prompts/454.md)
+- **05-42** Compare diffusion through materials with different conductivities. [Brief 455](../prompts/455.md)
+- **05-43** Model interference from two coherent wave sources. [Brief 456](../prompts/456.md)
+- **05-44** Simulate a vibrating membrane and show its resonant modes. [Brief 457](../prompts/457.md)
+- **05-45** Show heat spreading through a plate with insulated boundaries. [Brief 458](../prompts/458.md)
+- **05-46** Model a light ray refracting through several transparent layers. [Brief 459](../prompts/459.md)
+- **05-47** Simulate a damped oscillator across different integration step sizes. [Brief 460](../prompts/460.md)
+- **05-48** Compare wave speed in shallow and deep water. [Brief 461](../prompts/461.md)
+- **05-49** Simulate a pressure pulse traveling through a branching pipe. [Brief 462](../prompts/462.md)
+- **05-50** Model a mass-spring lattice and track its energy over time. [Brief 463](../prompts/463.md)
+- **05-91** Compare sound propagation through layers with different wave speeds. [Brief 464](../prompts/464.md)
+- **05-92** Simulate a wave pulse crossing a junction between two strings. [Brief 465](../prompts/465.md)
+- **05-93** Show thermal expansion in a constrained metal bar. [Brief 466](../prompts/466.md)
+- **05-94** Model heat exchange between a hot object and a cooler enclosure. [Brief 467](../prompts/467.md)
+- **05-95** Compare explicit and implicit heat solvers at increasing step sizes. [Brief 468](../prompts/468.md)
+- **05-96** Simulate a resonant cavity with variable dimensions. [Brief 469](../prompts/469.md)
+- **05-97** Show diffraction through an adjustable slit. [Brief 470](../prompts/470.md)
+- **05-98** Analyze phase drift in a long-running oscillator simulation. [Brief 471](../prompts/471.md)
+- **05-99** Track the cooling curve of a cup with changing ambient temperature. [Brief 472](../prompts/472.md)
+- **05-100** Compare numerical dispersion across different wave grid resolutions. [Brief 473](../prompts/473.md)
+
+## 06 Visual applications
+
+### Productivity and workflows
+
+- **06-01** Build a weekly planner with drag-and-drop rescheduling and conflict warnings. [Brief 474](../prompts/474.md)
+- **06-02** Design a recipe organizer that scales servings and ingredient quantities. [Brief 475](../prompts/475.md)
+- **06-03** Create a reading queue with notes, tags and offline progress. [Brief 476](../prompts/476.md)
+- **06-04** Build a shared equipment booking calendar with availability filters. [Brief 477](../prompts/477.md)
+- **06-05** Design a personal budget editor with recurring expenses and projections. [Brief 478](../prompts/478.md)
+- **06-06** Create a packing checklist that adapts to trip length and weather. [Brief 479](../prompts/479.md)
+- **06-07** Build a task board with dependencies and reversible moves. [Brief 480](../prompts/480.md)
+- **06-08** Design a shift scheduler that highlights uncovered hours. [Brief 481](../prompts/481.md)
+- **06-09** Create a research notebook linking sources to observations. [Brief 482](../prompts/482.md)
+- **06-10** Build a travel itinerary editor with time-zone-aware transfers. [Brief 483](../prompts/483.md)
+- **06-51** Build a meeting notebook that turns decisions into assigned actions. [Brief 484](../prompts/484.md)
+- **06-52** Create a document review queue with threaded comments and approvals. [Brief 485](../prompts/485.md)
+- **06-53** Design a field inspection app with photo evidence and repair follow-ups. [Brief 486](../prompts/486.md)
+- **06-54** Build a hiring schedule that reconciles interviewer availability. [Brief 487](../prompts/487.md)
+- **06-55** Create a stockroom tool for recording transfers between shelves. [Brief 488](../prompts/488.md)
+- **06-56** Design a project handover checklist with ownership and deadlines. [Brief 489](../prompts/489.md)
+- **06-57** Build a classroom planner that tracks lesson prerequisites. [Brief 490](../prompts/490.md)
+- **06-58** Create a household maintenance calendar with seasonal reminders. [Brief 491](../prompts/491.md)
+- **06-59** Design a research screening tool with independent reviewer decisions. [Brief 492](../prompts/492.md)
+- **06-60** Build a freelance invoicing app that reconciles partial payments. [Brief 493](../prompts/493.md)
+
+### Creative tools
+
+- **06-11** Make a vector editor with snapping, alignment and compound shapes. [Brief 494](../prompts/494.md)
+- **06-12** Build a palette designer with live contrast previews. [Brief 495](../prompts/495.md)
+- **06-13** Create a frame-by-frame animation editor with onion skinning. [Brief 496](../prompts/496.md)
+- **06-14** Design a photo contact sheet with cropping and batch selection. [Brief 497](../prompts/497.md)
+- **06-15** Build a lighting studio for interactive 3D product previews. [Brief 498](../prompts/498.md)
+- **06-16** Make a sprite atlas editor with pivot points and frame timing. [Brief 499](../prompts/499.md)
+- **06-17** Create a type specimen editor with adjustable spacing and weights. [Brief 500](../prompts/500.md)
+- **06-18** Build a room planner with scale-aware furniture placement. [Brief 501](../prompts/501.md)
+- **06-19** Design a poster maker with reusable layout templates. [Brief 502](../prompts/502.md)
+- **06-20** Create a visual storyboarding tool with reorderable panels. [Brief 503](../prompts/503.md)
+- **06-61** Build a sound effect editor with a waveform and adjustable envelopes. [Brief 504](../prompts/504.md)
+- **06-62** Create a procedural tile designer with live seam previews. [Brief 505](../prompts/505.md)
+- **06-63** Design a puppet editor with draggable joints and pose presets. [Brief 506](../prompts/506.md)
+- **06-64** Build a comic layout tool with speech balloons and panel resizing. [Brief 507](../prompts/507.md)
+- **06-65** Create a 3D camera path editor with keyframes and easing controls. [Brief 508](../prompts/508.md)
+- **06-66** Design a brush editor with pressure curves and texture previews. [Brief 509](../prompts/509.md)
+- **06-67** Build an interactive book cover designer with spine and bleed guides. [Brief 510](../prompts/510.md)
+- **06-68** Create a miniature terrain sculptor with erosion and undo. [Brief 511](../prompts/511.md)
+- **06-69** Build a motion graphics editor with nested timelines. [Brief 512](../prompts/512.md)
+- **06-70** Design a paper-cutout editor that previews shadows between layers. [Brief 513](../prompts/513.md)
+
+### Dashboards and exploration
+
+- **06-21** Build an energy dashboard with hourly usage and peak alerts. [Brief 514](../prompts/514.md)
+- **06-22** Design a transit monitor with delays and alternative connections. [Brief 515](../prompts/515.md)
+- **06-23** Create an inventory dashboard that reveals supply bottlenecks. [Brief 516](../prompts/516.md)
+- **06-24** Build a research dashboard with linked charts and source records. [Brief 517](../prompts/517.md)
+- **06-25** Design a project timeline with milestones and critical paths. [Brief 518](../prompts/518.md)
+- **06-26** Create a network status display with drill-down into incidents. [Brief 519](../prompts/519.md)
+- **06-27** Build a weather explorer with historical comparisons. [Brief 520](../prompts/520.md)
+- **06-28** Design an interactive model benchmark dashboard with matched-run filters. [Brief 521](../prompts/521.md)
+- **06-29** Create a museum collection browser with a spatial floor plan. [Brief 522](../prompts/522.md)
+- **06-30** Build a maintenance dashboard with service history and upcoming work. [Brief 523](../prompts/523.md)
+
+### Forms and accessibility
+
+- **06-31** Build a keyboard-first event registration flow with editable summaries. [Brief 524](../prompts/524.md)
+- **06-32** Design a screen-reader-friendly multi-step application with progress recovery. [Brief 525](../prompts/525.md)
+- **06-33** Create a mobile checkout with address correction and clear totals. [Brief 526](../prompts/526.md)
+- **06-34** Build an accessible color picker usable without distinguishing hues. [Brief 527](../prompts/527.md)
+- **06-35** Design a date-range selector for keyboard and touch. [Brief 528](../prompts/528.md)
+- **06-36** Create a multilingual form that supports right-to-left writing. [Brief 529](../prompts/529.md)
+- **06-37** Build a search interface with announced results and removable filters. [Brief 530](../prompts/530.md)
+- **06-38** Design an accessible audio player with transcripts and chapter navigation. [Brief 531](../prompts/531.md)
+- **06-39** Create a responsive comparison table with persistent row labels. [Brief 532](../prompts/532.md)
+- **06-40** Build a file upload flow with progress, cancellation and retry. [Brief 533](../prompts/533.md)
+
+### State and recovery
+
+- **06-41** Create an offline notes app that resolves conflicting edits. [Brief 534](../prompts/534.md)
+- **06-42** Build a drawing tool with branching undo history. [Brief 535](../prompts/535.md)
+- **06-43** Design a document editor that restores unsaved changes after refresh. [Brief 536](../prompts/536.md)
+- **06-44** Build a large data grid with stable selection across filtering. [Brief 537](../prompts/537.md)
+- **06-45** Create a checkout simulator that recovers from a failed confirmation. [Brief 538](../prompts/538.md)
+- **06-46** Design a collaborative whiteboard with visible user presence. [Brief 539](../prompts/539.md)
+- **06-47** Build an import wizard that previews and repairs malformed records. [Brief 540](../prompts/540.md)
+- **06-48** Create a dashboard that marks stale data during network interruptions. [Brief 541](../prompts/541.md)
+- **06-49** Build a photo organizer with safe bulk moves and undo. [Brief 542](../prompts/542.md)
+- **06-50** Design a multi-tab settings editor that detects concurrent changes. [Brief 543](../prompts/543.md)
+
+## 07 Games and interactive systems
+
+### Movement and game feel
+
+- **07-01** Guide a magnetic skater along walls and ceilings. [Brief 544](../prompts/544.md)
+- **07-02** Control a glider that gains altitude only in rising air. [Brief 545](../prompts/545.md)
+- **07-03** Swing between rooftops using a rope with adjustable length. [Brief 546](../prompts/546.md)
+- **07-04** Pilot a small tugboat through narrow channels with inertia. [Brief 547](../prompts/547.md)
+- **07-05** Climb a moving tower by chaining wall jumps. [Brief 548](../prompts/548.md)
+- **07-06** Guide a rolling marble through a tilting maze. [Brief 549](../prompts/549.md)
+- **07-07** Cross a canyon by bouncing between elastic plants. [Brief 550](../prompts/550.md)
+- **07-08** Skate across cracking ice while managing momentum. [Brief 551](../prompts/551.md)
+- **07-09** Navigate a submarine using thrust and buoyancy. [Brief 552](../prompts/552.md)
+- **07-10** Move a tiny robot with independently controlled wheels. [Brief 553](../prompts/553.md)
+- **07-51** Ride a windsurf board by adjusting sail angle and balance. [Brief 554](../prompts/554.md)
+- **07-52** Descend a mountain on skis while carving turns around trees. [Brief 555](../prompts/555.md)
+- **07-53** Guide a jellyfish by pulsing its bell at the right moment. [Brief 556](../prompts/556.md)
+- **07-54** Park a truck with a hinged trailer in a crowded dock. [Brief 557](../prompts/557.md)
+- **07-55** Launch a courier between moving trains with a springboard. [Brief 558](../prompts/558.md)
+- **07-56** Cross a river by steering a raft through opposing currents. [Brief 559](../prompts/559.md)
+- **07-57** Roll a wheel along a track while shifting its center of mass. [Brief 560](../prompts/560.md)
+- **07-58** Control a flying squirrel that can dive to regain speed. [Brief 561](../prompts/561.md)
+- **07-59** Navigate a cave with a jetpack that overheats under sustained thrust. [Brief 562](../prompts/562.md)
+- **07-60** Guide a paper airplane through a building using ventilation currents. [Brief 563](../prompts/563.md)
+- **07-61** Swing a lantern to illuminate platforms before landing. [Brief 564](../prompts/564.md)
+- **07-62** Steer a bicycle using lean and braking on slippery turns. [Brief 565](../prompts/565.md)
+- **07-63** Traverse a rotating space station by pushing off its walls. [Brief 566](../prompts/566.md)
+- **07-64** Climb a cliff with two independently controlled grappling hooks. [Brief 567](../prompts/567.md)
+- **07-65** Balance a tall stack of boxes while crossing a moving walkway. [Brief 568](../prompts/568.md)
+- **07-66** Dive through a coral reef using a single breath of air. [Brief 569](../prompts/569.md)
+- **07-67** Ride a beetle that can switch between crawling and short flights. [Brief 570](../prompts/570.md)
+- **07-68** Leap between lily pads that sink under the player's weight. [Brief 571](../prompts/571.md)
+- **07-69** Steer a kite through hoops using two control lines. [Brief 572](../prompts/572.md)
+- **07-70** Deliver a fragile egg down a hill on a one-wheeled cart. [Brief 573](../prompts/573.md)
+
+### Puzzles and rules
+
+- **07-11** Solve a maze where every step rotates the surrounding rooms. [Brief 574](../prompts/574.md)
+- **07-12** Route colored beams through mirrors that change orientation on contact. [Brief 575](../prompts/575.md)
+- **07-13** Guide two characters who move in opposite directions. [Brief 576](../prompts/576.md)
+- **07-14** Unlock doors by replaying a recorded sequence of actions. [Brief 577](../prompts/577.md)
+- **07-15** Rearrange a factory floor so every package reaches its destination. [Brief 578](../prompts/578.md)
+- **07-16** Build a path across tiles that disappear after one use. [Brief 579](../prompts/579.md)
+- **07-17** Balance a miniature ecosystem using a limited supply of water. [Brief 580](../prompts/580.md)
+- **07-18** Solve a spatial puzzle by changing the direction of gravity. [Brief 581](../prompts/581.md)
+- **07-19** Guide a train through switches that flip after each crossing. [Brief 582](../prompts/582.md)
+- **07-20** Complete a circuit using pieces that cannot touch matching colors. [Brief 583](../prompts/583.md)
+- **07-71** Solve a clock puzzle where turning one hand moves several others. [Brief 584](../prompts/584.md)
+- **07-72** Fold a paper map to bring distant stations into contact. [Brief 585](../prompts/585.md)
+- **07-73** Guide a light beam through prisms that split and recombine colors. [Brief 586](../prompts/586.md)
+- **07-74** Restore a mural by swapping rows and columns of tiles. [Brief 587](../prompts/587.md)
+- **07-75** Cross a room by walking only on the shadows of moving objects. [Brief 588](../prompts/588.md)
+- **07-76** Connect houses to utilities using pipes that cannot cross. [Brief 589](../prompts/589.md)
+- **07-77** Arrange bells so a rolling ball plays a target melody. [Brief 590](../prompts/590.md)
+- **07-78** Escape a room whose furniture moves whenever the lights go out. [Brief 591](../prompts/591.md)
+- **07-79** Build a bridge using blocks that change shape when rotated. [Brief 592](../prompts/592.md)
+- **07-80** Solve a puzzle where the player's footprints become walls. [Brief 593](../prompts/593.md)
+- **07-81** Sort parcels using a conveyor with only three programmable switches. [Brief 594](../prompts/594.md)
+- **07-82** Guide a boat through locks by transferring water between chambers. [Brief 595](../prompts/595.md)
+- **07-83** Fit irregular cargo into a ship while keeping it balanced. [Brief 596](../prompts/596.md)
+- **07-84** Rebuild a constellation by rotating nested rings of stars. [Brief 597](../prompts/597.md)
+- **07-85** Decode a sequence of symbols using a changing visual rule. [Brief 598](../prompts/598.md)
+- **07-86** Unlock a door by aligning reflections across angled panels. [Brief 599](../prompts/599.md)
+- **07-87** Guide a cube through gates that require a particular face on top. [Brief 600](../prompts/600.md)
+- **07-88** Connect a broken railway using tracks that rotate together. [Brief 601](../prompts/601.md)
+- **07-89** Open a path by matching the weight of objects on paired scales. [Brief 602](../prompts/602.md)
+- **07-90** Solve a maze by swapping the positions of walls and corridors. [Brief 603](../prompts/603.md)
+
+### Strategy and simulation
+
+- **07-21** Manage a tiny island ferry service through changing weather. [Brief 604](../prompts/604.md)
+- **07-22** Run a bakery with limited oven space and competing orders. [Brief 605](../prompts/605.md)
+- **07-23** Design a settlement that survives seasonal resource shortages. [Brief 606](../prompts/606.md)
+- **07-24** Operate a rescue fleet with limited fuel and crew. [Brief 607](../prompts/607.md)
+- **07-25** Plan a rail network that avoids congestion as towns grow. [Brief 608](../prompts/608.md)
+- **07-26** Manage an expedition with competing objectives and scarce supplies. [Brief 609](../prompts/609.md)
+- **07-27** Protect a garden using plants with complementary abilities. [Brief 610](../prompts/610.md)
+- **07-28** Build a colony on a rotating asteroid with limited sunlight. [Brief 611](../prompts/611.md)
+- **07-29** Run a traveling theater with a changing audience. [Brief 612](../prompts/612.md)
+- **07-30** Manage a river crossing with fluctuating demand and water levels. [Brief 613](../prompts/613.md)
+- **07-91** Manage a rooftop garden with limited water and competing shade needs. [Brief 614](../prompts/614.md)
+- **07-92** Operate a lighthouse network during a night of heavy fog. [Brief 615](../prompts/615.md)
+- **07-93** Run a small printing press with deadlines and scarce paper. [Brief 616](../prompts/616.md)
+- **07-94** Build a trading route between towns with changing prices. [Brief 617](../prompts/617.md)
+- **07-95** Coordinate a fleet of snowplows before morning traffic. [Brief 618](../prompts/618.md)
+- **07-96** Manage a wildlife reserve with conflicting habitat needs. [Brief 619](../prompts/619.md)
+- **07-97** Balance electricity demand across a village with intermittent wind power. [Brief 620](../prompts/620.md)
+- **07-98** Run a roadside repair shop with limited tools and spare parts. [Brief 621](../prompts/621.md)
+- **07-99** Build a museum collection within a fixed exhibition space. [Brief 622](../prompts/622.md)
+- **07-100** Operate a postal service across islands with irregular ferry schedules. [Brief 623](../prompts/623.md)
+- **07-101** Manage a mountain shelter as hikers arrive in changing weather. [Brief 624](../prompts/624.md)
+- **07-102** Allocate scarce water among farms along a single canal. [Brief 625](../prompts/625.md)
+- **07-103** Schedule a traveling circus with different venues and performers. [Brief 626](../prompts/626.md)
+- **07-104** Build a tiny city around a railway station with limited expansion space. [Brief 627](../prompts/627.md)
+- **07-105** Operate a recycling center with fluctuating material demand. [Brief 628](../prompts/628.md)
+- **07-106** Manage a radio station's schedule around live events and listeners. [Brief 629](../prompts/629.md)
+- **07-107** Run a dockyard where ships compete for dry dock time. [Brief 630](../prompts/630.md)
+- **07-108** Build a seasonal market that adapts to changing customer preferences. [Brief 631](../prompts/631.md)
+- **07-109** Manage a team of excavators uncovering a buried settlement. [Brief 632](../prompts/632.md)
+- **07-110** Design a wind farm while balancing terrain, maintenance and demand. [Brief 633](../prompts/633.md)
+
+### Opponents and cooperation
+
+- **07-31** Play hide-and-seek against guards who investigate sounds. [Brief 634](../prompts/634.md)
+- **07-32** Race an opponent that adapts to shortcuts the player discovers. [Brief 635](../prompts/635.md)
+- **07-33** Guide a flock through obstacles with simple group commands. [Brief 636](../prompts/636.md)
+- **07-34** Play a tactical duel against an opponent that anticipates repeated moves. [Brief 637](../prompts/637.md)
+- **07-35** Protect a caravan with companions that choose their own positions. [Brief 638](../prompts/638.md)
+- **07-36** Compete against a rival chef for shared ingredients. [Brief 639](../prompts/639.md)
+- **07-37** Coordinate two robots carrying a fragile object. [Brief 640](../prompts/640.md)
+- **07-38** Outmaneuver a predator that follows visible tracks. [Brief 641](../prompts/641.md)
+- **07-39** Play a territory game against opponents with distinct strategies. [Brief 642](../prompts/642.md)
+- **07-40** Lead a team of firefighters through a spreading simulated blaze. [Brief 643](../prompts/643.md)
+- **07-111** Play a racing duel where both drivers can alter the track. [Brief 644](../prompts/644.md)
+- **07-112** Guide a search party whose members share partial maps. [Brief 645](../prompts/645.md)
+- **07-113** Compete against a gardener who blocks sunlight with taller plants. [Brief 646](../prompts/646.md)
+- **07-114** Coordinate a relay team with different running and swimming abilities. [Brief 647](../prompts/647.md)
+- **07-115** Play a board game against a rival who trades territory for resources. [Brief 648](../prompts/648.md)
+- **07-116** Lead a flock of birds that responds to changes in formation. [Brief 649](../prompts/649.md)
+- **07-117** Outwit a sentry that remembers the player's last hiding place. [Brief 650](../prompts/650.md)
+- **07-118** Cooperate with a robot that can see through walls but cannot move. [Brief 651](../prompts/651.md)
+- **07-119** Compete for salvage while rivals react to changing currents. [Brief 652](../prompts/652.md)
+- **07-120** Guide two musicians through a duet using alternating cues. [Brief 653](../prompts/653.md)
+- **07-121** Play a chase game where pursuers predict the player's next turn. [Brief 654](../prompts/654.md)
+- **07-122** Coordinate a team of miners carrying supplies through narrow tunnels. [Brief 655](../prompts/655.md)
+- **07-123** Defend a village against opponents that test different entrances. [Brief 656](../prompts/656.md)
+- **07-124** Compete in a sailing race where opponents exploit wind shadows. [Brief 657](../prompts/657.md)
+- **07-125** Lead a convoy whose vehicles independently avoid obstacles. [Brief 658](../prompts/658.md)
+- **07-126** Play a tile game against rivals with different risk tolerances. [Brief 659](../prompts/659.md)
+- **07-127** Rescue stranded hikers with partners who choose their own routes. [Brief 660](../prompts/660.md)
+- **07-128** Negotiate trades with merchants who remember previous offers. [Brief 661](../prompts/661.md)
+- **07-129** Guide a pair of robots with different sensors through a dark room. [Brief 662](../prompts/662.md)
+- **07-130** Play a capture game where opponents coordinate decoys and interceptions. [Brief 663](../prompts/663.md)
+
+### Progression and replay
+
+- **07-41** Explore a dungeon that rearranges after every defeat. [Brief 664](../prompts/664.md)
+- **07-42** Build a platformer where each collected skill opens an earlier route. [Brief 665](../prompts/665.md)
+- **07-43** Create a rhythm game with adaptive note patterns. [Brief 666](../prompts/666.md)
+- **07-44** Investigate a mystery with multiple plausible endings. [Brief 667](../prompts/667.md)
+- **07-45** Build a fishing game with changing habitats and unlockable gear. [Brief 668](../prompts/668.md)
+- **07-46** Create a racing game with a replayable ghost and split times. [Brief 669](../prompts/669.md)
+- **07-47** Design a short adventure where dialogue choices change the available paths. [Brief 670](../prompts/670.md)
+- **07-48** Build a survival game with a predictable day-night cycle. [Brief 671](../prompts/671.md)
+- **07-49** Create a replayable puzzle campaign with a gradual difficulty curve. [Brief 672](../prompts/672.md)
+- **07-50** Build a miniature boss encounter with readable phases and a fair restart. [Brief 673](../prompts/673.md)
+- **07-131** Restore a ruined garden one season at a time. [Brief 674](../prompts/674.md)
+- **07-132** Explore a branching cave with discoveries that change the exit route. [Brief 675](../prompts/675.md)
+- **07-133** Build a delivery game where successful routes unlock shortcuts. [Brief 676](../prompts/676.md)
+- **07-134** Create a detective story with clues that change on each replay. [Brief 677](../prompts/677.md)
+- **07-135** Design a cooking challenge that introduces ingredients through customer requests. [Brief 678](../prompts/678.md)
+- **07-136** Build a climbing campaign with routes that teach progressively harder techniques. [Brief 679](../prompts/679.md)
+- **07-137** Create a musical adventure where collected instruments unlock melodies. [Brief 680](../prompts/680.md)
+- **07-138** Design a puzzle journey that revisits earlier rules in new combinations. [Brief 681](../prompts/681.md)
+- **07-139** Build a flying game with a replay showing missed opportunities. [Brief 682](../prompts/682.md)
+- **07-140** Create a miniature expedition where the player chooses permanent upgrades. [Brief 683](../prompts/683.md)
+- **07-141** Design a turn-based tournament with rivals that evolve between matches. [Brief 684](../prompts/684.md)
+- **07-142** Build a treasure hunt with a different map on each restart. [Brief 685](../prompts/685.md)
+- **07-143** Create a role-playing quest where friendships affect the final encounter. [Brief 686](../prompts/686.md)
+- **07-144** Design a racing campaign with weather-dependent track variants. [Brief 687](../prompts/687.md)
+- **07-145** Build a platformer with optional routes for speed and exploration. [Brief 688](../prompts/688.md)
+- **07-146** Create an arcade game with a daily seed and comparable scores. [Brief 689](../prompts/689.md)
+- **07-147** Design a garden defense campaign where each wave introduces a new constraint. [Brief 690](../prompts/690.md)
+- **07-148** Build a mystery game with a journal that preserves discovered evidence. [Brief 691](../prompts/691.md)
+- **07-149** Create a river journey with branching stops and limited supplies. [Brief 692](../prompts/692.md)
+- **07-150** Design a short campaign that lets players replay any chapter from a checkpoint. [Brief 693](../prompts/693.md)
+
+## 08 Diagrams and data visualization
+
+### Logic and relationships
+
+- **08-01** Draw a decision tree that exposes unreachable branches. [Brief 694](../prompts/694.md)
+- **08-02** Visualize a family of sets with overlapping membership. [Brief 695](../prompts/695.md)
+- **08-03** Show how a proof depends on its assumptions and intermediate claims. [Brief 696](../prompts/696.md)
+- **08-04** Build a dependency graph that highlights circular requirements. [Brief 697](../prompts/697.md)
+- **08-05** Draw a state machine with animated transitions and invalid inputs. [Brief 698](../prompts/698.md)
+- **08-06** Illustrate a Boolean circuit with switchable inputs and live outputs. [Brief 699](../prompts/699.md)
+- **08-07** Map an argument with supporting and contradictory evidence. [Brief 700](../prompts/700.md)
+- **08-08** Show a database schema with cardinality and optional relationships. [Brief 701](../prompts/701.md)
+- **08-09** Visualize a constraint puzzle as candidate values are eliminated. [Brief 702](../prompts/702.md)
+- **08-10** Draw an organization chart with shared reporting lines. [Brief 703](../prompts/703.md)
+
+### Spatial explanations
+
+- **08-11** Show the interior of a building through coordinated floor plans and sections. [Brief 704](../prompts/704.md)
+- **08-12** Illustrate a complex knot from several synchronized viewpoints. [Brief 705](../prompts/705.md)
+- **08-13** Render an exploded diagram of a folding mechanism. [Brief 706](../prompts/706.md)
+- **08-14** Explain a rotating coordinate frame with movable axes. [Brief 707](../prompts/707.md)
+- **08-15** Show a polyhedron unfolding into a flat net. [Brief 708](../prompts/708.md)
+- **08-16** Visualize how a camera projects a 3D scene onto a plane. [Brief 709](../prompts/709.md)
+- **08-17** Draw a contour map linked to an adjustable terrain cross-section. [Brief 710](../prompts/710.md)
+- **08-18** Explain a tunnel junction with transparent layers and distance markers. [Brief 711](../prompts/711.md)
+- **08-19** Illustrate the alignment of planets during an eclipse. [Brief 712](../prompts/712.md)
+- **08-20** Show the intersection of two solids with a movable cutting plane. [Brief 713](../prompts/713.md)
+
+### Charts and quantitative comparisons
+
+- **08-21** Compare several time series with missing intervals and different units. [Brief 714](../prompts/714.md)
+- **08-22** Show uncertainty around a changing forecast. [Brief 715](../prompts/715.md)
+- **08-23** Visualize the distribution of incomes across several fictional regions. [Brief 716](../prompts/716.md)
+- **08-24** Build a chart comparing absolute and per-capita values. [Brief 717](../prompts/717.md)
+- **08-25** Display a budget breakdown with nested categories and signed changes. [Brief 718](../prompts/718.md)
+- **08-26** Show how an outlier changes a regression line. [Brief 719](../prompts/719.md)
+- **08-27** Compare seasonal patterns across years with a common scale. [Brief 720](../prompts/720.md)
+- **08-28** Visualize a cohort's retention as it ages. [Brief 721](../prompts/721.md)
+- **08-29** Show the relationship between sample size and estimation error. [Brief 722](../prompts/722.md)
+- **08-30** Create a small-multiple chart that reveals a Simpson's paradox reversal. [Brief 723](../prompts/723.md)
+
+### Maps and flows
+
+- **08-31** Draw a transit map that preserves transfers and station order. [Brief 724](../prompts/724.md)
+- **08-32** Visualize water distribution across a branching network. [Brief 725](../prompts/725.md)
+- **08-33** Build a route map with elevation and travel time. [Brief 726](../prompts/726.md)
+- **08-34** Show migration between fictional cities without hiding small flows. [Brief 727](../prompts/727.md)
+- **08-35** Map a delivery network with bottlenecks and capacity limits. [Brief 728](../prompts/728.md)
+- **08-36** Visualize a river basin with upstream and downstream relationships. [Brief 729](../prompts/729.md)
+- **08-37** Draw a historical map with changing boundaries and uncertain dates. [Brief 730](../prompts/730.md)
+- **08-38** Show passenger volumes through a station at different hours. [Brief 731](../prompts/731.md)
+- **08-39** Map a supply chain from raw materials to finished products. [Brief 732](../prompts/732.md)
+- **08-40** Build a campus map with routes for different mobility needs. [Brief 733](../prompts/733.md)
+
+### Animated explanations
+
+- **08-41** Animate a sorting algorithm with comparisons and swaps highlighted. [Brief 734](../prompts/734.md)
+- **08-42** Show how a queue grows when service capacity falls. [Brief 735](../prompts/735.md)
+- **08-43** Explain a feedback loop with delays and overshoot. [Brief 736](../prompts/736.md)
+- **08-44** Animate a shortest-path search across a weighted graph. [Brief 737](../prompts/737.md)
+- **08-45** Visualize the spread of an idea through a social network. [Brief 738](../prompts/738.md)
+- **08-46** Explain binary search with a changing interval and trace. [Brief 739](../prompts/739.md)
+- **08-47** Show a compiler transforming a sentence into a syntax tree. [Brief 740](../prompts/740.md)
+- **08-48** Animate a packet moving through a simulated network with delays. [Brief 741](../prompts/741.md)
+- **08-49** Illustrate the stages of a mechanical clock's escapement. [Brief 742](../prompts/742.md)
+- **08-50** Show a musical phrase as a score, waveform and moving pitch trace. [Brief 743](../prompts/743.md)
+
+## 09 Reasoning and problem solving
+
+### Deduction
+
+- **09-01** Determine the unique seating arrangement from incomplete clues. [Brief 744](../prompts/744.md)
+- **09-02** Find the contradictory testimony in a fictional witness account. [Brief 745](../prompts/745.md)
+- **09-03** Reconstruct a timeline from overlapping event descriptions. [Brief 746](../prompts/746.md)
+- **09-04** Identify which statements can all be true in a logic puzzle. [Brief 747](../prompts/747.md)
+- **09-05** Infer a hidden rule from positive and negative examples. [Brief 748](../prompts/748.md)
+- **09-06** Determine whether a proposed conclusion follows from a set of premises. [Brief 749](../prompts/749.md)
+- **09-07** Find the smallest set of clues needed to identify a suspect. [Brief 750](../prompts/750.md)
+- **09-08** Resolve a mystery involving clocks that run at different speeds. [Brief 751](../prompts/751.md)
+- **09-09** Distinguish necessary from sufficient conditions in a rulebook. [Brief 752](../prompts/752.md)
+- **09-10** Find two distinct solutions to an underdetermined puzzle. [Brief 753](../prompts/753.md)
+
+### Mathematics
+
+- **09-11** Derive the area of a shaded region from a geometric description. [Brief 754](../prompts/754.md)
+- **09-12** Find the probability of a repeated event with changing odds. [Brief 755](../prompts/755.md)
+- **09-13** Compute the expected duration of a branching process. [Brief 756](../prompts/756.md)
+- **09-14** Prove or disprove a claim about integer sequences. [Brief 757](../prompts/757.md)
+- **09-15** Find the minimum material needed for a constrained container. [Brief 758](../prompts/758.md)
+- **09-16** Estimate a quantity from noisy measurements and report uncertainty. [Brief 759](../prompts/759.md)
+- **09-17** Compare competing repayment schedules for a fictional loan. [Brief 760](../prompts/760.md)
+- **09-18** Solve a counting problem with symmetry and repeated objects. [Brief 761](../prompts/761.md)
+- **09-19** Find a counterexample to an incorrect algebraic shortcut. [Brief 762](../prompts/762.md)
+- **09-20** Reconstruct a missing value from inconsistent rounded totals. [Brief 763](../prompts/763.md)
+
+### Planning and constraints
+
+- **09-21** Schedule a conference with shared speakers and limited rooms. [Brief 764](../prompts/764.md)
+- **09-22** Plan a delivery route with time windows and vehicle capacity. [Brief 765](../prompts/765.md)
+- **09-23** Allocate volunteers to shifts while respecting rest periods. [Brief 766](../prompts/766.md)
+- **09-24** Find a feasible project sequence with competing resource demands. [Brief 767](../prompts/767.md)
+- **09-25** Optimize a workshop layout for short walking distances. [Brief 768](../prompts/768.md)
+- **09-26** Plan a trip with delayed connections and time-zone changes. [Brief 769](../prompts/769.md)
+- **09-27** Select a team with complementary skills and a fixed budget. [Brief 770](../prompts/770.md)
+- **09-28** Design a tournament bracket with fairness constraints. [Brief 771](../prompts/771.md)
+- **09-29** Assign students to preferred courses with limited seats. [Brief 772](../prompts/772.md)
+- **09-30** Replan a supply schedule after a key delivery fails. [Brief 773](../prompts/773.md)
+
+### Image and spatial reasoning
+
+- **09-31** Identify the matching unfolded net for a marked cube. [Brief 774](../prompts/774.md)
+- **09-32** Infer the hidden side of a structure from two orthographic views. [Brief 775](../prompts/775.md)
+- **09-33** Determine which object casts a supplied shadow. [Brief 776](../prompts/776.md)
+- **09-34** Spot the impossible reflection in a photographed room. [Brief 777](../prompts/777.md)
+- **09-35** Read a hand-drawn map and infer the shortest accessible route. [Brief 778](../prompts/778.md)
+- **09-36** Reconstruct a sequence of moves from three board positions. [Brief 779](../prompts/779.md)
+- **09-37** Find the missing panel in a visual pattern with multiple rules. [Brief 780](../prompts/780.md)
+- **09-38** Infer the camera location from a scene and a floor plan. [Brief 781](../prompts/781.md)
+- **09-39** Identify a measurement discrepancy between a diagram and its labels. [Brief 782](../prompts/782.md)
+- **09-40** Determine whether two pictured shapes differ by rotation or reflection. [Brief 783](../prompts/783.md)
+
+### Evidence and uncertainty
+
+- **09-41** Reconcile conflicting claims in two supplied reports. [Brief 784](../prompts/784.md)
+- **09-42** Identify unsupported conclusions in a short research summary. [Brief 785](../prompts/785.md)
+- **09-43** Distinguish correlation from causation in a fictional dataset. [Brief 786](../prompts/786.md)
+- **09-44** Evaluate a claim against a supplied chart with truncated axes. [Brief 787](../prompts/787.md)
+- **09-45** Find missing information needed to answer a planning question. [Brief 788](../prompts/788.md)
+- **09-46** Rank competing explanations for an observed sequence of events. [Brief 789](../prompts/789.md)
+- **09-47** Extract verifiable facts from a mixture of observations and opinions. [Brief 790](../prompts/790.md)
+- **09-48** Compare two hypotheses against a table of ambiguous evidence. [Brief 791](../prompts/791.md)
+- **09-49** Detect a misleading percentage change caused by a small denominator. [Brief 792](../prompts/792.md)
+- **09-50** Update a conclusion when a new observation contradicts an earlier assumption. [Brief 793](../prompts/793.md)
+
+## 10 Software engineering
+
+### Algorithms and data structures
+
+- **10-01** Build a route planner for a timetable with transfer penalties. [Brief 794](../prompts/794.md)
+- **10-02** Implement a streaming median for a sliding window. [Brief 795](../prompts/795.md)
+- **10-03** Create a spatial index for moving objects in a large scene. [Brief 796](../prompts/796.md)
+- **10-04** Write a parser for nested expressions with helpful error locations. [Brief 797](../prompts/797.md)
+- **10-05** Implement a text diff that recognizes moved blocks. [Brief 798](../prompts/798.md)
+- **10-06** Build a prefix search index with ranked suggestions. [Brief 799](../prompts/799.md)
+- **10-07** Design a packing algorithm for irregular sprite rectangles. [Brief 800](../prompts/800.md)
+- **10-08** Implement a scheduler for tasks with dependencies and deadlines. [Brief 801](../prompts/801.md)
+- **10-09** Write a compact representation of sparse voxel terrain. [Brief 802](../prompts/802.md)
+- **10-10** Build an incremental graph layout that preserves existing positions. [Brief 803](../prompts/803.md)
+
+### Debugging and testing
+
+- **10-11** Fix a race condition in a simulated search interface. [Brief 804](../prompts/804.md)
+- **10-12** Identify why a game loses input after switching tabs. [Brief 805](../prompts/805.md)
+- **10-13** Find a memory leak in a repeatedly mounted canvas component. [Brief 806](../prompts/806.md)
+- **10-14** Repair a date parser that fails on daylight-saving transitions. [Brief 807](../prompts/807.md)
+- **10-15** Diagnose a renderer that breaks after a window resize. [Brief 808](../prompts/808.md)
+- **10-16** Write property tests for a reversible image transformation. [Brief 809](../prompts/809.md)
+- **10-17** Reproduce and fix a nondeterministic sorting failure. [Brief 810](../prompts/810.md)
+- **10-18** Detect boundary errors in a tile collision library. [Brief 811](../prompts/811.md)
+- **10-19** Investigate why an animation accelerates on high-refresh displays. [Brief 812](../prompts/812.md)
+- **10-20** Build regression tests for an intermittent data import failure. [Brief 813](../prompts/813.md)
+
+### Refactoring and maintenance
+
+- **10-21** Split a monolithic drawing editor into reusable components. [Brief 814](../prompts/814.md)
+- **10-22** Migrate a callback-based workflow to asynchronous functions. [Brief 815](../prompts/815.md)
+- **10-23** Extract a simulation engine from a coupled rendering loop. [Brief 816](../prompts/816.md)
+- **10-24** Replace duplicated chart code with a shared rendering pipeline. [Brief 817](../prompts/817.md)
+- **10-25** Add typed interfaces to a legacy JavaScript library. [Brief 818](../prompts/818.md)
+- **10-26** Migrate saved project files across incompatible schema versions. [Brief 819](../prompts/819.md)
+- **10-27** Simplify an overgrown rules engine while preserving its behavior. [Brief 820](../prompts/820.md)
+- **10-28** Separate application state from keyboard and touch handlers. [Brief 821](../prompts/821.md)
+- **10-29** Replace a brittle configuration parser with a validated schema. [Brief 822](../prompts/822.md)
+- **10-30** Introduce a plugin interface for an existing media editor. [Brief 823](../prompts/823.md)
+
+### APIs and data handling
+
+- **10-31** Build a local service for versioned document editing. [Brief 824](../prompts/824.md)
+- **10-32** Implement cursor pagination over a changing collection. [Brief 825](../prompts/825.md)
+- **10-33** Create a client that reconciles out-of-order event updates. [Brief 826](../prompts/826.md)
+- **10-34** Design an import pipeline for mixed CSV and JSON records. [Brief 827](../prompts/827.md)
+- **10-35** Build a resumable file transfer simulator with integrity checks. [Brief 828](../prompts/828.md)
+- **10-36** Implement a local cache with stale-data handling. [Brief 829](../prompts/829.md)
+- **10-37** Create a search API with combined filters and stable ordering. [Brief 830](../prompts/830.md)
+- **10-38** Write a converter between two incompatible scene formats. [Brief 831](../prompts/831.md)
+- **10-39** Implement a reliable export queue with retry and cancellation. [Brief 832](../prompts/832.md)
+- **10-40** Build an adapter for two services with different unit conventions. [Brief 833](../prompts/833.md)
+
+### Performance and reliability
+
+- **10-41** Speed up a particle renderer without changing the visible result. [Brief 834](../prompts/834.md)
+- **10-42** Reduce memory use in a large image processing pipeline. [Brief 835](../prompts/835.md)
+- **10-43** Keep a canvas editor responsive while importing a complex scene. [Brief 836](../prompts/836.md)
+- **10-44** Optimize a slow query over a million synthetic records. [Brief 837](../prompts/837.md)
+- **10-45** Build a deterministic replay system for a physics game. [Brief 838](../prompts/838.md)
+- **10-46** Make a long-running computation cancellable with progress feedback. [Brief 839](../prompts/839.md)
+- **10-47** Reduce startup time for a large offline application. [Brief 840](../prompts/840.md)
+- **10-48** Implement backpressure in a simulated event stream. [Brief 841](../prompts/841.md)
+- **10-49** Recover a local database after an interrupted write. [Brief 842](../prompts/842.md)
+- **10-50** Benchmark alternative rendering strategies across device profiles. [Brief 843](../prompts/843.md)
+
+## 11 Audio and music
+
+### Sound effects and synthesis
+
+- **11-01** Synthesize a wooden crate splitting into several fragments. [Brief 844](../prompts/844.md)
+- **11-02** Create distinct footsteps on gravel, snow, wood and metal. [Brief 845](../prompts/845.md)
+- **11-03** Design a mechanical lock with audible clicks and a final latch. [Brief 846](../prompts/846.md)
+- **11-04** Synthesize raindrops hitting surfaces of different sizes. [Brief 847](../prompts/847.md)
+- **11-05** Build a convincing engine sound that follows rotational speed. [Brief 848](../prompts/848.md)
+- **11-06** Create a glass bell with a clear strike and evolving decay. [Brief 849](../prompts/849.md)
+- **11-07** Design a layered gust of wind passing through a narrow gap. [Brief 850](../prompts/850.md)
+- **11-08** Synthesize a bouncing ball with shortening intervals and softer impacts. [Brief 851](../prompts/851.md)
+- **11-09** Create a sequence of related interface sounds with distinct meanings. [Brief 852](../prompts/852.md)
+- **11-10** Design a creature call that changes with size and distance. [Brief 853](../prompts/853.md)
+
+### Original music
+
+- **11-11** Compose a short theme that develops from a three-note motif. [Brief 854](../prompts/854.md)
+- **11-12** Write a seamless loop with a clear melodic arc. [Brief 855](../prompts/855.md)
+- **11-13** Arrange an original tune for a small acoustic ensemble. [Brief 856](../prompts/856.md)
+- **11-14** Create a percussion piece that shifts between two meters. [Brief 857](../prompts/857.md)
+- **11-15** Compose a miniature with a quiet opening and a dramatic resolution. [Brief 858](../prompts/858.md)
+- **11-16** Write an original melody with an independent counterline. [Brief 859](../prompts/859.md)
+- **11-17** Develop the same musical idea in three contrasting moods. [Brief 860](../prompts/860.md)
+- **11-18** Compose a gentle piece using a restricted pitch palette. [Brief 861](../prompts/861.md)
+- **11-19** Create a theme that changes instrumentation without losing its identity. [Brief 862](../prompts/862.md)
+- **11-20** Write a short composition with a convincing transition between keys. [Brief 863](../prompts/863.md)
+
+### Ambience and spatial sound
+
+- **11-21** Create a forest soundscape that evolves from dawn to midday. [Brief 864](../prompts/864.md)
+- **11-22** Model a passing train with changing pitch and distance. [Brief 865](../prompts/865.md)
+- **11-23** Build a harbor ambience with near and distant activity. [Brief 866](../prompts/866.md)
+- **11-24** Create a room that sounds different as a door opens. [Brief 867](../prompts/867.md)
+- **11-25** Reproduce the acoustic contrast between a tunnel and an open square. [Brief 868](../prompts/868.md)
+- **11-26** Position a moving sound source around a stationary listener. [Brief 869](../prompts/869.md)
+- **11-27** Create a seamless rain loop without obvious repeating patterns. [Brief 870](../prompts/870.md)
+- **11-28** Build an underwater soundscape with changing depth. [Brief 871](../prompts/871.md)
+- **11-29** Render a busy café with distinct foreground and background layers. [Brief 872](../prompts/872.md)
+- **11-30** Simulate echoes from movable walls in a virtual room. [Brief 873](../prompts/873.md)
+
+### Editing, mixing and understanding
+
+- **11-31** Remove steady background noise from a supplied spoken recording. [Brief 874](../prompts/874.md)
+- **11-32** Balance several supplied instrument tracks without clipping. [Brief 875](../prompts/875.md)
+- **11-33** Repair a recording with short gaps and abrupt cuts. [Brief 876](../prompts/876.md)
+- **11-34** Match the perceived loudness of two contrasting sound clips. [Brief 877](../prompts/877.md)
+- **11-35** Identify and timestamp overlapping events in a field recording. [Brief 878](../prompts/878.md)
+- **11-36** Estimate the tempo and meter of an original musical excerpt. [Brief 879](../prompts/879.md)
+- **11-37** Separate a foreground voice from a supplied ambient recording. [Brief 880](../prompts/880.md)
+- **11-38** Identify changes in pitch and dynamics across a supplied phrase. [Brief 881](../prompts/881.md)
+- **11-39** Align two recordings of the same event using audible landmarks. [Brief 882](../prompts/882.md)
+- **11-40** Detect distortion and locate clipping in a supplied audio file. [Brief 883](../prompts/883.md)
+
+### Interactive and audiovisual timing
+
+- **11-41** Synchronize impact sounds with collisions in a physics scene. [Brief 884](../prompts/884.md)
+- **11-42** Build a musical instrument controlled by the position of a cursor. [Brief 885](../prompts/885.md)
+- **11-43** Make an adaptive soundtrack that changes with game intensity. [Brief 886](../prompts/886.md)
+- **11-44** Animate a scene in response to musical accents and pauses. [Brief 887](../prompts/887.md)
+- **11-45** Create a rhythm game with adjustable latency compensation. [Brief 888](../prompts/888.md)
+- **11-46** Build a spatial sound map that responds to camera movement. [Brief 889](../prompts/889.md)
+- **11-47** Make an audio mixer with continuous crossfades between scenes. [Brief 890](../prompts/890.md)
+- **11-48** Create a visual metronome that stays synchronized over time. [Brief 891](../prompts/891.md)
+- **11-49** Build a reactive soundscape from a user's drawing gestures. [Brief 892](../prompts/892.md)
+- **11-50** Design a musical puzzle with audible feedback for each action. [Brief 893](../prompts/893.md)

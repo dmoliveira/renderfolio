@@ -1,5 +1,6 @@
 """Launch one isolated attempt per selected (prompt, model), retaining private logs."""
 
+import argparse
 import concurrent.futures
 import datetime
 import hashlib
@@ -39,7 +40,7 @@ def instructions(num):
     return "\n".join((ROOT / "prompts" / (x + ".md")).read_text() for x in [num, rules])
 
 
-def run(key, num):
+def run(key, num, live_usage=False):
     model = models[key]
     assert num.isdigit()
     folder = PRIVATE / num / key
@@ -52,15 +53,35 @@ def run(key, num):
         return
     work = folder / "work"
     work.mkdir(parents=True)
-    shutil.copy(ROOT / "public/three.js", work)
+    # Share copy-on-write storage when the filesystem supports it.
+    vendor = ROOT / "public/three.js"
+    if (
+        sys.platform != "darwin"
+        or subprocess.run(
+            ["cp", "-c", vendor, work], capture_output=True, check=False
+        ).returncode
+    ):
+        shutil.copy(vendor, work)
     prompt = instructions(num)
     task = TASKS[num]
-    limit = {"game": 300, "art": 300, "sprites": 600}.get(task["rules"])
+    limit = {
+        "game": 300,
+        "art": 300,
+        "sprites": 600,
+        "benchmark": 300,
+        "grand": 600,
+    }.get(task["rules"])
     if "asset" in task:
         asset = ROOT / "public" / task["asset"]
         if hashlib.sha256(asset.read_bytes()).hexdigest() != task["assetHash"]:
             raise ValueError("Asset digest mismatch")
-        shutil.copy(asset, work / asset.name)
+        if (
+            sys.platform != "darwin"
+            or subprocess.run(
+                ["cp", "-c", asset, work], capture_output=True, check=False
+            ).returncode
+        ):
+            shutil.copy(asset, work / asset.name)
     (folder / "prompt.txt").write_text(prompt)
     if model.startswith("gpt"):
         cmd = [
@@ -126,9 +147,23 @@ def run(key, num):
             "-p",
         ]
     if limit and model.startswith("gpt"):
-        cmd.remove("--ephemeral")
-        if "asset" in task:
+        if task["rules"] in ("grand", "benchmark"):
+            cmd.extend(
+                ["--no-subagents", "--no-read-memories", "--web-search", "disabled"]
+            )
+        else:
+            cmd.remove("--ephemeral")
+        if "asset" in task and asset.suffix == ".png":
             cmd.extend(["--image", asset.name, "--"])
+    capture = (
+        live_usage
+        and model.startswith("gpt")
+        and task["rules"] in ("grand", "benchmark")
+    )
+    if capture:
+        cmd = [sys.executable, str(ROOT / "scripts/codex_stream.py"), model]
+        if "asset" in task and asset.suffix == ".png":
+            cmd.append(asset.name)
     start = time.monotonic()
     meta = {
         "model": model,
@@ -137,10 +172,13 @@ def run(key, num):
         "started": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "promptHash": hashlib.sha256(prompt.encode()).hexdigest(),
     }
+    if capture:
+        meta["capture"] = "Codex CLI stream"
+    (folder / "started.json").write_text(json.dumps(meta))
     print("start", num, key, flush=True)
     with (folder / "events").open("w") as out, (folder / "errors").open("w") as err:
         process = subprocess.Popen(
-            cmd + [prompt],
+            cmd if capture else cmd + [prompt],
             cwd=work,
             stdout=out,
             stderr=err,
@@ -160,14 +198,89 @@ def run(key, num):
         if "asset" in task:
             meta["assetHash"] = task["assetHash"]
     meta.update(seconds=round(time.monotonic() - start, 2), exit=process.returncode)
-    (folder / "record.json").write_text(json.dumps(meta))
+    tmp = folder / "record.tmp"
+    tmp.write_text(json.dumps(meta))
+    tmp.replace(folder / "record.json")
     print("done", num, key, meta["seconds"], process.returncode, flush=True)
+
+
+def batch(keys, numbers, workers, live_usage=False):
+    if not set(keys) <= models.keys() or not set(numbers) <= TASKS.keys():
+        raise ValueError("Unknown model or prompt")
+    interrupted = False
+    error_streak = 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        jobs = iter((key, num) for num in numbers for key in keys)
+        pending = {}
+        while True:
+            while not interrupted and len(pending) < workers:
+                pair = next(jobs, None)
+                if pair is None:
+                    break
+                key, num = pair
+                if (PRIVATE / num / key).exists():
+                    continue
+                if shutil.disk_usage(PRIVATE.parent).free < 3 * 1024**3:
+                    print("Paused for disk space", flush=True)
+                    interrupted = True
+                    break
+                pending[pool.submit(run, key, num, live_usage)] = pair
+            if not pending:
+                break
+            done, _ = concurrent.futures.wait(
+                pending, return_when=concurrent.futures.FIRST_COMPLETED
+            )
+            for future in done:
+                key, num = pending.pop(future)
+                future.result()
+                folder = PRIVATE / num / key
+                if (folder / "record.json").exists():
+                    record = json.loads((folder / "record.json").read_text())
+                    error_streak = error_streak + 1 if record["exit"] > 0 else 0
+                    if error_streak >= workers + 1:
+                        print("Paused after repeated CLI errors", flush=True)
+                        interrupted = True
+                    if record["exit"] > 0:
+                        tail = (
+                            (folder / "events")
+                            .read_text(errors="replace")[-4000:]
+                            .lower()
+                        )
+                        if any(
+                            term in tail
+                            for term in (
+                                "usage limit",
+                                "quota reached",
+                                "rate limit",
+                                "out of credits",
+                                "sign in again",
+                                "403 forbidden",
+                                "401 unauthorized",
+                            )
+                        ):
+                            print("Paused for account limits", num, key, flush=True)
+                            interrupted = True
+    if interrupted:
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":
     os.umask(0o077)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=9) as pool:
-        keys = models if sys.argv[1] == "all" else sys.argv[1].split(",")
-        jobs = [pool.submit(run, key, num) for num in sys.argv[2:] for key in keys]
-        for job in jobs:
-            job.result()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("models")
+    parser.add_argument("numbers", nargs="+")
+    parser.add_argument("--workers", type=int, default=9)
+    parser.add_argument(
+        "--live-usage",
+        action="store_true",
+        help="Read running usage via Codex CLI stdio for the expanded suite",
+    )
+    args = parser.parse_args()
+    PRIVATE.mkdir(parents=True, exist_ok=True)
+    keys = list(models) if args.models == "all" else args.models.split(",")
+    batch(
+        list(dict.fromkeys(keys)),
+        list(dict.fromkeys(args.numbers)),
+        args.workers,
+        args.live_usage,
+    )

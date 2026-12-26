@@ -1,0 +1,32 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "023",
+  "started": "2026-12-26T01:09:23.442127+00:00",
+  "promptHash": "20d56e96918d92311b646ab9d6c01648cab1953fb66d323ec7aef8d722a622ca",
+  "limitSeconds": 600,
+  "seconds": 578.43,
+  "exit": 0,
+  "input": 873493,
+  "output": 20690,
+  "cached": 832667,
+  "reasoning": 3416,
+  "total": 894183,
+  "calls": 28,
+  "cost": 1.4872748,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "023/astra/01",
+  "iteration": 1,
+  "bytes": 32853,
+  "lines": 521,
+  "sha256": "a0bc5832138e2e941ed9dacaa6588dc7d36eadad8cd6ca7648081f1996c7215e",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "visibleMs": 267,
+    "errors": 0
+  },
+  "savedSeconds": 540.85,
+  "estimate": "2026-12-25"
+}

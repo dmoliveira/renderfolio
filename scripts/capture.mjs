@@ -11,7 +11,11 @@ try {
   for (const file of fs.globSync("public/runs/*/*/*/source.json")) {
     const base = file.slice(0, -11);
     const task = tasks.find((t) => t.id === file.split("/")[2]);
-    if (process.argv.includes("--games") && task?.class !== "Games") continue;
+    if (
+      process.argv.includes("--games") &&
+      !(task?.game || task?.class === "Games")
+    )
+      continue;
     if (process.argv.includes("--sprites") && task?.rules !== "sprites")
       continue;
     if (process.argv.includes("--art") && task?.rules !== "art") continue;
@@ -22,7 +26,9 @@ try {
       continue;
     const html = JSON.parse(fs.readFileSync(file));
     const asset = task?.asset
-      ? "data:image/png;base64," +
+      ? (task.asset.endsWith(".wav")
+          ? "data:audio/wav;base64,"
+          : "data:image/png;base64,") +
         fs.readFileSync("public/" + task.asset).toString("base64")
       : undefined;
     const data = JSON.parse(fs.readFileSync(base + "metadata.json"));
@@ -40,18 +46,28 @@ try {
         .locator("iframe")
         .evaluate(
           (f, source) => (f.srcdoc = source),
-          frame(html, vendor, task?.class === "Games", asset),
+          frame(
+            html,
+            vendor,
+            task?.controls || task?.game || task?.class === "Games",
+            asset,
+            task?.asset?.split("/").pop(),
+          ),
         );
       const canvas = p
         .frameLocator("iframe")
-        .locator(task?.rules === "art" ? "canvas, svg, body" : "canvas")
+        .locator(
+          ["art", "benchmark", "grand"].includes(task?.rules)
+            ? "canvas, svg, body"
+            : "canvas",
+        )
         .first();
       const visible = await canvas.waitFor({ timeout: 20000 }).then(
         () => true,
         () => false,
       );
       const ready = visible ? Date.now() - start : null;
-      if (task?.class === "Games") {
+      if (task?.game || task?.class === "Games") {
         await p.waitForTimeout(950);
         await p.screenshot({
           path: base + "preview.jpg",
@@ -63,7 +79,7 @@ try {
       const stats = await p
         .frames()[1]
         .evaluate(() => window.__rfStats?.() || {});
-      if (task?.class !== "Games")
+      if (!(task?.game || task?.class === "Games"))
         await p.screenshot({
           path: base + "preview.jpg",
           quality: 90,

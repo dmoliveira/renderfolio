@@ -11,6 +11,10 @@
     "predev": "node scripts/vendor.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "6.0.0",
+    "@fontsource-variable/manrope": "6.0.0",
+    "fflate": "0.8.2",
+    "lucide-react": "1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

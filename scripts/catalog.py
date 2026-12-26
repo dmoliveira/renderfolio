@@ -12,7 +12,7 @@ for num, task in TASKS.items():
     prompts.append(
         {
             **task,
-            "game": task["class"] == "Games",
+            "game": task.get("game", task["class"] == "Games"),
             "text": prompt,
             "hash": hashlib.sha256(prompt.encode()).hexdigest(),
         }
@@ -55,6 +55,20 @@ def extract(folder, key):
             and e["step_update"]["state"] == "DONE"
         ):
             calls += 1
+    if data.get("capture") == "Codex CLI stream":
+        reports = {
+            e["usage"]["total_tokens"]
+            for e in events
+            if e.get("type") == "turn.usage" and e.get("usage", {}).get("total_tokens")
+        }
+        if reports:
+            data["usageReports"] = len(reports)
+    if not usage and data.get("capture") == "Codex CLI stream":
+        usage = next(
+            (e["usage"] for e in reversed(events) if e.get("type") == "turn.usage"), {}
+        )
+        if usage:
+            data["partialUsage"] = True
     if not usage and data.get("limitSeconds"):
         thread = next(
             (e["thread_id"] for e in events if e.get("type") == "thread.started"), None
@@ -88,12 +102,17 @@ def extract(folder, key):
     return data
 
 
-if __name__ == "__main__":
+def import_legacy():
     for p in prompts:
         for key, model in models.items():
             folder = PRIVATE / p["id"] / key
             index = folder / "work/index.html"
             if not (folder / "record.json").exists():
+                continue
+            if (
+                p.get("collection", "Original") != "Original"
+                or (folder / "started.json").exists()
+            ):
                 continue
             data = extract(folder, key)
             assert data["promptHash"] == p["hash"]
@@ -129,6 +148,32 @@ if __name__ == "__main__":
             else:
                 data["missing"] = True
             (dest / "metadata.json").write_text(json.dumps(data, indent=2) + "\n")
+
+
+def price_run(item, cards):
+    card = next((f for f in cards if f.stem[7:] <= item["started"][:10]), None)
+    if item["cost"] is None and card:
+        rates = json.loads(card.read_text())["rates"].get(item["model"])
+        if rates and all(item[k] is not None for k in ["input", "output", "cached"]):
+            uncached = (
+                item["input"]
+                if item.get("agent") == "Antigravity"
+                else item["input"] - item["cached"]
+            )
+            assert uncached >= 0
+            item["cost"] = round(
+                (
+                    uncached * rates[0]
+                    + item["cached"] * rates[1]
+                    + item["output"] * rates[2]
+                )
+                / 1e6,
+                8,
+            )
+            item["estimate"] = card.stem[7:]
+
+
+def build():
     runs = []
     cards = sorted((ROOT / "public").glob("prices-????-??-??.json"), reverse=True)
     for path in sorted((ROOT / "public/runs").glob("*/*/*/metadata.json")):
@@ -156,32 +201,28 @@ if __name__ == "__main__":
                 if log.exists() and "Individual quota reached" in log.read_text()
                 else "CLI interrupted"
             )
-        card = next((f for f in cards if f.stem[7:] <= item["started"][:10]), None)
-        if item["cost"] is None and card:
-            rates = json.loads(card.read_text())["rates"].get(item["model"])
-            if rates and all(
-                item[k] is not None for k in ["input", "output", "cached"]
-            ):
-                uncached = (
-                    item["input"]
-                    if item["agent"] == "Antigravity"
-                    else item["input"] - item["cached"]
-                )
-                assert uncached >= 0
-                item["cost"] = round(
-                    (
-                        uncached * rates[0]
-                        + item["cached"] * rates[1]
-                        + item["output"] * rates[2]
-                    )
-                    / 1e6,
-                    8,
-                )
-                item["estimate"] = card.stem[7:]
+        price_run(item, cards)
+        number, key, _ = item["id"].split("/")
+        if item["iteration"] == ITERATION and key in models:
+            attempts = list((PRIVATE / "attempts" / number / key).glob("*"))
+            if attempts:
+                item["attempt"] = len(attempts) + 1
         if item != json.loads(path.read_text()):
             path.write_text(json.dumps(item, indent=2) + "\n")
         if item.get("missing") or (path.parent / "preview.jpg").exists():
             runs.append(item)
-    (ROOT / "public/catalog.json").write_text(
-        json.dumps({"prompts": prompts, "runs": runs}, indent=2) + "\n"
+    temp = ROOT / "public/catalog.tmp"
+    temp.write_text(
+        json.dumps(
+            {"prompts": prompts, "runs": runs},
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        + "\n"
     )
+    temp.replace(ROOT / "public/catalog.json")
+
+
+if __name__ == "__main__":
+    import_legacy()
+    build()

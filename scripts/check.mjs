@@ -6,18 +6,69 @@ const read = (f) => fs.readFileSync(f, "utf8");
 const { prompts, runs } = JSON.parse(read("public/catalog.json"));
 const ids = new Set();
 const tasks = JSON.parse(read("prompts/index.json"));
+const byID = new Map(prompts.map((p) => [p.id, p]));
+const ideas = tasks.flatMap((p) => (p.idea ? [p.idea] : []));
+assert.equal(new Set(ideas).size, ideas.length, "Duplicate idea code");
+assert.equal(
+  new Set(tasks.map((p) => p.name)).size,
+  tasks.length,
+  "Duplicate prompt name",
+);
+const registry = new Set(
+  [...read("docs/challenge-ideas.md").matchAll(/^- \*\*(\d+-\d+)\*\*/gm)].map(
+    (m) => m[1],
+  ),
+);
+assert.equal(registry.size, 770);
+assert.deepEqual(
+  new Set(ideas.filter((s) => /^\d+-\d+$/.test(s))),
+  registry,
+  "Ideas must remain traceable",
+);
+const progress = JSON.parse(read("public/progress.json"));
 assert.equal(new Set(tasks.map((t) => t.id)).size, tasks.length);
 assert.equal(prompts.length, tasks.length);
 for (const [i, p] of prompts.entries()) {
   const { text, hash: digest, game, ...task } = p;
-  assert.deepEqual(task, tasks[i]);
+  assert.deepEqual(
+    task,
+    Object.fromEntries(
+      Object.entries(tasks[i]).filter(([key]) => key !== "game"),
+    ),
+  );
   assert.ok(task.class && task.subclass);
-  assert.equal(game, task.class === "Games");
+  assert.equal(game, tasks[i].game ?? task.class === "Games");
+  assert.ok(task.collection && task.name && !p.text.includes("@forest"));
+  if (task.panel) {
+    assert.ok(
+      task.asset &&
+        task.panel[0] >= 1 &&
+        task.panel[0] <= 3 &&
+        task.panel[1] >= 1 &&
+        task.panel[1] <= 4,
+    );
+    assert(
+      p.text
+        .toLowerCase()
+        .includes("row " + task.panel[0] + ", column " + task.panel[1]),
+    );
+  }
   if (task.asset) {
-    assert.match(task.asset, /^assets\/\d{3}\/forest\.png$/);
+    assert(
+      p.text.includes(task.asset.split("/").pop()),
+      "Missing input reference " + task.id,
+    );
+    assert.match(
+      task.asset,
+      /^assets\/(?:\d{3}\/(?:forest\.png|input\.(?:png|wav))|references\/sheet-[1-4]\.png)$/,
+    );
     assert.equal(hash(fs.readFileSync("public/" + task.asset)), task.assetHash);
   }
-  assert.ok(["common", "game", "art", "sprites"].includes(task.rules));
+  assert.ok(
+    ["common", "game", "art", "sprites", "grand", "benchmark"].includes(
+      task.rules,
+    ),
+  );
   assert.match(p.id, /^\d{3}$/);
   assert.equal(
     p.text,
@@ -30,8 +81,8 @@ for (const r of runs) {
   ids.add(r.id);
   assert.match(r.id, /^\d{3}\/[a-z0-9-]+\/\d+$/);
   assert.equal(r.prompt, r.id.split("/")[0]);
-  assert.equal(r.promptHash, prompts.find((p) => p.id === r.prompt).hash);
-  assert.equal(r.assetHash, prompts.find((p) => p.id === r.prompt).assetHash);
+  assert.equal(r.promptHash, byID.get(r.prompt).hash);
+  assert.equal(r.assetHash, byID.get(r.prompt).assetHash);
   const path = "public/runs/" + r.id + "/";
   assert.deepEqual(JSON.parse(read(path + "metadata.json")), r);
   if (r.estimate) {
@@ -41,6 +92,14 @@ for (const r of runs) {
     const estimate =
       (rates[0] * full + rates[1] * r.cached + rates[2] * r.output) / 1e6;
     assert(full >= 0 && Math.abs(estimate - r.cost) < 1e-7, r.id + " estimate");
+  }
+  if (r.prompt >= "016") {
+    assert(!r.missing && !r.test?.errors && !r.test?.firstError, r.id);
+    assert.equal(r.effort, "xhigh");
+    assert.equal(
+      r.limitSeconds,
+      byID.get(r.prompt).rules === "grand" ? 600 : 300,
+    );
   }
   if (r.missing) {
     assert(r.interruption && r.bytes === 0);
@@ -58,4 +117,29 @@ assert.equal(
   ids.size,
   [...fs.globSync("public/runs/*/*/*/metadata.json")].length,
 );
-console.log(prompts.length, "prompts,", ids.size, "verified runs");
+for (const [num, states] of Object.entries(progress.states)) {
+  assert(byID.has(num), num);
+  for (const [family, state] of Object.entries(states)) {
+    assert(
+      progress.models[family] &&
+        ["held", "running", "saved", "verified", "queued"].includes(state),
+    );
+    if (state === "verified")
+      assert(ids.has(num + "/" + family + "/01"), num + " " + family);
+  }
+}
+for (const r of runs) {
+  const [num, key, iteration] = r.id.split("/");
+  if (
+    iteration === "01" &&
+    progress.models[key] === r.model &&
+    !r.missing &&
+    !r.test?.errors
+  )
+    assert.equal(
+      progress.states[num]?.[key],
+      "verified",
+      r.id + " missing from progress snapshot",
+    );
+}
+console.log(prompts.length, "prompts,", ids.size, "archived records");

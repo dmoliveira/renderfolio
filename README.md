@@ -11,7 +11,20 @@
 
 What does a model do when you ask for a working escapement in one sentence? Compare the geometry, watch the gears move, then open the run to see how much time and how many tokens it took.
 
-**[🎛 Compare](https://dmoliveira.github.io/renderfolio/) · [🖼 Explore](https://dmoliveira.github.io/renderfolio/?tab=Explore) · [📊 Statistics](https://dmoliveira.github.io/renderfolio/?tab=Statistics) · [⏳ History](https://dmoliveira.github.io/renderfolio/?tab=History)**
+**[📚 893 prompts](https://dmoliveira.github.io/renderfolio/?tab=Prompts) · [🧭 Progress](https://dmoliveira.github.io/renderfolio/?tab=Progress) · [🎛 Compare](https://dmoliveira.github.io/renderfolio/) · [🖼 Explore](https://dmoliveira.github.io/renderfolio/?tab=Explore) · [📊 Statistics](https://dmoliveira.github.io/renderfolio/?tab=Statistics) · [⏳ History](https://dmoliveira.github.io/renderfolio/?tab=History)**
+
+## 🗺 Explore the benchmark
+
+The four-model track pairs **Luna, Terra, Sol and Astra** with 893 prompts at **xhigh**. Follow the [3,572-cell progress table](https://dmoliveira.github.io/renderfolio/?tab=Progress) for the latest published snapshot. Select [complete four-way comparisons](https://dmoliveira.github.io/renderfolio/?tab=Prompts&status=complete) to skip prompts still in progress.
+
+| Collection | Prompts | Examples |
+| --- | ---: | --- |
+| [Originals](https://dmoliveira.github.io/renderfolio/?tab=Prompts&collection=Original) | 15 | A watch, an island, a marble machine, seven games and five landmarks |
+| [Grand Challenges](https://dmoliveira.github.io/renderfolio/?prompt=016) | 12 | A miniature planet, a growing city and a clockmaker's workshop |
+| [Creative challenges](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Creative%20challenges) | 96 | Adaptive creatures, reverse engineering and broken animations |
+| [Capability map](docs/capability-map.md) | 770 | Eleven areas from visual art and physical simulation to software engineering and sound |
+
+Press **/** to jump to a prompt by name, number, idea ID or keyword. Use the library to switch areas and topics. Open **View prompt → Download kit** to get the exact combined prompt, input files, a SHA-256 manifest, Three.js and its license. [Reproduction guide](docs/reproducing.md) · [Images](https://dmoliveira.github.io/renderfolio/?tab=Prompts&inputs=image) · [Audio files](https://dmoliveira.github.io/renderfolio/?tab=Prompts&inputs=audio) · [All 770 idea IDs](docs/challenge-ideas.md).
 
 ## 🔍 Same prompt, four watches
 
@@ -21,7 +34,7 @@ What does a model do when you ask for a working escapement in one sentence? Comp
 | **[Luna](https://dmoliveira.github.io/renderfolio/?detail=001/luna/01)** | **[Terra](https://dmoliveira.github.io/renderfolio/?detail=001/terra/01)** |
 | [![Luna mechanical watch](public/runs/001/luna/01/preview.jpg)](https://dmoliveira.github.io/renderfolio/?detail=001/luna/01) | [![Terra mechanical watch](public/runs/001/terra/01/preview.jpg)](https://dmoliveira.github.io/renderfolio/?detail=001/terra/01) |
 
-[Open this 2×2 comparison ↗](https://dmoliveira.github.io/renderfolio/?grid=2%C3%972&pick=001/astra/01,001/sol/01,001/luna/01,001/terra/01) · [All seven attempts ↗](https://dmoliveira.github.io/renderfolio/?prompt=001&grid=3%C3%973)
+[Open this 2×2 comparison ↗](https://dmoliveira.github.io/renderfolio/?grid=2%C3%972&pick=001/astra/01,001/sol/01,001/luna/01,001/terra/01) · [Full watch gallery ↗](https://dmoliveira.github.io/renderfolio/?prompt=001&grid=3%C3%973)
 
 ## 🧪 First collection
 
@@ -37,7 +50,7 @@ Cards show static previews until you press play. **Play all** starts the visible
 
 ## 🎨 Famous places
 
-[Browse the five animated illustrations](https://dmoliveira.github.io/renderfolio/?prompt=010&subclass=Famous%20places) by Luna, Terra and Sol. Each model had five minutes per place, using the same [art instructions](prompts/art.md).
+[Browse the five animated illustrations](https://dmoliveira.github.io/renderfolio/?prompt=010&subclass=Famous%20places) by Luna, Terra, Sol and Astra. Each model had five minutes per place, using the same [art instructions](prompts/art.md).
 
 | Place | Style | Look for |
 | --- | --- | --- |
@@ -51,9 +64,9 @@ Choose a class and subclass to narrow the prompt list. Use **[** and **]** to mo
 
 ## 🦊 Vesper and the Hollow Bell
 
-[Compare the three games](https://dmoliveira.github.io/renderfolio/?prompt=015&subclass=2D%20sprites) under Games → 2D sprites. Vesper must recover the forest bell’s last note from a crystal and return it to the rune tree.
+[Compare the four games](https://dmoliveira.github.io/renderfolio/?prompt=015&subclass=2D%20sprites) under Games → 2D sprites. Vesper must recover the forest bell’s last note from a crystal and return it to the rune tree.
 
-Luna, Terra and Sol each received the [same story and gameplay brief](prompts/015.md), [ten-minute delivery rules](prompts/sprites.md) and [original DM Studio Forest Adventurer Asset Pack](public/assets/015/forest.png). The models chose how to extract the artwork and animate it. The archive stores one copy of the sheet with its SHA-256 digest in the [prompt index](prompts/index.json).
+Luna, Terra, Sol and Astra each received the [same story and gameplay brief](prompts/015.md), [ten-minute delivery rules](prompts/sprites.md) and [original DM Studio Forest Adventurer Asset Pack](public/assets/015/forest.png). The models chose how to extract the artwork and animate it. The archive stores one copy of the sheet with its SHA-256 digest in the [prompt index](prompts/index.json).
 
 | Move | Jump | Attack | Interact | Restart |
 | --- | --- | --- | --- | --- |
@@ -84,6 +97,7 @@ The default **Model capacity** order groups vendors, starting with OpenAI (Luna,
 
 | Key | Action |
 | --- | --- |
+| **/** | Find a prompt anywhere in the library |
 | **G** | Toggle GPT models while keeping your layout |
 | **Shift + G** | Show GPT models in 2×2 and clear run filters |
 | **L** | Cycle through layouts |
@@ -95,7 +109,7 @@ The default **Model capacity** order groups vendors, starting with OpenAI (Luna,
 | **Esc** | Leave fullscreen, then close the viewer |
 | **?** | Show shortcuts |
 
-The result viewer also has previous and next buttons. The arrows skip missing files and script errors. Those records remain available from their cards.
+The result viewer also has previous and next buttons. The arrows skip missing files and script errors. Older incomplete records remain available in History and Statistics.
 
 ## 📊 First benchmark · 25 December 2026
 
@@ -127,11 +141,11 @@ Compare chat runs with the same protocol for a matched test. Earlier single-resp
 
 ## Methodology
 
-- Each run receives its challenge followed by the shared instructions for [scenes](prompts/common.md), [games](prompts/game.md), [art](prompts/art.md) or [sprite games](prompts/sprites.md) and the same locally bundled Three.js r188 with OrbitControls. Each starts in a fresh working directory. No manual repairs are applied to generated HTML.
+- Each run receives its challenge followed by the shared instructions for [scenes](prompts/common.md), [games](prompts/game.md), [art](prompts/art.md) [sprite games](prompts/sprites.md), [Grand Challenges](prompts/grand.md) or [the expanded suite](prompts/benchmark.md) and the same locally bundled Three.js r188 with OrbitControls. Each starts in a fresh working directory. No manual repairs are applied to generated HTML.
 - The first collection requests **xhigh** from Codex (Luna, Terra, Sol, Astra), Grok Build (Grok 4.7) and Antigravity (Gemini Helium and Hydrogen). See [the runner](scripts/record.py) for exact IDs. Reasoning labels, system prompts, permissions, token accounting and tools differ among providers. These are model-and-agent results.
 - Elapsed time is wall time from CLI launch to exit, including tool use, checks and service delays. The final save time records the last HTML modification relative to launch when available. Runs can overlap, so summed elapsed time measures combined agent time. An unsuccessful setup attempt without a file is excluded from the completed run's duration and tokens.
 - Token counts come from the CLI. Total uses the reported total when available, otherwise input plus output. Cached and reasoning counts are shown separately and may already be included. A dash means unavailable, including when a subscription exposes no per-run price. No fictional zero-dollar runs.
-- The capture harness checks a 960×540 Chromium frame. A capture-only probe samples WebGL draws for about 3.6 seconds, excluding the first two intervals. FPS is based on animation frames with draw calls. Minimum FPS reflects the slowest interval. Triangles and draw calls include additional render passes. Browser load, software rendering and parallel work can affect these samples. Canvas visibility and uncaught page errors are diagnostic signals. They do not establish visual quality or physical accuracy.
+- The capture harness checks a 960×540 Chromium frame. A capture-only probe samples WebGL draws during a short startup window, excluding the first two intervals. FPS is based on animation frames with draw calls. Minimum FPS reflects the slowest interval. Triangles and draw calls include additional render passes. Browser load, software rendering and parallel work can affect these samples. Canvas visibility and uncaught page errors are diagnostic signals. They do not establish visual quality or physical accuracy.
 - Each run has a prompt hash, source hash, UTC start time, versioned model ID and iteration. The exact HTML is stored as a JSON string to prevent direct execution as a page on the site origin. The viewer supplies the local library and runs the scene in a sandboxed frame without same-origin privileges. Treat submissions as untrusted code and review before publishing.
 
 ## 💵 Cost estimates
@@ -148,7 +162,7 @@ Multiply the three counts (uncached input, cached input and output) by their res
 
 ### Reading failures
 
-A quota label indicates an interrupted CLI session. The viewer preserves files saved before the interruption. If a script fails during capture, the card shows the observed error and links to the original source. Attempts without a saved file retain timing, token counts and estimated cost.
+The original 2026 benchmark retains its historical failure records in History and Statistics. New attempts with missing output, a disallowed dependency or a failed browser check stay out of the playable gallery. The progress table shows held attempts. A saved file that passes after a timeout carries a time-limit label. An attempt number above one identifies a retry.
 
 ## 🛠 Run locally
 
