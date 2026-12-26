@@ -14,6 +14,8 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronsDownUp,
+  ChevronsUpDown,
   CircleAlert,
   Clock3,
   Code2,
@@ -155,22 +157,57 @@ export function Sidebar({
   matrix,
 }: SidebarProps) {
   const selected = useRef<HTMLButtonElement>(null);
-  const [folded, fold] = useState(false);
-  useEffect(() => fold(false), [prompt]);
+  // Unpinned branches follow the current prompt. Explicit choices persist
+  // independently, including a deliberately collapsed current area.
+  const [folds, setFolds] = useState<Record<string, boolean>>(() => {
+    try {
+      const value = JSON.parse(
+        localStorage.getItem("rf.library.folds") ?? "{}",
+      );
+      return Object.fromEntries(
+        Object.entries(value).filter(([, v]) => typeof v === "boolean"),
+      ) as Record<string, boolean>;
+    } catch {
+      return {};
+    }
+  });
+  const areaKey = (area: string) => "area/" + area;
+  const topicKey = (area: string, topic: string) => areaKey(area) + "/" + topic;
+  const expanded = (area: string) =>
+    folds[areaKey(area)] ?? prompt.class === area;
+  const any = classes.some(expanded);
+  function remember(next: Record<string, boolean>) {
+    setFolds(next);
+    try {
+      localStorage.setItem("rf.library.folds", JSON.stringify(next));
+    } catch {
+      /* The active library still works without storage. */
+    }
+  }
+  function fold(key: string, open: boolean) {
+    remember({ ...folds, [key]: open });
+  }
+  function jump(c: string) {
+    const next = { ...folds };
+    delete next[areaKey(c)];
+    const first = prompts.find((p) => p.class === c);
+    if (first) delete next[topicKey(c, first.subclass)];
+    remember(next);
+    chooseClass(c);
+  }
   useEffect(() => {
     const el = selected.current;
     const list = el?.closest(".tree");
     if (el && list) {
       const bounds = el.getBoundingClientRect(),
         frame = list.getBoundingClientRect();
-      // Allow space for the pinned area and topic selector.
-      if (bounds.top < frame.top + 78 || bounds.bottom > frame.bottom)
+      if (bounds.top < frame.top + 80 || bounds.bottom > frame.bottom)
         list.scrollTop +=
           bounds.top -
           frame.top -
-          Math.min(138, Math.max(83, frame.height / 3));
+          Math.min(138, Math.max(84, frame.height / 3));
     }
-  }, [prompt, folded]);
+  }, [prompt]);
   return (
     <aside className="library">
       <div className="side-head">
@@ -191,8 +228,7 @@ export function Sidebar({
               value={prompt.class}
               onChange={(e) => {
                 e.currentTarget.blur();
-                fold(false);
-                chooseClass(e.target.value);
+                jump(e.target.value);
               }}
             >
               {classes.map((c) => (
@@ -202,72 +238,138 @@ export function Sidebar({
               ))}
             </select>
           </label>
+          <button
+            className="fold-all"
+            aria-label={any ? "Collapse all sections" : "Expand all sections"}
+            title={any ? "Collapse all sections" : "Expand all sections"}
+            onClick={() =>
+              remember({
+                ...folds,
+                ...Object.fromEntries(classes.map((c) => [areaKey(c), !any])),
+              })
+            }
+          >
+            {any ? <ChevronsDownUp size={15} /> : <ChevronsUpDown size={15} />}
+          </button>
           <button onClick={browse}>
             All {prompts.length} <ArrowUpRight size={13} />
           </button>
         </div>
       </div>
       <div className="tree classes" role="group" aria-label="Class">
-        {classes.map((c) => (
-          <React.Fragment key={c}>
-            <button
-              className="area"
-              aria-label={c}
-              title={c}
-              aria-expanded={c === prompt.class && !folded}
-              aria-pressed={c === prompt.class}
-              onClick={() => {
-                if (c === prompt.class) fold(!folded);
-                else chooseClass(c);
-              }}
-            >
-              <Glyph area={c} />
-              <span>{areaLabel[c] ?? c}</span>
-              {c === prompt.class && !folded ? (
-                <ChevronDown size={15} />
-              ) : (
-                <small>{prompts.filter((p) => p.class === c).length}</small>
-              )}
-            </button>
-            {c === prompt.class && !folded && (
-              <div className="branch">
-                {subPicker}
-                <div className="tabs">
-                  {group.map((t) => {
-                    const n = tally(t, matrix);
-                    return (
-                      <button
-                        key={t.id}
-                        ref={prompt === t ? selected : null}
-                        className={t === prompt ? "active" : ""}
-                        aria-current={t === prompt ? "page" : undefined}
-                        onClick={() => choosePrompt(t)}
-                      >
-                        <Cover p={t} byPrompt={byPrompt} small />
-                        <span>
-                          <strong>
-                            {t.name}
-                            {bookmarks.saved.has(t.id) && (
-                              <Bookmark
-                                className="saved-mark"
-                                size={11}
-                                fill="currentColor"
-                                aria-label="Saved"
-                              />
-                            )}
-                          </strong>
-                          <small>
-                            #{t.id} <em>·</em> {n ? n + "/4 GPT" : "Pending"}
-                          </small>
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+        {classes.map((c, i) => {
+          const active = c === prompt.class;
+          const open = expanded(c);
+          const id = "library-area-" + i;
+          const label = areaLabel[c] ?? c;
+          const all = prompts.filter((p) => p.class === c);
+          const rows = active ? group : all;
+          const topics =
+            rows.length <= 3 ? [""] : [...new Set(rows.map((p) => p.subclass))];
+          return (
+            <div className="library-area" key={c}>
+              <div className="area-row">
+                <button
+                  className="area"
+                  aria-label={c}
+                  title={
+                    active
+                      ? (open ? "Collapse " : "Expand ") + label
+                      : "Go to " + label
+                  }
+                  aria-pressed={active}
+                  aria-expanded={active ? open : undefined}
+                  aria-controls={active ? id : undefined}
+                  onClick={() => (active ? fold(areaKey(c), !open) : jump(c))}
+                >
+                  <Glyph area={c} />
+                  <span>{label}</span>
+                  <small>{all.length}</small>
+                </button>
+                <button
+                  className="fold-area"
+                  aria-label={(open ? "Collapse " : "Expand ") + label}
+                  title={(open ? "Collapse " : "Expand ") + label}
+                  aria-controls={id}
+                  aria-expanded={open}
+                  onClick={() => fold(areaKey(c), !open)}
+                >
+                  <ChevronRight size={15} />
+                </button>
               </div>
-            )}
-          </React.Fragment>
-        ))}
+              <div className="branch" id={id} hidden={!open}>
+                {open && (
+                  <>
+                    {active && subPicker}
+                    {topics.map((topic, j) => {
+                      const key = topicKey(c, topic);
+                      const section = topic
+                        ? rows.filter((p) => p.subclass === topic)
+                        : rows;
+                      const current = active && prompt.subclass === topic;
+                      const single = topics.length === 1;
+                      const visible = single || (folds[key] ?? current);
+                      const region = id + "-topic-" + j;
+                      return (
+                        <div key={topic} className="library-topic">
+                          {!single && (
+                            <button
+                              className="fold-topic"
+                              aria-expanded={visible}
+                              aria-controls={region}
+                              onClick={() => fold(key, !visible)}
+                              title={topic}
+                            >
+                              <ChevronRight size={13} />
+                              <span>{topic}</span>
+                              <small>{section.length}</small>
+                            </button>
+                          )}
+                          <div className="tabs" id={region} hidden={!visible}>
+                            {visible &&
+                              section.map((t) => {
+                                const n = tally(t, matrix);
+                                return (
+                                  <button
+                                    key={t.id}
+                                    ref={prompt === t ? selected : null}
+                                    className={t === prompt ? "active" : ""}
+                                    aria-current={
+                                      t === prompt ? "page" : undefined
+                                    }
+                                    onClick={() => choosePrompt(t)}
+                                  >
+                                    <Cover p={t} byPrompt={byPrompt} small />
+                                    <span>
+                                      <strong>
+                                        {t.name}
+                                        {bookmarks.saved.has(t.id) && (
+                                          <Bookmark
+                                            className="saved-mark"
+                                            size={11}
+                                            fill="currentColor"
+                                            aria-label="Saved"
+                                          />
+                                        )}
+                                      </strong>
+                                      <small>
+                                        #{t.id} <em>·</em>{" "}
+                                        {n ? n + "/4 GPT" : "Pending"}
+                                      </small>
+                                    </span>
+                                  </button>
+                                );
+                              })}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </>
+                )}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </aside>
   );

@@ -11,7 +11,7 @@
 
 What does a model do when you ask for a working escapement in one sentence? Compare the geometry, watch the gears move, then open the run to see how much time and how many tokens it took.
 
-**[📚 893 prompts](https://dmoliveira.github.io/renderfolio/?tab=Prompts) · [🧭 Progress](https://dmoliveira.github.io/renderfolio/?tab=Progress) · [🎛 Compare](https://dmoliveira.github.io/renderfolio/) · [🖼 Explore](https://dmoliveira.github.io/renderfolio/?tab=Explore) · [📊 Statistics](https://dmoliveira.github.io/renderfolio/?tab=Statistics) · [⏳ History](https://dmoliveira.github.io/renderfolio/?tab=History)**
+**[📚 893 prompts](https://dmoliveira.github.io/renderfolio/?tab=Prompts) · [🧭 Progress](https://dmoliveira.github.io/renderfolio/?tab=Progress) · [🎛 Compare](https://dmoliveira.github.io/renderfolio/) · [🎮 Games](https://dmoliveira.github.io/renderfolio/?prompt=015&family=gpt&browse=games) · [🖼 Explore](https://dmoliveira.github.io/renderfolio/?tab=Explore) · [📊 Statistics](https://dmoliveira.github.io/renderfolio/?tab=Statistics) · [⏳ History](https://dmoliveira.github.io/renderfolio/?tab=History)**
 
 [📦 Release notes](https://github.com/dmoliveira/renderfolio/releases) · [First release snapshot](docs/releases/v0.1.0.md)
 
@@ -69,9 +69,10 @@ The [model report](docs/measurement-summary.md) includes work across all attempt
 ## 🧭 Using the gallery
 
 - Choose **Appearance** in the header for [Night, Day, Tide or Bloom](docs/gallery-art.md). Follow the device theme, hide the illustrations or reduce motion. These preferences apply to the gallery and stay on your device.
+- In the left library, use the chevrons to open or fold sections and topics without interrupting a running comparison. The double chevron beside **Library** folds or opens every section. Your choices stay in this browser.
 - In **Prompts**, switch between [cards](https://dmoliveira.github.io/renderfolio/?tab=Prompts) and a [compact list](https://dmoliveira.github.io/renderfolio/?tab=Prompts&view=list). Choose **With results** to skip empty tasks or **All four verified** to find complete GPT sets. On phones, open the sliders for more filters.
 - Bookmark a prompt with **B** or its bookmark icon. Find it again under **Saved** in Prompts or quick search. Bookmarks stay in this browser. Switching tabs in the gallery keeps your comparison and prompt list.
-- Select the counter between the prompt arrows to browse a group, available results, complete sets or saved prompts. **Random complete set** opens a finished comparison. Use **[** and **]** to step through the list.
+- Select the counter between the prompt arrows to browse a group, available results, games with results, complete sets or saved prompts. **Random complete set** opens a finished comparison. Use **[** and **]** to step through the list.
 - Use the eye on a thumbnail to preview a full-sized still. Swipe or use the arrows to move between results. In Compare, **Split view** overlays two static previews of the same prompt. Choose a pair, swap sides and drag the divider, or focus it and use the arrow keys. Blind mode keeps both labels anonymous.
 - In **Compare**, open the grid icon to choose one of nine layouts, from a single result to 3×3, including 4×1 and 4×2. Phones stack cards for reading. Fullscreen keeps the selected grid. Use the menu on a small screen to jump directly to any section.
 - Drag the dotted handle next to a name onto another card to swap them. You can also tap two handles, or focus one and press an arrow key. Use the undo icon to restore the starting order. **Share** copies the URL with the arrangement.
@@ -105,7 +106,28 @@ Luna, Terra, Sol and Astra each received the [same story and gameplay brief](pro
 
 Click a game to play. Hold Shift for viewer shortcuts. The sheet contains suggested sound filenames and no audio files.
 
-For games and keyboard-driven demos, open a result and choose **Touch controls**. The gamepad button also works in fullscreen. Switch between arrows and WASD, then use the settings icon to change the four action keys. Vesper starts with the bindings above, plus Enter. The optional pad sends keyboard events into the sandbox. Games that require trusted hardware input, pointer lock or a different control scheme may need a keyboard or mouse.
+For games and keyboard-driven demos, open a result and choose **Touch controls**. The hand icon opens the same controls in fullscreen. Touch controls pause controller input. Close them or choose **Use controller** in the guide to switch back. Switch between arrows and WASD, then use the settings icon to change the four action keys. Vesper starts with the bindings above, plus Enter. The optional pad sends keyboard events into the sandbox. Games that require trusted hardware input, pointer lock or a different control scheme may need a keyboard or mouse.
+
+## 🕹️ Play with an 8BitDo controller
+
+[Open the games collection](https://dmoliveira.github.io/renderfolio/?prompt=015&family=gpt&browse=games), connect a controller by USB or Bluetooth and press a button to wake it. Look for the green dot on **Controller**. Select a game card or open the guide to see the moves for that exact result. In a live grid, only the highlighted game receives controller input. Click another game or switch cards from the pad.
+
+| Control | What it does |
+| --- | --- |
+| **Select** + bottom face button | Open the highlighted game from the idle grid. |
+| Bottom face button | Use the primary action in play, such as jumping in Vesper. |
+| D-pad or left stick | Moves, steers or aims. In [Twin Motors](https://dmoliveira.github.io/renderfolio/?prompt=553&family=gpt&browse=games), push each stick up or down to drive its wheel. |
+| Right stick or hold **L** and steer | Moves the pointer. Use **L** on a pad without sticks or when both sticks drive wheels. |
+| **R** or **RT** | Click, or hold and steer to drag. Hold **LT** for precision. Try drawing a field in [Gravity Painter](https://dmoliveira.github.io/renderfolio/?prompt=066&family=gpt&browse=games). |
+| **Start** | Opens or closes the guide. Test inputs here without sending moves to the game. |
+| Hold **Select** and press **← / →** | Switch cards in the grid or results in the viewer. |
+| Hold **Select** and press **L / R** | Browse previous or next games with results from the idle comparison grid. |
+| Hold **Select** and press **↓** | Toggle fullscreen for the selected game. |
+| Hold **Select** and press **↑** or **Start** | **↑** restarts the game. **Start** stops the active card or closes the viewer, including fullscreen. |
+
+The viewer recognizes the raw 8BitDo Pro 2 USB layout, including its eight-way D-pad. The default labels put **B** below and **A** on the right. Choose **A below** for Xbox-style labels. In **Customize controls**, set the stick dead zone, change movement or rebind the four face buttons for this result. If the live diagram lights up the wrong control, use **Match buttons**. Release between steps and skip any controls your pad lacks. Device calibration and game preferences stay in your browser. Uncheck **Enable** to turn controller input off.
+
+Support depends on your browser exposing the device through the Gamepad API. Some games require a real click to start sound or activate a browser feature. The guide flags three archived Luna scripts that end early (Rewind Civilization, Soft Footfalls and Shifting Vault). The viewer adds controls after generation and preserves the original submissions, previews, measurements and downloads.
 
 ## 🎮 Five-minute games
 

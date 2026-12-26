@@ -21,6 +21,7 @@ try {
   p.setDefaultTimeout(45000);
   for (const [id, model] of [
     ["011", "luna"],
+    ["015", "luna"],
     ["304", "luna"],
     ["874", null],
   ]) {
@@ -56,6 +57,9 @@ try {
     } else {
       assert(!Object.keys(files).some((k) => k.startsWith("submission/")));
     }
+    // Controller mappings are a gallery feature. Replays carry only the
+    // archived result, its inputs and the standard offline runtime.
+    assert(!strFromU8(files["viewer.html"]).includes("renderfolioController"));
     const viewer = path.join(folder, "viewer.html");
     fs.writeFileSync(viewer, files["viewer.html"]);
     await p.context().setOffline(true);
@@ -89,6 +93,11 @@ try {
     assert.deepEqual(
       await p.frames()[1].evaluate(() => [innerWidth, innerHeight]),
       [960, 540],
+    );
+    assert(
+      await p
+        .locator("iframe")
+        .evaluate((el) => !el.srcdoc.includes("renderfolioController")),
     );
     await p.click("#stop");
     assert.equal(await p.locator("iframe").count(), 0);

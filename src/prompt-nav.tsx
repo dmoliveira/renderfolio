@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Dices,
+  Gamepad2,
   Layers3,
   PlayCircle,
   Rows3,
@@ -16,6 +17,7 @@ import type { Prompt } from "./types";
 const choices = [
   ["", "Current group", Rows3],
   ["ready", "With results", PlayCircle],
+  ["games", "Games with results", Gamepad2],
   ["complete", "All four verified", Layers3],
   ["saved", "Saved prompts", Bookmark],
 ] as const;

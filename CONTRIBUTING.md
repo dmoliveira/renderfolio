@@ -17,6 +17,23 @@ Follow the [reproduction guide](docs/reproducing.md) to generate, verify and col
 - Run `npm run check && npm run build`. With Chromium installed and the app running locally, use the browser tests under `scripts/` including `models.mjs`, `compare.mjs`, `resources.mjs`, `replay.mjs`, `measure.mjs`, `browse.mjs`, `controls.mjs`, `game-controls.mjs`, `sprites.mjs`, `audit.mjs` and `smoke.mjs`. Supply the local base URL with its trailing slash as the first argument. Append `--all` to the resources test to exercise every ZIP download, including the offline viewer and associated media.
 - Describe any departures from the protocol in your pull request. Keep account details, private logs, session identifiers, credentials and personal machine paths out of commits.
 
+## Controller support after generation
+
+Games automatically get viewer controls. Check the finished submission with **Controller** after collection. Try movement, a primary action, held inputs and restart. If it needs different controls, add a prompt default or a result ID override in [profiles.ts](src/gamepad/profiles.ts). Use the input the original game already handles. Face bindings run from bottom to right, left and top. Keep controller code out of the prompt, collected HTML, capture, scoring and offline export.
+
+With Node 24 and a local preview, run the following checks.
+
+```sh
+node scripts/folds.mjs http://127.0.0.1:4173/
+node scripts/gamepad.mjs http://127.0.0.1:4173/
+node scripts/gamepad-setup.mjs http://127.0.0.1:4173/
+node scripts/gamepad-audit.mjs http://127.0.0.1:4173/
+```
+
+The first three also accept `firefox` or `webkit` as the second argument. The local Chromium audit sends simulated controller input to each available game. Pass a result pattern such as `'^015/'` as its second argument for a smaller check. This tests input delivery. Verify gameplay and device pairing separately.
+
+## Further checks
+
 Run `node scripts/sound-check.mjs` from the repository root to test **Splinter** and **Footfall Library** across all four models. It uses a muted browser and measures the Web Audio signal before Play, during playback and after Stop. No microphone, server, model quota or audible playback is required. This checks transport behavior only. Listen separately to judge the material and timing.
 
 With a local site running, use `node scripts/studio.mjs http://localhost:5173/` to test theme persistence, motion, keyboard and touch swaps, previews, fullscreen and mobile layouts. `node scripts/touch.mjs http://localhost:5173/` checks key delivery, concurrent contacts and landscape sizing. The tests use Chromium emulation. Test a real touch device for browser-specific gesture behavior.

@@ -751,11 +751,11 @@ dialog:has(.stage) .tools > small {
   order: 3;
   flex-basis: 100%;
 }
-dialog:has(.stage) .tools button:first-of-type {
+dialog:has(.stage) .tools > button:first-of-type {
   background: var(--hi);
   color: var(--ink);
 }
-dialog:has(.stage) .tools button:first-of-type kbd {
+dialog:has(.stage) .tools > button:first-of-type kbd {
   color: inherit;
   opacity: 0.8;
 }

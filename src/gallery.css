@@ -1176,12 +1176,13 @@ dialog.split-view[open] {
 .prompt-list .shelf-foot button:nth-child(2) {
   width: 92px;
 }
-.library .tree .area[aria-expanded="true"] {
+.library .tree .area-row:has([aria-expanded="true"]) {
   position: sticky;
   top: 0;
   z-index: 2;
   background: var(--chrome);
   border-radius: 0;
+  box-shadow: 0 1px var(--line);
 }
 .tree .branch select {
   position: sticky;
@@ -1532,4 +1533,82 @@ dialog.split-view[open] {
     font-size: 9px;
     margin-left: 0;
   }
+}
+
+/* Library disclosures do not navigate or stop a running comparison. */
+.library .area-row {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+.area-row .area {
+  min-width: 0;
+  flex: 1;
+  gap: 8px;
+  padding-right: 2px;
+}
+.area-row .area span,
+.tree .fold-topic span {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tree .fold-area {
+  justify-content: center;
+  min-height: 32px;
+  width: 29px;
+  padding: 0;
+  color: var(--mut);
+}
+.library .side-title .fold-all {
+  margin-left: auto;
+  margin-right: 6px;
+  justify-content: center;
+  min-height: 28px;
+  width: 28px;
+  padding: 0;
+}
+.tree .fold-topic {
+  min-height: 33px;
+  color: var(--mut);
+  scroll-margin-top: 80px;
+  padding: 6px 8px 6px 14px;
+  gap: 6px;
+  font-size: 12px;
+}
+.fold-topic small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 10px;
+}
+.tree .fold-topic[aria-expanded="true"] {
+  color: var(--fg);
+}
+.tree .fold-area:hover,
+.tree .fold-topic:hover,
+.library .fold-all:hover {
+  background: var(--raised);
+  color: var(--hi);
+}
+.tree :is(.fold-topic, .fold-area) svg {
+  transition: transform 0.16s ease;
+}
+.tree :is(.fold-topic, .fold-area)[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.tree .branch {
+  margin: 0 0 8px;
+}
+.tree .branch:not([hidden]),
+.tree .library-topic .tabs:not([hidden]) {
+  animation: pop 0.16s ease-out;
+}
+.tree .fold-topic + .tabs {
+  margin-left: 12px;
+  padding-left: 5px;
+  border-left: 1px solid var(--line);
+}
+.tree .area-row:has([aria-pressed="true"]) .fold-area {
+  color: var(--hi);
 }

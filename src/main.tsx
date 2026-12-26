@@ -1,6 +1,9 @@
 import { PromptNav, type PromptGroups } from "./prompt-nav";
 import { SaveButton, useBookmarks } from "./bookmarks";
 import { SplitView } from "./split";
+import { Controller } from "./gamepad/controller";
+import { isGame } from "./gamepad/profiles";
+import padBridge from "./gamepad/bridge.js?raw";
 import { TouchKeys } from "./touch";
 import { Experiment } from "./experiment";
 import { Appearance, LayoutChooser, TabIcon, layouts } from "./appearance";
@@ -35,7 +38,7 @@ import {
   EyeOff,
   FileText,
   ScanEye,
-  Gamepad2,
+  Hand,
   X,
   Undo2,
   Keyboard,
@@ -189,7 +192,9 @@ function Live({
     ]);
     return frame(
       sourceText(JSON.parse(source), image),
-      v,
+      // Add the optional input bridge to the gallery runtime only. Source,
+      // benchmark capture and downloaded replays continue to use the original.
+      isGame(task) ? v + "\n;" + padBridge : v,
       game,
       image,
       task.asset?.split("/").pop(),
@@ -504,6 +509,7 @@ function App({ runs, prompts, progress }: Archive) {
   const groups: PromptGroups = {
     "": group,
     ready,
+    games: ready.filter(isGame),
     complete: ready.filter((p) => tally(p, progress) === 4),
     saved: library.filter((p) => bookmarks.saved.has(p.id)),
   };
@@ -632,6 +638,16 @@ function App({ runs, prompts, progress }: Archive) {
   const canSplit = compare && sequence.length > 1;
   const index = sequence.findIndex((r) => r.id === detail?.id);
   const returnLive = React.useRef<string | null>(null);
+  const [returnCard, setReturnCard] = useState("");
+  React.useLayoutEffect(() => {
+    if (!returnCard || modal) return;
+    // Removing a focused sandbox can leave the gallery without document focus.
+    // Return it to the toolbar so the next gamepad press can reach the grid.
+    document
+      .querySelector<HTMLButtonElement>(".controller-toggle")
+      ?.focus({ preventScroll: true });
+    setReturnCard("");
+  }, [returnCard, modal]);
   function open(r: Run) {
     returnLive.current = live.includes(r.id) ? r.id : null;
     const n = Math.floor(filtered.indexOf(r) / size) + 1;
@@ -655,6 +671,8 @@ function App({ runs, prompts, progress }: Archive) {
         await document.exitFullscreen().catch(() => {});
       clear();
     }
+    if (detail && document.querySelector(".controller-toggle.connected"))
+      setReturnCard(detail.id);
     go({ page: String(page) }, false, true);
     if (detail && returnLive.current === detail.id && shown.includes(detail))
       play([detail.id]);
@@ -697,7 +715,9 @@ function App({ runs, prompts, progress }: Archive) {
       if (
         peek ||
         split ||
-        document.querySelector(".floating-panel:popover-open")
+        document.querySelector(
+          ".floating-panel:popover-open, .controller-panel:popover-open",
+        )
       )
         return false;
       if (move.active && k === "Escape") {
@@ -801,6 +821,7 @@ function App({ runs, prompts, progress }: Archive) {
     function onMessage(e: MessageEvent) {
       const el = document.activeElement;
       if (
+        document.querySelector(".controller-panel:popover-open") ||
         !(el instanceof HTMLIFrameElement) ||
         el.contentWindow !== e.source ||
         e.origin !== "null"
@@ -857,9 +878,64 @@ function App({ runs, prompts, progress }: Archive) {
       aria-pressed={pad}
       onClick={() => showPad(!pad)}
     >
-      <Gamepad2 size={18} />
+      <Hand size={18} />
       {screen !== "viewer" && "Touch controls"}
     </button>
+  );
+  const controllerGames = detail
+    ? canPlay(detail) && isGame(task(detail))
+      ? [detail]
+      : []
+    : matrix && !modal && !peek && !split
+      ? playable.filter((r) => isGame(task(r)))
+      : [];
+  const controller = controllerGames.length > 0 && (
+    <Controller
+      viewer={!!detail}
+      initial={returnCard}
+      touch={!!detail && pad}
+      closeTouch={() => showPad(false)}
+      games={controllerGames}
+      live={live}
+      title={label}
+      label={(r) =>
+        blind
+          ? "Render " + (filtered.indexOf(r) + 1)
+          : r.name + " · Run " + r.iteration
+      }
+      launch={open}
+      fullscreen={full}
+      browse={
+        groups.games.length > 1 && groups.games.includes(prompt)
+          ? (n) => {
+              const games = groups.games;
+              choosePrompt(
+                games[
+                  (games.indexOf(prompt) + n + games.length) % games.length
+                ],
+                "",
+                "games",
+              );
+            }
+          : undefined
+      }
+      step={(n) => {
+        // A controller must be able to navigate back on a mixed Explore page.
+        const games = sequence.filter((r) => isGame(task(r)));
+        if (games.length > 1 && detail)
+          open(
+            games[(games.indexOf(detail) + n + games.length) % games.length],
+          );
+      }}
+      restart={restartOne}
+      close={(r) => {
+        if (detail) void close();
+        else {
+          setReturnCard(r.id);
+          play(live.filter((id) => id !== r.id));
+        }
+      }}
+    />
   );
   const navigation = (
     <div className="viewer-nav">
@@ -1308,7 +1384,9 @@ function App({ runs, prompts, progress }: Archive) {
             group={group}
             byPrompt={byPrompt}
             chooseClass={chooseClass}
-            choosePrompt={(p) => choosePrompt(p)}
+            choosePrompt={(p) =>
+              choosePrompt(p, p.class === category ? sub : "")
+            }
             subPicker={subPicker}
             browse={allPrompts}
             find={quickFind}
@@ -1752,6 +1830,7 @@ function App({ runs, prompts, progress }: Archive) {
                           <Shuffle size={15} />
                         </button>
                       )}
+                      {!detail && controller}
                       {canSplit && (
                         <button
                           title="Compare two previews (S)"
@@ -2195,6 +2274,7 @@ function App({ runs, prompts, progress }: Archive) {
                       </strong>
                       <span>{label(detail)}</span>
                       {navigation}
+                      {controller}
                       {padButton}
                       <button
                         onClick={() => restartOne(detail)}
@@ -2224,9 +2304,10 @@ function App({ runs, prompts, progress }: Archive) {
               <div className="tools">
                 {gameDetail && canPlay(detail) && (
                   <small>
-                    Hold Shift for ← / →, F, R and X. Touch controls send keys
-                    to the game. Use the sliders icon to change the four action
-                    keys.
+                    Hold Shift for ← / →, F, R and X.{" "}
+                    {controller && !pad
+                      ? "Press Start on your controller to see this game’s controls."
+                      : "Use the sliders in Touch controls to change the four action keys."}
                   </small>
                 )}
                 {canPlay(detail) && (
@@ -2242,6 +2323,7 @@ function App({ runs, prompts, progress }: Archive) {
                     </button>
                   </>
                 )}
+                {screen !== "viewer" && controller}
                 {screen !== "viewer" && padButton}
                 {!blind && canPlay(detail) && (
                   <RunKit

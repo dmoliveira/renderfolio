@@ -1,0 +1,567 @@
+/* Only the active card gets a controller ring and a pointer. Both live
+   outside the opaque document and never appear in archived previews. */
+.grid article[data-pad-target="true"] {
+  border-color: var(--hi);
+}
+.grid article:has(.experiment.controlled) {
+  border-color: var(--hi);
+  box-shadow: 0 0 0 2px var(--soft);
+}
+.experiment.aiming::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  left: var(--cursor-x);
+  top: var(--cursor-y);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow:
+    0 0 0 1.5px #1119,
+    0 2px 8px #0005;
+  background: radial-gradient(
+    circle,
+    #101214 1px,
+    #c9fd86 1.5px 3px,
+    #0b0e1360 3.5px
+  );
+}
+.experiment.dragging::after {
+  background: #bbff76ac;
+  border-color: #213711;
+}
+.controller-toggle {
+  position: relative;
+}
+.controller-toggle.connected svg {
+  color: var(--hi);
+}
+.controller-toggle.connected::after {
+  position: absolute;
+  right: 3px;
+  top: 4px;
+  content: "";
+  border-radius: 50%;
+  width: 5px;
+  height: 5px;
+  background: var(--hi);
+}
+.screen-bar .controller-toggle span {
+  display: none;
+}
+.controller-panel {
+  --pad-yellow: #f1c163;
+  position: fixed;
+  inset: 0;
+  width: min(552px, 94vw);
+  max-width: calc(100vw - 14px);
+  max-height: min(92dvh, 848px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--hover-line);
+  border-radius: 20px;
+  color: var(--fg);
+  text-align: left;
+  background: var(--surface);
+  box-shadow: 0 32px 120px #0006;
+  font:
+    500 13px/1.45 "Inter Variable",
+    system-ui,
+    sans-serif;
+  white-space: normal;
+  overflow: hidden;
+}
+.controller-panel:popover-open {
+  display: flex;
+  flex-direction: column;
+  animation: pop 0.14s ease-out;
+}
+.controller-panel::backdrop {
+  background: #040609a6;
+  backdrop-filter: blur(5px);
+}
+.controller-panel :is(strong, small, span) {
+  font: inherit;
+  white-space: normal;
+  line-height: inherit;
+  max-width: none;
+  overflow: visible;
+  color: inherit;
+}
+.controller-panel small,
+.controller-panel .pad-note {
+  font-size: 12px;
+  color: var(--mut);
+}
+.controller-panel .controller-head,
+.controller-panel .controller-foot,
+.controller-panel .pad-status,
+.controller-panel label,
+.controller-panel .pad-bindings > div,
+.controller-panel .pad-hints,
+.controller-panel summary,
+.controller-panel .pad-calibrate {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.controller-panel .controller-head,
+.controller-panel .controller-foot {
+  flex: none;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.controller-panel .controller-head > div {
+  min-width: 0;
+}
+.controller-panel .controller-head small {
+  text-transform: uppercase;
+  letter-spacing: 0.085em;
+  font: 650 10.5px var(--mono);
+  color: var(--hi);
+}
+.controller-panel h3 {
+  margin: 2px 0 0;
+  font: 750 21px/1.2 var(--display);
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.controller-panel .controller-head button {
+  min-width: 34px;
+  padding: 5px;
+  border: none;
+  background: var(--raised);
+  color: var(--fg);
+}
+.controller-panel .controller-body {
+  padding: 14px 20px;
+  overflow-y: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  touch-action: pan-y pinch-zoom;
+}
+.controller-panel .pad-status {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.controller-panel .pad-status span {
+  display: block;
+  font-size: 12px;
+  color: var(--secondary);
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.controller-panel .pad-status span::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mut);
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+.controller-panel span.connected::before {
+  background: var(--hi);
+}
+.controller-panel .pad-status label {
+  font-size: 12px;
+  gap: 4px;
+  cursor: pointer;
+}
+.controller-panel .pad-status input {
+  margin: 2px;
+}
+.controller-panel .pad-display {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--bg);
+  padding: 13px;
+  margin: 9px 0 15px;
+}
+.pad-diagram {
+  display: block;
+  width: 100%;
+  max-width: 244px;
+  margin: 0 auto 10px;
+}
+.pad-diagram :is(circle, rect, .chassis) {
+  fill: var(--raised);
+  stroke: var(--hover-line);
+  stroke-width: 1.5;
+}
+.pad-diagram .chassis {
+  fill: var(--surface);
+  stroke: var(--muted);
+}
+.pad-diagram .well {
+  fill: var(--bg);
+  stroke: var(--line);
+}
+.pad-diagram text {
+  font: 700 13.5px var(--display);
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--fg);
+}
+.pad-diagram .mini {
+  font: 700 9px var(--mono);
+  letter-spacing: 0.05em;
+  fill: var(--mut);
+}
+.pad-diagram .arrow {
+  fill: var(--secondary);
+}
+.pad-diagram .learn :is(circle, rect, .arrow) {
+  stroke: var(--pad-yellow);
+  stroke-width: 2px;
+}
+.pad-diagram .learn .mini {
+  fill: var(--pad-yellow);
+}
+.pad-diagram .on :is(circle, rect, .arrow),
+.pad-diagram .stick {
+  fill: var(--hi);
+  stroke: var(--hi);
+}
+.pad-diagram .on text {
+  fill: var(--ink);
+}
+.pad-diagram .on .mini {
+  fill: var(--hi);
+}
+.controller-panel .pad-visual,
+.controller-panel .pad-bindings {
+  min-width: 0;
+}
+.controller-panel .pad-visual label {
+  flex-direction: column;
+  gap: 4px;
+  color: var(--mut);
+  font-size: 11px;
+}
+.controller-panel select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 5px 7px;
+  border-radius: 7px;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--fg);
+  background: var(--raised);
+}
+.controller-panel .pad-bindings {
+  display: grid;
+  gap: 6px;
+  align-content: center;
+  padding-left: 13px;
+  border-left: 1px solid var(--line);
+}
+.controller-panel .pad-bindings strong {
+  font: 650 13px var(--display);
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+.controller-panel .pad-bindings > div {
+  font-size: 12px;
+  gap: 7px;
+  line-height: 1.3;
+}
+.controller-panel .pad-bindings small {
+  font: 500 11px var(--mono);
+  margin-left: auto;
+}
+.controller-panel .pad-bindings kbd {
+  display: inline-flex;
+  justify-content: center;
+  min-width: 24px;
+  padding: 3px 4px;
+  font: 600 11px var(--mono);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  color: var(--hi);
+  border-radius: 5px;
+}
+.controller-panel .pad-bindings kbd.down {
+  background: var(--hi);
+  color: var(--ink);
+}
+.controller-panel .pad-hints {
+  gap: 10px;
+  align-items: start;
+  margin-top: 7px;
+}
+.controller-panel .pad-hints svg {
+  color: var(--mut);
+  margin-top: 1px;
+}
+.controller-panel p {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 12.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.controller-panel b {
+  font-weight: 650;
+  color: var(--fg);
+}
+.controller-panel .pad-settings {
+  margin: 14px 0 0;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+}
+.controller-panel summary {
+  margin: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--fg);
+  cursor: pointer;
+  padding: 3px 0;
+}
+.controller-panel summary::-webkit-details-marker {
+  display: none;
+}
+.controller-panel summary svg:last-child {
+  margin-left: auto;
+}
+.controller-panel details[open] summary {
+  margin-bottom: 12px;
+}
+.controller-panel details[open] summary svg:last-child {
+  transform: rotate(90deg);
+}
+.pad-edit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 14px;
+  margin: 14px 0;
+}
+.controller-panel .pad-edit label {
+  justify-content: space-between;
+  min-width: 0;
+  font-size: 12px;
+}
+.controller-panel .pad-edit select {
+  width: 55%;
+}
+.controller-panel .pad-zone {
+  margin: 14px 0;
+  font-size: 12px;
+}
+.controller-panel .pad-zone input {
+  accent-color: var(--hi);
+  flex: 1;
+  min-width: 35px;
+}
+.controller-panel .pad-settings button,
+.controller-panel .pad-learning button {
+  font-weight: 500;
+  padding: 6px 10px;
+  font-size: 12px;
+  background: var(--raised);
+  color: var(--fg);
+  min-height: 32px;
+}
+.controller-panel .pad-calibrate {
+  flex-wrap: wrap;
+}
+.controller-panel .pad-learning strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 650;
+  margin: 4px 0;
+}
+.controller-panel .pad-learning button {
+  margin: 8px 6px 0 0;
+}
+.controller-panel .controller-foot {
+  border-bottom: none;
+  border-top: 1px solid var(--line);
+  padding-block: 12px;
+}
+.controller-panel .controller-foot button {
+  min-height: 37px;
+  padding: 7px 15px;
+  background: var(--hi);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+.controller-panel button:enabled:hover {
+  border-color: var(--mut);
+}
+.controller-panel button:disabled {
+  opacity: 0.42;
+}
+@container toolbar (max-width:1270px) {
+  .matrix-bar .controller-toggle span {
+    display: none;
+  }
+}
+@container toolbar (min-width:1000px) {
+  .matrix-bar:not(
+      :has(
+        .result-pager,
+        .restart-playing,
+        .fixed-screen,
+        [aria-label="Reset arrangement"]
+      )
+    )
+    .controller-toggle
+    span {
+    display: inline;
+  }
+}
+
+@container toolbar (max-width:1240px) {
+  .matrix-bar:has(.controller-toggle):has(
+      .restart-playing,
+      .fixed-screen,
+      [aria-label="Reset arrangement"]
+    )
+    :is(.blind-toggle, .split-action)
+    span {
+    display: none;
+  }
+}
+@container toolbar (max-width:1030px) {
+  .matrix-bar:has(.controller-toggle):has(
+      .restart-playing,
+      .fixed-screen,
+      [aria-label="Reset arrangement"]
+    ):not(.show-filters)
+    #filter-drawer {
+    display: none;
+  }
+}
+
+@container toolbar (max-width:995px) {
+  .matrix-bar:has(.controller-toggle) .split-action span {
+    display: none;
+  }
+}
+@container toolbar (max-width:455px) {
+  .matrix-bar:has(.controller-toggle) .play span,
+  .matrix-bar:has(.controller-toggle) .blind-toggle span {
+    display: none;
+  }
+}
+@container toolbar (max-width:410px) {
+  .matrix-bar:has(.controller-toggle) .layout-control select {
+    display: none;
+  }
+  .matrix-bar:has(.controller-toggle) .layout-control button {
+    min-width: 34px;
+    border: none;
+    border-radius: 8px;
+  }
+  .matrix-bar:has(.controller-toggle) > button {
+    padding-inline: 5px;
+    min-width: 32px;
+  }
+}
+@media (max-width: 560px) {
+  .screen-bar:has(.controller-toggle) > strong {
+    display: none;
+  }
+  .screen-bar:has(.controller-toggle) .viewer-nav {
+    margin-right: auto;
+    margin-left: 0;
+  }
+  .controller-panel .controller-head,
+  .controller-panel .controller-body,
+  .controller-panel .controller-foot {
+    padding: 11px 13px;
+  }
+  .controller-panel .pad-display {
+    grid-template-columns: 1fr;
+    padding: 10px 13px;
+  }
+  .controller-panel .pad-visual label {
+    flex-direction: row;
+    justify-content: center;
+  }
+  .controller-panel .pad-diagram {
+    max-width: 192px;
+  }
+  .controller-panel .pad-bindings {
+    border-left: none;
+    border-top: 1px solid var(--line);
+    padding: 10px 0 0;
+  }
+  .controller-panel .pad-edit {
+    grid-template-columns: 1fr;
+  }
+  .controller-panel .pad-status {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .controller-panel h3 {
+    font-size: 18px;
+  }
+  .controller-panel .controller-foot small {
+    font-size: 11px;
+  }
+}
+@media (max-height: 480px) {
+  .controller-panel {
+    max-height: 97dvh;
+  }
+  .controller-panel .controller-head,
+  .controller-panel .controller-foot {
+    padding-block: 6px;
+  }
+  .controller-panel h3 {
+    font-size: 15px;
+  }
+  .controller-panel .controller-head small {
+    display: none;
+  }
+}
+@media (max-width: 410px) {
+  .matrix-bar:has(.controller-toggle):has(.restart-playing):has(
+      [aria-label="Reset arrangement"]
+    ) {
+    gap: 1px;
+  }
+  main:not(.wide-grid)
+    .matrix-bar:has(.controller-toggle):has(.restart-playing):has(
+      [aria-label="Reset arrangement"]
+    )
+    .push {
+    display: none;
+  }
+  main:not(.wide-grid)
+    .matrix-bar:has(.controller-toggle):has(.restart-playing):has(
+      [aria-label="Reset arrangement"]
+    )
+    > button {
+    min-width: 32px;
+    padding-inline: 4px;
+  }
+  main:not(.wide-grid) .matrix-bar:has(.controller-toggle) .layout-control {
+    margin: 0 0 0 auto;
+  }
+  main:not(.wide-grid)
+    .matrix-bar:has(.controller-toggle)
+    .layout-control
+    button {
+    min-width: 30px;
+    padding-inline: 4px;
+  }
+}
