@@ -3,6 +3,7 @@ import engine from "../prompts/engine.json";
 import frameScript from "./frame.js?raw";
 import template from "./viewer.html?raw";
 import { sourceText } from "./source";
+import { readStatic } from "./static";
 import type { Matrix, Prompt, Run } from "./types";
 
 async function digest(bytes: Uint8Array) {
@@ -43,9 +44,11 @@ export async function downloadPrompt(
   await Promise.all(
     Object.entries(hashes).map(async ([name, hash]) => {
       if (!files[name]) {
-        const response = await fetch("./" + sources[name]);
-        if (!response.ok) throw new Error("Could not load " + name);
-        files[name] = new Uint8Array(await response.arrayBuffer());
+        files[name] = new Uint8Array(
+          await readStatic("./" + sources[name], (response) =>
+            response.arrayBuffer(),
+          ),
+        );
       }
       if ((await digest(files[name])) !== hash)
         throw new Error("Checksum failed for " + name);
@@ -61,9 +64,11 @@ export async function downloadPrompt(
   if (run) {
     if (run.prompt !== prompt.id || run.missing || run.test?.errors)
       throw Error("No verified source");
-    const res = await fetch("./runs/" + run.id + "/source.json");
-    if (!res.ok) throw Error("Could not load source");
-    const source = sourceText(await res.json(), image);
+    const raw = await readStatic(
+      "./runs/" + run.id + "/source.json",
+      (response) => response.json(),
+    );
+    const source = sourceText(raw, image);
     const bytes = strToU8(source);
     if ((await digest(bytes)) !== run.sha256)
       throw Error("Checksum failed for index.html");

@@ -21,4 +21,6 @@ Run `node scripts/sound-check.mjs` from the repository root to test **Splinter**
 
 With a local site running, use `node scripts/studio.mjs http://localhost:5173/` to test theme persistence, motion, keyboard and touch swaps, previews, fullscreen and mobile layouts. `node scripts/touch.mjs http://localhost:5173/` checks key delivery, concurrent contacts and landscape sizing. The tests use Chromium emulation. Test a real touch device for browser-specific gesture behavior.
 
+Run `node scripts/network.mjs http://localhost:5173/` to simulate an interrupted connection while loading the catalog, engine, image and submission. It also tests recovery of ZIP downloads, the one-retry limit and manual restarts for missing or rate-limited resources.
+
 After installing Playwright’s WebKit and Firefox builds, use `node scripts/portable.mjs http://localhost:5173/` to verify library navigation, appearance, quick previews, restart and blind comparisons in both engines. Add `webkit` or `firefox` as a second argument to run one engine.

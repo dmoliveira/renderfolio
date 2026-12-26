@@ -10,6 +10,7 @@ import {
 import { ModelBrowser, firstResults } from "./models";
 import { Measurements, matchedIDs, playable as canPlay } from "./measurements";
 import { sourceText } from "./source";
+import { readStatic } from "./static";
 import React, { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { commands, useScreen } from "./controls";
@@ -112,20 +113,16 @@ const icons: Record<string, string[]> = {
   xAI: ["◩", "#e2ddff"],
 };
 let lib: Promise<string> | undefined;
-async function read(url: string) {
-  const r = await fetch(url);
-  if (!r.ok) throw Error(url);
-  return r.text();
+function read(url: string) {
+  return readStatic(url, (response) => response.text());
 }
 const assets = new Map<string, Promise<string>>();
 function loadAsset(path?: string) {
   if (!path) return undefined;
   let pending = assets.get(path);
   if (!pending) {
-    pending = fetch("./" + path)
-      .then(async (response) => {
-        if (!response.ok) throw Error(path);
-        const blob = await response.blob();
+    pending = readStatic("./" + path, (response) => response.blob())
+      .then((blob) => {
         return new Promise<string>((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => resolve(String(reader.result));
