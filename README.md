@@ -13,6 +13,8 @@ What does a model do when you ask for a working escapement in one sentence? Comp
 
 **[📚 893 prompts](https://dmoliveira.github.io/renderfolio/?tab=Prompts) · [🧭 Progress](https://dmoliveira.github.io/renderfolio/?tab=Progress) · [🎛 Compare](https://dmoliveira.github.io/renderfolio/) · [🖼 Explore](https://dmoliveira.github.io/renderfolio/?tab=Explore) · [📊 Statistics](https://dmoliveira.github.io/renderfolio/?tab=Statistics) · [⏳ History](https://dmoliveira.github.io/renderfolio/?tab=History)**
 
+[📦 Release notes](https://github.com/dmoliveira/renderfolio/releases) · [First release snapshot](docs/releases/v0.1.0.md)
+
 ## 🗺 Explore the benchmark
 
 The four-model track pairs **Luna, Terra, Sol and Astra** with 893 prompts at **xhigh**. Follow the [3,572-cell progress table](https://dmoliveira.github.io/renderfolio/?tab=Progress) for the latest published snapshot. Select [complete four-way comparisons](https://dmoliveira.github.io/renderfolio/?tab=Prompts&status=complete) to skip prompts still in progress.

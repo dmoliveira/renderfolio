@@ -1,5 +1,6 @@
 """Snapshot the four-model matrix and write a private, per-attempt audit trail."""
 
+import argparse
 import csv
 import hashlib
 import json
@@ -174,7 +175,7 @@ def first_delivery(rows):
     return {"prompts": ids, "outcomes": summary}
 
 
-def snapshot():
+def snapshot(*, paused=False):
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     rows = []
     counts = {key: Counter() for key in FAMILIES}
@@ -193,6 +194,10 @@ def snapshot():
             counts[key][status] += 1
             if status != "queued":
                 states.setdefault(num, {})[key] = status
+    if paused and any(r["status"] in ("running", "saved") for r in rows):
+        raise ValueError(
+            "Finish generation and collect pending files before marking a snapshot paused"
+        )
     target = ROOT / ".private"
     target.mkdir(exist_ok=True)
     report = target / ("runs.csv" if ITERATION == 1 else f"runs-v{ITERATION}.csv")
@@ -203,6 +208,7 @@ def snapshot():
     report.with_suffix(".tmp").replace(report)
     groups = {
         "updated": now,
+        "paused": paused,
         "models": {k: models[k] for k in FAMILIES},
         "states": states,
         "firstDelivery": first_delivery(rows),
@@ -235,4 +241,10 @@ def snapshot():
 
 if __name__ == "__main__":
     os.umask(0o077)
-    snapshot()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--paused",
+        action="store_true",
+        help="Label a stopped, fully collected batch as paused in the public snapshot",
+    )
+    snapshot(paused=parser.parse_args().paused)

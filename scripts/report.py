@@ -42,6 +42,10 @@ def main():
     print(
         f"Snapshot from {when} UTC. **{sum(totals.values()):,} of {n * len(FAMILIES):,} verified** across {n:,} prompts. [Compare the {sets} complete sets]({BASE}?tab=Prompts&status=complete) or inspect the [full matrix]({BASE}?tab=Progress).\n"
     )
+    if matrix.get("paused"):
+        print(
+            "Generation is paused. The gallery and downloadable kits remain available.\n"
+        )
     print("## Coverage\n")
     print(
         "Each prompt has one slot per version at xhigh. A fresh attempt after an error stays in the same slot. The gallery shows the first attempt that passes its browser check. The check looks for visible output and runtime errors. It cannot measure semantic accuracy, visual quality or playability beyond the tested inputs.\n"

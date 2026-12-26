@@ -39,9 +39,20 @@ try {
     if (prompt.panel) assert.equal(await page.locator(".sheet b").count(), 1);
     if (prompt.asset?.endsWith(".wav"))
       assert.equal(await page.locator(".asset-box audio").count(), 1);
-    const next = page.waitForEvent("download");
-    await page.getByRole("button", { name: "Download kit" }).click();
-    const download = await next;
+    const button = page.getByRole("button", { name: "Download kit" });
+    const [download] = await Promise.all([
+      page.waitForEvent("download", { timeout: 60000 }),
+      button.click(),
+    ]).catch(async (error) => {
+      console.error(
+        "Kit failure",
+        id,
+        page.url(),
+        errors,
+        await page.locator('.brief [role="status"]').allTextContents(),
+      );
+      throw error;
+    });
     assert.equal(download.suggestedFilename(), "renderfolio-" + id + ".zip");
     const archive = unzipSync(fs.readFileSync(await download.path()));
     const manifest = JSON.parse(strFromU8(archive["manifest.json"]));

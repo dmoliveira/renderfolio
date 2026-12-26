@@ -1002,8 +1002,9 @@ function App({ runs, prompts, progress }: Archive) {
   const tabDescriptions: Record<string, string> = {
     Prompts:
       "Browse the complete briefs, download their inputs and compare implementations.",
-    Progress:
-      "One row per prompt. Only runs that pass browser checks are available to play.",
+    Progress: progress.paused
+      ? "Generation paused. Browse the verified results or download a prompt to try it yourself."
+      : "One row per prompt. Only runs that pass browser checks are available to play.",
     Explore:
       "Browse individual results across prompts, models and run conditions.",
     Models:
@@ -1045,7 +1046,7 @@ function App({ runs, prompts, progress }: Archive) {
               >
                 <TabIcon name={t} />
                 {t}
-                {t === "Progress" && <i />}
+                {t === "Progress" && !progress.paused && <i />}
               </button>
             ))}
           </nav>

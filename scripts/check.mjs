@@ -176,6 +176,12 @@ assert.deepEqual(Object.keys(progress.models), [
   "astra",
 ]);
 assert(Number.isFinite(Date.parse(progress.updated)));
+if (progress.paused)
+  for (const row of Object.values(progress.states))
+    assert(
+      !Object.values(row).some((s) => s === "running" || s === "saved"),
+      "A paused snapshot cannot contain active or unchecked runs",
+    );
 let retries = 0;
 for (const [family, v] of Object.entries(progress.attempts)) {
   const states = Object.values(progress.states).map((row) => row[family]);

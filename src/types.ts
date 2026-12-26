@@ -79,6 +79,7 @@ export type ProgressState =
   "verified" | "saved" | "running" | "queued" | "held";
 export type Matrix = {
   updated: string;
+  paused?: boolean;
   models: Record<Family, string>;
   states: Record<string, Partial<Record<Family, ProgressState>>>;
   retries: number;

@@ -15,6 +15,14 @@ from pathlib import Path
 from catalog import build, extract, prompts
 from record import ENGINE_HASH, ITERATION, PRIVATE, ROOT, models
 
+# Some entries set a second restrictive policy on their own inline content.
+# Exempt only this narrow, local form from the meta refresh screening below.
+# Both policies still run during verification and playback.
+LOCAL_POLICY = re.compile(
+    r"""<meta\s+http-equiv="Content-Security-Policy"\s+content="default-src 'none'"""
+    r"""(?:;\s*(?:(?:script|style)-src 'unsafe-inline'|(?:base-uri|form-action|connect-src) 'none'))*;?"\s*/?>""",
+    re.IGNORECASE,
+)
 RESTRICTED = re.compile(
     r"/Users/|192\.168\.|127\.0\.0\.1|localhost|BEGIN PRIVATE KEY|ghp_[a-zA-Z0-9]{30}|"
     r"\b(?:sendBeacon|WebSocket|XMLHttpRequest)\s*\(|<script\b[^>]*src\s*=\s*[\"']https?:|"
@@ -65,7 +73,7 @@ def check(folder, task, key, refresh):
         text = raw.decode()
     except UnicodeDecodeError:
         return hold("invalid UTF-8")
-    if RESTRICTED.search(text):
+    if RESTRICTED.search(LOCAL_POLICY.sub("", text)):
         return hold("source review")
     source = text
     inspect_embedded = False
