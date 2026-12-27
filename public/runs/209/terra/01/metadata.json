@@ -1,0 +1,53 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "209",
+  "started": "2026-12-27T15:14:29.509066+00:00",
+  "promptHash": "eca326625b0480574c8b4979c2c0f8207313082642ca0302fbce10dff677c6b5",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 9.72,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 136.44,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 8,
+  "input": 168540,
+  "output": 6365,
+  "cached": 152112,
+  "reasoning": 1758,
+  "total": 174905,
+  "calls": 7,
+  "cost": 0.0558586,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "209/terra/01",
+  "iteration": 1,
+  "bytes": 10656,
+  "lines": 33,
+  "sha256": "ff738332bdb4c66fa7d931211c3e3c81349118bfa795eace0a0fcc6e3c945c37",
+  "test": {
+    "frames": 163,
+    "fps": 59.6,
+    "minFps": 30,
+    "draws": 350,
+    "triangles": 16320,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 256,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Light motion control",
+        "status": "passed",
+        "testedAt": "2026-12-27T15:28:01.912Z"
+      }
+    ]
+  },
+  "savedSeconds": 122.9,
+  "estimate": "2026-12-25"
+}

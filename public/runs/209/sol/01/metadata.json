@@ -1,0 +1,53 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "209",
+  "started": "2026-12-27T15:15:55.176655+00:00",
+  "promptHash": "eca326625b0480574c8b4979c2c0f8207313082642ca0302fbce10dff677c6b5",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 8.62,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 272.0,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 23,
+  "input": 602413,
+  "output": 11874,
+  "cached": 580920,
+  "reasoning": 2009,
+  "total": 614287,
+  "calls": 43,
+  "cost": 0.219818,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "209/sol/01",
+  "iteration": 1,
+  "bytes": 15691,
+  "lines": 329,
+  "sha256": "708d891eb07c018442c6cbf03adc0d011afba813b3ad0b4a837f5e0d5090080c",
+  "test": {
+    "frames": 164,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 304,
+    "triangles": 37252,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 303,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Light motion control",
+        "status": "passed",
+        "testedAt": "2026-12-27T15:28:01.912Z"
+      }
+    ]
+  },
+  "savedSeconds": 261.46,
+  "estimate": "2026-12-25"
+}

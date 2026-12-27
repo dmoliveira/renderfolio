@@ -1,0 +1,53 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "209",
+  "started": "2026-12-27T15:15:59.250366+00:00",
+  "promptHash": "eca326625b0480574c8b4979c2c0f8207313082642ca0302fbce10dff677c6b5",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 8.97,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 277.12,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 13,
+  "input": 302612,
+  "output": 10373,
+  "cached": 269374,
+  "reasoning": 1362,
+  "total": 312985,
+  "calls": 13,
+  "cost": 0.7885736,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "209/astra/01",
+  "iteration": 1,
+  "bytes": 16840,
+  "lines": 296,
+  "sha256": "746302fc548c19eedc086d3d36a653f3ba7d135cbcb7576cc0a6e6caaa4fb01b",
+  "test": {
+    "frames": 165,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 110,
+    "triangles": 93380,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 370,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Light motion control",
+        "status": "passed",
+        "testedAt": "2026-12-27T15:28:01.912Z"
+      }
+    ]
+  },
+  "savedSeconds": 264.51,
+  "estimate": "2026-12-25"
+}
