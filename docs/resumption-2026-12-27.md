@@ -33,3 +33,5 @@ The [five-minute batch report](benchmark-batch-182-186-2026-12-27.md) records th
 To retry held browser captures on macOS with the alternative capture path, set `RENDERFOLIO_CAPTURE_GPU=1` and run `python3 scripts/collect.py --refresh --workers 1` with the selected prompt IDs. The capture mode is recorded, and its frame-rate sample is marked not comparable. This setting does not change model generation.
 
 After disk space recovered above ten GiB, the first-iteration queue continued with prompts 187–190, two workers and the recorded busy-host override.
+
+A progress-only Pages deployment timed out while syncing the growing site. The deployment timeout is now 30 minutes; the previously published results remained available.
