@@ -6,8 +6,8 @@ import { checkAudioTransport, installAudioMeter } from "./audio-transport.mjs";
 
 const examples = [
   {
-    name: "working transport",
-    html: `<button id="go">Start sound</button><button id="stop">Stop sound</button><script>
+    name: "working play-sound transport",
+    html: `<button id="go">Play sound</button><button id="stop">Stop sound</button><script>
       let ctx, osc;
       document.getElementById("go").onclick=()=>{ctx=new AudioContext();osc=ctx.createOscillator();osc.frequency.value=220;osc.connect(ctx.destination);osc.start()};
       document.getElementById("stop").onclick=()=>{osc.stop();ctx.suspend()};

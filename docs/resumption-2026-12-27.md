@@ -9,3 +9,5 @@ The first Luna Visual Synthesizer submission rendered but failed to produce soun
 The collector now holds unfinished script tags, and the recorder stops scheduling after a failed or timed-out stream reports an account limit. It also stops after repeated missing files. Missing files and temporary service errors remain visible as attempts. They do not establish a model's overall ability.
 
 The first Sol Shadow Crossing result failed in the browser because of a duplicate global identifier. It was retained privately and a second attempt passed; the public run records the attempt number. Recent gamepad profiles are applied only by the gallery. Automated checks exercise movement, undo, choices, trade, trial playback and rewind on selected games; they are not complete playthroughs or physical-controller tests.
+
+The room-acoustics comparison passed muted playback and stop checks for all four models. The musical-ecosystem comparison uses the same transport check where a recognizable control is available. A Luna physics-drawing result remained incomplete after three attempts and stays held; these checks do not grade audio quality or scientific correctness.

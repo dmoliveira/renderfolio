@@ -25,7 +25,8 @@ const browser = await chromium.launch({
 try {
   const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
   await page.addInitScript(probe);
-  if (id === "082" || id === "083") await page.addInitScript(installAudioMeter);
+  if (["082", "083", "122", "123"].includes(id))
+    await page.addInitScript(installAudioMeter);
   await page.route("**/*", (route) => route.abort());
   const errors = new Set();
   const embedded =
@@ -115,7 +116,7 @@ try {
   )
     errors.add("Missing image");
   let audio;
-  if (id === "082" || id === "083") {
+  if (["082", "083", "122", "123"].includes(id)) {
     audio = await checkAudioTransport(view, page, id);
     for (const issue of audio.errors) errors.add(issue);
   }
