@@ -1,0 +1,50 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "201",
+  "started": "2026-12-27T14:24:59.196294+00:00",
+  "promptHash": "97b80f611c0326af0b57f8c7b30d685109efc3065f42e31b97f8d5fa1e6a2f71",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 13.67,
+  "capture": "Codex CLI stream",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.01,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 24,
+  "partialUsage": true,
+  "input": 582835,
+  "output": 10645,
+  "cached": 558387,
+  "reasoning": 1397,
+  "total": 593480,
+  "calls": 23,
+  "cost": 0.8447388,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "201/astra/01",
+  "iteration": 1,
+  "bytes": 16216,
+  "lines": 160,
+  "sha256": "b606622846e43fa184821e8bdd5caf3a6c95cb995ebdf1e4213158245b4fe343",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 372,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Aperture diameter control",
+        "status": "passed",
+        "testedAt": "2026-12-27T14:36:48.157Z"
+      }
+    ]
+  },
+  "savedSeconds": 290.3,
+  "estimate": "2026-12-25"
+}

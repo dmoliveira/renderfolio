@@ -1,0 +1,53 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "201",
+  "started": "2026-12-27T14:23:24.609822+00:00",
+  "promptHash": "97b80f611c0326af0b57f8c7b30d685109efc3065f42e31b97f8d5fa1e6a2f71",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 11.34,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 219.18,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 9,
+  "input": 216226,
+  "output": 10477,
+  "cached": 196085,
+  "reasoning": 3992,
+  "total": 226703,
+  "calls": 8,
+  "cost": 0.08233025,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "201/terra/01",
+  "iteration": 1,
+  "bytes": 16058,
+  "lines": 99,
+  "sha256": "b59ddf99fa386c722253bf519f28d4c0ff4605c88a5ae6bb5e0e6ecf6faf8121",
+  "test": {
+    "frames": 165,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 146,
+    "triangles": 21048,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 140,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Aperture diameter control",
+        "status": "passed",
+        "testedAt": "2026-12-27T14:36:48.157Z"
+      }
+    ]
+  },
+  "savedSeconds": 211.92,
+  "estimate": "2026-12-25"
+}
