@@ -26,4 +26,8 @@ The [matched ten-minute violin report](violin-10m-2026-12-27.md) records each mo
 
 The [matched ten-minute fountain-pen report](fountain-pen-10m-2026-12-27.md) records the four models' timings, token usage, estimated costs and host conditions.
 
-The first-iteration queue resumed with prompts 182–186, up to two workers and an explicitly recorded busy-host override. These attempts use the original five-minute prompt; failures stay held and the ten-minute repeat remains separate. The public progress matrix is a dated snapshot and is refreshed after collection.
+The first-iteration queue ran prompts 182–186 with up to two workers and an explicitly recorded busy-host override. These attempts use the original five-minute prompt; failures stay held and the ten-minute repeat remains separate. The public progress matrix is a dated snapshot. After validation, the queue paused because free disk space was below the three-GiB reserve.
+
+The [five-minute batch report](benchmark-batch-182-186-2026-12-27.md) records the 18 verified results, host conditions, partial token counts and API-equivalent costs. Validation used a recorded GPU-assisted capture mode after software captures timed out under heavy load.
+
+To retry held browser captures on macOS with the alternative capture path, set `RENDERFOLIO_CAPTURE_GPU=1` and run `python3 scripts/collect.py --refresh --workers 1` with the selected prompt IDs. The capture mode is recorded, and its frame-rate sample is marked not comparable. This setting does not change model generation.

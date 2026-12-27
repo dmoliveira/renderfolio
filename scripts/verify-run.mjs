@@ -1,4 +1,5 @@
 import { embeddedReference } from "./asset-check.mjs";
+import { browserArgs } from "./browser-args.mjs";
 import { checkAudioTransport, installAudioMeter } from "./audio-transport.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -19,8 +20,11 @@ const image =
     : "data:image/png;base64,") +
     fs.readFileSync("public/" + task.asset).toString("base64");
 const game = task.game || task.class === "Games";
+const gpuCapture = process.env.RENDERFOLIO_CAPTURE_GPU === "1";
 const browser = await chromium.launch({
-  args: ["--enable-unsafe-swiftshader", "--mute-audio"],
+  args: gpuCapture
+    ? [...browserArgs, "--mute-audio"]
+    : ["--enable-unsafe-swiftshader", "--mute-audio"],
 });
 try {
   const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
@@ -128,6 +132,15 @@ try {
       test: {
         ...stats,
         browser: "Chromium " + browser.version(),
+        ...(gpuCapture
+          ? {
+              captureMode:
+                process.platform === "darwin"
+                  ? "GPU-assisted Chromium (Metal requested)"
+                  : "GPU-assisted Chromium",
+              performanceReliable: false,
+            }
+          : {}),
         visibleMs,
         ...(audio
           ? {

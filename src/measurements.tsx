@@ -110,6 +110,7 @@ function exportRows(rows: Run[], tasks: Map<string, Prompt>) {
       "browser_errors",
       "fps",
       "fps_reliable",
+      "capture_mode",
       ...fields,
     ],
     ...rows.map((r) => {
@@ -122,6 +123,7 @@ function exportRows(rows: Run[], tasks: Map<string, Prompt>) {
         r.test?.errors,
         r.test?.performanceReliable === false ? null : r.test?.fps,
         r.test?.performanceReliable,
+        r.test?.captureMode,
         ...fields.map((k) =>
           k === "attempt" && r.agent === "Codex" ? (r.attempt ?? 1) : r[k],
         ),

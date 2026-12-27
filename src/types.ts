@@ -55,6 +55,7 @@ export type Run = {
     fps?: number;
     minFps?: number;
     performanceReliable?: boolean;
+    captureMode?: string;
     draws?: number;
     triangles?: number;
     errors: number;

@@ -2368,7 +2368,7 @@ function App({ runs, prompts, progress }: Archive) {
                   {detail.test?.performanceReliable === false && (
                     <p>
                       Frame-rate measurements are omitted because the browser
-                      capture ran under heavy system load.
+                      capture conditions are not comparable.
                     </p>
                   )}
                   {detail.estimate && (
@@ -2453,6 +2453,9 @@ function App({ runs, prompts, progress }: Archive) {
                         fmt(detail.test?.visibleMs ?? detail.test?.canvasMs) +
                         " ms",
                       "Page errors": fmt(detail.test?.errors),
+                      ...(detail.test?.captureMode
+                        ? { "Capture mode": detail.test.captureMode }
+                        : {}),
                       ...(detail.test?.audio
                         ? {
                             "Audio output": detail.test.audio.checked
