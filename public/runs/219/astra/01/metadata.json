@@ -1,0 +1,53 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "219",
+  "started": "2026-12-27T16:20:17.979234+00:00",
+  "promptHash": "71228098307ce4e219bcf7a4006ab2a586354bddbd57257df0def2efbf3b73ff",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 7.61,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 292.72,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 18,
+  "input": 431232,
+  "output": 10252,
+  "cached": 409936,
+  "reasoning": 1224,
+  "total": 441484,
+  "calls": 18,
+  "cost": 0.7444224,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "219/astra/01",
+  "iteration": 1,
+  "bytes": 17671,
+  "lines": 190,
+  "sha256": "086171e8a2c4985eba0fa5fe2653c9fa1bb6b82117967a9138f39e6b42be9290",
+  "test": {
+    "frames": 46,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 1,
+    "triangles": 2,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 668,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Focus target selection",
+        "status": "passed",
+        "testedAt": "2026-12-27T16:43:17.866Z"
+      }
+    ]
+  },
+  "savedSeconds": 265.07,
+  "estimate": "2026-12-25"
+}
