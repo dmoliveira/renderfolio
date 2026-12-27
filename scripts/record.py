@@ -257,7 +257,7 @@ def host_overloaded():
         return False
 
 
-def batch(keys, numbers, workers, live_usage=False):
+def batch(keys, numbers, workers, live_usage=False, wait_for_load=False):
     if not set(keys) <= models.keys() or not set(numbers) <= TASKS.keys():
         raise ValueError("Unknown model or prompt")
     interrupted = False
@@ -265,27 +265,44 @@ def batch(keys, numbers, workers, live_usage=False):
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         jobs = iter((key, num) for num in numbers for key in keys)
         pending = {}
+        pair = None
+        waiting = False
         while True:
             while not interrupted and len(pending) < workers:
-                pair = next(jobs, None)
+                if pair is None:
+                    pair = next(jobs, None)
                 if pair is None:
                     break
                 key, num = pair
                 if (PRIVATE / num / key).exists():
+                    pair = None
                     continue
                 if shutil.disk_usage(PRIVATE.parent).free < FREE_RESERVE * 1024**3:
                     print("Paused for disk space", flush=True)
                     interrupted = True
                     break
                 if host_overloaded():
-                    print("Paused for host load", flush=True)
-                    interrupted = True
+                    if not wait_for_load:
+                        print("Paused for host load", flush=True)
+                        interrupted = True
+                    elif not waiting:
+                        print("Waiting for host load to fall", flush=True)
+                    waiting = wait_for_load
                     break
+                if waiting:
+                    print("Host load recovered; resuming", flush=True)
+                waiting = False
                 pending[pool.submit(run, key, num, live_usage)] = pair
+                pair = None
             if not pending:
+                if waiting and not interrupted:
+                    time.sleep(30)
+                    continue
                 break
             done, _ = concurrent.futures.wait(
-                pending, return_when=concurrent.futures.FIRST_COMPLETED
+                pending,
+                timeout=30 if waiting else None,
+                return_when=concurrent.futures.FIRST_COMPLETED,
             )
             for future in done:
                 key, num = pending.pop(future)
@@ -321,6 +338,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Read running usage via Codex CLI stdio for the expanded suite",
     )
+    parser.add_argument(
+        "--wait-for-load",
+        action="store_true",
+        help="Wait for a busy host to recover before starting more timed attempts",
+    )
     args = parser.parse_args()
     PRIVATE.mkdir(parents=True, exist_ok=True)
     keys = list(models) if args.models == "all" else args.models.split(",")
@@ -329,4 +351,5 @@ if __name__ == "__main__":
         list(dict.fromkeys(args.numbers)),
         args.workers,
         args.live_usage,
+        args.wait_for_load,
     )

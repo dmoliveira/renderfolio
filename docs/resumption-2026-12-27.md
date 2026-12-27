@@ -15,3 +15,5 @@ The room-acoustics comparison passed muted playback and stop checks for all four
 Under heavy local load, the browser capture deadline was lengthened and 3D captures were retried one at a time. Capture time is separate from the model generation limit.
 
 The recorder also stops scheduling new timed attempts when the one-minute host load exceeds three times the logical CPU count. Already-started attempts finish normally. This avoids launching comparisons during severe local saturation; the guard does not change a model’s time limit.
+
+The recorder can also use `--wait-for-load` to retain the next queued attempt and resume after load falls. It still stops for account limits, repeated missing outputs and low disk space; it does not publish results automatically.
