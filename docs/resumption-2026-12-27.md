@@ -31,3 +31,5 @@ The first-iteration queue ran prompts 182–186 with up to two workers and an ex
 The [five-minute batch report](benchmark-batch-182-186-2026-12-27.md) records the 18 verified results, host conditions, partial token counts and API-equivalent costs. Validation used a recorded GPU-assisted capture mode after software captures timed out under heavy load.
 
 To retry held browser captures on macOS with the alternative capture path, set `RENDERFOLIO_CAPTURE_GPU=1` and run `python3 scripts/collect.py --refresh --workers 1` with the selected prompt IDs. The capture mode is recorded, and its frame-rate sample is marked not comparable. This setting does not change model generation.
+
+After disk space recovered above ten GiB, the first-iteration queue continued with prompts 187–190, two workers and the recorded busy-host override.
