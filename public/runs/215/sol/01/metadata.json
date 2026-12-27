@@ -1,0 +1,51 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "215",
+  "started": "2026-12-27T16:12:50.742816+00:00",
+  "promptHash": "170fe05d70ba0be6ddb60745fc81d54c434f75f4863c23c6e7dd4f3c535527b1",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 1,
+  "hostCores": 18,
+  "hostLoad1": 6.92,
+  "capture": "Codex CLI stream",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.01,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 29,
+  "partialUsage": true,
+  "input": 807387,
+  "output": 12812,
+  "cached": 772252,
+  "reasoning": 2025,
+  "total": 820199,
+  "calls": 59,
+  "cost": 0.2756152,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "215/sol/01",
+  "iteration": 1,
+  "bytes": 16360,
+  "lines": 385,
+  "sha256": "05ba19993bb3971c7c1963e9e7479764ede21cfae3129376ab319c3de5803632",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 540,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Prism orientation control",
+        "status": "passed",
+        "testedAt": "2026-12-27T16:19:52.510Z"
+      }
+    ]
+  },
+  "savedSeconds": 269.28,
+  "estimate": "2026-12-25",
+  "attempt": 2
+}

@@ -1,0 +1,48 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "215",
+  "started": "2026-12-27T15:50:56.608555+00:00",
+  "promptHash": "170fe05d70ba0be6ddb60745fc81d54c434f75f4863c23c6e7dd4f3c535527b1",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 4.98,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 296.09,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 26,
+  "input": 570648,
+  "output": 9534,
+  "cached": 551235,
+  "reasoning": 1628,
+  "total": 580182,
+  "calls": 23,
+  "cost": 0.757158,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "215/astra/01",
+  "iteration": 1,
+  "bytes": 14642,
+  "lines": 251,
+  "sha256": "deb2caff6d92d560530e47811eeb18b23a9d7fedbb5b9036d7c85a792face5d0",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 151,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Prism orientation control",
+        "status": "passed",
+        "testedAt": "2026-12-27T16:19:52.510Z"
+      }
+    ]
+  },
+  "savedSeconds": 290.73,
+  "estimate": "2026-12-25"
+}
