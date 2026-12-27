@@ -127,7 +127,7 @@ For games and keyboard-driven demos, open a result and choose **Touch controls**
 
 The viewer recognizes the raw 8BitDo Pro 2 USB layout, including its eight-way D-pad. The default labels put **B** below and **A** on the right. Choose **A below** for Xbox-style labels. In **Customize controls**, set the stick dead zone, change movement or rebind the four face buttons for this result. If the live diagram lights up the wrong control, use **Match buttons**. Release between steps and skip any controls your pad lacks. Device calibration and game preferences stay in your browser. Uncheck **Enable** to turn controller input off.
 
-Support depends on your browser exposing the device through the Gamepad API. Some games require a real click to start sound or activate a browser feature. Earlier incomplete game attempts are held for retry and preserved in the private audit. The viewer adds controls after generation and keeps verified submissions, previews, measurements and downloads intact.
+Support depends on your browser exposing the device through the Gamepad API. Some games require a real click to start sound or activate a browser feature. Earlier incomplete game attempts are preserved in the private audit, and successful retries identify their attempt number. The viewer adds controls after generation and keeps verified submissions, previews, measurements and downloads intact.
 
 ## 🎮 Five-minute games
 
