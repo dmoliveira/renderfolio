@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+from html.parser import HTMLParser
 from pathlib import Path
 
 from catalog import build, extract, prompts
@@ -30,6 +31,35 @@ RESTRICTED = re.compile(
     r"\b(?:parent|top)\.location|document\.cookie|\b(?:localStorage|sessionStorage)\b",
     re.IGNORECASE,
 )
+
+
+class ScriptClosure(HTMLParser):
+    """Detect scripts cut off before the browser can execute them."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.open_script = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "script":
+            self.open_script = True
+
+    def handle_startendtag(self, tag, attrs):
+        # HTML does not treat <script /> as a self-closing element.
+        self.handle_starttag(tag, attrs)
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.open_script = False
+
+
+def has_incomplete_script(source):
+    parser = ScriptClosure()
+    parser.feed(source)
+    # An interrupted opening tag is still buffered before close().
+    unfinished_tag = re.match(r"<script(?:\s|/|$)", parser.rawdata, re.IGNORECASE)
+    parser.close()
+    return parser.open_script or bool(unfinished_tag)
 
 
 def check(folder, task, key, refresh):
@@ -75,6 +105,8 @@ def check(folder, task, key, refresh):
         return hold("invalid UTF-8")
     if RESTRICTED.search(LOCAL_POLICY.sub("", text)):
         return hold("source review")
+    if has_incomplete_script(text):
+        return hold("incomplete script")
     source = text
     inspect_embedded = False
     if task.get("asset"):

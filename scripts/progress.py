@@ -191,6 +191,13 @@ def snapshot(*, paused=False):
             attempt = max(len(attempts) + 1, meta.get("attempt", 1))
             rows.append({**row, "attempt": attempt})
             status = row["status"]
+            # A preserved failure remains held between archiving and the next
+            # launch. Its attempt is already counted above, so only the
+            # matrix state changes here.
+            if status == "queued" and attempts:
+                previous = inspect(num, key, attempts[-1])
+                if previous["status"] == "held":
+                    status = "held"
             counts[key][status] += 1
             if status != "queued":
                 states.setdefault(num, {})[key] = status
