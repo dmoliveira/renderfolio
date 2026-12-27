@@ -248,6 +248,15 @@ def account_limit(folder):
     return False
 
 
+def host_overloaded():
+    """Avoid starting timed attempts on a severely saturated local host."""
+    try:
+        cores = os.cpu_count()
+        return bool(cores and os.getloadavg()[0] > 3 * cores)
+    except (AttributeError, OSError):
+        return False
+
+
 def batch(keys, numbers, workers, live_usage=False):
     if not set(keys) <= models.keys() or not set(numbers) <= TASKS.keys():
         raise ValueError("Unknown model or prompt")
@@ -266,6 +275,10 @@ def batch(keys, numbers, workers, live_usage=False):
                     continue
                 if shutil.disk_usage(PRIVATE.parent).free < FREE_RESERVE * 1024**3:
                     print("Paused for disk space", flush=True)
+                    interrupted = True
+                    break
+                if host_overloaded():
+                    print("Paused for host load", flush=True)
                     interrupted = True
                     break
                 pending[pool.submit(run, key, num, live_usage)] = pair

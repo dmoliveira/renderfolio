@@ -13,3 +13,5 @@ The first Sol Shadow Crossing result failed in the browser because of a duplicat
 The room-acoustics comparison passed muted playback and stop checks for all four models. The musical-ecosystem comparison uses the same transport check where a recognizable control is available. A Luna physics-drawing result remained incomplete after three attempts and stays held; these checks do not grade audio quality or scientific correctness.
 
 Under heavy local load, the browser capture deadline was lengthened and 3D captures were retried one at a time. Capture time is separate from the model generation limit.
+
+The recorder also stops scheduling new timed attempts when the one-minute host load exceeds three times the logical CPU count. Already-started attempts finish normally. This avoids launching comparisons during severe local saturation; the guard does not change a model’s time limit.

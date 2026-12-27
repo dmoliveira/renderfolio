@@ -41,6 +41,19 @@ class AccountLimitTests(unittest.TestCase):
             self.assertTrue(account_limit(path))
 
 
+class HostLoadTests(unittest.TestCase):
+    def test_threshold_scales_with_logical_cores(self):
+        with patch.object(record.os, "cpu_count", return_value=4):
+            with patch.object(record.os, "getloadavg", return_value=(12.0, 0, 0)):
+                self.assertFalse(record.host_overloaded())
+            with patch.object(record.os, "getloadavg", return_value=(12.1, 0, 0)):
+                self.assertTrue(record.host_overloaded())
+
+    def test_unavailable_load_sample_does_not_crash(self):
+        with patch.object(record.os, "getloadavg", side_effect=OSError):
+            self.assertFalse(record.host_overloaded())
+
+
 class BatchStopTests(unittest.TestCase):
     def test_timeout_with_429_stops_before_next_prompt(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -59,6 +72,7 @@ class BatchStopTests(unittest.TestCase):
             with (
                 patch.object(record, "PRIVATE", root),
                 patch.object(record, "FREE_RESERVE", 0),
+                patch.object(record, "host_overloaded", return_value=False),
                 patch.object(record, "TASKS", {"001": {}, "002": {}}),
                 patch.object(record, "models", {"luna": "model"}),
                 patch.object(record, "run", simulate),
@@ -67,6 +81,48 @@ class BatchStopTests(unittest.TestCase):
             ):
                 record.batch(["luna"], ["001", "002"], 1, True)
             self.assertEqual(stopped.exception.code, 2)
+            self.assertFalse((root / "002").exists())
+
+    def test_high_host_load_stops_before_starting_a_run(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            with (
+                patch.object(record, "PRIVATE", root),
+                patch.object(record, "FREE_RESERVE", 0),
+                patch.object(record, "TASKS", {"001": {}}),
+                patch.object(record, "models", {"luna": "model"}),
+                patch.object(record, "host_overloaded", return_value=True),
+                patch.object(record, "run") as run,
+                redirect_stdout(io.StringIO()),
+                self.assertRaises(SystemExit) as stopped,
+            ):
+                record.batch(["luna"], ["001"], 1, True)
+            self.assertEqual(stopped.exception.code, 2)
+            run.assert_not_called()
+
+    def test_load_spike_drains_started_work_without_scheduling_more(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+
+            def simulate(key, number, live_usage):
+                run = root / number / key
+                (run / "work").mkdir(parents=True)
+                (run / "work" / "index.html").write_text("<p>done</p>")
+                (run / "record.json").write_text(json.dumps({"exit": 0}))
+
+            with (
+                patch.object(record, "PRIVATE", root),
+                patch.object(record, "FREE_RESERVE", 0),
+                patch.object(record, "TASKS", {"001": {}, "002": {}}),
+                patch.object(record, "models", {"luna": "model"}),
+                patch.object(record, "host_overloaded", side_effect=[False, True]),
+                patch.object(record, "run", simulate),
+                redirect_stdout(io.StringIO()),
+                self.assertRaises(SystemExit) as stopped,
+            ):
+                record.batch(["luna"], ["001", "002"], 1, True)
+            self.assertEqual(stopped.exception.code, 2)
+            self.assertTrue((root / "001" / "luna" / "record.json").exists())
             self.assertFalse((root / "002").exists())
 
     def test_repeated_missing_files_stop_the_queue(self):
@@ -82,6 +138,7 @@ class BatchStopTests(unittest.TestCase):
             with (
                 patch.object(record, "PRIVATE", root),
                 patch.object(record, "FREE_RESERVE", 0),
+                patch.object(record, "host_overloaded", return_value=False),
                 patch.object(record, "TASKS", {"001": {}, "002": {}, "003": {}}),
                 patch.object(record, "models", {"luna": "model"}),
                 patch.object(record, "run", simulate),
