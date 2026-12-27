@@ -1,0 +1,63 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "238",
+  "started": "2026-12-27T18:26:01.123664+00:00",
+  "promptHash": "1b080dd2aed0bf8080b1de20dfe31ba1928f52cbc8110a8dd52808120fb990a7",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 19.11,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 295.82,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 16,
+  "input": 378374,
+  "output": 15302,
+  "cached": 347738,
+  "reasoning": 4791,
+  "total": 393676,
+  "calls": 10,
+  "cost": 0.01419198,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "238/luna/01",
+  "iteration": 1,
+  "bytes": 24822,
+  "lines": 285,
+  "sha256": "dc7f7635606dd8815f39fd37e366f4e4ed7898555b29bfb2d2273b45e871df73",
+  "test": {
+    "frames": 164,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 32,
+    "triangles": 128483,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 745,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Forward and home navigation",
+        "status": "passed",
+        "testedAt": "2026-12-27T18:59:45.541Z"
+      },
+      {
+        "name": "Vertical navigation and home",
+        "status": "passed",
+        "testedAt": "2026-12-27T19:00:39.200Z"
+      },
+      {
+        "name": "Opening view clarity",
+        "status": "failed",
+        "testedAt": "2026-12-27T18:59:45.541Z"
+      }
+    ]
+  },
+  "savedSeconds": 292.65,
+  "estimate": "2026-12-25"
+}
