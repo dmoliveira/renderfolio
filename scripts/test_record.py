@@ -49,6 +49,21 @@ class HostLoadTests(unittest.TestCase):
             with patch.object(record.os, "getloadavg", return_value=(12.1, 0, 0)):
                 self.assertTrue(record.host_overloaded())
 
+    def test_host_context_records_worker_limit_and_override(self):
+        with (
+            patch.object(record.os, "cpu_count", return_value=18),
+            patch.object(record.os, "getloadavg", return_value=(123.456, 0, 0)),
+        ):
+            self.assertEqual(
+                record.host_context(2, True),
+                {
+                    "workerLimit": 2,
+                    "hostCores": 18,
+                    "hostLoad1": 123.46,
+                    "hostLoadOverride": True,
+                },
+            )
+
     def test_unavailable_load_sample_does_not_crash(self):
         with patch.object(record.os, "getloadavg", side_effect=OSError):
             self.assertFalse(record.host_overloaded())
@@ -59,7 +74,7 @@ class BatchStopTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
 
-            def simulate(key, number, live_usage):
+            def simulate(key, number, live_usage, workers, allow_busy_host):
                 run = root / number / key
                 run.mkdir(parents=True)
                 (run / "record.json").write_text(json.dumps({"exit": -9}))
@@ -100,11 +115,35 @@ class BatchStopTests(unittest.TestCase):
             self.assertEqual(stopped.exception.code, 2)
             run.assert_not_called()
 
+    def test_explicit_override_starts_the_requested_attempt(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            started = []
+
+            def simulate(key, number, live_usage, workers, allow_busy_host):
+                started.append((key, number, workers, allow_busy_host))
+                run = root / number / key
+                (run / "work").mkdir(parents=True)
+                (run / "work" / "index.html").write_text("<p>done</p>")
+                (run / "record.json").write_text(json.dumps({"exit": 0}))
+
+            with (
+                patch.object(record, "PRIVATE", root),
+                patch.object(record, "FREE_RESERVE", 0),
+                patch.object(record, "TASKS", {"001": {}}),
+                patch.object(record, "models", {"luna": "model"}),
+                patch.object(record, "host_overloaded", return_value=True),
+                patch.object(record, "run", simulate),
+                redirect_stdout(io.StringIO()),
+            ):
+                record.batch(["luna"], ["001"], 2, True, allow_busy_host=True)
+            self.assertEqual(started, [("luna", "001", 2, True)])
+
     def test_load_spike_drains_started_work_without_scheduling_more(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
 
-            def simulate(key, number, live_usage):
+            def simulate(key, number, live_usage, workers, allow_busy_host):
                 run = root / number / key
                 (run / "work").mkdir(parents=True)
                 (run / "work" / "index.html").write_text("<p>done</p>")
@@ -130,7 +169,7 @@ class BatchStopTests(unittest.TestCase):
             root = Path(folder)
             started = []
 
-            def simulate(key, number, live_usage):
+            def simulate(key, number, live_usage, workers, allow_busy_host):
                 started.append((key, number))
                 run = root / number / key
                 (run / "work").mkdir(parents=True)
@@ -156,7 +195,7 @@ class BatchStopTests(unittest.TestCase):
             root = Path(folder)
             started = []
 
-            def simulate(key, number, live_usage):
+            def simulate(key, number, live_usage, workers, allow_busy_host):
                 started.append(number)
                 run = root / number / key
                 (run / "work").mkdir(parents=True)
@@ -179,7 +218,7 @@ class BatchStopTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
 
-            def simulate(key, number, live_usage):
+            def simulate(key, number, live_usage, workers, allow_busy_host):
                 run = root / number / key
                 run.mkdir(parents=True)
                 (run / "record.json").write_text(json.dumps({"exit": -9}))
@@ -203,7 +242,7 @@ class BatchStopTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
 
-            def simulate(key, number, live_usage):
+            def simulate(key, number, live_usage, workers, allow_busy_host):
                 run = root / number / key
                 run.mkdir(parents=True)
                 (run / "record.json").write_text(json.dumps({"exit": 0}))

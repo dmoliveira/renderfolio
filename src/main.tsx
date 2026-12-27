@@ -2376,6 +2376,18 @@ function App({ runs, prompts, progress }: Archive) {
                         ? { "Usage reports": detail.usageReports }
                         : {}),
                       ...(detail.attempt ? { Attempt: detail.attempt } : {}),
+                      ...(detail.workerLimit != null
+                        ? { "Worker limit": detail.workerLimit }
+                        : {}),
+                      ...(detail.hostLoad1 != null
+                        ? { "Host load (1 min)": detail.hostLoad1 }
+                        : {}),
+                      ...(detail.hostCores != null
+                        ? { "Logical cores": detail.hostCores }
+                        : {}),
+                      ...(detail.hostLoadOverride
+                        ? { "Host-load guard": "Overridden" }
+                        : {}),
                       "Time limit": detail.limitSeconds
                         ? detail.limitSeconds + " s"
                         : "Uncapped",

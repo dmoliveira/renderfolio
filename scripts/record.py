@@ -59,7 +59,7 @@ def copy_input(file, work):
         shutil.copy(file, work / file.name)
 
 
-def run(key, num, live_usage=False):
+def run(key, num, live_usage=False, workers=None, allow_busy_host=False):
     model = models[key]
     assert num.isdigit()
     folder = PRIVATE / num / key
@@ -184,6 +184,7 @@ def run(key, num, live_usage=False):
         "promptHash": hashlib.sha256(prompt.encode()).hexdigest(),
         "engineHash": ENGINE_HASH,
     }
+    meta.update(host_context(workers, allow_busy_host))
     if capture:
         meta["capture"] = "Codex CLI stream"
     (folder / "started.json").write_text(json.dumps(meta))
@@ -248,6 +249,23 @@ def account_limit(folder):
     return False
 
 
+def host_context(workers, allow_busy_host):
+    """Record local scheduling conditions for comparison alongside the run."""
+    data = {}
+    if workers is not None:
+        data["workerLimit"] = workers
+    cores = os.cpu_count()
+    if cores:
+        data["hostCores"] = cores
+    try:
+        data["hostLoad1"] = round(os.getloadavg()[0], 2)
+    except (AttributeError, OSError):
+        pass
+    if allow_busy_host:
+        data["hostLoadOverride"] = True
+    return data
+
+
 def host_overloaded():
     """Avoid starting timed attempts on a severely saturated local host."""
     try:
@@ -257,9 +275,13 @@ def host_overloaded():
         return False
 
 
-def batch(keys, numbers, workers, live_usage=False, wait_for_load=False):
+def batch(
+    keys, numbers, workers, live_usage=False, wait_for_load=False, allow_busy_host=False
+):
     if not set(keys) <= models.keys() or not set(numbers) <= TASKS.keys():
         raise ValueError("Unknown model or prompt")
+    if wait_for_load and allow_busy_host:
+        raise ValueError("Waiting for load and overriding the guard are incompatible")
     interrupted = False
     error_streak = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
@@ -281,7 +303,7 @@ def batch(keys, numbers, workers, live_usage=False, wait_for_load=False):
                     print("Paused for disk space", flush=True)
                     interrupted = True
                     break
-                if host_overloaded():
+                if not allow_busy_host and host_overloaded():
                     if not wait_for_load:
                         print("Paused for host load", flush=True)
                         interrupted = True
@@ -292,7 +314,9 @@ def batch(keys, numbers, workers, live_usage=False, wait_for_load=False):
                 if waiting:
                     print("Host load recovered; resuming", flush=True)
                 waiting = False
-                pending[pool.submit(run, key, num, live_usage)] = pair
+                pending[
+                    pool.submit(run, key, num, live_usage, workers, allow_busy_host)
+                ] = pair
                 pair = None
             if not pending:
                 if waiting and not interrupted:
@@ -338,10 +362,16 @@ if __name__ == "__main__":
         action="store_true",
         help="Read running usage via Codex CLI stdio for the expanded suite",
     )
-    parser.add_argument(
+    load_options = parser.add_mutually_exclusive_group()
+    load_options.add_argument(
         "--wait-for-load",
         action="store_true",
         help="Wait for a busy host to recover before starting more timed attempts",
+    )
+    load_options.add_argument(
+        "--allow-busy-host",
+        action="store_true",
+        help="Start despite host load and record the override in each attempt",
     )
     args = parser.parse_args()
     PRIVATE.mkdir(parents=True, exist_ok=True)
@@ -352,4 +382,5 @@ if __name__ == "__main__":
         args.workers,
         args.live_usage,
         args.wait_for_load,
+        args.allow_busy_host,
     )

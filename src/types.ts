@@ -5,6 +5,10 @@ export type Run = {
   promptHash: string;
   assetHash?: string;
   usageReports?: number;
+  workerLimit?: number;
+  hostCores?: number;
+  hostLoad1?: number;
+  hostLoadOverride?: boolean;
   attempt?: number;
   id: string;
   company: string;

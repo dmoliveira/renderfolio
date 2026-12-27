@@ -106,6 +106,10 @@ def inspect(num, key, folder, archived=None):
         "assetHash",
         "capture",
         "usageReports",
+        "workerLimit",
+        "hostCores",
+        "hostLoad1",
+        "hostLoadOverride",
         "agentVersion",
         "engineHash",
     ):
