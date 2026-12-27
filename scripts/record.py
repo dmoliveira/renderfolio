@@ -43,8 +43,12 @@ TASKS = {
 }
 
 
-def instructions(num):
+def instructions(num, extended_window=False):
     rules = TASKS[num]["rules"]
+    if extended_window:
+        if rules != "benchmark":
+            raise ValueError("Extended window requires benchmark rules")
+        rules = "benchmark-10m"
     return "\n".join((ROOT / "prompts" / (x + ".md")).read_text() for x in [num, rules])
 
 
@@ -59,7 +63,14 @@ def copy_input(file, work):
         shutil.copy(file, work / file.name)
 
 
-def run(key, num, live_usage=False, workers=None, allow_busy_host=False):
+def run(
+    key,
+    num,
+    live_usage=False,
+    workers=None,
+    allow_busy_host=False,
+    extended_window=False,
+):
     model = models[key]
     assert num.isdigit()
     folder = PRIVATE / num / key
@@ -83,7 +94,7 @@ def run(key, num, live_usage=False, workers=None, allow_busy_host=False):
     work = folder / "work"
     work.mkdir(parents=True)
     copy_input(vendor, work)
-    prompt = instructions(num)
+    prompt = instructions(num, extended_window)
     limit = {
         "game": 300,
         "art": 300,
@@ -91,6 +102,8 @@ def run(key, num, live_usage=False, workers=None, allow_busy_host=False):
         "benchmark": 300,
         "grand": 600,
     }.get(task["rules"])
+    if extended_window:
+        limit = 600
     if "asset" in task:
         copy_input(asset, work)
     (folder / "prompt.txt").write_text(prompt)
@@ -185,6 +198,12 @@ def run(key, num, live_usage=False, workers=None, allow_busy_host=False):
         "engineHash": ENGINE_HASH,
     }
     meta.update(host_context(workers, allow_busy_host))
+    if extended_window:
+        meta.update(
+            protocol="benchmark-10m-v1",
+            variant="10-minute matched run",
+            promptText=prompt,
+        )
     if capture:
         meta["capture"] = "Codex CLI stream"
     (folder / "started.json").write_text(json.dumps(meta))
@@ -276,12 +295,24 @@ def host_overloaded():
 
 
 def batch(
-    keys, numbers, workers, live_usage=False, wait_for_load=False, allow_busy_host=False
+    keys,
+    numbers,
+    workers,
+    live_usage=False,
+    wait_for_load=False,
+    allow_busy_host=False,
+    extended_window=False,
 ):
     if not set(keys) <= models.keys() or not set(numbers) <= TASKS.keys():
         raise ValueError("Unknown model or prompt")
     if wait_for_load and allow_busy_host:
         raise ValueError("Waiting for load and overriding the guard are incompatible")
+    if extended_window and (
+        ITERATION < 2 or any(TASKS[num]["rules"] != "benchmark" for num in numbers)
+    ):
+        raise ValueError(
+            "Extended windows require a repeat iteration and benchmark rules"
+        )
     interrupted = False
     error_streak = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
@@ -315,7 +346,15 @@ def batch(
                     print("Host load recovered; resuming", flush=True)
                 waiting = False
                 pending[
-                    pool.submit(run, key, num, live_usage, workers, allow_busy_host)
+                    pool.submit(
+                        run,
+                        key,
+                        num,
+                        live_usage,
+                        workers,
+                        allow_busy_host,
+                        extended_window,
+                    )
                 ] = pair
                 pair = None
             if not pending:
@@ -373,6 +412,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Start despite host load and record the override in each attempt",
     )
+    parser.add_argument(
+        "--extended-window",
+        action="store_true",
+        help="Use the matched ten-minute benchmark prompt in a repeat iteration",
+    )
     args = parser.parse_args()
     PRIVATE.mkdir(parents=True, exist_ok=True)
     keys = list(models) if args.models == "all" else args.models.split(",")
@@ -383,4 +427,5 @@ if __name__ == "__main__":
         args.live_usage,
         args.wait_for_load,
         args.allow_busy_host,
+        args.extended_window,
     )

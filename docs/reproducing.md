@@ -48,6 +48,8 @@ npm run check
 npm run dev
 ```
 
+For a matched ten-minute repeat of a benchmark prompt, use a new iteration and pass `--extended-window` to the recorder. This uses [the ten-minute shared rules](../prompts/benchmark-10m.md), records the exact prompt and hash for every run, and keeps the iteration separate from the five-minute results. A retry of that attempt must also pass `--extended-window`. Run downloads include the exact prompt and time limit for the selected iteration. With the local development server running, `node scripts/test-extended-pack.mjs http://127.0.0.1:4278/` checks the extended prompt display and downloaded kit.
+
 For a copy of the current matrix, leave the iteration at 1. For a new benchmark in a clean fork, pass an explicit list of IDs after the model keys. Process prompts in batches suited to the available quota, disk and memory. The runner skips existing attempts without issuing a second request. It pauses after repeated missing outputs or a failed stream reporting an account limit, including HTTP 429 at the time limit. Check the logs before relaunching after any interruption.
 
 To test a locally generated `index.html` without submitting it, place the file in a fresh directory called `work` inside an empty temporary folder. Run `node scripts/verify-run.mjs /path/to/temporary-folder 059` from this checkout. This writes a private preview and validation report into that temporary folder. The viewer injects the registered input and engine for the given prompt. Open the temporary folder only in a trusted local environment.

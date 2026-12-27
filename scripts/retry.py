@@ -1,6 +1,7 @@
 """Archive a failed attempt before retrying its original prompt in a clean room."""
 
 import argparse
+import json
 import os
 
 from record import ITERATION, PRIVATE, ROOT, TASKS, batch, models
@@ -39,6 +40,8 @@ if __name__ == "__main__":
     parser.add_argument("--models", default="luna,terra,sol,astra")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--live-usage", action="store_true")
+    parser.add_argument("--extended-window", action="store_true")
+    parser.add_argument("--allow-busy-host", action="store_true")
     args = parser.parse_args()
     keys = args.models.split(",")
     if not set(args.numbers) <= TASKS.keys() or not set(keys) <= models.keys():
@@ -46,6 +49,19 @@ if __name__ == "__main__":
     # Only retry the specific failed pair. A request for one pair must never
     # schedule previously unattempted neighbors on the same prompt.
     for key in keys:
+        for num in args.numbers:
+            record = PRIVATE / num / key / "record.json"
+            if record.exists():
+                protocol = json.loads(record.read_text()).get("protocol")
+                if (protocol == "benchmark-10m-v1") != args.extended_window:
+                    parser.error("Retry must use the original attempt's protocol")
         ids = list(archive(args.numbers, [key]))
         if ids:
-            batch([key], ids, args.workers, args.live_usage)
+            batch(
+                [key],
+                ids,
+                args.workers,
+                args.live_usage,
+                allow_busy_host=args.allow_busy_host,
+                extended_window=args.extended_window,
+            )

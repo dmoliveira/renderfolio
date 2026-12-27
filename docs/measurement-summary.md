@@ -1,6 +1,6 @@
 # Four-model benchmark
 
-Snapshot from 2026-12-27 04:03 UTC. **1,361 of 3,572 verified** across 893 prompts. [Compare the 336 complete sets](https://dmoliveira.github.io/renderfolio/?tab=Prompts&status=complete) or inspect the [full matrix](https://dmoliveira.github.io/renderfolio/?tab=Progress).
+Snapshot from 2026-12-27 09:25 UTC. **1,361 of 3,572 verified** across 893 prompts. [Compare the 336 complete sets](https://dmoliveira.github.io/renderfolio/?tab=Prompts&status=complete) or inspect the [full matrix](https://dmoliveira.github.io/renderfolio/?tab=Progress).
 
 Generation is paused. The gallery and downloadable kits remain available.
 
@@ -32,7 +32,7 @@ Counts below include failed and superseded attempts. An interrupted run can stil
 
 | Model | Finished | Retries | Held attempts | At limit | Hours | Tokens | Partial | Missing usage | Priced | Est. USD |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna | 364 | 21 | 25 | 221 | 29.74 | 85,056,326 | 211 | 8 | 356 | ≈ $3.906 |
+| gpt-6-luna | 366 | 23 | 27 | 223 | 29.91 | 85,386,107 | 213 | 8 | 358 | ≈ $3.924 |
 | gpt-6.1-terra | 346 | 3 | 3 | 16 | 18.61 | 57,866,889 | 16 | 0 | 346 | ≈ $21.671 |
 | gpt-6.2-sol | 356 | 16 | 16 | 173 | 30.71 | 215,916,091 | 164 | 4 | 352 | ≈ $79.450 |
 | gpt-6.3-astra | 347 | 8 | 8 | 140 | 29.72 | 125,659,332 | 134 | 8 | 339 | ≈ $255.586 |

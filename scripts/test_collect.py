@@ -1,8 +1,28 @@
 """Regression checks for incomplete model submissions."""
 
+import hashlib
 import unittest
+from unittest.mock import patch
 
-from collect import has_incomplete_script
+import collect
+from collect import expected_prompt_hash, has_incomplete_script
+from record import instructions
+
+
+class PromptIdentityTests(unittest.TestCase):
+    def test_extended_prompt_is_checked_exactly(self):
+        task = next(row for row in collect.prompts if row["id"] == "181")
+        prompt = instructions("181", True)
+        data = {"protocol": "benchmark-10m-v1", "promptText": prompt}
+        with patch.object(collect, "ITERATION", 2):
+            self.assertEqual(
+                expected_prompt_hash(task, data),
+                hashlib.sha256(prompt.encode()).hexdigest(),
+            )
+            with self.assertRaises(ValueError):
+                expected_prompt_hash(task, {**data, "promptText": prompt + "changed"})
+        with patch.object(collect, "ITERATION", 1), self.assertRaises(ValueError):
+            expected_prompt_hash(task, data)
 
 
 class ScriptClosureTests(unittest.TestCase):

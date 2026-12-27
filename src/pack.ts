@@ -29,9 +29,11 @@ export async function downloadPrompt(
   run?: Run,
 ) {
   const files: Record<string, Uint8Array> = {
-    "prompt.md": strToU8(prompt.text),
+    "prompt.md": strToU8(run?.promptText ?? prompt.text),
   };
-  const hashes: Record<string, string> = { "prompt.md": prompt.hash };
+  const hashes: Record<string, string> = {
+    "prompt.md": run?.promptHash ?? prompt.hash,
+  };
   const asset = prompt.asset?.split("/").pop();
   const sources: Record<string, string> = Object.fromEntries(
     Object.keys(engine.files).map((name) => [name, name]),
@@ -54,11 +56,13 @@ export async function downloadPrompt(
         throw new Error("Checksum failed for " + name);
     }),
   );
-  const limit = ["grand", "sprites"].includes(prompt.rules)
-    ? 600
-    : prompt.rules === "common"
-      ? null
-      : 300;
+  const limit =
+    run?.limitSeconds ??
+    (["grand", "sprites"].includes(prompt.rules)
+      ? 600
+      : prompt.rules === "common"
+        ? null
+        : 300);
   const image = asset ? await dataURI(asset, files[asset]) : undefined;
   let submission;
   if (run) {

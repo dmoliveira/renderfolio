@@ -69,12 +69,57 @@ class HostLoadTests(unittest.TestCase):
             self.assertFalse(record.host_overloaded())
 
 
+class ExtendedWindowTests(unittest.TestCase):
+    def test_extended_prompt_changes_only_the_time_instruction(self):
+        standard = record.instructions("181")
+        extended = record.instructions("181", True)
+        self.assertIn("ten minutes", extended)
+        self.assertEqual(extended.replace("ten minutes", "five minutes"), standard)
+
+    def test_extended_window_requires_a_repeat_iteration(self):
+        with patch.object(record, "ITERATION", 1), self.assertRaises(ValueError):
+            record.batch(["luna"], ["181"], 1, extended_window=True)
+
+    def test_extended_window_is_shared_by_all_models(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            started = []
+
+            def simulate(
+                key, number, live_usage, workers, allow_busy_host, extended_window
+            ):
+                started.append((key, number, workers, allow_busy_host, extended_window))
+                run = root / number / key
+                (run / "work").mkdir(parents=True)
+                (run / "work" / "index.html").write_text("<p>done</p>")
+                (run / "record.json").write_text(json.dumps({"exit": 0}))
+
+            keys = ["luna", "terra", "sol", "astra"]
+            with (
+                patch.object(record, "ITERATION", 2),
+                patch.object(record, "PRIVATE", root),
+                patch.object(record, "FREE_RESERVE", 0),
+                patch.object(record, "TASKS", {"181": {"rules": "benchmark"}}),
+                patch.object(record, "models", {key: key for key in keys}),
+                patch.object(record, "run", simulate),
+                redirect_stdout(io.StringIO()),
+            ):
+                record.batch(
+                    keys, ["181"], 2, True, allow_busy_host=True, extended_window=True
+                )
+            self.assertEqual(
+                set(started), {(key, "181", 2, True, True) for key in keys}
+            )
+
+
 class BatchStopTests(unittest.TestCase):
     def test_timeout_with_429_stops_before_next_prompt(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
 
-            def simulate(key, number, live_usage, workers, allow_busy_host):
+            def simulate(
+                key, number, live_usage, workers, allow_busy_host, extended_window
+            ):
                 run = root / number / key
                 run.mkdir(parents=True)
                 (run / "record.json").write_text(json.dumps({"exit": -9}))
@@ -120,7 +165,9 @@ class BatchStopTests(unittest.TestCase):
             root = Path(folder)
             started = []
 
-            def simulate(key, number, live_usage, workers, allow_busy_host):
+            def simulate(
+                key, number, live_usage, workers, allow_busy_host, extended_window
+            ):
                 started.append((key, number, workers, allow_busy_host))
                 run = root / number / key
                 (run / "work").mkdir(parents=True)
@@ -143,7 +190,9 @@ class BatchStopTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
 
-            def simulate(key, number, live_usage, workers, allow_busy_host):
+            def simulate(
+                key, number, live_usage, workers, allow_busy_host, extended_window
+            ):
                 run = root / number / key
                 (run / "work").mkdir(parents=True)
                 (run / "work" / "index.html").write_text("<p>done</p>")
@@ -169,7 +218,9 @@ class BatchStopTests(unittest.TestCase):
             root = Path(folder)
             started = []
 
-            def simulate(key, number, live_usage, workers, allow_busy_host):
+            def simulate(
+                key, number, live_usage, workers, allow_busy_host, extended_window
+            ):
                 started.append((key, number))
                 run = root / number / key
                 (run / "work").mkdir(parents=True)
@@ -181,7 +232,9 @@ class BatchStopTests(unittest.TestCase):
                 patch.object(record, "FREE_RESERVE", 0),
                 patch.object(record, "TASKS", {"001": {}}),
                 patch.object(record, "models", {"luna": "model"}),
-                patch.object(record, "host_overloaded", side_effect=[True, True, False]),
+                patch.object(
+                    record, "host_overloaded", side_effect=[True, True, False]
+                ),
                 patch.object(record.time, "sleep") as sleep,
                 patch.object(record, "run", simulate),
                 redirect_stdout(io.StringIO()),
@@ -195,7 +248,9 @@ class BatchStopTests(unittest.TestCase):
             root = Path(folder)
             started = []
 
-            def simulate(key, number, live_usage, workers, allow_busy_host):
+            def simulate(
+                key, number, live_usage, workers, allow_busy_host, extended_window
+            ):
                 started.append(number)
                 run = root / number / key
                 (run / "work").mkdir(parents=True)
@@ -207,7 +262,9 @@ class BatchStopTests(unittest.TestCase):
                 patch.object(record, "FREE_RESERVE", 0),
                 patch.object(record, "TASKS", {"001": {}, "002": {}}),
                 patch.object(record, "models", {"luna": "model"}),
-                patch.object(record, "host_overloaded", side_effect=[False, True, False]),
+                patch.object(
+                    record, "host_overloaded", side_effect=[False, True, False]
+                ),
                 patch.object(record, "run", simulate),
                 redirect_stdout(io.StringIO()),
             ):
@@ -218,11 +275,13 @@ class BatchStopTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
 
-            def simulate(key, number, live_usage, workers, allow_busy_host):
+            def simulate(
+                key, number, live_usage, workers, allow_busy_host, extended_window
+            ):
                 run = root / number / key
                 run.mkdir(parents=True)
                 (run / "record.json").write_text(json.dumps({"exit": -9}))
-                (run / "events").write_text('HTTP 429 Too Many Requests\n')
+                (run / "events").write_text("HTTP 429 Too Many Requests\n")
 
             with (
                 patch.object(record, "PRIVATE", root),
@@ -242,7 +301,9 @@ class BatchStopTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
 
-            def simulate(key, number, live_usage, workers, allow_busy_host):
+            def simulate(
+                key, number, live_usage, workers, allow_busy_host, extended_window
+            ):
                 run = root / number / key
                 run.mkdir(parents=True)
                 (run / "record.json").write_text(json.dumps({"exit": 0}))

@@ -105,6 +105,8 @@ def inspect(num, key, folder, archived=None):
         "limitSeconds",
         "assetHash",
         "capture",
+        "protocol",
+        "variant",
         "usageReports",
         "workerLimit",
         "hostCores",

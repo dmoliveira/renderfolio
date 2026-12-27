@@ -1095,7 +1095,9 @@ function App({ runs, prompts, progress }: Archive) {
             <small className="version" title={r.model}>
               {r.model}
             </small>
-            {(!r.interruption || r.missing) && (
+            {(!r.interruption ||
+              r.missing ||
+              r.protocol === "benchmark-10m-v1") && (
               <small className="run-date">
                 {r.variant ??
                   (r.protocol === "draft-review-v1"
@@ -1225,7 +1227,7 @@ function App({ runs, prompts, progress }: Archive) {
   const tabDescriptions: Record<string, string> = {
     Prompts: "Find a prompt, preview results or download its files.",
     Progress: progress.paused
-      ? "Generation paused. Verified results remain available."
+      ? "First-iteration generation paused. Verified results remain available."
       : "One row per prompt. Only runs that pass browser checks are available to play.",
     Explore: "Browse individual renders by model, topic or run.",
     Models: "Choose models to compare on the same prompts.",
@@ -2349,6 +2351,17 @@ function App({ runs, prompts, progress }: Archive) {
                       Time and tokens cover the draft and the second request,
                       including a failed revision when the draft is displayed.
                     </p>
+                  )}
+                  {detail.protocol === "benchmark-10m-v1" && (
+                    <details>
+                      <summary>Ten-minute prompt and conditions</summary>
+                      <p>
+                        This separate iteration uses a ten-minute limit for
+                        every model. Compare it with runs using the same
+                        conditions.
+                      </p>
+                      <div className="prompt-text">{detail.promptText}</div>
+                    </details>
                   )}
                   {detail.estimate && (
                     <p>

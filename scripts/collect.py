@@ -14,7 +14,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from catalog import build, extract, prompts
-from record import ENGINE_HASH, ITERATION, PRIVATE, ROOT, models
+from record import ENGINE_HASH, ITERATION, PRIVATE, ROOT, instructions, models
 
 # Some entries set a second restrictive policy on their own inline content.
 # Exempt only this narrow, local form from the meta refresh screening below.
@@ -62,6 +62,16 @@ def has_incomplete_script(source):
     return parser.open_script or bool(unfinished_tag)
 
 
+def expected_prompt_hash(task, data):
+    extended = data.get("protocol") == "benchmark-10m-v1"
+    if extended and (ITERATION < 2 or task["rules"] != "benchmark"):
+        raise ValueError(f"Invalid extended protocol {task['id']}")
+    prompt = instructions(task["id"], extended) if extended else task["text"]
+    if extended and data.get("promptText") != prompt:
+        raise ValueError(f"Extended prompt mismatch {task['id']}")
+    return hashlib.sha256(prompt.encode()).hexdigest()
+
+
 def check(folder, task, key, refresh):
     num = task["id"]
     dest = ROOT / "public/runs" / num / key / f"{ITERATION:02d}"
@@ -71,7 +81,8 @@ def check(folder, task, key, refresh):
     if not file.is_file() or file.is_symlink() or not file.stat().st_size:
         return
     data = extract(folder, key)
-    if data["model"] != models[key] or data["promptHash"] != task["hash"]:
+    prompt_hash = expected_prompt_hash(task, data)
+    if data["model"] != models[key] or data["promptHash"] != prompt_hash:
         raise ValueError(f"Run identity mismatch {num}/{key}")
     if data.get("assetHash") != task.get("assetHash"):
         raise ValueError(f"Asset mismatch {num}/{key}")
@@ -86,7 +97,7 @@ def check(folder, task, key, refresh):
         print("hold", num, key, reason, flush=True)
 
     expected = {
-        folder / "prompt.txt": task["hash"],
+        folder / "prompt.txt": prompt_hash,
         folder / "work/three.js": ENGINE_HASH,
     }
     if task.get("asset"):

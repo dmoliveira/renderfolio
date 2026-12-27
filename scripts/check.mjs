@@ -93,7 +93,18 @@ for (const r of runs) {
   ids.add(r.id);
   assert.match(r.id, /^\d{3}\/[a-z0-9-]+\/\d+$/);
   assert.equal(r.prompt, r.id.split("/")[0]);
-  assert.equal(r.promptHash, byID.get(r.prompt).hash);
+  if (r.protocol === "benchmark-10m-v1") {
+    const task = byID.get(r.prompt);
+    assert(r.iteration >= 2 && task.rules === "benchmark", r.id);
+    const prompt =
+      read("prompts/" + r.prompt + ".md") +
+      "\n" +
+      read("prompts/benchmark-10m.md");
+    assert.equal(r.promptText, prompt, r.id);
+    assert.equal(r.promptHash, hash(prompt), r.id);
+  } else {
+    assert.equal(r.promptHash, byID.get(r.prompt).hash);
+  }
   assert.equal(r.assetHash, byID.get(r.prompt).assetHash);
   const path = "public/runs/" + r.id + "/";
   assert.deepEqual(JSON.parse(read(path + "metadata.json")), r);
@@ -122,7 +133,9 @@ for (const r of runs) {
     assert.equal(r.effort, "xhigh");
     assert.equal(
       r.limitSeconds,
-      byID.get(r.prompt).rules === "grand" ? 600 : 300,
+      r.protocol === "benchmark-10m-v1" || byID.get(r.prompt).rules === "grand"
+        ? 600
+        : 300,
     );
   }
   if (r.missing) {

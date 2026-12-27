@@ -19,3 +19,5 @@ The recorder also stops scheduling new timed attempts when the one-minute host l
 The recorder can also use `--wait-for-load` to retain the next queued attempt and resume after load falls. It still stops for account limits, repeated missing outputs and low disk space; it does not publish results automatically.
 
 For an explicitly chosen bounded pilot, `--allow-busy-host` overrides the load guard. Each new attempt records the worker limit, logical core count, one-minute host load at start and whether the guard was overridden. Elevated load or a different worker count can affect generation time and should be considered when comparing results.
+
+The two Luna retries on prompts 181 and 182 were run with two workers under an explicitly recorded busy-host override. Both saved incomplete scripts and remain held. A separate matched ten-minute repeat uses an exact, separately stored prompt for all four models; it does not replace the five-minute results.

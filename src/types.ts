@@ -3,6 +3,7 @@ export type Run = {
   inputMode?: string;
   exit?: number;
   promptHash: string;
+  promptText?: string;
   assetHash?: string;
   usageReports?: number;
   workerLimit?: number;
