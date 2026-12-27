@@ -199,6 +199,7 @@ const variants: Record<string, Profile> = {
     "#access",
     "Visual cues",
   ]),
+  "069/luna/01": point("Choose", undo, ["#redo", "Redo"]),
   "069/astra/01": point("Select", space("Rewind"), ["KeyZ", "Undo"]),
   "069/sol/01": pad("Timeline", click, ["KeyZ", "Undo"]),
   "070/astra/01": still(...routes, ["Escape", "Exit replay"]),
@@ -258,7 +259,15 @@ const variants: Record<string, Profile> = {
   "560/astra/01": { ...pad("Shift weight", brake), motion: "wasd" },
   "562/astra/01": still(space("Thrust"), pause),
   "562/sol/01": one("Thrust"),
+  "634/luna/01": pad(
+    "Move",
+    ["KeyE", "Interact"],
+    space("Toss"),
+    ["ShiftLeft", "Sneak"],
+    ["KeyM", "Map"],
+  ),
   "634/astra/01": pad("Move", ["Click", "Aim / toss"], ["ShiftLeft", "Sneak"]),
+  "664/luna/01": pad("Move", space("Wait"), ["Click", "Confirm"]),
   "664/terra/01": pad("Move"),
 };
 

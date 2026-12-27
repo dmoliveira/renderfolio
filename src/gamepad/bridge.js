@@ -8,6 +8,7 @@
     "run",
     "launch",
     "undo",
+    "redo",
     "reset",
     "go",
     "ping",

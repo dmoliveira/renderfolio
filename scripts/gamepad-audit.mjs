@@ -47,6 +47,13 @@ try {
     if (r.id === "068/luna/01" && code === "#ping") await click("#sound");
     if (r.id === "069/terra/01" && code === "#undo")
       await click(".age:not(.active)");
+    if (r.id === "069/luna/01" && (code === "#undo" || code === "#redo")) {
+      const slider = f.locator("#age");
+      const value = Number(await slider.inputValue());
+      await slider.focus();
+      await page.keyboard.press(value === 2 ? "ArrowLeft" : "ArrowRight");
+      if (code === "#redo") await click("#undo");
+    }
     if (r.prompt === "071" && code === "#undo") {
       if (await f.locator("#edit").isVisible()) await click("#edit");
       if (await f.locator("#clear").isVisible()) await click("#clear");
