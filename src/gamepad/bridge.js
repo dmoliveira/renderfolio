@@ -27,6 +27,8 @@
     "test",
     "play",
     "commit",
+    "end",
+    "clear",
   ]);
   const names = { Space: " ", ShiftLeft: "Shift" };
   const held = new Map();

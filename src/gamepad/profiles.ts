@@ -229,6 +229,7 @@ const variants: Record<string, Profile> = {
   "110/astra/01": still(["#hit", "Hit / choose"], ["#slow", "Slow / choose"]),
   "111/luna/01": pad("Walk", click, ["KeyZ", "Undo"]),
   "111/terra/01": pad("Move", jump, ["KeyZ", "Undo"], click),
+  "111/sol/01": pad("Walk", click, ["KeyZ", "Undo"], start),
   "111/astra/01": pad("Move", jump, ["KeyZ", "Undo"], click),
   "112/luna/01": point(
     "Choose",
@@ -239,6 +240,18 @@ const variants: Record<string, Profile> = {
   "112/sol/01": point("Choose", ["#run", "Run trial"]),
   "112/astra/01": point("Choose", ["#run", "Run / pause"]),
   "113/luna/01": point("Choose", ["#commit", "Resolve turn"]),
+  "113/sol/01": still(
+    ["#choice1", "Pump water"],
+    ["#choice2", "Trade"],
+    ["#choice3", "Generate power"],
+  ),
+  "113/astra/01": point("Choose", ["#end", "End cycle"]),
+  "114/luna/01": pad(
+    "Move",
+    ["KeyE", "Toggle pad"],
+    ["KeyR", "Rewind"],
+    ["#clear", "Clear recording"],
+  ),
   "113/terra/01": still(
     ["#choice1", "Draw water"],
     ["#choice2", "Cultivate food"],

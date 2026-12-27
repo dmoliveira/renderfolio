@@ -63,7 +63,14 @@ try {
   await shadow.locator("#undo:enabled").waitFor();
   await tap(1);
   await shadow.locator("#undo:disabled").waitFor();
-  console.log("luna shadow puzzle movement and undo changed game state");
+  const shadowRetry = await view("111/sol/01");
+  assert(await shadowRetry.locator("#undo").isDisabled());
+  await send([15], undefined, 1, 25);
+  await send();
+  await shadowRetry.locator("#undo:enabled").waitFor();
+  await tap(1);
+  await shadowRetry.locator("#undo:disabled").waitFor();
+  console.log("shadow-puzzle movement and undo changed game state");
   const creature = await view("112/luna/01");
   await tap(1);
   await creature.getByText("REPLAY", { exact: true }).first().waitFor();
@@ -98,8 +105,35 @@ try {
       turn,
     );
   }
-  assert.equal(errors.length, 0, errors.join(", "));
+  const commons = await view("113/sol/01");
+  for (let choice = 0; choice < 3; choice++) {
+    const turn = await commons.locator("#count").textContent();
+    await tap(choice);
+    await commons.waitForFunction(
+      (value) => document.querySelector("#count").textContent !== value,
+      turn,
+    );
+  }
+  const planet = await view("113/astra/01");
+  const cycle = await planet.locator("#turn").textContent();
+  await tap(1);
+  await planet.waitForFunction(
+    (value) => document.querySelector("#turn").textContent !== value,
+    cycle,
+  );
   console.log("resource actions and trade advanced the turn");
+  const rewind = await view("114/luna/01");
+  await send([15], undefined, 1, 25);
+  await send();
+  await rewind.locator("#rewind:enabled").waitFor();
+  await tap(1);
+  await rewind
+    .getByText("Rewound. Your echo is replaying.", { exact: true })
+    .waitFor();
+  await tap(2);
+  await rewind.getByText("Recording cleared.", { exact: true }).waitFor();
+  assert.equal(errors.length, 0, errors.join(", "));
+  console.log("time-rewind and clearing recording changed game state");
 } finally {
   await browser.close();
 }
