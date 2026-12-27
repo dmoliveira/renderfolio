@@ -35,3 +35,7 @@ To retry held browser captures on macOS with the alternative capture path, set `
 After disk space recovered above ten GiB, the first-iteration queue continued with prompts 187–190, two workers and the recorded busy-host override.
 
 A progress-only Pages deployment timed out while syncing the growing site. The deployment timeout is now 30 minutes; the previously published results remained available.
+
+The [187–190 batch report](benchmark-batch-187-190-2026-12-27.md) records all 16 verified results and the preserved Luna retry. Expression and wing-cover controls were exercised for each model.
+
+The queue continued with prompts 191–194 after the 187–190 batch was validated.
