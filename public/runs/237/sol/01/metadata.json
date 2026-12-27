@@ -1,0 +1,53 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "237",
+  "started": "2026-12-27T18:25:17.834971+00:00",
+  "promptHash": "aef34a08bef0607be64e0e01f24919037a818d1bbd41a629f5c13ab3ba6bcdb7",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 11.24,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 299.03,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 27,
+  "input": 707798,
+  "output": 12504,
+  "cached": 682921,
+  "reasoning": 1354,
+  "total": 720302,
+  "calls": 50,
+  "cost": 0.2430861,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "237/sol/01",
+  "iteration": 1,
+  "bytes": 19267,
+  "lines": 365,
+  "sha256": "6e96ac91d04209ed592c4a8f4086db383b8b260f8ed5b97fe715ab0d81efe3a8",
+  "test": {
+    "frames": 163,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 51,
+    "triangles": 313210,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 444,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Three island viewpoints and home",
+        "status": "passed",
+        "testedAt": "2026-12-27T18:50:19.629Z"
+      }
+    ]
+  },
+  "savedSeconds": 295.39,
+  "estimate": "2026-12-25"
+}

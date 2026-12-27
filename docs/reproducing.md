@@ -52,6 +52,8 @@ For a matched ten-minute repeat of a benchmark prompt, use a new iteration and p
 
 For a copy of the current matrix, leave the iteration at 1. For a new benchmark in a clean fork, pass an explicit list of IDs after the model keys. Process prompts in batches suited to the available quota, disk and memory. The runner skips existing attempts without issuing a second request. It pauses after repeated missing outputs or a failed stream reporting an account limit, including HTTP 429 at the time limit. Check the logs before relaunching after any interruption.
 
+The recorder and collector use a three-GiB free-space reserve by default. Set `RENDERFOLIO_RESERVE_GIB=8` to raise it, for example when storage is fluctuating. Collection checks both the worktree and cache volumes before capture and before importing a result. If space is below the reserve, it logs a deferral and leaves the saved attempt available to collect later; it does not mark the model as failed. A browser check already in progress is not stopped automatically.
+
 To test a locally generated `index.html` without submitting it, place the file in a fresh directory called `work` inside an empty temporary folder. Run `node scripts/verify-run.mjs /path/to/temporary-folder 059` from this checkout. This writes a private preview and validation report into that temporary folder. The viewer injects the registered input and engine for the given prompt. Open the temporary folder only in a trusted local environment.
 
 ## Measurements

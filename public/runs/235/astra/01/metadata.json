@@ -1,0 +1,53 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "235",
+  "started": "2026-12-27T18:15:44.121203+00:00",
+  "promptHash": "6d7bee25cc1c19363a6dfb40993900e229f43e38d97e37bf675aec48c7ea4036",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 4.97,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 277.41,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 21,
+  "input": 487806,
+  "output": 10825,
+  "cached": 464663,
+  "reasoning": 1358,
+  "total": 498631,
+  "calls": 28,
+  "cost": 0.8040092,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "235/astra/01",
+  "iteration": 1,
+  "bytes": 13716,
+  "lines": 242,
+  "sha256": "115f5fa9fc948323fd682e69850a20f9bf4af2813c8c788f3141fe7dc46bbe9e",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 211,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Forward and home navigation",
+        "status": "passed",
+        "testedAt": "2026-12-27T18:44:37.604Z"
+      },
+      {
+        "name": "Flood slider and readout",
+        "status": "passed",
+        "testedAt": "2026-12-27T18:47:48.858Z"
+      }
+    ]
+  },
+  "savedSeconds": 255.24,
+  "estimate": "2026-12-25"
+}

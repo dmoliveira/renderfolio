@@ -14,7 +14,15 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from catalog import build, extract, prompts
-from record import ENGINE_HASH, ITERATION, PRIVATE, ROOT, instructions, models
+from record import (
+    ENGINE_HASH,
+    FREE_RESERVE,
+    ITERATION,
+    PRIVATE,
+    ROOT,
+    instructions,
+    models,
+)
 
 # Some entries set a second restrictive policy on their own inline content.
 # Exempt only this narrow, local form from the meta refresh screening below.
@@ -72,6 +80,21 @@ def expected_prompt_hash(task, data):
     return hashlib.sha256(prompt.encode()).hexdigest()
 
 
+def disk_reserve_available():
+    """Keep the same free-space reserve on both source and capture volumes."""
+    try:
+        return all(
+            shutil.disk_usage(path).free >= FREE_RESERVE * 1024**3
+            for path in (ROOT, PRIVATE.parent)
+        )
+    except OSError:
+        return False
+
+
+def defer_for_disk(num, key):
+    print("defer", num, key, "low disk space", flush=True)
+
+
 def check(folder, task, key, refresh):
     num = task["id"]
     dest = ROOT / "public/runs" / num / key / f"{ITERATION:02d}"
@@ -80,6 +103,8 @@ def check(folder, task, key, refresh):
     file = folder / "work/index.html"
     if not file.is_file() or file.is_symlink() or not file.stat().st_size:
         return
+    if not disk_reserve_available():
+        return defer_for_disk(num, key)
     data = extract(folder, key)
     prompt_hash = expected_prompt_hash(task, data)
     if data["model"] != models[key] or data["promptHash"] != prompt_hash:
@@ -150,7 +175,11 @@ def check(folder, task, key, refresh):
                     stderr=log,
                 )
         except (subprocess.TimeoutExpired, subprocess.CalledProcessError):
+            if not disk_reserve_available():
+                return defer_for_disk(num, key)
             return hold("browser capture")
+    if not disk_reserve_available():
+        return defer_for_disk(num, key)
     report = json.loads(validation.read_text())
     if report["errors"]:
         return hold("browser errors")
