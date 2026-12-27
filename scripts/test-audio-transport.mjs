@@ -31,6 +31,13 @@ const examples = [
     errors: [],
   },
 ];
+for (const label of ["Listen", "Play music"]) {
+  examples.push({
+    ...examples[0],
+    name: `working ${label} transport`,
+    html: examples[0].html.replace("Play sound", label),
+  });
+}
 const browser = await chromium.launch({ args: ["--mute-audio"] });
 try {
   for (const example of examples) {

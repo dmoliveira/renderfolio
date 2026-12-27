@@ -51,7 +51,7 @@ export async function checkAudioTransport(view, page, id) {
   const errors = [];
   const start = await firstVisible(
     view.getByRole("button", {
-      name: /start\s+(?:audio|sound|listening)|play\s+(?:example|demo|tone|sound|audio)|enable\s+(?:audio|sound)/i,
+      name: /start\s+(?:audio|sound|listening)|play\s+(?:example|demo|tone|sound|audio|music)|enable\s+(?:audio|sound)|^\s*listen\s*$/i,
     }),
   );
   if (!start) return { checked: false, errors };
