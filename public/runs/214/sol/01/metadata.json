@@ -1,0 +1,50 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "214",
+  "started": "2026-12-27T15:43:03.357897+00:00",
+  "promptHash": "640ad8a50b9e568ab064e6af71580dc3328308fecf2606d2b1bd9ff18d03abaa",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 4.81,
+  "capture": "Codex CLI stream",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.0,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 24,
+  "partialUsage": true,
+  "input": 734488,
+  "output": 12043,
+  "cached": 700698,
+  "reasoning": 1364,
+  "total": 746531,
+  "calls": 42,
+  "cost": 0.2580798,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "214/sol/01",
+  "iteration": 1,
+  "bytes": 18134,
+  "lines": 431,
+  "sha256": "c5cdf375344ab61745a60618b38504c47086b7236210ede766001170e19a32ae",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 208,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Softbox size control",
+        "status": "passed",
+        "testedAt": "2026-12-27T15:50:19.674Z"
+      }
+    ]
+  },
+  "savedSeconds": 287.79,
+  "estimate": "2026-12-25"
+}

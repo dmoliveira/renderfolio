@@ -1,0 +1,48 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "214",
+  "started": "2026-12-27T15:43:07.553137+00:00",
+  "promptHash": "640ad8a50b9e568ab064e6af71580dc3328308fecf2606d2b1bd9ff18d03abaa",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 4.74,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 294.02,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 19,
+  "input": 423666,
+  "output": 11170,
+  "cached": 402525,
+  "reasoning": 1665,
+  "total": 434836,
+  "calls": 18,
+  "cost": 0.776938,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "214/astra/01",
+  "iteration": 1,
+  "bytes": 16930,
+  "lines": 254,
+  "sha256": "b61107f22487d4a264db41ffe821b61f04c0f26e51bec004b0cab1de71dd2805",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 236,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Softbox size control",
+        "status": "passed",
+        "testedAt": "2026-12-27T15:50:19.674Z"
+      }
+    ]
+  },
+  "savedSeconds": 290.22,
+  "estimate": "2026-12-25"
+}
