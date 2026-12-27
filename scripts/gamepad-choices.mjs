@@ -11,7 +11,7 @@ const browser = await chromium.launch({
   args: [...browserArgs, "--mute-audio"],
 });
 try {
-  const { view, tap, errors } = await controllerPage(browser, base);
+  const { view, tap, send, errors } = await controllerPage(browser, base);
   for (const [model, selector] of [
     ["luna", "#time"],
     ["terra", "#time"],
@@ -55,8 +55,25 @@ try {
   await frame
     .getByText("The fork at dusk", { exact: true })
     .waitFor({ state: "hidden" });
-  assert.equal(errors.length, 0, errors.join(", "));
   console.log("astra hit, slow, and route choice changed game state");
+  const shadow = await view("111/luna/01");
+  assert(await shadow.locator("#undo").isDisabled());
+  await send([15], undefined, 1, 25);
+  await send();
+  await shadow.locator("#undo:enabled").waitFor();
+  await tap(1);
+  await shadow.locator("#undo:disabled").waitFor();
+  console.log("luna shadow puzzle movement and undo changed game state");
+  const creature = await view("112/luna/01");
+  await tap(1);
+  await creature.getByText("REPLAY", { exact: true }).first().waitFor();
+  await tap(2);
+  await creature.getByText("PAUSED", { exact: true }).first().waitFor();
+  const meadow = await view("112/terra/01");
+  await tap(1);
+  await meadow.getByText("TEST IN PROGRESS", { exact: true }).waitFor();
+  assert.equal(errors.length, 0, errors.join(", "));
+  console.log("creature trials and replay controls changed game state");
 } finally {
   await browser.close();
 }

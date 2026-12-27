@@ -23,6 +23,8 @@
     "choice1",
     "choice2",
     "choice3",
+    "test",
+    "play",
   ]);
   const names = { Space: " ", ShiftLeft: "Shift" };
   const held = new Map();
