@@ -211,6 +211,23 @@ const variants: Record<string, Profile> = {
     space("Pause"),
   ),
   "070/terra/01": pad("Move", ["KeyH", "Hide"]),
+  "110/luna/01": still(
+    ["#choice1", "Option 1"],
+    ["#choice2", "Option 2"],
+    ["#choice3", "Option 3"],
+  ),
+  "110/terra/01": still(
+    ["#choice1", "Option 1"],
+    ["#choice2", "Option 2"],
+    ["#choice3", "Option 3"],
+  ),
+  "110/sol/01": still(
+    ["#choice1", "Option 1"],
+    ["#choice2", "Option 2"],
+    ["#choice3", "Option 3"],
+  ),
+  "110/astra/01": still(["#hit", "Hit / choose"], ["#slow", "Slow / choose"]),
+  "111/terra/01": pad("Move", jump, ["KeyZ", "Undo"], click),
   "071/sol/01": pad("Move", jump, click, undo),
   "071/terra/01": point("Draw", ["#run", "Run"]),
   "073/luna/01": point("Aim", space("Pick / place"), ...aim),

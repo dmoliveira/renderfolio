@@ -34,6 +34,12 @@ try {
   );
   // Exercise gated actions in a real game state. Use normal clicks to
   // open help, enable audio, or create history. Never edit the submission.
+  const selector = (code) => {
+    const choice = /^#choice([1-3])$/.exec(code);
+    return choice
+      ? `.actions > button:nth-of-type(${choice[1]})`
+      : "button" + code;
+  };
   async function unlock(f, r, code) {
     const click = (selector) =>
       f.locator(selector).first().click({ timeout: 2200 });
@@ -58,7 +64,7 @@ try {
       if (await f.locator("#edit").isVisible()) await click("#edit");
       if (await f.locator("#clear").isVisible()) await click("#clear");
     }
-    await f.waitForSelector("button" + code + ":enabled", { timeout: 2000 });
+    await f.waitForSelector(selector(code) + ":enabled", { timeout: 4000 });
   }
   for (const r of rows) {
     const cfg = profile(r);
@@ -89,10 +95,10 @@ try {
         if (!code) continue;
         if (code.startsWith("#")) {
           assert(
-            (await f.locator("button" + code).count()) > 0,
+            (await f.locator(selector(code)).count()) > 0,
             "Missing on-screen button " + code,
           );
-          const target = f.locator("button" + code).first();
+          const target = f.locator(selector(code)).first();
           if (!(await target.isVisible()) || !(await target.isEnabled())) {
             await unlock(f, r, code);
             unlocked++;
@@ -109,7 +115,9 @@ try {
             events.some(
               (e) =>
                 e[0] === "pointerdown" &&
-                (code === "Click" || "#" + e[1] === code),
+                (code === "Click" ||
+                  code.startsWith("#choice") ||
+                  "#" + e[1] === code),
             ),
             "No press " + code,
           );

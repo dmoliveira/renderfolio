@@ -18,6 +18,11 @@
     "bStart",
     "bNext",
     "bPrev",
+    "hit",
+    "slow",
+    "choice1",
+    "choice2",
+    "choice3",
   ]);
   const names = { Space: " ", ShiftLeft: "Shift" };
   const held = new Map();
@@ -188,8 +193,18 @@
     let state = pointers.get(code);
     if (Boolean(state) === down) return;
     if (down) {
+      const name = code.slice(1);
+      const choice = /^choice([1-3])$/.exec(name);
+      // Resolve the three fixed choice positions only. The parent cannot send
+      // an arbitrary selector, and the model's original DOM remains unchanged.
       const button =
-        code !== "Click" ? document.getElementById(code.slice(1)) : null;
+        code === "Click"
+          ? null
+          : choice
+            ? document.querySelector(
+                `.actions > button:nth-of-type(${choice[1]})`,
+              )
+            : document.getElementById(name);
       if (
         code !== "Click" &&
         (!(button instanceof HTMLButtonElement) ||
