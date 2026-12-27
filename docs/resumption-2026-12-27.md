@@ -25,3 +25,5 @@ The two Luna retries on prompts 181 and 182 were run with two workers under an e
 The [matched ten-minute violin report](violin-10m-2026-12-27.md) records each model’s partial usage, estimated cost and host conditions.
 
 The [matched ten-minute fountain-pen report](fountain-pen-10m-2026-12-27.md) records the four models' timings, token usage, estimated costs and host conditions.
+
+The first-iteration queue resumed with prompts 182–186, up to two workers and an explicitly recorded busy-host override. These attempts use the original five-minute prompt; failures stay held and the ten-minute repeat remains separate. The public progress matrix is a dated snapshot and is refreshed after collection.
