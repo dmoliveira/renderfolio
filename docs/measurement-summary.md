@@ -1,6 +1,6 @@
 # Four-model benchmark
 
-Snapshot from 2026-12-27 02:43 UTC. **1,320 of 3,572 verified** across 893 prompts. [Compare the 327 complete sets](https://dmoliveira.github.io/renderfolio/?tab=Prompts&status=complete) or inspect the [full matrix](https://dmoliveira.github.io/renderfolio/?tab=Progress).
+Snapshot from 2026-12-27 02:59 UTC. **1,331 of 3,572 verified** across 893 prompts. [Compare the 329 complete sets](https://dmoliveira.github.io/renderfolio/?tab=Prompts&status=complete) or inspect the [full matrix](https://dmoliveira.github.io/renderfolio/?tab=Progress).
 
 ## Coverage
 
@@ -8,21 +8,21 @@ Each prompt has one slot per version at xhigh. A fresh attempt after an error st
 
 | Model | Verified | On first try | Awaiting check | Running | Held | Queued |
 | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna | 332 | 319 | 0 | 1 | 1 | 559 |
-| gpt-6.1-terra | 331 | 328 | 0 | 1 | 0 | 561 |
-| gpt-6.2-sol | 329 | 315 | 0 | 1 | 0 | 563 |
-| gpt-6.3-astra | 328 | 320 | 0 | 1 | 0 | 564 |
+| gpt-6-luna | 334 | 321 | 0 | 1 | 2 | 556 |
+| gpt-6.1-terra | 334 | 331 | 1 | 1 | 0 | 557 |
+| gpt-6.2-sol | 332 | 318 | 0 | 1 | 0 | 560 |
+| gpt-6.3-astra | 331 | 323 | 0 | 1 | 0 | 561 |
 
 ## First attempts with a five-minute limit
 
-All four models received the same inputs on **297 shared prompts** in the expanded suite. Each had five minutes at xhigh. This comparison retains timeouts and held first attempts even if a later retry passed. It excludes incomplete groups, mismatched settings and collection errors. A file can pass the browser check even if time ran out while its author was working.
+All four models received the same inputs on **300 shared prompts** in the expanded suite. Each had five minutes at xhigh. This comparison retains timeouts and held first attempts even if a later retry passed. It excludes incomplete groups, mismatched settings and collection errors. A file can pass the browser check even if time ran out while its author was working.
 
 | Model | Verified on normal exit | Verified at limit | Held | Verified total |
 | --- | --- | --- | --- | --- |
-| gpt-6-luna | 112 | 171 | 14 | 283/297 (95.3%) |
-| gpt-6.1-terra | 286 | 9 | 2 | 295/297 (99.3%) |
-| gpt-6.2-sol | 140 | 143 | 14 | 283/297 (95.3%) |
-| gpt-6.3-astra | 169 | 123 | 5 | 292/297 (98.3%) |
+| gpt-6-luna | 113 | 172 | 15 | 285/300 (95.0%) |
+| gpt-6.1-terra | 288 | 10 | 2 | 298/300 (99.3%) |
+| gpt-6.2-sol | 141 | 145 | 14 | 286/300 (95.3%) |
+| gpt-6.3-astra | 170 | 125 | 5 | 295/300 (98.3%) |
 
 ## Work across all finished attempts
 
@@ -30,32 +30,32 @@ Counts below include failed and superseded attempts. An interrupted run can stil
 
 | Model | Finished | Retries | Held attempts | At limit | Hours | Tokens | Partial | Missing usage | Priced | Est. USD |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna | 349 | 16 | 17 | 206 | 28.49 | 82,919,207 | 196 | 8 | 341 | ≈ $3.774 |
-| gpt-6.1-terra | 334 | 3 | 3 | 11 | 17.72 | 55,710,308 | 11 | 0 | 334 | ≈ $20.901 |
-| gpt-6.2-sol | 345 | 16 | 16 | 163 | 29.80 | 212,171,740 | 154 | 4 | 341 | ≈ $77.842 |
-| gpt-6.3-astra | 336 | 8 | 8 | 130 | 28.80 | 123,226,662 | 124 | 8 | 328 | ≈ $249.410 |
+| gpt-6-luna | 352 | 16 | 18 | 209 | 28.74 | 83,508,453 | 199 | 8 | 344 | ≈ $3.804 |
+| gpt-6.1-terra | 338 | 3 | 3 | 12 | 17.99 | 56,489,667 | 12 | 0 | 338 | ≈ $21.144 |
+| gpt-6.2-sol | 348 | 16 | 16 | 165 | 30.05 | 213,601,302 | 156 | 4 | 344 | ≈ $78.325 |
+| gpt-6.3-astra | 339 | 8 | 8 | 132 | 29.05 | 124,088,773 | 126 | 8 | 331 | ≈ $251.128 |
 
 ## Matched first attempts
 
-The following medians use **72 common prompts** with the same inputs, time allowance and recorder per prompt. All four models finished normally, passed the browser check and reported complete usage and prices. This selection favors tasks all four could finish. [Inspect the rows or export a CSV](https://dmoliveira.github.io/renderfolio/?tab=Statistics&matched=1).
+The following medians use **73 common prompts** with the same inputs, time allowance and recorder per prompt. All four models finished normally, passed the browser check and reported complete usage and prices. This selection favors tasks all four could finish. [Inspect the rows or export a CSV](https://dmoliveira.github.io/renderfolio/?tab=Statistics&matched=1).
 
 | Model | Seconds | Input | Cached input | Output | Total tokens | Est. USD |
 | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna | 274.1 | 256,223.5 | 235,221.5 | 13,933.0 | 269,284.5 | ≈ $0.011 |
-| gpt-6.1-terra | 160.3 | 122,664.5 | 101,237.0 | 6,640.0 | 131,219.5 | ≈ $0.056 |
-| gpt-6.2-sol | 291.3 | 630,739.0 | 604,427.5 | 11,852.5 | 641,364.0 | ≈ $0.238 |
-| gpt-6.3-astra | 289.0 | 404,197.5 | 379,517.0 | 10,790.5 | 414,593.0 | ≈ $0.792 |
+| gpt-6-luna | 274.2 | 255,245.0 | 233,709.0 | 13,931.0 | 267,713.0 | ≈ $0.011 |
+| gpt-6.1-terra | 161.4 | 122,982.0 | 102,850.0 | 6,686.0 | 131,376.0 | ≈ $0.056 |
+| gpt-6.2-sol | 291.3 | 627,245.0 | 600,684.0 | 11,863.0 | 638,706.0 | ≈ $0.238 |
+| gpt-6.3-astra | 289.3 | 394,662.0 | 373,821.0 | 10,823.0 | 405,590.0 | ≈ $0.790 |
 
 ### Additional model requests
 
-On 50 of those prompts the CLI also recorded distinct cumulative usage updates. These approximate the number of model requests inside one user turn. The last column flags extra steps relative to Luna at equal browser eligibility. Check the actual results before deciding whether the extra steps paid off.
+On 51 of those prompts the CLI also recorded distinct cumulative usage updates. These approximate the number of model requests inside one user turn. The last column flags extra steps relative to Luna at equal browser eligibility. Check the actual results before deciding whether the extra steps paid off.
 
 | Model | Usage updates | Difference from Luna | Prompts with extra steps |
 | --- | --- | --- | --- |
-| gpt-6-luna | 496 | Baseline | — |
-| gpt-6.1-terra | 306 | -190 | 4 |
-| gpt-6.2-sol | 1056 | +560 | 50 |
-| gpt-6.3-astra | 759 | +263 | 45 |
+| gpt-6-luna | 504 | Baseline | — |
+| gpt-6.1-terra | 313 | -191 | 4 |
+| gpt-6.2-sol | 1074 | +570 | 51 |
+| gpt-6.3-astra | 774 | +270 | 46 |
 
 ## Verified by area
 
@@ -65,7 +65,7 @@ On 50 of those prompts the CLI also recorded distinct cumulative usage updates. 
 | [Games](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Games) | 7 | 7 | 7 | 7 | 7 | 7 |
 | [Art](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Art) | 5 | 5 | 5 | 5 | 5 | 5 |
 | [Grand Challenges](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Grand%20Challenges) | 12 | 12 | 12 | 12 | 12 | 12 |
-| [Creative challenges](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Creative%20challenges) | 96 | 87 | 87 | 87 | 87 | 86 |
+| [Creative challenges](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Creative%20challenges) | 96 | 89 | 90 | 90 | 90 | 88 |
 | [Visual art and motion](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Visual%20art%20and%20motion) | 50 | 50 | 50 | 50 | 50 | 50 |
 | [3D objects and materials](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=3D%20objects%20and%20materials) | 50 | 7 | 6 | 6 | 6 | 6 |
 | [3D worlds](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=3D%20worlds) | 80 | 3 | 3 | 3 | 3 | 3 |

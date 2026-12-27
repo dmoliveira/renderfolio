@@ -246,6 +246,24 @@ const variants: Record<string, Profile> = {
     ["#choice3", "Generate power"],
   ),
   "113/astra/01": point("Choose", ["#end", "End cycle"]),
+  "114/sol/01": pad(
+    "Move",
+    ["KeyE", "Hold relay"],
+    ["KeyR", "Rewind"],
+    ["KeyX", "Clear echo"],
+  ),
+  "114/astra/01": pad(
+    "Move",
+    ["KeyE", "Use console"],
+    ["KeyR", "Rewind"],
+    ["KeyC", "Clear recording"],
+  ),
+  "114/terra/01": pad(
+    "Move",
+    ["KeyE", "Interact"],
+    ["KeyR", "Rewind"],
+    ["KeyC", "Clear recording"],
+  ),
   "114/luna/01": pad(
     "Move",
     ["KeyE", "Toggle pad"],
