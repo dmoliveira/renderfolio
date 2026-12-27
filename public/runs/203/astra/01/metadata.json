@@ -1,0 +1,48 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "203",
+  "started": "2026-12-27T14:37:28.890804+00:00",
+  "promptHash": "3598371b9a5f2edd22e23a9ae16c880bcd8e66260427cdbed57a93f42b1c1587",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 5.36,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 287.74,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 14,
+  "input": 315911,
+  "output": 11426,
+  "cached": 294480,
+  "reasoning": 1442,
+  "total": 327337,
+  "calls": 12,
+  "cost": 0.74628,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "203/astra/01",
+  "iteration": 1,
+  "bytes": 18371,
+  "lines": 236,
+  "sha256": "c8ebe4e7100e8815a0d78aeabc5697d177020aad6d7ef9c9493bb67b3f76f83f",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 704,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Tape release",
+        "status": "passed",
+        "testedAt": "2026-12-27T15:05:27.708Z"
+      }
+    ]
+  },
+  "savedSeconds": 268.18,
+  "estimate": "2026-12-25"
+}
