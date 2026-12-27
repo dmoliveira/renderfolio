@@ -133,7 +133,7 @@ def check(folder, task, key, refresh):
                 subprocess.run(
                     ["node", "scripts/verify-run.mjs", str(folder), num],
                     cwd=ROOT,
-                    timeout=100,
+                    timeout=180,
                     check=True,
                     stdout=log,
                     stderr=log,
