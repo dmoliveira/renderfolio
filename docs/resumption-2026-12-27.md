@@ -23,3 +23,5 @@ For an explicitly chosen bounded pilot, `--allow-busy-host` overrides the load g
 The two Luna retries on prompts 181 and 182 were run with two workers under an explicitly recorded busy-host override. Both saved incomplete scripts and remain held. A separate matched ten-minute repeat uses an exact, separately stored prompt for all four models; it does not replace the five-minute results.
 
 The [matched ten-minute violin report](violin-10m-2026-12-27.md) records each model’s partial usage, estimated cost and host conditions.
+
+The [matched ten-minute fountain-pen report](fountain-pen-10m-2026-12-27.md) records the four models' timings, token usage, estimated costs and host conditions.
