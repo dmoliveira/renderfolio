@@ -1,0 +1,51 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "195",
+  "started": "2026-12-27T13:40:21.273129+00:00",
+  "promptHash": "f750ad7cb7a2aaf4f32c1a55469145b303fae909650e9da1ac071b78c62f95ec",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 2,
+  "hostCores": 18,
+  "hostLoad1": 65.6,
+  "hostLoadOverride": true,
+  "capture": "Codex CLI stream",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.01,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 23,
+  "partialUsage": true,
+  "input": 510285,
+  "output": 8785,
+  "cached": 492087,
+  "reasoning": 1161,
+  "total": 519070,
+  "calls": 16,
+  "cost": 0.6938188,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "195/astra/01",
+  "iteration": 1,
+  "bytes": 13313,
+  "lines": 142,
+  "sha256": "29c010a79f3a4996231be46d4acb8c099af27e669fe8e1fa8141b88ec4cd0dcd",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 808,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Typewriter accumulation",
+        "status": "passed",
+        "testedAt": "2026-12-27T14:13:31.223Z"
+      }
+    ]
+  },
+  "savedSeconds": 297.48,
+  "estimate": "2026-12-25"
+}

@@ -43,3 +43,7 @@ The queue continued with prompts 191–194 after the 187–190 batch was validat
 The [191–194 batch report](benchmark-batch-191-194-2026-12-27.md) records the 16 verified results and the preserved Luna turtle retry. All four locks passed a targeted blocked-versus-aligned interaction check; the check is recorded in each run's metadata.
 
 The queue continued with prompts 195–198 after the 191–194 batch was validated.
+
+The [195–198 batch report](benchmark-batch-195-198-2026-12-27.md) records the 16 verified mechanism studies. All four typewriters passed a two-press accumulation check, recorded in each run's metadata.
+
+The queue continued with prompts 199–202 at four workers after host load fell; the normal host-load guard remains enabled.
