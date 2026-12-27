@@ -1,0 +1,9 @@
+# Benchmark resumption on 27 December 2026
+
+The first iteration resumed with the same model IDs, xhigh setting, pinned inputs and five-minute limit used for the expanded suite. The first four prompts ran with up to eight workers. Later work used four workers after one unfinished stream reported HTTP 429. Concurrency and service load can affect timing, so compare run times with that context in mind.
+
+Seven earlier submissions contained scripts cut off before their closing tags. Their original files, previews and measurements were preserved in the private attempt archive. All seven passed clean retries. A previously held Sol shader also passed a retry. The gallery records these as second attempts and retains the first-attempt outcomes in the progress statistics.
+
+The first Luna Visual Synthesizer submission rendered but failed to produce sound when started. It was held and preserved as an earlier attempt. Its retry passed a muted browser test for sound output and stopping. The same test passed for the other seven Audio-Only Adventure and Visual Synthesizer submissions. Their run details record the separate audio checks. These checks do not evaluate the musical or listening experience.
+
+The collector now holds unfinished script tags, and the recorder stops scheduling after a failed or timed-out stream reports an account limit. It also stops after repeated missing files. Missing files and temporary service errors remain visible as attempts. They do not establish a model's overall ability.

@@ -8,6 +8,7 @@ import json
 import math
 import os
 import pathlib
+import re
 import shutil
 import signal
 import subprocess
@@ -215,6 +216,38 @@ def run(key, num, live_usage=False):
     print("done", num, key, meta["seconds"], process.returncode, flush=True)
 
 
+def account_limit(folder):
+    """Recognize a failed or timed-out stream that reported an account limit."""
+    path = folder / "events"
+    if not path.is_file():
+        return False
+    terms = (
+        "usage limit",
+        "quota reached",
+        "rate limit",
+        "too many requests",
+        "out of credits",
+        "sign in again",
+        "403 forbidden",
+        "401 unauthorized",
+    )
+    for line in path.read_text(errors="replace").splitlines():
+        try:
+            event = json.loads(line)
+        except ValueError:
+            message = line.lower()
+        else:
+            if not isinstance(event, dict) or event.get("type") not in (
+                "error",
+                "turn.failed",
+            ):
+                continue
+            message = str(event.get("message", "")).lower()
+        if any(term in message for term in terms) or re.search(r"\b429\b", message):
+            return True
+    return False
+
+
 def batch(keys, numbers, workers, live_usage=False):
     if not set(keys) <= models.keys() or not set(numbers) <= TASKS.keys():
         raise ValueError("Unknown model or prompt")
@@ -247,30 +280,19 @@ def batch(keys, numbers, workers, live_usage=False):
                 folder = PRIVATE / num / key
                 if (folder / "record.json").exists():
                     record = json.loads((folder / "record.json").read_text())
-                    error_streak = error_streak + 1 if record["exit"] > 0 else 0
+                    artifact = folder / "work/index.html"
+                    missing = not artifact.is_file() or not artifact.stat().st_size
+                    failed = record["exit"] > 0 or missing
+                    error_streak = error_streak + 1 if failed else 0
                     if error_streak >= workers + 1:
-                        print("Paused after repeated CLI errors", flush=True)
-                        interrupted = True
-                    if record["exit"] > 0:
-                        tail = (
-                            (folder / "events")
-                            .read_text(errors="replace")[-4000:]
-                            .lower()
+                        print(
+                            "Paused after repeated missing outputs or CLI errors",
+                            flush=True,
                         )
-                        if any(
-                            term in tail
-                            for term in (
-                                "usage limit",
-                                "quota reached",
-                                "rate limit",
-                                "out of credits",
-                                "sign in again",
-                                "403 forbidden",
-                                "401 unauthorized",
-                            )
-                        ):
-                            print("Paused for account limits", num, key, flush=True)
-                            interrupted = True
+                        interrupted = True
+                    if (record["exit"] != 0 or missing) and account_limit(folder):
+                        print("Paused for account limits", num, key, flush=True)
+                        interrupted = True
     if interrupted:
         raise SystemExit(2)
 

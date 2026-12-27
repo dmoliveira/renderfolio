@@ -102,6 +102,13 @@ for (const r of runs) {
   if (r.agentVersion)
     assert.match(r.agentVersion, /^\d+\.\d+\.\d+(?:[-.][a-zA-Z0-9]+)*$/);
   if (r.inputMode) assert.ok(r.assetHash);
+  if (r.test?.audio) {
+    assert.equal(typeof r.test.audio.checked, "boolean", r.id);
+    assert.equal(typeof r.test.audio.stopChecked, "boolean", r.id);
+    assert(!r.test.audio.stopChecked || r.test.audio.checked, r.id);
+    if (r.test.audio.testedAt)
+      assert(Number.isFinite(Date.parse(r.test.audio.testedAt)), r.id);
+  }
   if (r.estimate) {
     const rates = JSON.parse(read("public/prices-" + r.estimate + ".json"))
       .rates[r.model];

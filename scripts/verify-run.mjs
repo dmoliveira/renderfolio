@@ -1,4 +1,5 @@
 import { embeddedReference } from "./asset-check.mjs";
+import { checkAudioTransport, installAudioMeter } from "./audio-transport.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
@@ -24,6 +25,7 @@ const browser = await chromium.launch({
 try {
   const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
   await page.addInitScript(probe);
+  if (id === "082" || id === "083") await page.addInitScript(installAudioMeter);
   await page.route("**/*", (route) => route.abort());
   const errors = new Set();
   const embedded =
@@ -112,6 +114,11 @@ try {
     ))
   )
     errors.add("Missing image");
+  let audio;
+  if (id === "082" || id === "083") {
+    audio = await checkAudioTransport(view, page, id);
+    for (const issue of audio.errors) errors.add(issue);
+  }
   const stats = await view.evaluate(() => window.__rfStats?.() || {});
   fs.writeFileSync(path.join(folder, "preview.jpg"), preview);
   fs.writeFileSync(
@@ -121,6 +128,15 @@ try {
         ...stats,
         browser: "Chromium " + browser.version(),
         visibleMs,
+        ...(audio
+          ? {
+              audio: {
+                checked: audio.checked,
+                stopChecked: audio.stopChecked ?? false,
+                testedAt: new Date().toISOString(),
+              },
+            }
+          : {}),
         errors: errors.size,
       },
       errors: [...errors],

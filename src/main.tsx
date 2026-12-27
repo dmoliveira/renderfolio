@@ -2420,6 +2420,16 @@ function App({ runs, prompts, progress }: Archive) {
                         fmt(detail.test?.visibleMs ?? detail.test?.canvasMs) +
                         " ms",
                       "Page errors": fmt(detail.test?.errors),
+                      ...(detail.test?.audio
+                        ? {
+                            "Audio output": detail.test.audio.checked
+                              ? "Passed"
+                              : "Not tested",
+                            "Audio stop": detail.test.audio.stopChecked
+                              ? "Passed"
+                              : "Not tested",
+                          }
+                        : {}),
                       "FPS (sample)": fmt(detail.test?.fps),
                       "Minimum FPS": fmt(detail.test?.minFps),
                       "Draws / frame": fmt(detail.test?.draws),

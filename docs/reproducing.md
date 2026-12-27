@@ -17,13 +17,13 @@ Open a result and choose **Download run**. Extract the ZIP and open `viewer.html
 
 ### Assets
 
-| Input | Location and use |
-| --- | --- |
-| Sprites | The [original fox and forest pack](../public/assets/015/forest.png) is the actual irregular 1536 × 1024 PNG. Suggested sound names printed on it are labels. |
+| Input            | Location and use                                                                                                                                                                            |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sprites          | The [original fox and forest pack](../public/assets/015/forest.png) is the actual irregular 1536 × 1024 PNG. Suggested sound names printed on it are labels.                                |
 | Reference panels | The [four contact sheets](reference-sheets.md) contain 12 panels each. `panel` in the index gives the one-based row and column for the starting panel. All models receive the entire sheet. |
-| Visual reasoning | Questions 774–783 and 787 have individual PNGs. The mirror image is a synthetic photograph. The other ten diagrams come from [a vector drawing script](../scripts/diagrams.mjs). |
-| Audio | Questions 874–883 have individual 24 kHz PCM WAVs. The [audio notes](fixtures/README.md) describe the fixed recordings and the signal generator. |
-| Other tasks | Instructions contain the necessary data, constraints or directions to create original material. No separate reference asset is needed. |
+| Visual reasoning | Questions 774–783 and 787 have individual PNGs. The mirror image is a synthetic photograph. The other ten diagrams come from [a vector drawing script](../scripts/diagrams.mjs).            |
+| Audio            | Questions 874–883 have individual 24 kHz PCM WAVs. The [audio notes](fixtures/README.md) describe the fixed recordings and the signal generator.                                            |
+| Other tasks      | Instructions contain the necessary data, constraints or directions to create original material. No separate reference asset is needed.                                                      |
 
 Use the distributed files for repeat trials. Regenerating stochastic media can produce different images, voices or acoustics. The generation notes support inspection and further experiments.
 
@@ -48,11 +48,13 @@ npm run check
 npm run dev
 ```
 
-For a copy of the current matrix, leave the iteration at 1. For a new benchmark in a clean fork, pass an explicit list of IDs after the model keys. Process prompts in batches suited to the available quota, disk and memory. The runner skips existing attempts without issuing a second request. Check the logs before relaunching after any interruption.
+For a copy of the current matrix, leave the iteration at 1. For a new benchmark in a clean fork, pass an explicit list of IDs after the model keys. Process prompts in batches suited to the available quota, disk and memory. The runner skips existing attempts without issuing a second request. It pauses after repeated missing outputs or a failed stream reporting an account limit, including HTTP 429 at the time limit. Check the logs before relaunching after any interruption.
 
 To test a locally generated `index.html` without submitting it, place the file in a fresh directory called `work` inside an empty temporary folder. Run `node scripts/verify-run.mjs /path/to/temporary-folder 059` from this checkout. This writes a private preview and validation report into that temporary folder. The viewer injects the registered input and engine for the given prompt. Open the temporary folder only in a trusted local environment.
 
 ## Measurements
+
+[Resumption notes](resumption-2026-12-27.md) describe the 27 December retries, audio checks and concurrency change.
 
 - The four-model track uses GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol and GPT-6.3 Astra at xhigh. Display order is a browsing preference. The specific model IDs are in the [runner](../scripts/record.py) and per-run metadata. Future provider changes behind an ID can affect exact reproducibility.
 - Original prompts 001–003 have no fixed clock. 004–014 have five minutes and 015 has ten. Grand Challenges 016–027 have ten minutes. 028–893 have five minutes. A time limit is a ceiling. A model may finish early.
@@ -60,8 +62,10 @@ To test a locally generated `index.html` without submitting it, place the file i
 - The timer starts at process launch. Inputs are pinned before launch. The browser check occurs after generation. A file saved before a timeout can be displayed if it passes. A partial usage figure is marked with an asterisk and can exclude the unfinished request. Missing counts stay empty. Costs use [the rate card](../public/prices-2026-12-25.json) and are estimates of API equivalents.
 - Source, prompt, engine and input digests support content verification. The collector compares each archived GPT working copy with the registered bytes before importing a result. The HTML is stored as JSON and displayed inside a scripts-only frame with no same-origin access. For PNGs and WAVs the viewer replaces quoted local file names with data URLs. The capture browser aborts external requests.
 - Most `source.json` files contain an HTML string. When a model embeds the exact input as base64, the file contains `assetBase64Parts`. Join those strings with the base64 encoding of the registered input, without a prefix or line breaks. This reconstructs the submitted HTML byte for byte. The [decoder](../src/source.js) is shared by the checks and gallery. Every source is checked against the original SHA-256.
-- The collector holds submissions with incomplete script tags before browser capture. The browser loads each new render at 960 × 540, checks for exceptions and a nonblank preview, and exercises basic game input. If the capture browser is busy, rerun the check with `python3 scripts/collect.py --refresh --workers 1 049` using the affected prompt ID. This reopens the saved file without asking the model for a new answer. Browser setup and screenshot timeouts are separate from generation limits. A passing render can still have incorrect calculations, incomplete interactions, a poor composition or missing sounds. Evaluate the actual result against the prompt.
+- The collector holds submissions with incomplete script tags before browser capture. The browser loads each new render at 960 × 540, checks for exceptions and a nonblank preview, and exercises basic game input. For Audio-Only Adventure and Visual Synthesizer, it also checks sound startup and stopping when it finds recognizable controls; the result records whether the audio and stop checks ran. If the capture browser is busy, rerun the check with `python3 scripts/collect.py --refresh --workers 1 049` using the affected prompt ID. This reopens the saved file without asking the model for a new answer. Browser setup and screenshot timeouts are separate from generation limits. A passing render can still have incorrect calculations, incomplete interactions, a poor composition or missing sounds. Evaluate the actual result against the prompt.
 - Public progress is a timestamped snapshot of the first four-model matrix. A held attempt has no playable submission. Prior historical records may include failed runs in History and Statistics. The public comparison grid excludes those errors. A retry uses the same task in a fresh folder. Its attempt number is shown separately from the iteration. A selected result’s time and cost describe that attempt.
+
+Run `node scripts/test-audio-transport.mjs` after installing Playwright Chromium to check the sound detector against a working tone, a silent failure and an unrecognized control. The browser is muted.
 
 ### Matched measurements
 

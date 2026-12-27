@@ -28,6 +28,9 @@ def failure(folder):
             f.seek(max(0, events.stat().st_size - 7000))
             tail = f.read().lower()
         for text, label in [
+            (b"429 too many requests", "HTTP 429"),
+            (b"httpstatuscode': 429", "HTTP 429"),
+            (b'httpstatuscode": 429', "HTTP 429"),
             (b"403 forbidden", "HTTP 403"),
             (b"401 unauthorized", "HTTP 401"),
             (b"usage limit", "usage limit"),

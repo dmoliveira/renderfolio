@@ -52,6 +52,7 @@ export type Run = {
     draws?: number;
     triangles?: number;
     errors: number;
+    audio?: { checked: boolean; stopChecked: boolean; testedAt?: string };
     firstError?: string;
     browser: string;
   };

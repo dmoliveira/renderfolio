@@ -29,7 +29,12 @@
   "test": {
     "browser": "Chromium 161.0.8219.4",
     "visibleMs": 104,
-    "errors": 0
+    "errors": 0,
+    "audio": {
+      "checked": true,
+      "stopChecked": true,
+      "testedAt": "2026-12-27T00:45:12+00:00"
+    }
   },
   "savedSeconds": 245.02,
   "estimate": "2026-12-25"
