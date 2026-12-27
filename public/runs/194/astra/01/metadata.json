@@ -1,0 +1,50 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "194",
+  "started": "2026-12-27T13:15:48.156431+00:00",
+  "promptHash": "a7f5f8462947d56753e130700a835955ebc835f17130e44bda461a7c486a5521",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 2,
+  "hostCores": 18,
+  "hostLoad1": 132.09,
+  "hostLoadOverride": true,
+  "capture": "Codex CLI stream",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.05,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 13,
+  "input": 335469,
+  "output": 8968,
+  "cached": 314030,
+  "reasoning": 1344,
+  "total": 344437,
+  "calls": 10,
+  "cost": 0.655844,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "194/astra/01",
+  "iteration": 1,
+  "bytes": 14518,
+  "lines": 225,
+  "sha256": "0bbd0ac6bb48392d8d66cbace1a2e7e162cd7f6c025ad83d8cf4e6e6712a8ef6",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 2888,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Bolt alignment",
+        "status": "passed",
+        "testedAt": "2026-12-27T13:30:09.452Z"
+      }
+    ]
+  },
+  "savedSeconds": 290.19,
+  "estimate": "2026-12-25"
+}

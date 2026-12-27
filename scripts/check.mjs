@@ -117,6 +117,20 @@ for (const r of runs) {
     assert.equal(typeof r.test.performanceReliable, "boolean", r.id);
   if (r.test?.captureMode !== undefined)
     assert.equal(typeof r.test.captureMode, "string", r.id);
+  if (r.test?.checks !== undefined) {
+    assert(Array.isArray(r.test.checks), r.id);
+    const checkNames = new Set();
+    for (const check of r.test.checks) {
+      assert.equal(typeof check.name, "string", r.id);
+      assert(check.name.trim() && !checkNames.has(check.name), r.id);
+      checkNames.add(check.name);
+      assert(["passed", "failed", "inconclusive"].includes(check.status), r.id);
+      if (check.testedAt !== undefined) {
+        assert.equal(typeof check.testedAt, "string", r.id);
+        assert(Number.isFinite(Date.parse(check.testedAt)), r.id);
+      }
+    }
+  }
   if (r.test?.audio) {
     assert.equal(typeof r.test.audio.checked, "boolean", r.id);
     assert.equal(typeof r.test.audio.stopChecked, "boolean", r.id);

@@ -39,3 +39,7 @@ A progress-only Pages deployment timed out while syncing the growing site. The d
 The [187–190 batch report](benchmark-batch-187-190-2026-12-27.md) records all 16 verified results and the preserved Luna retry. Expression and wing-cover controls were exercised for each model.
 
 The queue continued with prompts 191–194 after the 187–190 batch was validated.
+
+The [191–194 batch report](benchmark-batch-191-194-2026-12-27.md) records the 16 verified results and the preserved Luna turtle retry. All four locks passed a targeted blocked-versus-aligned interaction check; the check is recorded in each run's metadata.
+
+The queue continued with prompts 195–198 after the 191–194 batch was validated.

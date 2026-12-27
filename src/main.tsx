@@ -2453,6 +2453,16 @@ function App({ runs, prompts, progress }: Archive) {
                         fmt(detail.test?.visibleMs ?? detail.test?.canvasMs) +
                         " ms",
                       "Page errors": fmt(detail.test?.errors),
+                      ...Object.fromEntries(
+                        (detail.test?.checks ?? []).map((check) => [
+                          `Check: ${check.name}`,
+                          check.status === "passed"
+                            ? "Passed"
+                            : check.status === "failed"
+                              ? "Failed"
+                              : "Inconclusive",
+                        ]),
+                      ),
                       ...(detail.test?.captureMode
                         ? { "Capture mode": detail.test.captureMode }
                         : {}),

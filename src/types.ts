@@ -56,6 +56,11 @@ export type Run = {
     minFps?: number;
     performanceReliable?: boolean;
     captureMode?: string;
+    checks?: {
+      name: string;
+      status: "passed" | "failed" | "inconclusive";
+      testedAt?: string;
+    }[];
     draws?: number;
     triangles?: number;
     errors: number;
