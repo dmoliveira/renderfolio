@@ -1,6 +1,6 @@
 # Four-model benchmark
 
-Snapshot from 2026-12-27 03:06 UTC. **1,336 of 3,572 verified** across 893 prompts. [Compare the 330 complete sets](https://dmoliveira.github.io/renderfolio/?tab=Prompts&status=complete) or inspect the [full matrix](https://dmoliveira.github.io/renderfolio/?tab=Progress).
+Snapshot from 2026-12-27 03:12 UTC. **1,339 of 3,572 verified** across 893 prompts. [Compare the 332 complete sets](https://dmoliveira.github.io/renderfolio/?tab=Prompts&status=complete) or inspect the [full matrix](https://dmoliveira.github.io/renderfolio/?tab=Progress).
 
 ## Coverage
 
@@ -8,21 +8,21 @@ Each prompt has one slot per version at xhigh. A fresh attempt after an error st
 
 | Model | Verified | On first try | Awaiting check | Running | Held | Queued |
 | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna | 335 | 322 | 0 | 2 | 1 | 555 |
-| gpt-6.1-terra | 336 | 333 | 0 | 0 | 0 | 557 |
-| gpt-6.2-sol | 333 | 319 | 0 | 1 | 0 | 559 |
-| gpt-6.3-astra | 332 | 324 | 0 | 1 | 0 | 560 |
+| gpt-6-luna | 336 | 322 | 0 | 1 | 2 | 554 |
+| gpt-6.1-terra | 336 | 333 | 0 | 1 | 0 | 556 |
+| gpt-6.2-sol | 334 | 320 | 0 | 1 | 0 | 558 |
+| gpt-6.3-astra | 333 | 325 | 0 | 1 | 0 | 559 |
 
 ## First attempts with a five-minute limit
 
-All four models received the same inputs on **301 shared prompts** in the expanded suite. Each had five minutes at xhigh. This comparison retains timeouts and held first attempts even if a later retry passed. It excludes incomplete groups, mismatched settings and collection errors. A file can pass the browser check even if time ran out while its author was working.
+All four models received the same inputs on **302 shared prompts** in the expanded suite. Each had five minutes at xhigh. This comparison retains timeouts and held first attempts even if a later retry passed. It excludes incomplete groups, mismatched settings and collection errors. A file can pass the browser check even if time ran out while its author was working.
 
 | Model | Verified on normal exit | Verified at limit | Held | Verified total |
 | --- | --- | --- | --- | --- |
-| gpt-6-luna | 113 | 173 | 15 | 286/301 (95.0%) |
-| gpt-6.1-terra | 289 | 10 | 2 | 299/301 (99.3%) |
-| gpt-6.2-sol | 141 | 146 | 14 | 287/301 (95.3%) |
-| gpt-6.3-astra | 170 | 126 | 5 | 296/301 (98.3%) |
+| gpt-6-luna | 113 | 174 | 15 | 287/302 (95.0%) |
+| gpt-6.1-terra | 289 | 11 | 2 | 300/302 (99.3%) |
+| gpt-6.2-sol | 141 | 147 | 14 | 288/302 (95.4%) |
+| gpt-6.3-astra | 170 | 127 | 5 | 297/302 (98.3%) |
 
 ## Work across all finished attempts
 
@@ -30,10 +30,10 @@ Counts below include failed and superseded attempts. An interrupted run can stil
 
 | Model | Finished | Retries | Held attempts | At limit | Hours | Tokens | Partial | Missing usage | Priced | Est. USD |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna | 353 | 16 | 18 | 210 | 28.82 | 83,581,497 | 200 | 8 | 345 | ≈ $3.813 |
+| gpt-6-luna | 355 | 17 | 19 | 212 | 28.99 | 83,885,437 | 202 | 8 | 347 | ≈ $3.831 |
 | gpt-6.1-terra | 339 | 3 | 3 | 13 | 18.08 | 56,663,733 | 13 | 0 | 339 | ≈ $21.218 |
-| gpt-6.2-sol | 349 | 16 | 16 | 166 | 30.13 | 214,005,211 | 157 | 4 | 345 | ≈ $78.465 |
-| gpt-6.3-astra | 340 | 8 | 8 | 133 | 29.14 | 124,327,217 | 127 | 8 | 332 | ≈ $251.770 |
+| gpt-6.2-sol | 350 | 16 | 16 | 167 | 30.21 | 214,260,203 | 158 | 4 | 346 | ≈ $78.625 |
+| gpt-6.3-astra | 341 | 8 | 8 | 134 | 29.22 | 124,410,641 | 128 | 8 | 333 | ≈ $252.256 |
 
 ## Matched first attempts
 
@@ -65,7 +65,7 @@ On 51 of those prompts the CLI also recorded distinct cumulative usage updates. 
 | [Games](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Games) | 7 | 7 | 7 | 7 | 7 | 7 |
 | [Art](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Art) | 5 | 5 | 5 | 5 | 5 | 5 |
 | [Grand Challenges](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Grand%20Challenges) | 12 | 12 | 12 | 12 | 12 | 12 |
-| [Creative challenges](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Creative%20challenges) | 96 | 90 | 92 | 91 | 91 | 89 |
+| [Creative challenges](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Creative%20challenges) | 96 | 91 | 92 | 92 | 92 | 91 |
 | [Visual art and motion](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Visual%20art%20and%20motion) | 50 | 50 | 50 | 50 | 50 | 50 |
 | [3D objects and materials](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=3D%20objects%20and%20materials) | 50 | 7 | 6 | 6 | 6 | 6 |
 | [3D worlds](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=3D%20worlds) | 80 | 3 | 3 | 3 | 3 | 3 |
