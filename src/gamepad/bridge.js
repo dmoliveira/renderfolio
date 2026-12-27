@@ -23,8 +23,10 @@
     "choice1",
     "choice2",
     "choice3",
+    "choice4",
     "test",
     "play",
+    "commit",
   ]);
   const names = { Space: " ", ShiftLeft: "Shift" };
   const held = new Map();
@@ -196,8 +198,8 @@
     if (Boolean(state) === down) return;
     if (down) {
       const name = code.slice(1);
-      const choice = /^choice([1-3])$/.exec(name);
-      // Resolve the three fixed choice positions only. The parent cannot send
+      const choice = /^choice([1-4])$/.exec(name);
+      // Resolve four fixed choice positions only. The parent cannot send
       // an arbitrary selector, and the model's original DOM remains unchanged.
       const button =
         code === "Click"

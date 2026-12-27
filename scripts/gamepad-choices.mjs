@@ -72,8 +72,34 @@ try {
   const meadow = await view("112/terra/01");
   await tap(1);
   await meadow.getByText("TEST IN PROGRESS", { exact: true }).waitFor();
-  assert.equal(errors.length, 0, errors.join(", "));
+  const morph = await view("112/sol/01");
+  await tap(1);
+  await morph.locator("#playback").waitFor({ state: "visible" });
+  const arena = await view("112/astra/01");
+  await tap(1);
+  await arena.getByText("TRIAL LIVE", { exact: true }).waitFor();
+  await tap(1);
+  await arena.getByText("PAUSED", { exact: true }).waitFor();
   console.log("creature trials and replay controls changed game state");
+  const council = await view("113/luna/01");
+  const councilTurn = await council.locator("#turn").textContent();
+  await tap(1);
+  await council.waitForFunction(
+    (value) => document.querySelector("#turn").textContent !== value,
+    councilTurn,
+  );
+  const sharing = await view("113/terra/01");
+  for (let choice = 0; choice < 4; choice++) {
+    const turn = await sharing.locator("#turn").textContent();
+    assert(await sharing.locator(".actions > button").nth(choice).isEnabled());
+    await tap(choice);
+    await sharing.waitForFunction(
+      (value) => document.querySelector("#turn").textContent !== value,
+      turn,
+    );
+  }
+  assert.equal(errors.length, 0, errors.join(", "));
+  console.log("resource actions and trade advanced the turn");
 } finally {
   await browser.close();
 }

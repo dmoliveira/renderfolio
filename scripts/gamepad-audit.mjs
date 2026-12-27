@@ -35,7 +35,7 @@ try {
   // Exercise gated actions in a real game state. Use normal clicks to
   // open help, enable audio, or create history. Never edit the submission.
   const selector = (code) => {
-    const choice = /^#choice([1-3])$/.exec(code);
+    const choice = /^#choice([1-4])$/.exec(code);
     return choice
       ? `.actions > button:nth-of-type(${choice[1]})`
       : "button" + code;
