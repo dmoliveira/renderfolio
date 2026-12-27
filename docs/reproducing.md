@@ -66,6 +66,7 @@ To test a locally generated `index.html` without submitting it, place the file i
 - Public progress is a timestamped snapshot of the first four-model matrix. A held attempt has no playable submission. Prior historical records may include failed runs in History and Statistics. The public comparison grid excludes those errors. A retry uses the same task in a fresh folder. Its attempt number is shown separately from the iteration. A selected result’s time and cost describe that attempt.
 
 Run `node scripts/test-audio-transport.mjs` after installing Playwright Chromium to check the sound detector against a working tone, a silent failure and an unrecognized control. The browser is muted.
+To repeat a saved run's sound check, pass its ID to `node scripts/check-audio-run.mjs 100/luna/01`. The command reports when it cannot identify the controls and leaves the saved submission and metadata unchanged.
 
 ### Matched measurements
 
