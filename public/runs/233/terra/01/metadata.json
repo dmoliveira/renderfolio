@@ -1,0 +1,53 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "233",
+  "started": "2026-12-27T17:57:45.475860+00:00",
+  "promptHash": "60125017a74018780abc7db272c8a1f4d1f7cf3ee29437d06dcac9f48a7c8ffe",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 10.07,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 176.36,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 8,
+  "input": 172261,
+  "output": 8596,
+  "cached": 153509,
+  "reasoning": 1310,
+  "total": 180857,
+  "calls": 7,
+  "cost": 0.06940745,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "233/terra/01",
+  "iteration": 1,
+  "bytes": 18177,
+  "lines": 66,
+  "sha256": "a2578c542c8d2e3d1ce5c0a539bbd596bd5eec73a5cafe0a382b1982f998f308",
+  "test": {
+    "frames": 164,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 2526,
+    "triangles": 106104,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 176,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Boat forward and home navigation",
+        "status": "passed",
+        "testedAt": "2026-12-27T18:14:24.900Z"
+      }
+    ]
+  },
+  "savedSeconds": 158.7,
+  "estimate": "2026-12-25"
+}

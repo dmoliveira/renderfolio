@@ -1,0 +1,53 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "231",
+  "started": "2026-12-27T17:49:25.399891+00:00",
+  "promptHash": "b68eb0c803c42ee213be017dc64b17be01513e4076b96a9855a691b2a83886f9",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 17.92,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 293.12,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 22,
+  "input": 679466,
+  "output": 9955,
+  "cached": 643553,
+  "reasoning": 1115,
+  "total": 689421,
+  "calls": 19,
+  "cost": 0.9429252,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "231/astra/01",
+  "iteration": 1,
+  "bytes": 15526,
+  "lines": 204,
+  "sha256": "bbf439a46442177937d8031f95b8b9eb8eb371609c8ab78be6dfb41b388508ca",
+  "test": {
+    "frames": 166,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 36,
+    "triangles": 530224,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 569,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Low and high viewpoints",
+        "status": "passed",
+        "testedAt": "2026-12-27T18:12:06.228Z"
+      }
+    ]
+  },
+  "savedSeconds": 282.8,
+  "estimate": "2026-12-25"
+}

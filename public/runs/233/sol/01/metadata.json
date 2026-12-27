@@ -1,0 +1,53 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "233",
+  "started": "2026-12-27T17:59:19.958915+00:00",
+  "promptHash": "60125017a74018780abc7db272c8a1f4d1f7cf3ee29437d06dcac9f48a7c8ffe",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 7.6,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 294.97,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 28,
+  "input": 759965,
+  "output": 12858,
+  "cached": 733174,
+  "reasoning": 1193,
+  "total": 772823,
+  "calls": 44,
+  "cost": 0.2554794,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "233/sol/01",
+  "iteration": 1,
+  "bytes": 16344,
+  "lines": 396,
+  "sha256": "357adf206ebc218e87b5affe068fabd91f18dd10101876081fb02b6c4d5ef0ab",
+  "test": {
+    "frames": 167,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 153,
+    "triangles": 790066,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 537,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Boat forward and home navigation",
+        "status": "passed",
+        "testedAt": "2026-12-27T18:14:24.900Z"
+      }
+    ]
+  },
+  "savedSeconds": 285.76,
+  "estimate": "2026-12-25"
+}
