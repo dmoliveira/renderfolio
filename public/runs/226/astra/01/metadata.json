@@ -1,0 +1,53 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "226",
+  "started": "2026-12-27T16:53:51.829952+00:00",
+  "promptHash": "9acf59a1756cb44a26d18ce154bc412044e71f7cdadeb01b626d5c2d775fd717",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 10.94,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 296.7,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 24,
+  "input": 553807,
+  "output": 10813,
+  "cached": 522223,
+  "reasoning": 1113,
+  "total": 564620,
+  "calls": 20,
+  "cost": 0.8940812,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "226/astra/01",
+  "iteration": 1,
+  "bytes": 16688,
+  "lines": 277,
+  "sha256": "42cb5ce484e1309110d19a2ec75e8b88fff830a1e54ce559b3aef2e2fba66628",
+  "test": {
+    "frames": 167,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 139,
+    "triangles": 928057,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 504,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Forward and home navigation",
+        "status": "passed",
+        "testedAt": "2026-12-27T17:11:41.832Z"
+      }
+    ]
+  },
+  "savedSeconds": 282.12,
+  "estimate": "2026-12-25"
+}

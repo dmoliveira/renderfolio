@@ -1,0 +1,48 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "223",
+  "started": "2026-12-27T16:44:02.471558+00:00",
+  "promptHash": "cbc7c8f503c2149bfe6e2e006f113c226e87e3878e9f92a6b9158d03cbf96ce0",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 7.15,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 293.89,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 26,
+  "input": 778317,
+  "output": 11767,
+  "cached": 750695,
+  "reasoning": 1292,
+  "total": 790084,
+  "calls": 37,
+  "cost": 0.2479835,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "223/sol/01",
+  "iteration": 1,
+  "bytes": 18498,
+  "lines": 387,
+  "sha256": "99d45ff2a91cd335891b4b00180bc059236e91efe395fb0853203dc8c880b243",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 656,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Cutaway depth and reset",
+        "status": "passed",
+        "testedAt": "2026-12-27T17:09:20.717Z"
+      }
+    ]
+  },
+  "savedSeconds": 288.45,
+  "estimate": "2026-12-25"
+}

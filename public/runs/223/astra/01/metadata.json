@@ -1,0 +1,53 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "223",
+  "started": "2026-12-27T16:44:02.468307+00:00",
+  "promptHash": "cbc7c8f503c2149bfe6e2e006f113c226e87e3878e9f92a6b9158d03cbf96ce0",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 7.15,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 299.91,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 22,
+  "input": 501294,
+  "output": 11186,
+  "cached": 481742,
+  "reasoning": 1186,
+  "total": 512480,
+  "calls": 21,
+  "cost": 0.7965528,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "223/astra/01",
+  "iteration": 1,
+  "bytes": 18405,
+  "lines": 161,
+  "sha256": "1d198ed48be760249f7c7a4d6678c533446e270d63df8925e0c04961fd2f46a8",
+  "test": {
+    "frames": 164,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 545,
+    "triangles": 82608,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 691,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Cutaway depth and reset",
+        "status": "passed",
+        "testedAt": "2026-12-27T17:09:20.717Z"
+      }
+    ]
+  },
+  "savedSeconds": 293.11,
+  "estimate": "2026-12-25"
+}
