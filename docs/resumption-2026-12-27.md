@@ -21,3 +21,5 @@ The recorder can also use `--wait-for-load` to retain the next queued attempt an
 For an explicitly chosen bounded pilot, `--allow-busy-host` overrides the load guard. Each new attempt records the worker limit, logical core count, one-minute host load at start and whether the guard was overridden. Elevated load or a different worker count can affect generation time and should be considered when comparing results.
 
 The two Luna retries on prompts 181 and 182 were run with two workers under an explicitly recorded busy-host override. Both saved incomplete scripts and remain held. A separate matched ten-minute repeat uses an exact, separately stored prompt for all four models; it does not replace the five-minute results.
+
+The [matched ten-minute violin report](violin-10m-2026-12-27.md) records each model’s partial usage, estimated cost and host conditions.

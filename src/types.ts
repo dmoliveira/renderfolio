@@ -54,6 +54,7 @@ export type Run = {
     visibleMs?: number;
     fps?: number;
     minFps?: number;
+    performanceReliable?: boolean;
     draws?: number;
     triangles?: number;
     errors: number;

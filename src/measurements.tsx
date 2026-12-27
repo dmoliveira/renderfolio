@@ -85,6 +85,10 @@ function exportRows(rows: Run[], tasks: Map<string, Prompt>) {
     "total",
     "calls",
     "usageReports",
+    "workerLimit",
+    "hostCores",
+    "hostLoad1",
+    "hostLoadOverride",
     "partialUsage",
     "cost",
     "estimate",
@@ -98,7 +102,16 @@ function exportRows(rows: Run[], tasks: Map<string, Prompt>) {
     "sha256",
   ];
   const table = [
-    ["title", "area", "topic", "playable", "browser_errors", "fps", ...fields],
+    [
+      "title",
+      "area",
+      "topic",
+      "playable",
+      "browser_errors",
+      "fps",
+      "fps_reliable",
+      ...fields,
+    ],
     ...rows.map((r) => {
       const p = tasks.get(r.prompt)!;
       return [
@@ -107,7 +120,8 @@ function exportRows(rows: Run[], tasks: Map<string, Prompt>) {
         p.subclass,
         playable(r),
         r.test?.errors,
-        r.test?.fps,
+        r.test?.performanceReliable === false ? null : r.test?.fps,
+        r.test?.performanceReliable,
         ...fields.map((k) =>
           k === "attempt" && r.agent === "Codex" ? (r.attempt ?? 1) : r[k],
         ),

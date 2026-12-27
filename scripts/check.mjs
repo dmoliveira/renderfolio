@@ -113,6 +113,8 @@ for (const r of runs) {
   if (r.agentVersion)
     assert.match(r.agentVersion, /^\d+\.\d+\.\d+(?:[-.][a-zA-Z0-9]+)*$/);
   if (r.inputMode) assert.ok(r.assetHash);
+  if (r.test?.performanceReliable !== undefined)
+    assert.equal(typeof r.test.performanceReliable, "boolean", r.id);
   if (r.test?.audio) {
     assert.equal(typeof r.test.audio.checked, "boolean", r.id);
     assert.equal(typeof r.test.audio.stopChecked, "boolean", r.id);

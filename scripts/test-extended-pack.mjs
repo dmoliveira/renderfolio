@@ -44,7 +44,7 @@ const run = {
   promptHash: hash(promptText),
   limitSeconds: 600,
   sha256: hash(source),
-  test: { errors: 0 },
+  test: { errors: 0, performanceReliable: false },
 };
 const browser = await chromium.launch({
   args: [...browserArgs, "--mute-audio"],
@@ -90,6 +90,7 @@ try {
   await compare.goto(base + "?prompt=181&detail=181/luna/02", {
     waitUntil: "domcontentloaded",
   });
+  await compare.getByText(/Frame-rate measurements are omitted/).waitFor();
   await compare.getByText("Ten-minute prompt and conditions").click();
   await compare
     .getByText(/This separate iteration uses a ten-minute limit/)

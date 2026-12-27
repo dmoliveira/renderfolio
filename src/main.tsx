@@ -2041,7 +2041,9 @@ function App({ runs, prompts, progress }: Archive) {
                                 r.reasoning,
                                 r.total,
                                 r.cost,
-                                r.test?.fps,
+                                r.test?.performanceReliable === false
+                                  ? null
+                                  : r.test?.fps,
                                 r.test?.errors,
                               ].map((v, i) => (
                                 <td key={i}>{fmt(v)}</td>
@@ -2363,6 +2365,12 @@ function App({ runs, prompts, progress }: Archive) {
                       <div className="prompt-text">{detail.promptText}</div>
                     </details>
                   )}
+                  {detail.test?.performanceReliable === false && (
+                    <p>
+                      Frame-rate measurements are omitted because the browser
+                      capture ran under heavy system load.
+                    </p>
+                  )}
                   {detail.estimate && (
                     <p>
                       Estimated API cost uses{" "}
@@ -2455,8 +2463,14 @@ function App({ runs, prompts, progress }: Archive) {
                               : "Not tested",
                           }
                         : {}),
-                      "FPS (sample)": fmt(detail.test?.fps),
-                      "Minimum FPS": fmt(detail.test?.minFps),
+                      "FPS (sample)":
+                        detail.test?.performanceReliable === false
+                          ? "Not comparable"
+                          : fmt(detail.test?.fps),
+                      "Minimum FPS":
+                        detail.test?.performanceReliable === false
+                          ? "Not comparable"
+                          : fmt(detail.test?.minFps),
                       "Draws / frame": fmt(detail.test?.draws),
                       "Triangles / frame": fmt(detail.test?.triangles),
                     }).map(([k, v]) => (
