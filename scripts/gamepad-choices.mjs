@@ -146,6 +146,19 @@ try {
   await relay.getByText("1 / 2", { exact: true }).waitFor();
   await tap(2);
   await relay.getByText("0 / 2", { exact: true }).waitFor();
+  const reactor = await view("114/astra/01");
+  await send([15], undefined, 1, 25);
+  await send();
+  await tap(1);
+  await reactor
+    .locator(".label strong")
+    .getByText("02", { exact: true })
+    .waitFor();
+  await tap(2);
+  await reactor
+    .locator(".label strong")
+    .getByText("01", { exact: true })
+    .waitFor();
   assert.equal(errors.length, 0, errors.join(", "));
   console.log("time-rewind and clearing recording changed game state");
 } finally {
