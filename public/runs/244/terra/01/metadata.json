@@ -1,0 +1,58 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "244",
+  "started": "2026-12-28T02:03:40.076289+00:00",
+  "promptHash": "99a90d12122f2f0dedeacd22c1b160580b97a7d65b9fec193703480c7509a85b",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 51.31,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 266.01,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 11,
+  "input": 303170,
+  "output": 11027,
+  "cached": 276949,
+  "reasoning": 3647,
+  "total": 314197,
+  "calls": 9,
+  "cost": 0.09520345,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "244/terra/01",
+  "iteration": 1,
+  "bytes": 16108,
+  "lines": 83,
+  "sha256": "74963964881282b2ab297bf28ae24ce4767363ce7f69a74aed395547cd3064d6",
+  "test": {
+    "frames": 169,
+    "fps": 59.3,
+    "minFps": 20,
+    "draws": 1334,
+    "triangles": 23176,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1341,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Forward and home navigation",
+        "status": "passed",
+        "testedAt": "2026-12-28T02:40:31.676Z"
+      },
+      {
+        "name": "Lighthouse ascent under forward input",
+        "status": "passed",
+        "testedAt": "2026-12-28T02:41:19.899Z"
+      }
+    ]
+  },
+  "savedSeconds": 253.48,
+  "estimate": "2026-12-25"
+}

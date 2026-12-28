@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "243",
+  "started": "2026-12-28T01:24:24.318925+00:00",
+  "promptHash": "8b5651f6ee6af184468ddfc70d70d94576475539713584ed8e5e22d160e8a98f",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 53.83,
+  "capture": "Codex CLI stream",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.03,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 12,
+  "partialUsage": true,
+  "input": 276916,
+  "output": 7258,
+  "cached": 256756,
+  "reasoning": 931,
+  "total": 284174,
+  "calls": 11,
+  "cost": 0.5543024,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "243/astra/01",
+  "iteration": 1,
+  "bytes": 10883,
+  "lines": 73,
+  "sha256": "50cdfb4e27acd4b081320071bfbda61918e5eaaf59e327514d7e2991aaae1262",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1116,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Forward and home navigation",
+        "status": "passed",
+        "testedAt": "2026-12-28T02:39:52.946Z"
+      },
+      {
+        "name": "Three gallery views and home",
+        "status": "passed",
+        "testedAt": "2026-12-28T02:42:03.028Z"
+      }
+    ]
+  },
+  "savedSeconds": 290.62,
+  "estimate": "2026-12-25"
+}
