@@ -10,10 +10,12 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import matched
 import progress
 import record
 import retry
@@ -120,6 +122,39 @@ class ExtendedWindowTests(unittest.TestCase):
             )
 
 
+class TimingTests(unittest.TestCase):
+    def test_wall_elapsed_preserves_a_sleep_gap(self):
+        start = datetime(2026, 12, 28, tzinfo=timezone.utc)
+        result = record.timing_fields(start, start + timedelta(seconds=336.36), 300.01)
+        self.assertEqual(result, {"seconds": 300.01, "wallSeconds": 336.36})
+        self.assertFalse(record.comparable_timing(result))
+
+    def test_backward_wall_clock_is_flagged(self):
+        start = datetime(2026, 12, 28, tzinfo=timezone.utc)
+        result = record.timing_fields(start, start - timedelta(seconds=1), 12.5)
+        self.assertEqual(result, {"seconds": 12.5, "wallClockAdjusted": True})
+        self.assertFalse(record.comparable_timing(result))
+
+    def test_matched_group_excludes_observed_clock_gap(self):
+        task = {"id": "999", "hash": "prompt"}
+        runs = []
+        for family in progress.FAMILIES:
+            runs.append({
+                "id": f"999/{family}/01", "prompt": "999", "model": record.models[family],
+                "effort": "xhigh", "exit": 0, "test": {"errors": 0},
+                "promptHash": "prompt", "input": 10, "output": 10, "cached": 0,
+                "total": 20, "cost": 0.01, "capture": "Codex CLI stream",
+                "limitSeconds": 300, "agent": "Codex", "usageReports": 1,
+                "seconds": 300.0, "wallSeconds": 300.0,
+            })
+        archive = {"prompts": [task], "runs": runs}
+        self.assertEqual(len(list(matched.matches(archive))), 1)
+        runs[2]["wallSeconds"] = 336.0
+        self.assertEqual(len(list(matched.matches(archive))), 0)
+        del runs[2]["wallSeconds"]
+        self.assertEqual(len(list(matched.matches(archive))), 1)
+
+
 class DiskLaunchReserveTests(unittest.TestCase):
     def test_launch_buffer_can_exceed_running_stop_reserve(self):
         usage = SimpleNamespace(free=10 * 1024**3)
@@ -219,6 +254,7 @@ class ActiveDiskGuardTests(unittest.TestCase):
             saved = json.loads((folder / "record.json").read_text())
             held = json.loads((folder / "held.json").read_text())
             self.assertEqual(saved["interruption"], "Low disk space")
+            self.assertGreaterEqual(saved["wallSeconds"], 0)
             self.assertNotEqual(saved["exit"], 0)
             self.assertEqual(held["reason"], "interrupted: low disk space")
             self.assertEqual(source.read_text(), "<html>partial</html>")

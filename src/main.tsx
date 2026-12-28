@@ -2417,6 +2417,17 @@ function App({ runs, prompts, progress }: Archive) {
                       Effort: detail.effort,
                       "UTC start": detail.started.slice(0, 19),
                       "Agent elapsed": detail.seconds + " s",
+                      ...(detail.wallSeconds != null
+                        ? {
+                            [detail.wallSecondsEstimated
+                              ? "Wall elapsed (estimated)"
+                              : "Wall elapsed"]: detail.wallSeconds + " s",
+                          }
+                        : {}),
+                      ...(detail.wallClockAdjusted
+                        ? { "Wall clock": "Moved backward; duration unavailable" }
+                        : {}),
+                      ...(detail.timingNote ? { "Timing note": detail.timingNote } : {}),
                       ...(detail.firstOutput != null
                         ? { "First output": detail.firstOutput + " s" }
                         : {}),

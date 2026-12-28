@@ -10,7 +10,7 @@ import json
 import sys
 
 from progress import FAMILIES
-from record import ROOT, models
+from record import ROOT, comparable_timing, models
 
 
 def matches(archive, require_reports=True):
@@ -21,6 +21,7 @@ def matches(archive, require_reports=True):
             r
             and r["model"] == models[family]
             and r["effort"] == "xhigh"
+            and comparable_timing(r)
             and r.get("attempt", 1) == 1
             and r.get("exit") == 0
             and not r.get("interruption")

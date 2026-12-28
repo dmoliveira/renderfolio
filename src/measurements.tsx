@@ -1,5 +1,6 @@
 import { Download, Equal, History, Timer } from "lucide-react";
 import { families, type Matrix, type Run, type Prompt } from "./types";
+import { comparableTiming } from "./timing.js";
 
 export const playable = (run: Run) => !run.missing && !run.test?.errors;
 const count = (n: number) =>
@@ -37,6 +38,7 @@ export function matchedIDs(
           r &&
           r.model === matrix.models[families[i]] &&
           r.effort === "xhigh" &&
+          comparableTiming(r) &&
           (r.attempt ?? 1) === 1 &&
           r.exit === 0 &&
           !r.interruption &&
@@ -77,6 +79,10 @@ function exportRows(rows: Run[], tasks: Map<string, Prompt>) {
     "variant",
     "limitSeconds",
     "seconds",
+    "wallSeconds",
+    "wallSecondsEstimated",
+    "wallClockAdjusted",
+    "timingNote",
     "savedSeconds",
     "input",
     "cached",
@@ -222,9 +228,10 @@ export function Measurements({
           <h2>Median per prompt</h2>
           <p>
             Each model finished the same {distinct} prompts at xhigh. This
-            sample excludes timeouts, retries, missing prices and browser
-            failures. It measures resource use among successful deliveries. It
-            does not score quality.
+            sample excludes timeouts, retries, missing prices, browser failures
+            and recorded wall-clock gaps over five seconds. Older runs may not
+            have wall-clock measurements. It measures resource use among
+            successful deliveries. It does not score quality.
           </p>
           {runs.length > 0 && (
             <div className="medians">

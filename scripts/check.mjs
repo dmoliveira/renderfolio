@@ -113,6 +113,16 @@ for (const r of runs) {
   if (r.agentVersion)
     assert.match(r.agentVersion, /^\d+\.\d+\.\d+(?:[-.][a-zA-Z0-9]+)*$/);
   if (r.inputMode) assert.ok(r.assetHash);
+  if (r.wallSeconds !== undefined)
+    assert(Number.isFinite(r.wallSeconds) && r.wallSeconds >= 0, r.id);
+  if (r.wallSecondsEstimated !== undefined) {
+    assert.equal(typeof r.wallSecondsEstimated, "boolean", r.id);
+    assert(r.wallSeconds !== undefined, r.id);
+  }
+  if (r.wallClockAdjusted !== undefined)
+    assert.equal(typeof r.wallClockAdjusted, "boolean", r.id);
+  if (r.timingNote !== undefined)
+    assert(typeof r.timingNote === "string" && r.timingNote.trim(), r.id);
   if (r.test?.performanceReliable !== undefined)
     assert.equal(typeof r.test.performanceReliable, "boolean", r.id);
   if (r.test?.captureMode !== undefined)

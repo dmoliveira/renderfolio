@@ -69,6 +69,26 @@ def copy_input(file, work):
         shutil.copy(file, work / file.name)
 
 
+def timing_fields(started, finished, monotonic_seconds):
+    """Retain both clocks so suspension and wall-clock corrections are visible."""
+    result = {"seconds": round(monotonic_seconds, 2)}
+    wall = (finished - started).total_seconds()
+    if wall >= 0:
+        result["wallSeconds"] = round(wall, 2)
+    else:
+        result["wallClockAdjusted"] = True
+    return result
+
+
+def comparable_timing(data):
+    """Exclude observed wall-clock gaps while retaining older unknown records."""
+    if data.get("wallClockAdjusted"):
+        return False
+    wall = data.get("wallSeconds")
+    elapsed = data.get("seconds")
+    return wall is None or (elapsed is not None and abs(wall - elapsed) <= 5)
+
+
 def disk_reserve_available(minimum=None):
     """Check the volume used for an attempt's working files and logs."""
     reserve = FREE_RESERVE if minimum is None else max(FREE_RESERVE, minimum)
@@ -256,12 +276,13 @@ def run(
         cmd = [sys.executable, str(ROOT / "scripts/codex_stream.py"), model]
         if "asset" in task and asset.suffix == ".png":
             cmd.append(asset.name)
+    started_wall = datetime.datetime.now(datetime.timezone.utc)
     start = time.monotonic()
     meta = {
         "model": model,
         "effort": "xhigh",
         "prompt": num,
-        "started": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "started": started_wall.isoformat(),
         "promptHash": hashlib.sha256(prompt.encode()).hexdigest(),
         "engineHash": ENGINE_HASH,
     }
@@ -294,7 +315,14 @@ def run(
             meta["limitSeconds"] = limit
         if "asset" in task:
             meta["assetHash"] = task["assetHash"]
-    meta.update(seconds=round(time.monotonic() - start, 2), exit=process.returncode)
+    meta.update(
+        timing_fields(
+            started_wall,
+            datetime.datetime.now(datetime.timezone.utc),
+            time.monotonic() - start,
+        ),
+        exit=process.returncode,
+    )
     tmp = folder / "record.tmp"
     tmp.write_text(json.dumps(meta))
     tmp.replace(folder / "record.json")

@@ -9,7 +9,15 @@ from collections import Counter
 from datetime import datetime, timezone
 
 from catalog import extract, price_run, prompts
-from record import ENGINE_HASH, ITERATION, PRIVATE, ROOT, TASKS, models
+from record import (
+    ENGINE_HASH,
+    ITERATION,
+    PRIVATE,
+    ROOT,
+    TASKS,
+    comparable_timing,
+    models,
+)
 
 CARDS = sorted((ROOT / "public").glob("prices-????-??-??.json"), reverse=True)
 FAMILIES = ("luna", "terra", "sol", "astra")
@@ -94,6 +102,10 @@ def inspect(num, key, folder, archived=None):
     for field in (
         "started",
         "seconds",
+        "wallSeconds",
+        "wallSecondsEstimated",
+        "wallClockAdjusted",
+        "timingNote",
         "input",
         "output",
         "cached",
@@ -165,6 +177,7 @@ def first_delivery(rows):
             r
             and r["limitSeconds"] == 300
             and r["effort"] == "xhigh"
+            and comparable_timing(r)
             and r["exit"] in (0, -9)
             and r["reason"] != "browser capture"
             and r["promptHash"] == p["hash"]

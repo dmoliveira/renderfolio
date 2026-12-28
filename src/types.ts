@@ -23,6 +23,10 @@ export type Run = {
   prompt: string;
   iteration: number;
   seconds: number;
+  wallSeconds?: number;
+  wallSecondsEstimated?: boolean;
+  wallClockAdjusted?: boolean;
+  timingNote?: string;
   limitSeconds?: number;
   firstOutput?: number;
   partialUsage?: boolean;

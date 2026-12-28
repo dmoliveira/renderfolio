@@ -65,6 +65,8 @@ To test a locally generated `index.html` without submitting it, place the file i
 
 ## Measurements
 
+The recorder retains monotonic elapsed time and, for new attempts, wall-clock elapsed time. A substantial gap can indicate sleep or a clock adjustment; wall time is unavailable if the clock moved backward. The gallery and CSV show both when available. Older attempts may lack wall time; an explicitly estimated value identifies its source in the timing note.
+
 [Resumption notes](resumption-2026-12-27.md) describe the 27 December retries, audio checks and concurrency change.
 
 - The four-model track uses GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol and GPT-6.3 Astra at xhigh. Display order is a browsing preference. The specific model IDs are in the [runner](../scripts/record.py) and per-run metadata. Future provider changes behind an ID can affect exact reproducibility.
@@ -83,7 +85,7 @@ To repeat a saved run's sound check, pass its ID to `node scripts/check-audio-ru
 
 ### Matched measurements
 
-The [matched view](https://dmoliveira.github.io/renderfolio/?tab=Statistics&matched=1) uses the first iteration and first attempt of each exact model. Every model must have the same prompt and asset digests, time limit, agent, recorder and xhigh setting. All four must exit normally, pass browser checks and have complete usage and cost estimates. This subset can overrepresent easier tasks. Read it with the attempt totals on the Progress page.
+The [matched view](https://dmoliveira.github.io/renderfolio/?tab=Statistics&matched=1) uses the first iteration and first attempt of each exact model. Every model must have the same prompt and asset digests, time limit, agent, recorder and xhigh setting. All four must exit normally, pass browser checks and have complete usage and cost estimates. Runs with a recorded wall-clock gap over five seconds or a backward clock adjustment are excluded; older runs without wall time remain eligible. This subset can overrepresent easier tasks. Read it with the attempt totals on the Progress page.
 
 The [measurement exporter](../scripts/matched.py) uses the subset recorded with incremental counters. Run `python3 scripts/report.py` for the [current Markdown report](measurement-summary.md). Run `python3 scripts/matched.py --baseline luna --candidate sol` for comparison JSON. The unit in `turns` is a distinct cumulative usage update, an estimate of model requests within one user turn. Counts can differ from tool calls. The pass flag measures browser eligibility only. A model that uses more requests at the same pass rate warrants further inspection of the actual work. Costs are API equivalents for the selected attempt.
 
