@@ -1,0 +1,81 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "257",
+  "started": "2026-12-28T23:22:11.416838+00:00",
+  "promptHash": "99dc4e5cf2d8ea446a5ea0610814b9ce66174610a8c5620a08ec8b64007e4ea9",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 30.92,
+  "diskStartReserveGiB": 6.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 84.11,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 84.11 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.07,
+  "wallSeconds": 300.08,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 15,
+  "partialUsage": true,
+  "input": 387492,
+  "output": 11174,
+  "cached": 355769,
+  "reasoning": 901,
+  "total": 398666,
+  "calls": 12,
+  "cost": 0.8430516,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "257/astra/01",
+  "iteration": 1,
+  "bytes": 19956,
+  "lines": 266,
+  "sha256": "bdef018a9dec8e25debafb6d6149b3ffe6de154d3cd7506886ab00c12d0a761e",
+  "test": {
+    "frames": 174,
+    "fps": 59.7,
+    "minFps": 30,
+    "draws": 764,
+    "triangles": 355005,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 953,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Bird positions change before input",
+        "status": "passed",
+        "testedAt": "2026-12-28T23:35:12.598Z"
+      },
+      {
+        "name": "Observe changes the field of view",
+        "status": "passed",
+        "testedAt": "2026-12-28T23:35:12.598Z"
+      },
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-28T23:35:12.598Z"
+      },
+      {
+        "name": "Bird takes off on approach",
+        "status": "passed",
+        "testedAt": "2026-12-28T23:35:12.598Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-28T23:35:12.598Z"
+      }
+    ]
+  },
+  "savedSeconds": 293.19,
+  "estimate": "2026-12-25"
+}

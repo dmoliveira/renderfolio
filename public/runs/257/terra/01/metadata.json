@@ -1,0 +1,74 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "257",
+  "started": "2026-12-28T23:22:11.366333+00:00",
+  "promptHash": "99dc4e5cf2d8ea446a5ea0610814b9ce66174610a8c5620a08ec8b64007e4ea9",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 30.92,
+  "diskStartReserveGiB": 6.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 77.3,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 77.30 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "limitSeconds": 300,
+  "seconds": 259.59,
+  "wallSeconds": 259.6,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 14,
+  "input": 437367,
+  "output": 11039,
+  "cached": 408773,
+  "reasoning": 2528,
+  "total": 448406,
+  "calls": 13,
+  "cost": 0.10422765,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "257/terra/01",
+  "iteration": 1,
+  "bytes": 17451,
+  "lines": 58,
+  "sha256": "5c090fe8c9126dad9cdd3c2fdb544462bd4ac80d3686a98b24d255316dbc03b3",
+  "test": {
+    "frames": 170,
+    "fps": 59.7,
+    "minFps": 30,
+    "draws": 1931,
+    "triangles": 43628,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 651,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Bird positions change before input",
+        "status": "passed",
+        "testedAt": "2026-12-28T23:35:00.973Z"
+      },
+      {
+        "name": "Tapping a bird triggers takeoff",
+        "status": "passed",
+        "testedAt": "2026-12-28T23:35:00.973Z"
+      },
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-28T23:35:00.973Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-28T23:35:00.973Z"
+      }
+    ]
+  },
+  "savedSeconds": 223.42,
+  "estimate": "2026-12-25"
+}

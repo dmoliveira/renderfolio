@@ -1,0 +1,76 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "257",
+  "started": "2026-12-28T23:22:11.398370+00:00",
+  "promptHash": "99dc4e5cf2d8ea446a5ea0610814b9ce66174610a8c5620a08ec8b64007e4ea9",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 30.92,
+  "diskStartReserveGiB": 6.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 84.11,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 84.11 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.03,
+  "wallSeconds": 300.02,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 18,
+  "partialUsage": true,
+  "input": 493729,
+  "output": 11335,
+  "cached": 470531,
+  "reasoning": 872,
+  "total": 505064,
+  "calls": 30,
+  "cost": 0.2067991,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "257/sol/01",
+  "iteration": 1,
+  "bytes": 21162,
+  "lines": 401,
+  "sha256": "9316a04731973944822a965a56453068386d6ac87af70c8f9bdbde6523d23598",
+  "test": {
+    "frames": 168,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 778,
+    "triangles": 410288,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1692,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Bird positions change before input",
+        "status": "passed",
+        "testedAt": "2026-12-28T23:35:06.933Z"
+      },
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-28T23:35:06.933Z"
+      },
+      {
+        "name": "Bird takes off on approach",
+        "status": "passed",
+        "testedAt": "2026-12-28T23:35:06.933Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-28T23:35:06.933Z"
+      }
+    ]
+  },
+  "savedSeconds": 286.6,
+  "estimate": "2026-12-25"
+}
