@@ -115,6 +115,8 @@ def inspect(num, key, folder, archived=None):
         "hostCores",
         "hostLoad1",
         "hostLoadOverride",
+        "diskStartReserveGiB",
+        "diskStopReserveGiB",
         "agentVersion",
         "engineHash",
     ):

@@ -11,6 +11,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import progress
@@ -117,6 +118,17 @@ class ExtendedWindowTests(unittest.TestCase):
             self.assertEqual(
                 set(started), {(key, "181", 2, True, True) for key in keys}
             )
+
+
+class DiskLaunchReserveTests(unittest.TestCase):
+    def test_launch_buffer_can_exceed_running_stop_reserve(self):
+        usage = SimpleNamespace(free=10 * 1024**3)
+        with (
+            patch.object(record, "FREE_RESERVE", 8),
+            patch.object(record.shutil, "disk_usage", return_value=usage),
+        ):
+            self.assertTrue(record.disk_reserve_available())
+            self.assertFalse(record.disk_reserve_available(12))
 
 
 class ActiveDiskGuardTests(unittest.TestCase):
@@ -358,6 +370,51 @@ class BatchStopTests(unittest.TestCase):
             self.assertTrue((root / "001" / "luna" / "record.json").exists())
             self.assertFalse((root / "002").exists())
 
+    def test_low_disk_before_launch_stops_by_default(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            with (
+                patch.object(record, "PRIVATE", root),
+                patch.object(record, "START_RESERVE", None),
+                patch.object(record, "disk_reserve_available", return_value=False),
+                patch.object(record, "TASKS", {"001": {}}),
+                patch.object(record, "models", {"luna": "model"}),
+                patch.object(record, "run") as run,
+                redirect_stdout(io.StringIO()),
+                self.assertRaises(SystemExit) as stopped,
+            ):
+                record.batch(["luna"], ["001"], 1)
+            self.assertEqual(stopped.exception.code, 2)
+            run.assert_not_called()
+
+    def test_wait_for_disk_then_load_preserves_the_queued_attempt(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            started = []
+
+            def simulate(key, number, live_usage, workers, allow_busy_host, extended_window):
+                started.append((key, number))
+                run = root / number / key
+                (run / "work").mkdir(parents=True)
+                (run / "work/index.html").write_text("<p>done</p>")
+                (run / "record.json").write_text(json.dumps({"exit": 0}))
+
+            with (
+                patch.object(record, "PRIVATE", root),
+                patch.object(record, "START_RESERVE", 12),
+                patch.object(record, "disk_reserve_available", side_effect=[False, True, True]) as disk,
+                patch.object(record, "host_overloaded", side_effect=[True, False]),
+                patch.object(record, "TASKS", {"001": {}}),
+                patch.object(record, "models", {"luna": "model"}),
+                patch.object(record.time, "sleep") as sleep,
+                patch.object(record, "run", simulate),
+                redirect_stdout(io.StringIO()),
+            ):
+                record.batch(["luna"], ["001"], 1, True, wait_for_load=True, wait_for_disk=True)
+            self.assertEqual(started, [("luna", "001")])
+            self.assertEqual(sleep.call_count, 2)
+            self.assertEqual([call.args for call in disk.call_args_list], [(12,), (12,), (12,)])
+
     def test_wait_for_load_keeps_the_same_queued_attempt(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -466,7 +523,7 @@ class BatchStopTests(unittest.TestCase):
                 redirect_stdout(io.StringIO()),
                 self.assertRaises(SystemExit) as stopped,
             ):
-                record.batch(["luna"], ["001", "002"], 1, True)
+                record.batch(["luna"], ["001", "002"], 1, True, wait_for_disk=True)
             self.assertEqual(stopped.exception.code, 2)
             self.assertTrue((root / "001/luna/record.json").exists())
             self.assertFalse((root / "002").exists())

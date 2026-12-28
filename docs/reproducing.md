@@ -54,6 +54,13 @@ For a copy of the current matrix, leave the iteration at 1. For a new benchmark 
 
 The recorder and collector use a three-GiB free-space reserve by default. Set `RENDERFOLIO_RESERVE_GIB=8` to raise it, for example when storage is fluctuating. The recorder checks the cache volume before and during an attempt. If space falls below the reserve, it stops the affected process group, holds the partial result for an explicit retry, and pauses further scheduling. Collection checks both the worktree and cache volumes before capture and before importing a result. If space is below the reserve, it logs a deferral and leaves the saved attempt available to collect later; it does not mark the model as failed. A browser check already in progress is not stopped automatically.
 
+For a larger launch buffer, set `RENDERFOLIO_START_RESERVE_GIB=12` alongside `RENDERFOLIO_RESERVE_GIB=8`. With `--wait-for-disk`, the recorder waits for the 12 GiB launch buffer instead of exiting when space is low; active attempts still stop at the 8 GiB reserve and remain held for an explicit retry. Combine it with `--wait-for-load` to wait for both resources. The selected launch and stop reserves are retained in attempt metadata and the private audit. The launch reserve must be at least the stop reserve.
+
+```sh
+RENDERFOLIO_RESERVE_GIB=8 RENDERFOLIO_START_RESERVE_GIB=12 \
+  python3 scripts/record.py --live-usage --wait-for-load --wait-for-disk --workers 4 luna,terra,sol,astra 059
+```
+
 To test a locally generated `index.html` without submitting it, place the file in a fresh directory called `work` inside an empty temporary folder. Run `node scripts/verify-run.mjs /path/to/temporary-folder 059` from this checkout. This writes a private preview and validation report into that temporary folder. The viewer injects the registered input and engine for the given prompt. Open the temporary folder only in a trusted local environment.
 
 ## Measurements

@@ -24,6 +24,12 @@ PRIVATE = P.home() / ".cache" / "renderfolio" / f"v{ITERATION}"
 FREE_RESERVE = float(os.environ.get("RENDERFOLIO_RESERVE_GIB", "3"))
 if not math.isfinite(FREE_RESERVE) or FREE_RESERVE < 0:
     raise ValueError("Invalid free disk reserve")
+start_reserve = os.environ.get("RENDERFOLIO_START_RESERVE_GIB")
+START_RESERVE = float(start_reserve) if start_reserve is not None else None
+if START_RESERVE is not None and (
+    not math.isfinite(START_RESERVE) or START_RESERVE < FREE_RESERVE
+):
+    raise ValueError("Start disk reserve must be finite and at least the stop reserve")
 models = {
     "luna": "gpt-6-luna",
     "terra": "gpt-6.1-terra",
@@ -63,10 +69,11 @@ def copy_input(file, work):
         shutil.copy(file, work / file.name)
 
 
-def disk_reserve_available():
+def disk_reserve_available(minimum=None):
     """Check the volume used for an attempt's working files and logs."""
+    reserve = FREE_RESERVE if minimum is None else max(FREE_RESERVE, minimum)
     try:
-        return shutil.disk_usage(PRIVATE.parent).free >= FREE_RESERVE * 1024**3
+        return shutil.disk_usage(PRIVATE.parent).free >= reserve * 1024**3
     except OSError:
         return False
 
@@ -259,6 +266,8 @@ def run(
         "engineHash": ENGINE_HASH,
     }
     meta.update(host_context(workers, allow_busy_host))
+    if START_RESERVE is not None:
+        meta.update(diskStartReserveGiB=START_RESERVE, diskStopReserveGiB=FREE_RESERVE)
     if extended_window:
         meta.update(
             protocol="benchmark-10m-v1",
@@ -360,6 +369,7 @@ def batch(
     wait_for_load=False,
     allow_busy_host=False,
     extended_window=False,
+    wait_for_disk=False,
 ):
     if not set(keys) <= models.keys() or not set(numbers) <= TASKS.keys():
         raise ValueError("Unknown model or prompt")
@@ -377,7 +387,7 @@ def batch(
         jobs = iter((key, num) for num in numbers for key in keys)
         pending = {}
         pair = None
-        waiting = False
+        waiting = None
         while True:
             while not interrupted and len(pending) < workers:
                 if pair is None:
@@ -388,21 +398,34 @@ def batch(
                 if (PRIVATE / num / key).exists():
                     pair = None
                     continue
-                if not disk_reserve_available():
-                    print("Paused for disk space", flush=True)
-                    interrupted = True
+                disk_ready = (
+                    disk_reserve_available()
+                    if START_RESERVE is None
+                    else disk_reserve_available(START_RESERVE)
+                )
+                if not disk_ready:
+                    if not wait_for_disk:
+                        print("Paused for disk space", flush=True)
+                        interrupted = True
+                        waiting = None
+                    else:
+                        if waiting != "disk":
+                            print("Waiting for disk space to recover", flush=True)
+                        waiting = "disk"
                     break
                 if not allow_busy_host and host_overloaded():
                     if not wait_for_load:
                         print("Paused for host load", flush=True)
                         interrupted = True
-                    elif not waiting:
-                        print("Waiting for host load to fall", flush=True)
-                    waiting = wait_for_load
+                        waiting = None
+                    else:
+                        if waiting != "load":
+                            print("Waiting for host load to fall", flush=True)
+                        waiting = "load"
                     break
                 if waiting:
-                    print("Host load recovered; resuming", flush=True)
-                waiting = False
+                    print("Resources recovered; resuming", flush=True)
+                waiting = None
                 pending[
                     pool.submit(
                         run,
@@ -474,6 +497,11 @@ if __name__ == "__main__":
         help="Start despite host load and record the override in each attempt",
     )
     parser.add_argument(
+        "--wait-for-disk",
+        action="store_true",
+        help="Wait for the launch disk reserve before starting more timed attempts",
+    )
+    parser.add_argument(
         "--extended-window",
         action="store_true",
         help="Use the matched ten-minute benchmark prompt in a repeat iteration",
@@ -489,4 +517,5 @@ if __name__ == "__main__":
         args.wait_for_load,
         args.allow_busy_host,
         args.extended_window,
+        args.wait_for_disk,
     )
