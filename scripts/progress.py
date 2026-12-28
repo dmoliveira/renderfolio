@@ -127,6 +127,7 @@ def inspect(num, key, folder, archived=None):
         "workerLimit",
         "hostCores",
         "hostLoad1",
+        "hostLoad1Max",
         "hostLoadOverride",
         "diskStartReserveGiB",
         "diskStopReserveGiB",

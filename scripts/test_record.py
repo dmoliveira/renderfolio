@@ -74,6 +74,19 @@ class HostLoadTests(unittest.TestCase):
                 },
             )
 
+    def test_contention_during_a_run_survives_later_recovery(self):
+        data = {"hostCores": 4, "hostLoad1": 5.1}
+        samples = [(12, 0, 0), (16.257, 0, 0), OSError(), (3, 0, 0)]
+        with patch.object(record.os, "getloadavg", side_effect=samples):
+            record.sample_host_load(data)
+            self.assertTrue(record.comparable_timing(data))
+            for _ in range(3):
+                record.sample_host_load(data)
+        self.assertEqual(data["hostLoad1Max"], 16.26)
+        self.assertIn("16.26", data["timingNote"])
+        self.assertFalse(record.comparable_timing(data))
+        self.assertEqual(data["hostLoad1"], 5.1)
+
     def test_unavailable_load_sample_does_not_crash(self):
         with patch.object(record.os, "getloadavg", side_effect=OSError):
             self.assertFalse(record.host_overloaded())

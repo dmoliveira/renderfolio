@@ -121,6 +121,12 @@ for (const r of runs) {
   }
   if (r.wallClockAdjusted !== undefined)
     assert.equal(typeof r.wallClockAdjusted, "boolean", r.id);
+  if (r.hostLoad1Max !== undefined) {
+    assert(Number.isFinite(r.hostLoad1Max) && r.hostLoad1Max >= 0, r.id);
+    if (r.hostLoad1 != null) assert(r.hostLoad1Max >= r.hostLoad1, r.id);
+    if (r.hostCores && r.hostLoad1Max > 3 * r.hostCores)
+      assert.equal(r.timingComparable, false, r.id);
+  }
   if (r.timingComparable !== undefined)
     assert.equal(typeof r.timingComparable, "boolean", r.id);
   if (r.timingNote !== undefined)

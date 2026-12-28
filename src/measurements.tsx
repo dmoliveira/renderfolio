@@ -95,6 +95,7 @@ function exportRows(rows: Run[], tasks: Map<string, Prompt>) {
     "workerLimit",
     "hostCores",
     "hostLoad1",
+    "hostLoad1Max",
     "hostLoadOverride",
     "partialUsage",
     "cost",

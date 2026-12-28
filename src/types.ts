@@ -9,6 +9,7 @@ export type Run = {
   workerLimit?: number;
   hostCores?: number;
   hostLoad1?: number;
+  hostLoad1Max?: number;
   hostLoadOverride?: boolean;
   attempt?: number;
   id: string;

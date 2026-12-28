@@ -2402,7 +2402,10 @@ function App({ runs, prompts, progress }: Archive) {
                         ? { "Worker limit": detail.workerLimit }
                         : {}),
                       ...(detail.hostLoad1 != null
-                        ? { "Host load (1 min)": detail.hostLoad1 }
+                        ? { "Host load at start (1 min)": detail.hostLoad1 }
+                        : {}),
+                      ...(detail.hostLoad1Max != null
+                        ? { "Highest sampled load (1 min)": detail.hostLoad1Max }
                         : {}),
                       ...(detail.hostCores != null
                         ? { "Logical cores": detail.hostCores }

@@ -28,6 +28,9 @@ try {
           r &&
           !r.missing &&
           r.exit === 0 &&
+          r.timingComparable !== false &&
+          !r.wallClockAdjusted &&
+          (r.wallSeconds == null || Math.abs(r.wallSeconds - r.seconds) <= 5) &&
           r.effort === "xhigh" &&
           r.model === progress.models[families[i]] &&
           r.test?.errors === 0 &&
@@ -68,6 +71,7 @@ try {
     .split("\r\n");
   await download.delete();
   assert.equal(csv.length, selected.length + 1);
+  assert.match(csv[0], /hostLoad1.*hostLoad1Max/);
   assert.match(csv[0], /promptHash.*assetHash.*sha256/);
   const exportedIDs = csv
     .slice(1)

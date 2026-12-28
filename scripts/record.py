@@ -114,11 +114,35 @@ def stop_process_group(process, first_signal):
         process.wait()
 
 
-def wait_for_attempt(process, limit):
+def sample_host_load(meta):
+    """Retain the highest observed load, including the launch sample."""
+    try:
+        load = os.getloadavg()[0]
+    except (AttributeError, OSError):
+        return
+    if not math.isfinite(load) or load < 0:
+        return
+    highest = max(meta.get("hostLoad1Max", meta.get("hostLoad1", 0)), round(load, 2))
+    meta["hostLoad1Max"] = highest
+    cores = meta.get("hostCores")
+    if cores and highest > 3 * cores:
+        meta["timingComparable"] = False
+        meta["timingNote"] = (
+            f"Highest sampled one-minute host load was {highest:.2f} on {cores} "
+            "logical CPUs. Elapsed time is excluded from matched summaries."
+        )
+
+
+def wait_for_attempt(process, limit, meta=None):
     """Respect the time limit and stop an active attempt if disk is low."""
     deadline = time.monotonic() + limit if limit is not None else None
+    next_sample = 0
     while process.poll() is None:
-        remaining = None if deadline is None else deadline - time.monotonic()
+        now = time.monotonic()
+        if meta is not None and now >= next_sample:
+            sample_host_load(meta)
+            next_sample = now + 5
+        remaining = None if deadline is None else deadline - now
         if remaining is not None and remaining <= 0:
             stop_process_group(process, signal.SIGKILL)
             return "Ten-minute limit" if limit == 600 else "Five-minute limit"
@@ -308,7 +332,7 @@ def run(
             stdin=subprocess.DEVNULL,
             start_new_session=True,
         )
-        interruption = wait_for_attempt(process, limit)
+        interruption = wait_for_attempt(process, limit, meta)
         if interruption:
             meta["interruption"] = interruption
         if limit:

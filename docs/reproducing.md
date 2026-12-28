@@ -65,6 +65,8 @@ To test a locally generated `index.html` without submitting it, place the file i
 
 ## Measurements
 
+For new runs, the recorder samples the one-minute host load at launch and approximately every five seconds while a model works. The gallery and CSV show the starting load and highest observed sample when available. If a sample exceeds three times the logical CPU count, the recorder retains the result and marks its timing as ineligible for matched summaries. Older runs may only have a launch sample or a manual timing note.
+
 The recorder retains monotonic elapsed time and, for new attempts, wall-clock elapsed time. A substantial gap can indicate sleep or a clock adjustment; wall time is unavailable if the clock moved backward. The gallery and CSV show both when available. Older attempts may lack wall time; an explicitly estimated value identifies its source in the timing note.
 
 [Resumption notes](resumption-2026-12-27.md) describe the 27 December retries, audio checks and concurrency change.
