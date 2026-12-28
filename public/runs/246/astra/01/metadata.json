@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "246",
+  "started": "2026-12-28T02:51:17.817784+00:00",
+  "promptHash": "304d9297c9f49854830e418ab4f58ac23fdad993bf36fab9fac0cda05beab521",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 22.93,
+  "capture": "Codex CLI stream",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.03,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 30,
+  "partialUsage": true,
+  "input": 811338,
+  "output": 10410,
+  "cached": 786829,
+  "reasoning": 919,
+  "total": 821748,
+  "calls": 23,
+  "cost": 0.9272036,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "246/astra/01",
+  "iteration": 1,
+  "bytes": 16596,
+  "lines": 129,
+  "sha256": "aa6029cc3700a74bfad18d1502d4447e349026afad7b28f8e02200f1fa15b119",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 703,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Movement and home navigation",
+        "status": "passed",
+        "testedAt": "2026-12-28T03:05:40.635Z"
+      },
+      {
+        "name": "Seasonal light control",
+        "status": "passed",
+        "testedAt": "2026-12-28T03:06:46.697Z"
+      }
+    ]
+  },
+  "savedSeconds": 299.57,
+  "estimate": "2026-12-25"
+}

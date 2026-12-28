@@ -1,0 +1,58 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "246",
+  "started": "2026-12-28T02:54:22.433124+00:00",
+  "promptHash": "304d9297c9f49854830e418ab4f58ac23fdad993bf36fab9fac0cda05beab521",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 32.83,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 296.36,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 25,
+  "input": 651402,
+  "output": 12812,
+  "cached": 627673,
+  "reasoning": 1450,
+  "total": 664214,
+  "calls": 41,
+  "cost": 0.2383453,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "246/sol/01",
+  "iteration": 1,
+  "bytes": 17819,
+  "lines": 360,
+  "sha256": "32fc800a864441cf330722498b6482eb155b63d33fef08885cc5f11c62cbe5d4",
+  "test": {
+    "frames": 168,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 3634,
+    "triangles": 115572,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 800,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Movement and home navigation",
+        "status": "passed",
+        "testedAt": "2026-12-28T03:05:40.635Z"
+      },
+      {
+        "name": "Seasonal light control",
+        "status": "passed",
+        "testedAt": "2026-12-28T03:06:41.089Z"
+      }
+    ]
+  },
+  "savedSeconds": 289.22,
+  "estimate": "2026-12-25"
+}

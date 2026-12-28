@@ -1,0 +1,60 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "246",
+  "started": "2026-12-28T02:51:08.205151+00:00",
+  "promptHash": "304d9297c9f49854830e418ab4f58ac23fdad993bf36fab9fac0cda05beab521",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 17.08,
+  "capture": "Codex CLI stream",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.01,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 10,
+  "partialUsage": true,
+  "input": 273053,
+  "output": 14644,
+  "cached": 239407,
+  "reasoning": 3265,
+  "total": 287697,
+  "calls": 5,
+  "cost": 0.01308067,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "246/luna/01",
+  "iteration": 1,
+  "bytes": 29247,
+  "lines": 156,
+  "sha256": "dea725eedfbc6eee8927d9307a39a69fdede8abada2d905e389631809d399b42",
+  "test": {
+    "frames": 163,
+    "fps": 59.3,
+    "minFps": 20,
+    "draws": 585,
+    "triangles": 93236,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 932,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Movement and home navigation",
+        "status": "passed",
+        "testedAt": "2026-12-28T03:05:40.635Z"
+      },
+      {
+        "name": "Seasonal light control",
+        "status": "passed",
+        "testedAt": "2026-12-28T03:06:30.287Z"
+      }
+    ]
+  },
+  "savedSeconds": 262.9,
+  "estimate": "2026-12-25"
+}
