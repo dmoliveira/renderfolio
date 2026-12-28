@@ -121,8 +121,11 @@ for (const r of runs) {
   }
   if (r.wallClockAdjusted !== undefined)
     assert.equal(typeof r.wallClockAdjusted, "boolean", r.id);
+  if (r.timingComparable !== undefined)
+    assert.equal(typeof r.timingComparable, "boolean", r.id);
   if (r.timingNote !== undefined)
     assert(typeof r.timingNote === "string" && r.timingNote.trim(), r.id);
+  if (r.timingComparable === false) assert(r.timingNote, r.id);
   if (r.test?.performanceReliable !== undefined)
     assert.equal(typeof r.test.performanceReliable, "boolean", r.id);
   if (r.test?.captureMode !== undefined)

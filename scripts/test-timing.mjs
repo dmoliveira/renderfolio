@@ -7,4 +7,6 @@ assert.equal(comparableTiming({ seconds: 300 }), true);
 assert.equal(comparableTiming({ seconds: 300, wallSeconds: 305 }), true);
 assert.equal(comparableTiming({ seconds: 300, wallSeconds: 336.36 }), false);
 assert.equal(comparableTiming({ seconds: 300, wallClockAdjusted: true }), false);
+assert.equal(comparableTiming({ seconds: 300, timingComparable: false }), false);
+assert.equal(comparableTiming({ seconds: 300, timingComparable: true }), true);
 console.log("Timing comparison checks passed");

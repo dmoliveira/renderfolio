@@ -153,6 +153,34 @@ class TimingTests(unittest.TestCase):
         self.assertEqual(len(list(matched.matches(archive))), 0)
         del runs[2]["wallSeconds"]
         self.assertEqual(len(list(matched.matches(archive))), 1)
+        runs[2]["timingComparable"] = False
+        self.assertEqual(len(list(matched.matches(archive))), 0)
+        runs[2]["timingComparable"] = True
+        self.assertEqual(len(list(matched.matches(archive))), 1)
+
+    def test_explicit_timing_exclusion_reaches_progress_summary(self):
+        task = {"id": "999", "rules": "benchmark", "hash": "prompt"}
+        rows = [
+            {
+                "prompt": "999", "model": record.models[family], "attempt": 1,
+                "status": "verified", "limitSeconds": 300, "effort": "xhigh",
+                "exit": 0, "reason": "", "promptHash": "prompt", "assetHash": None,
+                "engineHash": progress.ENGINE_HASH, "capture": "Codex CLI stream",
+                "agentVersion": "1.0", "seconds": 300.0, "wallSeconds": 300.0,
+            }
+            for family in progress.FAMILIES
+        ]
+        with patch.object(progress, "prompts", [task]):
+            self.assertEqual(progress.first_delivery(rows)["prompts"], ["999"])
+            rows[2]["timingComparable"] = False
+            self.assertEqual(progress.first_delivery(rows)["prompts"], [])
+
+    def test_progress_retains_timing_exclusion_and_reason(self):
+        with tempfile.TemporaryDirectory() as folder:
+            data = {"exit": 0, "timingComparable": False, "timingNote": "Host load"}
+            row = progress.inspect("255", "luna", Path(folder), archived=data)
+            self.assertIs(row["timingComparable"], False)
+            self.assertEqual(row["timingNote"], "Host load")
 
 
 class DiskLaunchReserveTests(unittest.TestCase):

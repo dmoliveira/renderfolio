@@ -82,6 +82,7 @@ function exportRows(rows: Run[], tasks: Map<string, Prompt>) {
     "wallSeconds",
     "wallSecondsEstimated",
     "wallClockAdjusted",
+    "timingComparable",
     "timingNote",
     "savedSeconds",
     "input",
@@ -229,8 +230,9 @@ export function Measurements({
           <p>
             Each model finished the same {distinct} prompts at xhigh. This
             sample excludes timeouts, retries, missing prices, browser failures
-            and recorded wall-clock gaps over five seconds. Older runs may not
-            have wall-clock measurements. It measures resource use among
+            and runs flagged for unreliable timing, including recorded wall-clock
+            gaps over five seconds. Older runs may not have wall-clock
+            measurements. It measures resource use among
             successful deliveries. It does not score quality.
           </p>
           {runs.length > 0 && (

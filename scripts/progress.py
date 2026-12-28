@@ -105,6 +105,7 @@ def inspect(num, key, folder, archived=None):
         "wallSeconds",
         "wallSecondsEstimated",
         "wallClockAdjusted",
+        "timingComparable",
         "timingNote",
         "input",
         "output",

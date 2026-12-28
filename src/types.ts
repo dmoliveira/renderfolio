@@ -26,6 +26,7 @@ export type Run = {
   wallSeconds?: number;
   wallSecondsEstimated?: boolean;
   wallClockAdjusted?: boolean;
+  timingComparable?: boolean;
   timingNote?: string;
   limitSeconds?: number;
   firstOutput?: number;

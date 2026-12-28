@@ -81,8 +81,8 @@ def timing_fields(started, finished, monotonic_seconds):
 
 
 def comparable_timing(data):
-    """Exclude observed wall-clock gaps while retaining older unknown records."""
-    if data.get("wallClockAdjusted"):
+    """Exclude known unreliable timings while retaining older unknown records."""
+    if data.get("timingComparable") is False or data.get("wallClockAdjusted"):
         return False
     wall = data.get("wallSeconds")
     elapsed = data.get("seconds")
