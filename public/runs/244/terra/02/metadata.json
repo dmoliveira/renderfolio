@@ -48,8 +48,8 @@
     "checks": [
       {
         "name": "Navigation control and Home",
-        "status": "inconclusive",
-        "testedAt": "2026-12-28T03:49:37.291Z"
+        "status": "passed",
+        "testedAt": "2026-12-28T04:04:13.222Z"
       }
     ]
   },
