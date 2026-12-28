@@ -1,0 +1,64 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "256",
+  "started": "2026-12-28T23:11:52.410098+00:00",
+  "promptHash": "da3c5c3539d0701b55f497ebecf87f84b6336be5933da8c93c9db1b564ce973d",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 28.69,
+  "diskStartReserveGiB": 6.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 287.9,
+  "wallSeconds": 287.91,
+  "exit": 0,
+  "hostLoad1Max": 69.12,
+  "timingComparable": false,
+  "timingNote": "One-minute load reached 69.12 on 18 logical CPUs during manual sampling. Timing excluded from matched summaries.",
+  "agentVersion": "0.180.0",
+  "usageReports": 14,
+  "input": 375807,
+  "output": 10820,
+  "cached": 348020,
+  "reasoning": 1074,
+  "total": 386627,
+  "calls": 13,
+  "cost": 0.794304,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "256/astra/01",
+  "iteration": 1,
+  "bytes": 17687,
+  "lines": 201,
+  "sha256": "4ade80bb0a85439f256fb0ab47afe7bac84a9556bb4dda6174e661f8be21f497",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 703,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Moisture overlay changes the view",
+        "status": "passed",
+        "testedAt": "2026-12-28T23:17:56.567Z"
+      },
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-28T23:17:56.567Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-28T23:17:56.567Z"
+      }
+    ]
+  },
+  "savedSeconds": 259.34,
+  "estimate": "2026-12-25"
+}

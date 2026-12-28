@@ -1,0 +1,67 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "256",
+  "started": "2026-12-28T23:11:52.376888+00:00",
+  "promptHash": "da3c5c3539d0701b55f497ebecf87f84b6336be5933da8c93c9db1b564ce973d",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 28.69,
+  "diskStartReserveGiB": 6.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 170.27,
+  "wallSeconds": 170.27,
+  "exit": 0,
+  "hostLoad1Max": 51.79,
+  "agentVersion": "0.180.0",
+  "usageReports": 9,
+  "input": 234508,
+  "output": 7647,
+  "cached": 201082,
+  "reasoning": 1252,
+  "total": 242155,
+  "calls": 8,
+  "cost": 0.0817151,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "256/terra/01",
+  "iteration": 1,
+  "bytes": 16045,
+  "lines": 51,
+  "sha256": "160951390d85a1dbcefe8406417d65daff2529038f5e66edd597d518eb72341b",
+  "test": {
+    "frames": 164,
+    "fps": 59.3,
+    "minFps": 20,
+    "draws": 13,
+    "triangles": 128192,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 658,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Moisture overlay changes the view",
+        "status": "passed",
+        "testedAt": "2026-12-28T23:17:37.518Z"
+      },
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-28T23:17:37.518Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-28T23:17:37.518Z"
+      }
+    ]
+  },
+  "savedSeconds": 163.66,
+  "estimate": "2026-12-25"
+}
