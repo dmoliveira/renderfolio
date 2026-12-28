@@ -66,7 +66,10 @@ def inspect(num, key, folder, archived=None):
         reason = archived.get("interruption", "")
     elif "exit" in data:
         file = folder / "work/index.html"
-        if (
+        if data.get("interruption") == "Low disk space":
+            status = "held"
+            reason = "interrupted: low disk space"
+        elif (
             (folder / "held.json").exists()
             or file.is_symlink()
             or not file.is_file()

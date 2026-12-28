@@ -1,14 +1,21 @@
 """Check how the recorder identifies rate-limit failures."""
 
+import hashlib
 import io
 import json
+import os
+import signal
+import subprocess
+import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
+import progress
 import record
+import retry
 from record import account_limit
 
 
@@ -110,6 +117,144 @@ class ExtendedWindowTests(unittest.TestCase):
             self.assertEqual(
                 set(started), {(key, "181", 2, True, True) for key in keys}
             )
+
+
+class ActiveDiskGuardTests(unittest.TestCase):
+    def start_sleeping_process(self):
+        process = subprocess.Popen(
+            [sys.executable, "-c", "import time; time.sleep(20)"],
+            start_new_session=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+
+        def cleanup():
+            if process.poll() is None:
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                process.wait()
+
+        self.addCleanup(cleanup)
+        return process
+
+    def test_low_disk_stops_the_running_process_group(self):
+        process = self.start_sleeping_process()
+        with patch.object(record, "disk_reserve_available", return_value=False):
+            reason = record.wait_for_attempt(process, 300)
+        self.assertEqual(reason, "Low disk space")
+        self.assertIsNotNone(process.returncode)
+
+    def test_completed_attempt_is_not_interrupted_when_space_is_available(self):
+        process = subprocess.Popen(
+            [sys.executable, "-c", "pass"],
+            start_new_session=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        with patch.object(record, "disk_reserve_available", return_value=True):
+            reason = record.wait_for_attempt(process, 5)
+        self.assertIsNone(reason)
+        self.assertEqual(process.returncode, 0)
+
+    def test_time_limit_still_stops_a_running_attempt(self):
+        process = self.start_sleeping_process()
+        with patch.object(record, "disk_reserve_available", return_value=True):
+            reason = record.wait_for_attempt(process, 0.05)
+        self.assertEqual(reason, "Five-minute limit")
+        self.assertIsNotNone(process.returncode)
+
+    def test_running_attempt_is_saved_and_held_after_disk_drop(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repo = root / "repo"
+            (repo / "public").mkdir(parents=True)
+            engine = b"pinned engine"
+            (repo / "public/three.js").write_bytes(engine)
+            bin_dir = root / "bin"
+            bin_dir.mkdir()
+            fake_cli = bin_dir / "codex"
+            fake_cli.write_text(
+                "#!/usr/bin/env python3\n"
+                "import time\n"
+                "from pathlib import Path\n"
+                "Path('index.html').write_text('<html>partial</html>')\n"
+                "print('event', flush=True)\n"
+                "time.sleep(3)\n"
+            )
+            fake_cli.chmod(0o755)
+            cache = root / "cache/v1"
+            source = cache / "239/luna/work/index.html"
+            task = {"239": {"rules": "benchmark"}}
+            with (
+                patch.object(record, "ROOT", repo),
+                patch.object(record, "PRIVATE", cache),
+                patch.object(record, "ENGINE_HASH", hashlib.sha256(engine).hexdigest()),
+                patch.object(record, "TASKS", task),
+                patch.object(record, "models", {"luna": "gpt-fake"}),
+                patch.object(record, "instructions", return_value="brief"),
+                patch.object(
+                    record, "disk_reserve_available", side_effect=lambda: not source.exists()
+                ),
+                patch.dict(
+                    os.environ, {"PATH": str(bin_dir) + os.pathsep + os.environ["PATH"]}
+                ),
+                redirect_stdout(io.StringIO()),
+            ):
+                record.run("luna", "239", False, 1, False, False)
+            folder = cache / "239/luna"
+            saved = json.loads((folder / "record.json").read_text())
+            held = json.loads((folder / "held.json").read_text())
+            self.assertEqual(saved["interruption"], "Low disk space")
+            self.assertNotEqual(saved["exit"], 0)
+            self.assertEqual(held["reason"], "interrupted: low disk space")
+            self.assertEqual(source.read_text(), "<html>partial</html>")
+            self.assertIn("event", (folder / "events").read_text())
+
+    def test_disk_interruption_marks_source_for_retry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "work").mkdir()
+            source = folder / "work/index.html"
+            content = b"<html>unfinished result</html>"
+            source.write_bytes(content)
+            record.mark_disk_interrupted(folder)
+            held = json.loads((folder / "held.json").read_text())
+            self.assertEqual(held["reason"], "interrupted: low disk space")
+            self.assertEqual(held["sha256"], hashlib.sha256(content).hexdigest())
+            self.assertEqual(source.read_bytes(), content)
+
+    def test_retry_archives_low_disk_record_without_a_hold_marker(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "cache/239/luna"
+            (folder / "work").mkdir(parents=True)
+            (folder / "work/index.html").write_text("<html>partial</html>")
+            (folder / "record.json").write_text(
+                json.dumps({"exit": -15, "interruption": "Low disk space"})
+            )
+            with (
+                patch.object(retry, "ROOT", root),
+                patch.object(retry, "PRIVATE", root / "cache"),
+                redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(list(retry.archive(["239"], ["luna"])), ["239"])
+            archived = root / "cache/attempts/239/luna/01/work/index.html"
+            self.assertEqual(archived.read_text(), "<html>partial</html>")
+            self.assertFalse(folder.exists())
+
+    def test_progress_holds_low_disk_record_without_a_marker(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "work").mkdir()
+            (folder / "work/index.html").write_text("<html>partial</html>")
+            (folder / "record.json").write_text(
+                json.dumps({"exit": -15, "interruption": "Low disk space"})
+            )
+            row = progress.inspect("239", "luna", folder)
+            self.assertEqual(row["status"], "held")
+            self.assertEqual(row["reason"], "interrupted: low disk space")
 
 
 class BatchStopTests(unittest.TestCase):
@@ -295,6 +440,35 @@ class BatchStopTests(unittest.TestCase):
             ):
                 record.batch(["luna"], ["001", "002"], 1, True, wait_for_load=True)
             self.assertEqual(stopped.exception.code, 2)
+            self.assertFalse((root / "002").exists())
+
+    def test_low_disk_interruption_stops_before_next_prompt(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+
+            def simulate(
+                key, number, live_usage, workers, allow_busy_host, extended_window
+            ):
+                run = root / number / key
+                (run / "work").mkdir(parents=True)
+                (run / "work/index.html").write_text("<html>partial</html>")
+                (run / "record.json").write_text(
+                    json.dumps({"exit": -15, "interruption": "Low disk space"})
+                )
+
+            with (
+                patch.object(record, "PRIVATE", root),
+                patch.object(record, "disk_reserve_available", return_value=True),
+                patch.object(record, "host_overloaded", return_value=False),
+                patch.object(record, "TASKS", {"001": {}, "002": {}}),
+                patch.object(record, "models", {"luna": "model"}),
+                patch.object(record, "run", simulate),
+                redirect_stdout(io.StringIO()),
+                self.assertRaises(SystemExit) as stopped,
+            ):
+                record.batch(["luna"], ["001", "002"], 1, True)
+            self.assertEqual(stopped.exception.code, 2)
+            self.assertTrue((root / "001/luna/record.json").exists())
             self.assertFalse((root / "002").exists())
 
     def test_repeated_missing_files_stop_the_queue(self):

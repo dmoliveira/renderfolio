@@ -2,6 +2,7 @@
 
 import hashlib
 import io
+import json
 import subprocess
 import tempfile
 import unittest
@@ -49,6 +50,36 @@ class DiskReserveTests(unittest.TestCase):
             self.assertEqual(source.read_text(), "<html>saved result</html>")
             self.assertFalse((folder / "held.json").exists())
             self.assertFalse((root / "public/runs/235/luna/01").exists())
+
+    def test_disk_interrupted_attempt_is_held_without_browser_capture(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "cache/239/luna"
+            (folder / "work").mkdir(parents=True)
+            source = folder / "work/index.html"
+            source.write_text("<html><script>1</script></html>")
+            task = {"id": "239", "text": "brief", "rules": "benchmark"}
+            data = {
+                "model": "fake",
+                "promptHash": hashlib.sha256(b"brief").hexdigest(),
+                "exit": -15,
+                "interruption": "Low disk space",
+            }
+            with (
+                patch.object(collect, "ROOT", root),
+                patch.object(collect, "models", {"luna": "fake"}),
+                patch.object(collect, "extract", return_value=data),
+                patch.object(collect, "disk_reserve_available", return_value=True),
+                patch.object(collect.subprocess, "run") as browser,
+                redirect_stdout(io.StringIO()),
+            ):
+                collect.check(folder, task, "luna", True)
+            browser.assert_not_called()
+            self.assertEqual(
+                json.loads((folder / "held.json").read_text())["reason"],
+                "interrupted: low disk space",
+            )
+            self.assertFalse((root / "public/runs/239/luna/01").exists())
 
     def test_capture_interrupted_by_low_space_is_deferred(self):
         with tempfile.TemporaryDirectory() as tmp:

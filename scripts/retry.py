@@ -16,8 +16,10 @@ def archive(numbers, keys):
             published = ROOT / "public/runs" / num / key / f"{ITERATION:02d}"
             if published.exists() or not (folder / "record.json").exists():
                 continue
+            record = json.loads((folder / "record.json").read_text())
             if (
                 not (folder / "held.json").exists()
+                and record.get("interruption") != "Low disk space"
                 and not (folder / "work/index.html").is_symlink()
                 and (folder / "work/index.html").is_file()
                 and (folder / "work/index.html").stat().st_size

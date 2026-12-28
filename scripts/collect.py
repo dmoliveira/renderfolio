@@ -121,6 +121,9 @@ def check(folder, task, key, refresh):
         )
         print("hold", num, key, reason, flush=True)
 
+    if data.get("interruption") == "Low disk space":
+        return hold("interrupted: low disk space")
+
     expected = {
         folder / "prompt.txt": prompt_hash,
         folder / "work/three.js": ENGINE_HASH,

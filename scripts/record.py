@@ -63,6 +63,67 @@ def copy_input(file, work):
         shutil.copy(file, work / file.name)
 
 
+def disk_reserve_available():
+    """Check the volume used for an attempt's working files and logs."""
+    try:
+        return shutil.disk_usage(PRIVATE.parent).free >= FREE_RESERVE * 1024**3
+    except OSError:
+        return False
+
+
+def stop_process_group(process, first_signal):
+    """Stop only the process group created for this attempt."""
+    try:
+        os.killpg(process.pid, first_signal)
+    except ProcessLookupError:
+        pass
+    try:
+        process.wait(timeout=2)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        process.wait()
+
+
+def wait_for_attempt(process, limit):
+    """Respect the time limit and stop an active attempt if disk is low."""
+    deadline = time.monotonic() + limit if limit is not None else None
+    while process.poll() is None:
+        remaining = None if deadline is None else deadline - time.monotonic()
+        if remaining is not None and remaining <= 0:
+            stop_process_group(process, signal.SIGKILL)
+            return "Ten-minute limit" if limit == 600 else "Five-minute limit"
+        if not disk_reserve_available():
+            stop_process_group(process, signal.SIGTERM)
+            return "Low disk space"
+        timeout = 0.5 if remaining is None else min(0.5, remaining)
+        try:
+            process.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            continue
+        return None
+    return None
+
+
+def mark_disk_interrupted(folder):
+    """Keep an incomplete attempt private and eligible for an explicit retry."""
+    source = folder / "work/index.html"
+    digest = None
+    if not source.is_symlink() and source.is_file() and source.stat().st_size:
+        checksum = hashlib.sha256()
+        with source.open("rb") as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b""):
+                checksum.update(block)
+        digest = checksum.hexdigest()
+    tmp = folder / "held.tmp"
+    tmp.write_text(
+        json.dumps({"reason": "interrupted: low disk space", "sha256": digest})
+    )
+    tmp.replace(folder / "held.json")
+
+
 def run(
     key,
     num,
@@ -217,14 +278,9 @@ def run(
             stdin=subprocess.DEVNULL,
             start_new_session=True,
         )
-        try:
-            process.wait(timeout=limit)
-        except subprocess.TimeoutExpired:
-            os.killpg(process.pid, signal.SIGKILL)
-            process.wait()
-            meta["interruption"] = (
-                "Ten-minute limit" if limit == 600 else "Five-minute limit"
-            )
+        interruption = wait_for_attempt(process, limit)
+        if interruption:
+            meta["interruption"] = interruption
         if limit:
             meta["limitSeconds"] = limit
         if "asset" in task:
@@ -233,6 +289,8 @@ def run(
     tmp = folder / "record.tmp"
     tmp.write_text(json.dumps(meta))
     tmp.replace(folder / "record.json")
+    if meta.get("interruption") == "Low disk space":
+        mark_disk_interrupted(folder)
     print("done", num, key, meta["seconds"], process.returncode, flush=True)
 
 
@@ -330,7 +388,7 @@ def batch(
                 if (PRIVATE / num / key).exists():
                     pair = None
                     continue
-                if shutil.disk_usage(PRIVATE.parent).free < FREE_RESERVE * 1024**3:
+                if not disk_reserve_available():
                     print("Paused for disk space", flush=True)
                     interrupted = True
                     break
@@ -373,6 +431,9 @@ def batch(
                 folder = PRIVATE / num / key
                 if (folder / "record.json").exists():
                     record = json.loads((folder / "record.json").read_text())
+                    if record.get("interruption") == "Low disk space":
+                        print("Paused for disk space", num, key, flush=True)
+                        interrupted = True
                     artifact = folder / "work/index.html"
                     missing = not artifact.is_file() or not artifact.stat().st_size
                     failed = record["exit"] > 0 or missing
