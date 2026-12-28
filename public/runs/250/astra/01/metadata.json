@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "250",
+  "started": "2026-12-28T05:22:14.250873+00:00",
+  "promptHash": "a62f0e35db1f0bc23aef3875fdf69a2249a370112eee33eb531224afa891adb4",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 4.96,
+  "diskStartReserveGiB": 12.0,
+  "diskStopReserveGiB": 8.0,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 296.97,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 15,
+  "input": 369909,
+  "output": 12532,
+  "cached": 347810,
+  "reasoning": 999,
+  "total": 382441,
+  "calls": 15,
+  "cost": 0.817196,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "250/astra/01",
+  "iteration": 1,
+  "bytes": 20903,
+  "lines": 152,
+  "sha256": "0672fddd4f8e16bb9011fa4d3b348e108d43ff1a34e53440c6014f9a80f847eb",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 708,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Morning and noon light",
+        "status": "passed",
+        "testedAt": "2026-12-28T06:46:49.937Z"
+      },
+      {
+        "name": "Navigation and Home",
+        "status": "passed",
+        "testedAt": "2026-12-28T06:46:49.937Z"
+      }
+    ]
+  },
+  "savedSeconds": 293.21,
+  "estimate": "2026-12-25"
+}
