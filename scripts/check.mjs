@@ -232,6 +232,43 @@ assert.deepEqual(Object.keys(progress.models), [
   "sol",
   "astra",
 ]);
+const retryOutcomes = new Set([
+  "Browser error",
+  "Capture failed",
+  "Incomplete script",
+  "Audio playback failed",
+  "No file saved",
+  "Low disk space",
+  "Obstructed opening view",
+  "Service unavailable",
+  "Rate limit",
+  "Missing input reference",
+  "Input mismatch",
+  "Validation failed",
+]);
+for (const [id, prior] of Object.entries(progress.earlierAttempts ?? {})) {
+  const run = runs.find((r) => r.id === id);
+  assert(run && run.iteration === 1 && !run.missing && !run.test?.errors, id);
+  assert.equal(progress.models[id.split("/")[1]], run.model, id);
+  assert(Array.isArray(prior) && prior.length > 0, id);
+  assert.equal(prior.length + 1, run.attempt, id);
+  for (const row of prior) {
+    assert.deepEqual(
+      Object.keys(row).sort(),
+      ["cost", "input", "outcome", "output", "partialUsage", "seconds"],
+      id,
+    );
+    assert(retryOutcomes.has(row.outcome), id);
+    assert.equal(typeof row.partialUsage, "boolean", id);
+    assert(Number.isFinite(row.seconds) && row.seconds >= 0, id);
+    for (const v of [row.input, row.output])
+      assert(v === null || (Number.isSafeInteger(v) && v >= 0), id);
+    assert(
+      row.cost === null || (Number.isFinite(row.cost) && row.cost >= 0),
+      id,
+    );
+  }
+}
 assert(Number.isFinite(Date.parse(progress.updated)));
 if (progress.paused)
   for (const row of Object.values(progress.states))

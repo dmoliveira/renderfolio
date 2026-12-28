@@ -22,6 +22,53 @@ import retry
 from record import account_limit
 
 
+class EarlierAttemptTests(unittest.TestCase):
+    @staticmethod
+    def row(attempt, status="held", **fields):
+        return {
+            "attempt": attempt,
+            "status": status,
+            "model": record.models["luna"],
+            "prompt": "255",
+            "reason": "browser errors",
+            "seconds": 60.5,
+            "input": 110,
+            "output": 23,
+            "cost": 0.001,
+            "partialUsage": True,
+            **fields,
+        }
+
+    def test_publish_prior_usage_in_order_without_private_fields(self):
+        rows = [
+            self.row(2, reason="sensitive error", cost=None, private="hidden"),
+            self.row(1, output=0),
+            self.row(3, "verified"),
+        ]
+        history = progress.earlier_attempts(rows)
+        self.assertEqual(list(history), ["255/luna/01"])
+        prior = history["255/luna/01"]
+        self.assertEqual(prior[0]["outcome"], "Browser error")
+        self.assertEqual(prior[0]["output"], 0)
+        self.assertTrue(prior[0]["partialUsage"])
+        self.assertEqual(prior[1]["outcome"], "Validation failed")
+        self.assertIsNone(prior[1]["cost"])
+        self.assertNotIn("sensitive", json.dumps(history))
+        self.assertNotIn("hidden", json.dumps(history))
+
+    def test_skip_unpublished_or_incomplete_history(self):
+        for rows in (
+            [self.row(1), self.row(2, "running")],
+            [self.row(1), self.row(2, "saved")],
+            [self.row(1), self.row(3, "verified")],
+            [self.row(1), self.row(2, "verified", prompt="256")],
+            [self.row(1), self.row(2, "verified", model=record.models["terra"])],
+            [self.row(1, "verified")],
+        ):
+            with self.subTest(rows=rows):
+                self.assertEqual(progress.earlier_attempts(rows), {})
+
+
 class AccountLimitTests(unittest.TestCase):
     def test_limit_errors_stop_an_unfinished_stream(self):
         for event in (

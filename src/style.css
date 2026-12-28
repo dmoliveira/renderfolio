@@ -1794,16 +1794,60 @@ main:fullscreen {
     grid-column: 1/-1;
   }
 }
+.retry-log {
+  font-variant-numeric: tabular-nums;
+}
+.retry-log ol {
+  list-style: none;
+  padding: 0 14px;
+  margin: 0;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+}
+.retry-log li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  padding: 12px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.retry-log li + li {
+  border-top: 1px solid var(--line);
+}
+.retry-log li > span:nth-child(even) {
+  text-align: right;
+}
+.retry-log li > span:nth-child(n + 3),
+.retry-log p {
+  color: var(--mut);
+  font-size: 12px;
+}
+.retry-log li:last-child strong {
+  color: var(--hi);
+}
+@media (max-width: 480px) {
+  .retry-log li {
+    grid-template-columns: 1fr;
+  }
+  .retry-log li > span:nth-child(even) {
+    text-align: left;
+  }
+}
+.retry-log summary,
 .delivery summary,
 .attempts summary {
   color: var(--mut);
   font-size: 13px;
   width: fit-content;
 }
+.retry-log summary svg,
 .delivery summary svg,
 .attempts summary svg {
   margin: 0 3px 1px 4px;
 }
+.retry-log summary:hover,
 .delivery summary:hover,
 .attempts summary:hover {
   color: var(--fg);

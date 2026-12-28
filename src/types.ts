@@ -96,7 +96,12 @@ export const families = ["luna", "terra", "sol", "astra"] as const;
 export type Family = (typeof families)[number];
 export type ProgressState =
   "verified" | "saved" | "running" | "queued" | "held";
+export type EarlierAttempt = Pick<
+  Run,
+  "seconds" | "input" | "output" | "cost" | "partialUsage"
+> & { outcome: string };
 export type Matrix = {
+  earlierAttempts?: Record<string, EarlierAttempt[]>;
   updated: string;
   paused?: boolean;
   models: Record<Family, string>;

@@ -14,7 +14,12 @@ import {
   useSwipe,
 } from "./interaction";
 import { ModelBrowser, firstResults } from "./models";
-import { Measurements, matchedIDs, playable as canPlay } from "./measurements";
+import {
+  AttemptHistory,
+  Measurements,
+  matchedIDs,
+  playable as canPlay,
+} from "./measurements";
 import { timingGap } from "./timing.js";
 import { sourceText } from "./source";
 import { readStatic } from "./static";
@@ -2382,6 +2387,7 @@ function App({ runs, prompts, progress }: Archive) {
                       cache reads separately from input and total.
                     </p>
                   )}
+                  <AttemptHistory run={detail} matrix={progress} />
                   <dl>
                     {Object.entries({
                       Harness: [detail.agent, detail.agentVersion]

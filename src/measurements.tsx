@@ -62,7 +62,78 @@ export function matchedIDs(
   return included;
 }
 
-function exportRows(rows: Run[], tasks: Map<string, Prompt>) {
+function previousTries(run: Run, matrix: Matrix) {
+  const prior = matrix.earlierAttempts?.[run.id];
+  // Catalog and progress can briefly be from different deployments.
+  return prior?.length && prior.length + 1 === run.attempt ? prior : undefined;
+}
+
+type AttemptMetrics = Pick<
+  Run,
+  "seconds" | "input" | "output" | "cost" | "partialUsage"
+>;
+
+function attemptTotals(rows: AttemptMetrics[]) {
+  const add = (key: "input" | "output" | "cost") =>
+    rows.every((r) => r[key] != null)
+      ? Number(rows.reduce((n, r) => n + r[key]!, 0).toFixed(8))
+      : null;
+  return {
+    seconds: Number(rows.reduce((n, r) => n + r.seconds, 0).toFixed(2)),
+    input: add("input"),
+    output: add("output"),
+    cost: add("cost"),
+    partialUsage: rows.some(
+      (r) => r.partialUsage || r.input == null || r.output == null,
+    ),
+  };
+}
+
+export function AttemptHistory({ run, matrix }: { run: Run; matrix: Matrix }) {
+  const prior = previousTries(run, matrix);
+  if (!prior) return null;
+  const tries = [...prior, { ...run, outcome: "Published" }];
+  const total = attemptTotals(tries);
+  const amount = (n: number | null) =>
+    n == null ? "Cost unavailable" : "≈ $" + n.toFixed(4);
+  return (
+    <details className="retry-log" key={run.id}>
+      <summary>
+        <History size={15} aria-hidden="true" />
+        {tries.length} attempts · {total.seconds.toFixed(2)} s combined
+      </summary>
+      <ol>
+        {tries.map((item, i) => (
+          <li key={i}>
+            <strong>
+              Try {i + 1} · {item.outcome}
+            </strong>
+            <span>{item.seconds.toFixed(2)} s</span>
+            <span>
+              {item.input == null || item.output == null
+                ? "Token counts unavailable"
+                : count(item.input) + " in · " + count(item.output) + " out"}
+            </span>
+            <span>
+              {amount(item.cost)}
+              {item.partialUsage && " · partial"}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p>
+        {total.cost != null
+          ? "Estimated across attempts " +
+            amount(total.cost) +
+            (total.partialUsage ? " (partial)." : ".")
+          : "Some attempts lack a cost estimate."}{" "}
+        Measurements below cover the published attempt only.
+      </p>
+    </details>
+  );
+}
+
+function exportRows(rows: Run[], tasks: Map<string, Prompt>, matrix: Matrix) {
   const fields: (keyof Run)[] = [
     "id",
     "prompt",
@@ -121,9 +192,17 @@ function exportRows(rows: Run[], tasks: Map<string, Prompt>) {
       "capture_mode",
       "checks",
       ...fields,
+      "priorOutcomes",
+      "priorSeconds",
+      "priorInput",
+      "priorOutput",
+      "priorCost",
+      "priorUsagePartial",
     ],
     ...rows.map((r) => {
       const p = tasks.get(r.prompt)!;
+      const prior = previousTries(r, matrix);
+      const extra = prior && attemptTotals(prior);
       return [
         p.name,
         p.class,
@@ -139,6 +218,12 @@ function exportRows(rows: Run[], tasks: Map<string, Prompt>) {
         ...fields.map((k) =>
           k === "attempt" && r.agent === "Codex" ? (r.attempt ?? 1) : r[k],
         ),
+        prior?.map((t) => t.outcome).join(" / "),
+        extra?.seconds,
+        extra?.input,
+        extra?.output,
+        extra?.cost,
+        extra?.partialUsage,
       ];
     }),
   ];
@@ -211,7 +296,10 @@ export function Measurements({
             ? "First attempts only · exact inputs, clock and recorder · complete usage"
             : "All selected submissions, including repeated and partial runs"}
         </span>
-        <button disabled={!runs.length} onClick={() => exportRows(runs, tasks)}>
+        <button
+          disabled={!runs.length}
+          onClick={() => exportRows(runs, tasks, matrix)}
+        >
           <Download size={15} />
           Export CSV
         </button>
@@ -231,10 +319,10 @@ export function Measurements({
           <p>
             Each model finished the same {distinct} prompts at xhigh. This
             sample excludes timeouts, retries, missing prices, browser failures
-            and runs flagged for unreliable timing, including recorded wall-clock
-            gaps over five seconds. Older runs may not have wall-clock
-            measurements. It measures resource use among
-            successful deliveries. It does not score quality.
+            and runs flagged for unreliable timing, including recorded
+            wall-clock gaps over five seconds. Older runs may not have
+            wall-clock measurements. It measures resource use among successful
+            deliveries. It does not score quality.
           </p>
           {runs.length > 0 && (
             <div className="medians">

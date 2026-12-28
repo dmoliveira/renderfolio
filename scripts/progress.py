@@ -162,6 +162,57 @@ def attempt_summary(rows):
     }
 
 
+# Map private validation messages to a fixed vocabulary for the public gallery.
+# Never expose model output, logs, timestamps, error details or file paths here.
+RETRY_REASONS = {
+    "browser errors": "Browser error",
+    "browser capture": "Capture failed",
+    "incomplete script": "Incomplete script",
+    "audio playback error": "Audio playback failed",
+    "no artifact": "No file saved",
+    "interrupted: low disk space": "Low disk space",
+    "interrupted: disk pressure": "Low disk space",
+    "occluded opening and Home view": "Obstructed opening view",
+    "HTTP 403": "Service unavailable",
+    "HTTP 429": "Rate limit",
+    "asset reference": "Missing input reference",
+    "changed input": "Input mismatch",
+}
+
+
+def earlier_attempts(rows):
+    """Only expose measurements for earlier tries of a published result."""
+    held = {}
+    published = {}
+    families = {models[key]: key for key in FAMILIES}
+    for r in rows:
+        model = families.get(r["model"])
+        if not model or r["prompt"] not in TASKS:
+            continue
+        result = f"{r['prompt']}/{model}/01"
+        if r["status"] == "held":
+            held.setdefault(result, {})[r["attempt"]] = r
+        elif r["status"] == "verified" and r["attempt"] > 1:
+            published[result] = r["attempt"]
+    summaries = {}
+    for result, attempt in published.items():
+        prior = held.get(result, {})
+        if set(prior) != set(range(1, attempt)):
+            continue
+        summaries[result] = [
+            {
+                "outcome": RETRY_REASONS.get(r["reason"], "Validation failed"),
+                "seconds": r["seconds"],
+                "input": r["input"],
+                "output": r["output"],
+                "cost": r["cost"],
+                "partialUsage": bool(r["partialUsage"]),
+            }
+            for _, r in sorted(prior.items())
+        ]
+    return summaries
+
+
 def first_delivery(rows):
     """Show outcomes on the same five-minute tasks, even when the clock ran out."""
     first = {
@@ -248,6 +299,7 @@ def snapshot(*, paused=False):
         "models": {k: models[k] for k in FAMILIES},
         "states": states,
         "firstDelivery": first_delivery(rows),
+        **({"earlierAttempts": earlier_attempts(rows)} if ITERATION == 1 else {}),
         "attempts": {
             key: attempt_summary([r for r in rows if r["model"] == models[key]])
             for key in FAMILIES

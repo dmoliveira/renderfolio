@@ -93,6 +93,12 @@ The [measurement exporter](../scripts/matched.py) uses the subset recorded with 
 
 A submission may contain the entire input encoded inline. For a supplied contact sheet, the harness can also identify an embedded panel by comparing each decoded pixel against the registered region. The result viewer marks this delivery mode. An exact precomputed panel can pass a load test even when the brief asks for cropping at runtime. Such instruction-following details still need review.
 
+## Reading retries
+
+Open a published first-iteration result and expand the attempt count to see why earlier tries were held, how long each ran, and the input, output and estimated cost reported for each try. The combined time adds recorder seconds across attempts. It excludes queue and review time. A combined cost is shown only when each try has a price. The estimate is marked partial if any usage report was incomplete.
+
+The Statistics CSV keeps the displayed submission in the original columns. Columns beginning with `prior` cover only earlier attempts. A missing price or token count leaves the corresponding prior total blank. The progress snapshot includes these summaries only when a published result has a complete sequence of earlier attempts. It uses fixed outcome labels and keeps the held sources, previews and error logs private. Matched comparisons still exclude retries.
+
 ## Private review
 
 The **First attempts** chart on Progress uses expanded five-minute prompts only. All four initial attempts need the recorded xhigh setting, matching recorder and CLI version fields, original prompt and input digests, and the pinned engine. A missing version can match only another missing version. Groups with a CLI failure, an unresolved browser capture or a pending first attempt are excluded. A normal exit and a saved file at the deadline count separately when they pass the browser check. Held first attempts remain in the denominator after retries. The public snapshot lists the eligible prompt IDs and aggregate outcomes. Statistics uses a stricter sample for token and cost comparisons because time-limited runs can have incomplete usage.

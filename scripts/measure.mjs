@@ -122,6 +122,70 @@ try {
     .allTextContents();
   for (const [i, f] of families.entries())
     assert.equal(Number(totals[i]), progress.attempts[f].finished);
+  const history = Object.entries(progress.earlierAttempts ?? {});
+  if (history.length) {
+    await p.goto(base + "?tab=Statistics");
+    const [all] = await Promise.all([
+      p.waitForEvent("download"),
+      p.getByRole("button", { name: "Export CSV" }).click(),
+    ]);
+    const lines = fs
+      .readFileSync(await all.path(), "utf8")
+      .trim()
+      .split("\r\n");
+    await all.delete();
+    assert.match(
+      lines[0],
+      /priorOutcomes.*priorSeconds.*priorCost.*priorUsagePartial/,
+    );
+    for (const [id, tries] of history) {
+      const line = lines.find((s) => s.includes('"' + id + '"'));
+      assert(line, id);
+      const sum = (key, digits) =>
+        tries.every((t) => t[key] != null)
+          ? Number(tries.reduce((n, t) => n + t[key], 0).toFixed(digits))
+          : "";
+      const suffix = [
+        tries.map((t) => t.outcome).join(" / "),
+        sum("seconds", 2),
+        sum("input", 0),
+        sum("output", 0),
+        sum("cost", 8),
+        tries.some(
+          (t) => t.partialUsage || t.input == null || t.output == null,
+        ),
+      ]
+        .map((v) => '"' + v + '"')
+        .join(",");
+      assert(line.endsWith(suffix), id);
+    }
+    const examples = [
+      history.find(([, tries]) => tries.every((t) => t.cost != null)),
+      history.find(([, tries]) => tries.some((t) => t.cost == null)),
+    ].filter(Boolean);
+    for (const [id, tries] of examples) {
+      const run = byID.get(id);
+      await p.goto(base + "?prompt=" + run.prompt + "&detail=" + id);
+      const log = p.locator(".retry-log");
+      await log.locator("summary").click();
+      assert.equal(await log.locator("li").count(), tries.length + 1);
+      assert((await log.innerText()).includes(tries[0].outcome));
+      assert(
+        (await log.locator("li").last().innerText()).includes("Published"),
+      );
+      if (tries.some((t) => t.cost == null))
+        assert.match(
+          await log.locator("p").innerText(),
+          /lack a cost estimate/,
+        );
+      for (const width of [320, 390, 768, 1280]) {
+        await p.setViewportSize({ width, height: 820 });
+        assert(
+          await log.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+        );
+      }
+    }
+  }
   assert.deepEqual(errors, []);
   console.log(
     "Matched",
