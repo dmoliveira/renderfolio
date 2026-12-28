@@ -47,7 +47,7 @@
     "errors": 0,
     "checks": [
       {
-        "name": "Current control or readout",
+        "name": "Current varies automatically; no manual setting",
         "status": "inconclusive",
         "testedAt": "2026-12-28T07:31:32.546Z"
       },
