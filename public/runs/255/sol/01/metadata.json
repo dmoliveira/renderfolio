@@ -49,14 +49,14 @@
     "errors": 0,
     "checks": [
       {
-        "name": "Floor, branches and ascent toward canopy",
+        "name": "Floor, branches and canopy target",
         "status": "passed",
-        "testedAt": "2026-12-28T21:47:56.947Z"
+        "testedAt": "2026-12-28T21:52:34.771Z"
       },
       {
         "name": "Home view",
         "status": "passed",
-        "testedAt": "2026-12-28T21:47:56.947Z"
+        "testedAt": "2026-12-28T21:52:34.771Z"
       }
     ]
   },
