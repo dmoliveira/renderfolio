@@ -15,6 +15,7 @@ import {
 } from "./interaction";
 import { ModelBrowser, firstResults } from "./models";
 import { Measurements, matchedIDs, playable as canPlay } from "./measurements";
+import { timingGap } from "./timing.js";
 import { sourceText } from "./source";
 import { readStatic } from "./static";
 import React, { useEffect, useState } from "react";
@@ -2427,7 +2428,16 @@ function App({ runs, prompts, progress }: Archive) {
                       ...(detail.wallClockAdjusted
                         ? { "Wall clock": "Moved backward; duration unavailable" }
                         : {}),
-                      ...(detail.timingNote ? { "Timing note": detail.timingNote } : {}),
+                      ...(detail.timingNote
+                        ? { "Timing note": detail.timingNote }
+                        : timingGap(detail) != null && timingGap(detail)! > 5
+                          ? {
+                              "Timing note":
+                                "Wall and recorder elapsed differ by " +
+                                timingGap(detail)!.toFixed(2) +
+                                " s; sleep or clock changes may affect comparison.",
+                            }
+                          : {}),
                       ...(detail.firstOutput != null
                         ? { "First output": detail.firstOutput + " s" }
                         : {}),

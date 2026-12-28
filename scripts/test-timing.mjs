@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
-import { comparableTiming } from "../src/timing.js";
+import { comparableTiming, timingGap } from "../src/timing.js";
 
+assert.equal(timingGap({ seconds: 300 }), null);
+assert.equal(timingGap({ seconds: 300, wallSeconds: 306.25 }), 6.25);
 assert.equal(comparableTiming({ seconds: 300 }), true);
 assert.equal(comparableTiming({ seconds: 300, wallSeconds: 305 }), true);
 assert.equal(comparableTiming({ seconds: 300, wallSeconds: 336.36 }), false);

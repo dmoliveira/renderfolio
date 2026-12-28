@@ -1,7 +1,9 @@
 // Older records may not include wall time; only known gaps are excluded.
+export function timingGap(run) {
+  return run.wallSeconds == null ? null : Math.abs(run.wallSeconds - run.seconds);
+}
+
 export function comparableTiming(run) {
-  return (
-    !run.wallClockAdjusted &&
-    (run.wallSeconds == null || Math.abs(run.wallSeconds - run.seconds) <= 5)
-  );
+  const gap = timingGap(run);
+  return !run.wallClockAdjusted && (gap == null || gap <= 5);
 }
