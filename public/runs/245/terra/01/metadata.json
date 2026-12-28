@@ -48,8 +48,8 @@
       },
       {
         "name": "Home navigation",
-        "status": "inconclusive",
-        "testedAt": "2026-12-28T03:04:55.519Z"
+        "status": "passed",
+        "testedAt": "2026-12-28T03:35:16.465Z"
       }
     ]
   },
