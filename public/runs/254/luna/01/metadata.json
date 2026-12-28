@@ -1,0 +1,68 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "254",
+  "started": "2026-12-28T07:01:40.520776+00:00",
+  "promptHash": "650b40f3cb3789092ae5d488c966d196e7de5a3f25bfb712869b6ec103731a68",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 19.0,
+  "diskStartReserveGiB": 12.0,
+  "diskStopReserveGiB": 8.0,
+  "capture": "Codex CLI stream",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.01,
+  "wallSeconds": 300.01,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 12,
+  "partialUsage": true,
+  "input": 260267,
+  "output": 14538,
+  "cached": 231120,
+  "reasoning": 3743,
+  "total": 274805,
+  "calls": 10,
+  "cost": 0.0124949,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "254/luna/01",
+  "iteration": 1,
+  "bytes": 26419,
+  "lines": 396,
+  "sha256": "286470cb91738378c045553a8061fc9ad01602dddf2e9cc0113c2852ead65463",
+  "test": {
+    "frames": 170,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 42,
+    "triangles": 530565,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1793,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Current control or readout",
+        "status": "inconclusive",
+        "testedAt": "2026-12-28T07:31:32.546Z"
+      },
+      {
+        "name": "Scene motion",
+        "status": "passed",
+        "testedAt": "2026-12-28T07:31:32.546Z"
+      },
+      {
+        "name": "Navigation and Home",
+        "status": "passed",
+        "testedAt": "2026-12-28T07:31:32.546Z"
+      }
+    ]
+  },
+  "savedSeconds": 231.24,
+  "estimate": "2026-12-25"
+}

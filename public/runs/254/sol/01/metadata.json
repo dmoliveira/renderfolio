@@ -1,0 +1,63 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "254",
+  "started": "2026-12-28T07:03:49.559070+00:00",
+  "promptHash": "650b40f3cb3789092ae5d488c966d196e7de5a3f25bfb712869b6ec103731a68",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 18.71,
+  "diskStartReserveGiB": 12.0,
+  "diskStopReserveGiB": 8.0,
+  "capture": "Codex CLI stream",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.02,
+  "wallSeconds": 300.02,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 32,
+  "partialUsage": true,
+  "input": 792436,
+  "output": 11323,
+  "cached": 770929,
+  "reasoning": 1276,
+  "total": 803759,
+  "calls": 36,
+  "cost": 0.2333369,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "254/sol/01",
+  "iteration": 1,
+  "bytes": 12955,
+  "lines": 242,
+  "sha256": "ce2132dc4c97d36a5d4f29d19405b550a7554b90d8943f38dfe06a4c4b1daf94",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 251,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Current control or readout",
+        "status": "passed",
+        "testedAt": "2026-12-28T07:31:57.729Z"
+      },
+      {
+        "name": "Scene motion",
+        "status": "passed",
+        "testedAt": "2026-12-28T07:31:57.729Z"
+      },
+      {
+        "name": "Navigation and Home",
+        "status": "passed",
+        "testedAt": "2026-12-28T07:31:57.729Z"
+      }
+    ]
+  },
+  "savedSeconds": 299.59,
+  "estimate": "2026-12-25"
+}
