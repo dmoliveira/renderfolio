@@ -1,0 +1,60 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "242",
+  "started": "2026-12-28T01:02:30.354932+00:00",
+  "promptHash": "5564d039af870c8b0e60cfc42f1a38494bda452e520c27478cb5dbb80b599c17",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 52.64,
+  "capture": "Codex CLI stream",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.02,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 13,
+  "partialUsage": true,
+  "input": 311662,
+  "output": 14826,
+  "cached": 281439,
+  "reasoning": 3541,
+  "total": 326488,
+  "calls": 8,
+  "cost": 0.01324969,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "242/luna/01",
+  "iteration": 1,
+  "bytes": 25785,
+  "lines": 195,
+  "sha256": "b57d19c98be59a7bc41347ad63adbd2d2f70a9e27d0c32968eb099bac1b0fd88",
+  "test": {
+    "frames": 169,
+    "fps": 59.6,
+    "minFps": 30,
+    "draws": 132,
+    "triangles": 66800,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1805,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Forward and home navigation",
+        "status": "passed",
+        "testedAt": "2026-12-28T01:13:35.118Z"
+      },
+      {
+        "name": "Roof vent toggles scene movement",
+        "status": "passed",
+        "testedAt": "2026-12-28T01:14:53.297Z"
+      }
+    ]
+  },
+  "savedSeconds": 245.72,
+  "estimate": "2026-12-25"
+}

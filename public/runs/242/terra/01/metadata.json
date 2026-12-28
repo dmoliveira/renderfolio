@@ -1,0 +1,58 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "242",
+  "started": "2026-12-28T01:02:30.335773+00:00",
+  "promptHash": "5564d039af870c8b0e60cfc42f1a38494bda452e520c27478cb5dbb80b599c17",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 52.64,
+  "capture": "Codex CLI stream",
+  "limitSeconds": 300,
+  "seconds": 180.1,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 10,
+  "input": 226143,
+  "output": 7158,
+  "cached": 197319,
+  "reasoning": 1197,
+  "total": 233301,
+  "calls": 9,
+  "cost": 0.07447995,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "242/terra/01",
+  "iteration": 1,
+  "bytes": 12273,
+  "lines": 29,
+  "sha256": "24688951c3a6466e09fee23a7d6d0d845fe4ed5469bf2812c54113e42103b878",
+  "test": {
+    "frames": 174,
+    "fps": 59.7,
+    "minFps": 30,
+    "draws": 2165,
+    "triangles": 101052,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 661,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Forward and home navigation",
+        "status": "passed",
+        "testedAt": "2026-12-28T01:13:35.118Z"
+      },
+      {
+        "name": "Roof vent toggles scene movement",
+        "status": "passed",
+        "testedAt": "2026-12-28T01:14:53.297Z"
+      }
+    ]
+  },
+  "savedSeconds": 153.54,
+  "estimate": "2026-12-25"
+}
