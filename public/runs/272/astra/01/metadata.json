@@ -1,0 +1,87 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "272",
+  "started": "2026-12-29T05:01:27.538643+00:00",
+  "promptHash": "1e5c17b69754274855b8ea3e1156f7f5571360ffde828fa69fe618e360ac7b90",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 356.44,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 381.24,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 381.24 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.07,
+  "wallSeconds": 300.07,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 5,
+  "partialUsage": true,
+  "input": 103237,
+  "output": 9334,
+  "cached": 87987,
+  "reasoning": 529,
+  "total": 112571,
+  "calls": 5,
+  "cost": 0.5305548,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "272/astra/01",
+  "iteration": 1,
+  "bytes": 19664,
+  "lines": 181,
+  "sha256": "f02e19ff8fe6795711161ccfabd4066d769bb83f3a355b85a0a6e9a1395d123f",
+  "test": {
+    "frames": 173,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 77,
+    "triangles": 59432,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1036,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:17:06.790Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:17:06.790Z"
+      },
+      {
+        "name": "Seek shelter",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:21:01.552Z"
+      },
+      {
+        "name": "Home from shelter",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:21:01.552Z"
+      },
+      {
+        "name": "Storm adds visible rain",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:21:01.552Z"
+      },
+      {
+        "name": "Clearing leaves a wet street",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:21:01.552Z"
+      }
+    ]
+  },
+  "savedSeconds": 293.0,
+  "estimate": "2026-12-25"
+}

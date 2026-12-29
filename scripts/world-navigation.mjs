@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { browserArgs } from "./browser-args.mjs";
 import { trailPlan, exerciseTrail } from "./canopy-routes.mjs";
+import { snowPlan, exerciseSnow } from "./snowfall.mjs";
 import { exerciseDaylight } from "./daylight.mjs";
 import { assess } from "./camera-pose.mjs";
 import { stagePlan, exerciseStages } from "./world-stages.mjs";
@@ -10,14 +11,19 @@ import { frame } from "../src/frame.js";
 import { engine, replayInputs } from "./replay-inputs.mjs";
 const stages = process.argv[2] === "--stages";
 const trails = process.argv[2] === "--trails";
+const snow = process.argv[2] === "--snow";
 const sun = process.argv[2] === "--sun";
-const requested = process.argv.slice(stages || trails || sun ? 3 : 2);
+const requested = process.argv.slice(stages || trails || sun || snow ? 3 : 2);
 const runs = replayInputs(requested);
 for (const [id, entry] of runs) {
   assert(
     entry.task.class === "3D worlds" && !entry.task.asset,
     "Select a 3D world without an external input",
   );
+  if (snow) {
+    entry.snowControls = snowPlan(id);
+    assert(entry.snowControls, "No snow controls for " + id);
+  }
   if (sun)
     assert(
       /^271\/(luna|terra|sol|astra)\/01$/.test(id),
@@ -58,7 +64,7 @@ function observe() {
   THREE = { ...THREE, WebGLRenderer: ObservedRenderer };
 }
 
-async function exercise(page, { source, task, plan, trail }) {
+async function exercise(page, { source, task, plan, trail, snowControls }) {
   await page.route("**/*", (r) => r.abort());
   await page.setContent(
     '<style>*{margin:0;border:0}</style><iframe sandbox="allow-scripts" width="960" height="540"></iframe>',
@@ -82,6 +88,7 @@ async function exercise(page, { source, task, plan, trail }) {
     .catch(() => {});
   const pose = () => view.evaluate(() => window.__renderfolioPose || null);
   await page.waitForTimeout(plan ? 1600 : 1200);
+  if (snowControls) return exerciseSnow(page, view, snowControls);
   if (sun) return exerciseDaylight(page, view);
   if (trail) return exerciseTrail(page, view, trail);
   if (plan) return exerciseStages(page, view, plan);
@@ -139,7 +146,8 @@ try {
       await page.close();
     }
     if (errors.length) {
-      if (sun) result.sun = "inconclusive";
+      if (snow) result.snow = "inconclusive";
+      else if (sun) result.sun = "inconclusive";
       else if (trails) result.trails = "inconclusive";
       else if (stages) result.stages = "inconclusive";
       else result.home = result.movement = "inconclusive";

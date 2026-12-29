@@ -1,0 +1,90 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "270",
+  "started": "2026-12-29T05:14:12.811389+00:00",
+  "promptHash": "6a74c8116a2b0dcc94b1fc24af020419b22e12be38cd19a8c774071c4d8c3cf4",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 391.12,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 8.0,
+  "diskStopReserveGiB": 3.0,
+  "protocol": "benchmark-10m-v1",
+  "variant": "10-minute matched run",
+  "promptText": "Build a snowy village with visible tracks and accumulating snow.\n\nCreate footprints that match the path through fresh snow. Increase snowfall to soften old tracks while snow accumulates on roofs.\n\nCreate a navigable 3D world with a composed opening view, working movement, a return-home control and clear scale cues. Show details at both near and far distances.\n\nDeliver a single original, responsive index.html with inline CSS and JavaScript. Work independently in this folder using browser APIs and optional local <script src=\"three.js\"></script> (global THREE r188 with THREE.OrbitControls). The viewer supplies that script. Use procedural assets and only the inputs named in the brief. No external requests, dependencies, storage, imports, navigation, subagents or additional files. This runs inside an opaque scripts-only iframe. Make the first frame useful at 960\u00d7540 and adapt to small screens. Keep controls clear of the subject. Sound must start only after a user gesture and have a stop control. Save a working version early. Limit total time to ten minutes from launch. Finish once the page works and give a brief summary.\n",
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 458.68,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 458.68 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Ten-minute limit",
+  "limitSeconds": 600,
+  "seconds": 600.03,
+  "wallSeconds": 600.04,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 14,
+  "partialUsage": true,
+  "input": 352722,
+  "output": 14228,
+  "cached": 329186,
+  "reasoning": 1372,
+  "total": 366950,
+  "calls": 13,
+  "cost": 0.8890824,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "270/astra/02",
+  "iteration": 2,
+  "bytes": 23166,
+  "lines": 306,
+  "sha256": "e71ec3164a094966e27d0daf61b902be54cde17d12ad9c700116815c3e5e623e",
+  "test": {
+    "frames": 171,
+    "fps": 59,
+    "minFps": 15,
+    "draws": 79,
+    "triangles": 291771,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1239,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:26:54.248Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:26:54.248Z"
+      },
+      {
+        "name": "Walking adds footprints to the path",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:28:13.402Z"
+      },
+      {
+        "name": "The snowfall slider increases the number of flakes",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:28:13.402Z"
+      },
+      {
+        "name": "Existing footprints fade as snow accumulates",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:28:13.402Z"
+      },
+      {
+        "name": "Snow builds on the roofs over time",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:28:13.402Z"
+      }
+    ]
+  },
+  "savedSeconds": 536.61,
+  "estimate": "2026-12-25"
+}

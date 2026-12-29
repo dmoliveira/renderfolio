@@ -1,0 +1,93 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "272",
+  "started": "2026-12-29T05:24:22.238599+00:00",
+  "promptHash": "1e5c17b69754274855b8ea3e1156f7f5571360ffde828fa69fe618e360ac7b90",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 2,
+  "hostCores": 18,
+  "hostLoad1": 435.25,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 8.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 435.25,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 435.25 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.13,
+  "wallSeconds": 300.14,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 10,
+  "partialUsage": true,
+  "input": 245926,
+  "output": 8286,
+  "cached": 229002,
+  "reasoning": 681,
+  "total": 254212,
+  "calls": 8,
+  "cost": 0.0698041,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "272/terra/01",
+  "iteration": 1,
+  "bytes": 19050,
+  "lines": 71,
+  "sha256": "528e8111f7388776a84581531170df7babd59f306b0015bc67f6bd07fa9025b8",
+  "test": {
+    "frames": 187,
+    "fps": 59.4,
+    "minFps": 20,
+    "draws": 686,
+    "triangles": 13581,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 2618,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:31:31.765Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:31:31.765Z"
+      },
+      {
+        "name": "Seek shelter",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:31:53.573Z"
+      },
+      {
+        "name": "Home from shelter",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:31:53.573Z"
+      },
+      {
+        "name": "Storm adds visible rain",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:31:53.573Z"
+      },
+      {
+        "name": "Clearing hides rain and brightens the sun",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:31:53.573Z"
+      },
+      {
+        "name": "Select a separate pre-storm view",
+        "status": "failed",
+        "testedAt": "2026-12-29T05:31:53.573Z"
+      }
+    ]
+  },
+  "savedSeconds": 182.76,
+  "estimate": "2026-12-25",
+  "attempt": 2
+}

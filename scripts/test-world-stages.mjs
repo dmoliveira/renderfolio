@@ -28,6 +28,23 @@ test("Stage plans use the controls for the selected iteration", () => {
   for (const id of ["265/sol/01", "261/unknown/01", "264/toString/01"])
     assert.equal(stagePlan(id), null);
 });
+test("Storm Front compares a clear and a rainy view from a fixed camera", () => {
+  assert.equal(stagePlan("272/luna/01"), null);
+  assert.deepEqual(stagePlan("272/terra/01").buttons, ["#clear", "#storm"]);
+  for (const model of ["terra", "sol", "astra"]) {
+    const plan = stagePlan("272/" + model + "/01");
+    assert.equal(plan.fixed, true);
+    assert.equal(plan.buttons.length, 2);
+    assert.notEqual(plan.buttons[0], plan.buttons[1]);
+    assert.equal(stagePlan("272/" + model + "/02"), null);
+    assert.equal(assessStages(plan, series()).stages, "passed");
+    const still = [reading(10), reading(10, "100"), reading(10)];
+    assert.equal(assessStages(plan, still).stages, "inconclusive");
+    const moved = series();
+    moved[1].pose.position = [1, 0, 0];
+    assert.equal(assessStages(plan, moved).stages, "inconclusive");
+  }
+});
 test("Two settings and a return distinguish change from drift", () => {
   const result = assessStages({ brighter: true, fixed: true }, series());
   assert.equal(result.stages, "passed");

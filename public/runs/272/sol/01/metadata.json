@@ -1,0 +1,87 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "272",
+  "started": "2026-12-29T05:01:27.579287+00:00",
+  "promptHash": "1e5c17b69754274855b8ea3e1156f7f5571360ffde828fa69fe618e360ac7b90",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 356.44,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 381.24,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 381.24 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.12,
+  "wallSeconds": 300.12,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 9,
+  "partialUsage": true,
+  "input": 208333,
+  "output": 5343,
+  "cached": 192867,
+  "reasoning": 398,
+  "total": 213676,
+  "calls": 18,
+  "cost": 0.1036487,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "272/sol/01",
+  "iteration": 1,
+  "bytes": 9694,
+  "lines": 159,
+  "sha256": "dd649901b56571cd4a4a9e9afeb59e6be17948dcc36ac8768a0fdb13cdf10af0",
+  "test": {
+    "frames": 194,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 199,
+    "triangles": 90410,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1077,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:16:50.311Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:16:50.311Z"
+      },
+      {
+        "name": "Seek shelter",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:20:37.363Z"
+      },
+      {
+        "name": "Home from shelter",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:20:37.363Z"
+      },
+      {
+        "name": "Storm adds visible rain",
+        "status": "failed",
+        "testedAt": "2026-12-29T05:20:37.363Z"
+      },
+      {
+        "name": "Clearing leaves a wet street",
+        "status": "failed",
+        "testedAt": "2026-12-29T05:20:37.363Z"
+      }
+    ]
+  },
+  "savedSeconds": 242.69,
+  "estimate": "2026-12-25"
+}

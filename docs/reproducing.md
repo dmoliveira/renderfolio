@@ -125,21 +125,32 @@ node scripts/world-navigation.mjs --sun 271
 
 Each reading waits 1.4 seconds after moving the slider. With a vector `(x, y, z)` from the light’s target to its source, a one-unit vertical pole projects its tip to `(−x/y, −z/y)` on the horizontal plane. The replay needs an active shadow map, a visible caster and receiver, and a single shadow-casting directional light above the horizon. It checks that the measured projection shortens at noon, turns through more than 90 degrees over the day and returns within 0.01 units at the next sunrise. The camera must stay within 0.05 units and 0.05 radians of its start. This test measures the lighting setup. Inspect the images for actual terrain shadows.
 
+### Walk through accumulating snow
+
+Replay all seven [First Tracks submissions](first-tracks-10m-2026-12-29.md) with the same walk and pause. The five-minute set has three files and the ten-minute set has four.
+
+```sh
+node --test scripts/test-snowfall.mjs
+node scripts/world-navigation.mjs --snow 270 270/luna/02 270/terra/02 270/sol/02 270/astra/02
+```
+
+The three samples show the state before the walk, after the walk and after increasing the snowfall. Terra changes the weather automatically. The replay reads each submission's own geometry, including instanced shoes, textured planes and static tracks. Compare changes within a run. The models use different scene units. `raised` reports changes in roof height, scale or morph weight. `softened` records whether the first mark lightened, faded or disappeared. Missing evidence returns `null`. A measured walk can still reveal a failed control.
+
 ### Replay a change in a 3D world
 
-The stage replay supports Windfall, Living Lanterns, Fruit Calendar, High Marsh and Reef Divide. A prompt ID selects the available first iterations. A full run ID also lets you replay a supported later iteration, including the [ten-minute Fruit Calendar submissions](fruit-calendar-10m-2026-12-29.md). The command checks the archived task, rules, time limit, hashes and local engine before opening the same isolated viewer as the camera replay.
+The stage replay supports Windfall, Living Lanterns, Fruit Calendar, High Marsh, Reef Divide and [Storm Front](storm-front-2026-12-29.md). A prompt ID selects the available first iterations. A full run ID also lets you replay a supported later iteration, including the [ten-minute Fruit Calendar submissions](fruit-calendar-10m-2026-12-29.md). The command checks the archived task, rules, time limit, hashes and local engine before opening the same isolated viewer as the camera replay.
 
 ```sh
 node --test scripts/test-replay-inputs.mjs scripts/test-world-stages.mjs
 node scripts/world-navigation.mjs --stages 261 262
 node scripts/world-navigation.mjs --stages 263/terra/01 264/astra/01
-node scripts/world-navigation.mjs --stages 266
+node scripts/world-navigation.mjs --stages 266 272
 node scripts/world-navigation.mjs --stages 263/luna/02 263/terra/02 263/sol/02 263/astra/02
 ```
 
-Each run selects the first setting, the second and then the first again. This moves between damaged and recovered forest, minimum and maximum light, bloom and harvest, low and high tide, or the reef edge and lagoon. Each step waits 1.15 to 2 seconds for a change in place or 2.5 to 5.7 seconds for a reef crossing. For a slider, `values` records its actual reading. For a pair of buttons, it records the selectors clicked.
+Each run selects the first setting, the second and then the first again. This moves between damaged and recovered forest, minimum and maximum light, bloom and harvest, low and high tide, the reef edge and lagoon, or clear and rainy skies. Each step waits 1.05 to 2 seconds for a change in place or 2.5 to 5.7 seconds for a reef crossing. For a slider, `values` records its actual reading. For a pair of buttons, it records the selectors clicked.
 
-The replay crops the central 780 × 380 pixels of a 960 × 540 JPEG and samples it at 64 × 36. `change` is the mean absolute RGB difference between the first two images on a 0–255 scale. `restore` compares the first and last to estimate movement unrelated to the control. A clear change exceeds 2.5 and exceeds 1.35 times the return difference. The forest also requires the camera to stay within 0.05 world units and 0.05 radians. The cave must start above a luma of 1 and brighten by more than 1.5. The reef camera must move over 1 world unit and return to within 0.5 units of its starting station.
+The replay crops the central 780 × 380 pixels of a 960 × 540 JPEG and samples it at 64 × 36. `change` is the mean absolute RGB difference between the first two images on a 0–255 scale. `restore` compares the first and last to estimate movement unrelated to the control. A clear change exceeds 2.5 and exceeds 1.35 times the return difference. The forest and coastal town also require the camera to stay within 0.05 world units and 0.05 radians. The cave must start above a luma of 1 and brighten by more than 1.5. The reef camera must move over 1 world unit and return to within 0.5 units of its starting station.
 
 Small changes stay inconclusive. Review the view, visible mesh and instance counts, camera drift and luma together. For example, saplings near a distant log may affect only a few pixels. Some scenes hide blossoms by shrinking individual instances to a point. The separate `collapsedInstances` reading counts those zero-scale matrices and has no effect on the pass threshold. These measurements depend on the browser and the renderer. They cannot tell whether the intended species grew, a branch stayed in place or the shoreline is physically accurate.
 

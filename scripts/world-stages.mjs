@@ -31,6 +31,19 @@ const extendedOrchard = {
     wait: 1800,
   },
 };
+const storm = {
+  // Terra has only After and During. There is no separate Before button.
+  terra: { buttons: ["#clear", "#storm"] },
+  sol: {
+    buttons: ['nav button:text-is("Before")', 'nav button:text-is("Rain")'],
+  },
+  astra: {
+    buttons: [
+      'footer button:text-is("Before")',
+      'footer button:text-is("Storm")',
+    ],
+  },
+};
 const reef = {
   luna: { buttons: ["[data-station='1']", "[data-station='2']"], wait: 2500 },
   terra: { buttons: ["#edge", "#lagoon"], wait: 3500 },
@@ -68,6 +81,8 @@ export function stagePlan(id) {
       return { range: "#tide", wait: 1150 };
     case "266":
       return { ...reef[model], crossing: true };
+    case "272":
+      return storm[model] ? { ...storm[model], fixed: true, wait: 1050 } : null;
     default:
       return null;
   }
