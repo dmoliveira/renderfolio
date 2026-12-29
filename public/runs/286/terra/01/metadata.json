@@ -1,0 +1,87 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "286",
+  "started": "2026-12-29T06:34:49.918433+00:00",
+  "promptHash": "84e681e5c203b3e4f94e8b0692b00445820ffdec9f39f7690efbebe29f56e66f",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 37.28,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 38.3,
+  "limitSeconds": 300,
+  "seconds": 203.76,
+  "wallSeconds": 203.76,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 12,
+  "input": 256120,
+  "output": 9772,
+  "cached": 242184,
+  "reasoning": 2397,
+  "total": 265892,
+  "calls": 11,
+  "cost": 0.0749052,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "286/terra/01",
+  "iteration": 1,
+  "bytes": 17464,
+  "lines": 66,
+  "sha256": "6f660a7cfde1f59f18669adfaf21b3e7d7afcd6895123e29b331b9770632ab59",
+  "test": {
+    "frames": 169,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 982,
+    "triangles": 32836,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 435,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:44:18.436Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:44:18.436Z"
+      },
+      {
+        "name": "Reach the west passage",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:44:59.323Z"
+      },
+      {
+        "name": "Discover the shortcut",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:44:59.323Z"
+      },
+      {
+        "name": "Reach the east passage",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:44:59.323Z"
+      },
+      {
+        "name": "Walk to the daylight exit",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:44:59.323Z"
+      },
+      {
+        "name": "Return to the start on foot",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:44:59.323Z"
+      }
+    ]
+  },
+  "savedSeconds": 194.29,
+  "estimate": "2026-12-25"
+}

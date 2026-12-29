@@ -1,0 +1,89 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "286",
+  "started": "2026-12-29T06:34:49.935441+00:00",
+  "promptHash": "84e681e5c203b3e4f94e8b0692b00445820ffdec9f39f7690efbebe29f56e66f",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 37.28,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 38.3,
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.01,
+  "wallSeconds": 300.01,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 16,
+  "partialUsage": true,
+  "input": 439484,
+  "output": 14327,
+  "cached": 408346,
+  "reasoning": 4684,
+  "total": 453811,
+  "calls": 8,
+  "cost": 0.01436076,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "286/luna/01",
+  "iteration": 1,
+  "bytes": 23396,
+  "lines": 222,
+  "sha256": "1ae1a3414ed340586bce7c4b396614d54aacb14f267cb1d5d5972f40c75de956",
+  "test": {
+    "frames": 168,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 105,
+    "triangles": 127064,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1890,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:43:33.214Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:43:33.214Z"
+      },
+      {
+        "name": "Reach the west passage",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:44:28.623Z"
+      },
+      {
+        "name": "Walk to the daylight exit",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:44:28.623Z"
+      },
+      {
+        "name": "Reach the east passage",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:44:28.623Z"
+      },
+      {
+        "name": "Discover the shortcut",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:44:28.623Z"
+      },
+      {
+        "name": "Return to the start on foot",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:44:28.623Z"
+      }
+    ]
+  },
+  "savedSeconds": 296.69,
+  "estimate": "2026-12-25"
+}

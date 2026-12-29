@@ -117,6 +117,18 @@ The replay clicks Luna’s labeled perches and waits for each arrival message. F
 
 The JSON output lists the three visits and any errors. An arrival requires the expected label for Luna, the matching location and marker for Terra, the squirrel position for Sol, or the first-person camera position for Astra. Measured positions must be within half a scene unit of the target in the horizontal plane. A timeout or incomplete route stays inconclusive. The separate visual check asks whether the map showed all three locations at 960 × 540.
 
+### Walk both branches of Chalk and Echo
+
+Use the cave routes from prompt 286 to find the shortcut, reach daylight and walk back to the start. The driver steers with movement keys. It reads Terra’s map marker and the first-person camera in the other three worlds.
+
+```sh
+node --test scripts/test-cavern-routes.mjs
+node scripts/world-navigation.mjs --trails 286
+node scripts/world-navigation.mjs --trails 286/astra/01
+```
+
+The route visits both branches, the link, the far exit and the entrance. Luna’s shortcut leads back to the entrance. In the other caves it connects the two arms. A passing visit requires every waypoint in order, the expected place label and a final position within half a scene unit of the target. Terra also needs to reveal its hidden passage on the map. The JSON output preserves the visits and any partial leg if the walker stalls. All movement happens during replay, outside generation time.
+
 ### Test a moving sun
 
 In [Valley Sundial](benchmark-batch-270-271-2026-12-29.md#valley-sundial), all four models use a Three.js directional light. Run the original time controls at 06:00, 12:00, 18:00 and 06:00 again.

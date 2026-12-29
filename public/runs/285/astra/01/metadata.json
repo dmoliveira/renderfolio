@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "285",
+  "started": "2026-12-29T06:34:45.943403+00:00",
+  "promptHash": "57412a039be553c7a88cc5f685d231a837c2e81af698680c585ef6b4c2549637",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 33.99,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 38.3,
+  "limitSeconds": 300,
+  "seconds": 296.58,
+  "wallSeconds": 296.58,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 15,
+  "input": 321485,
+  "output": 11295,
+  "cached": 294640,
+  "reasoning": 1412,
+  "total": 332780,
+  "calls": 14,
+  "cost": 0.784416,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "285/astra/01",
+  "iteration": 1,
+  "bytes": 18443,
+  "lines": 168,
+  "sha256": "ef94be1fd9e2a36a92f89b737d8c45d1e52279c577627849f3aff1d5281e501b",
+  "test": {
+    "frames": 167,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 42,
+    "triangles": 301822,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 329,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:43:26.168Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:43:26.168Z"
+      },
+      {
+        "name": "Visit all four street entrances",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:47:29.971Z"
+      },
+      {
+        "name": "Walk toward the square from each entrance",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:47:29.971Z"
+      },
+      {
+        "name": "Each walk extends the recorded trail",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:47:29.971Z"
+      }
+    ]
+  },
+  "savedSeconds": 288.1,
+  "estimate": "2026-12-25"
+}

@@ -1,0 +1,82 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "285",
+  "started": "2026-12-29T06:34:45.932135+00:00",
+  "promptHash": "57412a039be553c7a88cc5f685d231a837c2e81af698680c585ef6b4c2549637",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 33.99,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 38.3,
+  "limitSeconds": 300,
+  "seconds": 233.22,
+  "wallSeconds": 233.21,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 13,
+  "input": 366463,
+  "output": 10441,
+  "cached": 330337,
+  "reasoning": 2193,
+  "total": 376904,
+  "calls": 12,
+  "cost": 0.10484785,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "285/terra/01",
+  "iteration": 1,
+  "bytes": 15855,
+  "lines": 56,
+  "sha256": "5d8b4031ecb98e30c0bfda69f59935635df3a9edea39cdce90d4c9e7e67fa89d",
+  "test": {
+    "frames": 167,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 1247,
+    "triangles": 50294,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 367,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Drag navigation",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:43:10.866Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:43:10.866Z"
+      },
+      {
+        "name": "Home clears the red footprints",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:46:50.510Z"
+      },
+      {
+        "name": "Visit all four street entrances",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:46:50.510Z"
+      },
+      {
+        "name": "Walk toward the square from each entrance",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:46:50.510Z"
+      },
+      {
+        "name": "Each walk extends the recorded trail",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:46:50.510Z"
+      }
+    ]
+  },
+  "savedSeconds": 229.83,
+  "estimate": "2026-12-25"
+}

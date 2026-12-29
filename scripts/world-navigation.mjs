@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { browserArgs } from "./browser-args.mjs";
+import { cavePlan, exerciseCave } from "./cavern-routes.mjs";
 import { trailPlan, exerciseTrail } from "./canopy-routes.mjs";
 import { snowPlan, exerciseSnow } from "./snowfall.mjs";
 import { exerciseDaylight } from "./daylight.mjs";
@@ -35,7 +36,7 @@ for (const [id, entry] of runs) {
       "No sun controls for " + id,
     );
   if (trails) {
-    entry.trail = trailPlan(id);
+    entry.trail = trailPlan(id) ?? cavePlan(id);
     assert(entry.trail, "No trail controls for " + id);
   }
   if (stages) {
@@ -117,6 +118,7 @@ async function exercise(
   await page.waitForTimeout(plan ? 1600 : 1200);
   if (snowControls) return exerciseSnow(page, view, snowControls);
   if (sun) return exerciseDaylight(page, view);
+  if (trail?.legs) return exerciseCave(page, view, trail);
   if (trail) return exerciseTrail(page, view, trail);
   if (plan) return exerciseStages(page, view, plan);
   const samples = { opening: await pose() };

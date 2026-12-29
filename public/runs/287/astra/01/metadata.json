@@ -1,0 +1,84 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "287",
+  "started": "2026-12-29T06:41:50.058852+00:00",
+  "promptHash": "132d827cb8f5299970196a80b442f499113a34b6f1541b1ae9baa514229d6220",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 31.05,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 53.68,
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.02,
+  "wallSeconds": 300.04,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 14,
+  "partialUsage": true,
+  "input": 282764,
+  "output": 11100,
+  "cached": 262338,
+  "reasoning": 1312,
+  "total": 293864,
+  "calls": 14,
+  "cost": 0.7123432,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "287/astra/01",
+  "iteration": 1,
+  "bytes": 17853,
+  "lines": 239,
+  "sha256": "182896271f5971c40f178b1c42341cb22a0d284d69e9297cc97564e17892ecee",
+  "test": {
+    "frames": 165,
+    "fps": 59.3,
+    "minFps": 20,
+    "draws": 41,
+    "triangles": 76048,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 605,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Drag navigation",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:48:50.157Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:48:50.157Z"
+      },
+      {
+        "name": "Airlock, laboratory and observation ring have distinct interiors",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:52:42.551Z"
+      },
+      {
+        "name": "Exterior view shows the matching occupied room at all three stops",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:52:42.551Z"
+      },
+      {
+        "name": "Exterior marker moves to three distinct locations",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:52:42.551Z"
+      },
+      {
+        "name": "Return to the same occupied room after each exterior view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:52:42.551Z"
+      }
+    ]
+  },
+  "savedSeconds": 294.08,
+  "estimate": "2026-12-25"
+}

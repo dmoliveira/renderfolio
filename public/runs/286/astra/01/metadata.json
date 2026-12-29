@@ -1,0 +1,89 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "286",
+  "started": "2026-12-29T06:34:49.924210+00:00",
+  "promptHash": "84e681e5c203b3e4f94e8b0692b00445820ffdec9f39f7690efbebe29f56e66f",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 37.28,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 38.3,
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.02,
+  "wallSeconds": 300.02,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 20,
+  "partialUsage": true,
+  "input": 447096,
+  "output": 10297,
+  "cached": 429708,
+  "reasoning": 1086,
+  "total": 457393,
+  "calls": 15,
+  "cost": 0.7228672,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "286/astra/01",
+  "iteration": 1,
+  "bytes": 16637,
+  "lines": 137,
+  "sha256": "5047fbfab9028a75525571a12402f07dc962797172db1275d9592c21bdde8926",
+  "test": {
+    "frames": 165,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 46,
+    "triangles": 75519,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 604,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:43:53.192Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:43:53.192Z"
+      },
+      {
+        "name": "Reach the west passage",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:46:02.662Z"
+      },
+      {
+        "name": "Discover the shortcut",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:46:02.662Z"
+      },
+      {
+        "name": "Reach the east passage",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:46:02.662Z"
+      },
+      {
+        "name": "Walk to the daylight exit",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:46:02.662Z"
+      },
+      {
+        "name": "Return to the start on foot",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:46:02.662Z"
+      }
+    ]
+  },
+  "savedSeconds": 280.75,
+  "estimate": "2026-12-25"
+}
