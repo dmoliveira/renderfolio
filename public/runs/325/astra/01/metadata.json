@@ -1,0 +1,81 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "325",
+  "started": "2026-12-29T08:54:38.551481+00:00",
+  "promptHash": "36f032b3942ed54baebb2aa1b9dac43c2ac5f24d61971dc2ef2adf784a5ca131",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 189.53,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 216.11,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 216.11 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "assetHash": "c17560444403618250986ec141c72fdbddda533518ece2fc803edde67903ba34",
+  "seconds": 300.04,
+  "wallSeconds": 300.11,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 14.9,
+  "firstUsageSeconds": 93.26,
+  "lastUsageSeconds": 267.46,
+  "usageReports": 6,
+  "partialUsage": true,
+  "input": 129521,
+  "output": 4676,
+  "cached": 111236,
+  "reasoning": 647,
+  "total": 134197,
+  "calls": 5,
+  "cost": 0.3778144,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "325/astra/01",
+  "iteration": 1,
+  "bytes": 9572,
+  "lines": 136,
+  "sha256": "5d881c35cbbd998fbdf772bb7739f6d83c5a72cdc4a3b5cc8b6a01073005ad30",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 7191,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Read the glass from panel 2,4",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:16:57.278Z"
+      },
+      {
+        "name": "Read the checked cloth from panel 3,1",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:16:57.278Z"
+      },
+      {
+        "name": "Use both ends of the comparison control",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:16:57.278Z"
+      },
+      {
+        "name": "Show one CSS pixel per source pixel at native size",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:16:57.278Z"
+      },
+      {
+        "name": "Change the foreground and preserve the 15-pixel outer border",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:16:57.278Z"
+      }
+    ]
+  },
+  "savedSeconds": 267.49,
+  "estimate": "2026-12-25"
+}

@@ -1,0 +1,85 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "327",
+  "started": "2026-12-29T09:05:57.650037+00:00",
+  "promptHash": "818f56f1876ef8ee80d5ea54c58bd27132781916e8afa90d022ac725c64292f0",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 85.43,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 205.57,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 205.57 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "assetHash": "c17560444403618250986ec141c72fdbddda533518ece2fc803edde67903ba34",
+  "seconds": 300.24,
+  "wallSeconds": 300.25,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 3.39,
+  "firstUsageSeconds": 67.73,
+  "lastUsageSeconds": 299.56,
+  "usageReports": 6,
+  "input": 145763,
+  "output": 6501,
+  "cached": 129003,
+  "reasoning": 1978,
+  "total": 152264,
+  "calls": 5,
+  "cost": 0.05571515,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "327/terra/01",
+  "iteration": 1,
+  "bytes": 11283,
+  "lines": 23,
+  "sha256": "ae337930d1b303d026b6fca32f0a4ca7d28416016d77a7e0ea9877eaa4a434d6",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 2343,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Extract two 235 \u00d7 362 views with the supplied street pixels",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:18:36.482Z"
+      },
+      {
+        "name": "Find the unique 108-pixel overlap from both edge strips",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:18:36.482Z"
+      },
+      {
+        "name": "Reconstruct the original 362 \u00d7 362 panel pixel for pixel",
+        "status": "inconclusive",
+        "testedAt": "2026-12-29T09:18:36.482Z"
+      },
+      {
+        "name": "Move the comparison from one end to the other",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:18:36.482Z"
+      },
+      {
+        "name": "Inspect the panorama at one CSS pixel per image pixel",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:18:36.482Z"
+      },
+      {
+        "name": "Reconstruct every original pixel before drawing the seam guides",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:19:44.836Z"
+      }
+    ]
+  },
+  "savedSeconds": 237.17,
+  "estimate": "2026-12-25"
+}

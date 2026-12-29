@@ -1,0 +1,81 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "327",
+  "started": "2026-12-29T09:05:57.629486+00:00",
+  "promptHash": "818f56f1876ef8ee80d5ea54c58bd27132781916e8afa90d022ac725c64292f0",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 85.43,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 205.57,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 205.57 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "assetHash": "c17560444403618250986ec141c72fdbddda533518ece2fc803edde67903ba34",
+  "seconds": 300.19,
+  "wallSeconds": 300.2,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 3.41,
+  "firstUsageSeconds": 74.73,
+  "lastUsageSeconds": 278.91,
+  "usageReports": 6,
+  "partialUsage": true,
+  "input": 147452,
+  "output": 4937,
+  "cached": 132168,
+  "reasoning": 653,
+  "total": 152389,
+  "calls": 19,
+  "cost": 0.0931548,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "327/sol/01",
+  "iteration": 1,
+  "bytes": 9278,
+  "lines": 204,
+  "sha256": "49ae1f7e8f00d169fe9e408b2d4ab695658104faf522f0abc009728e37cc3951",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 2289,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Extract two 235 \u00d7 362 views with the supplied street pixels",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:18:44.419Z"
+      },
+      {
+        "name": "Find the unique 108-pixel overlap from both edge strips",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:18:44.419Z"
+      },
+      {
+        "name": "Reconstruct the original 362 \u00d7 362 panel pixel for pixel",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:18:44.419Z"
+      },
+      {
+        "name": "Move the comparison from one end to the other",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:18:44.419Z"
+      },
+      {
+        "name": "Inspect the panorama at one CSS pixel per image pixel",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:18:44.419Z"
+      }
+    ]
+  },
+  "savedSeconds": 278.55,
+  "estimate": "2026-12-25"
+}
