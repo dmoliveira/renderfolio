@@ -151,6 +151,20 @@ node scripts/world-navigation.mjs --river 296/sol/01
 
 Each line of JSON gives the route labels, progress, camera depth and number of frames at each stop. To confirm the pause, progress must hold steady for at least five frames. The upstream check requires the camera and progress marker to reverse together. The trace covers the trip from departure to the estuary and ends before Home. It requires one scene, at least 300 samples and a travel distance above 90% of the river’s axial extent. Each camera step must stay below 1% of that extent and each change of direction below 15 degrees. The thresholds flag large cuts in this replay. They do not measure frame rate or certify smoothness on other devices.
 
+### Ride the gear to the workshop
+
+Use [Clockwork Borough](benchmark-batch-293-296-2026-12-29.md#clockwork-borough) to test both the destination and the ride. The replay starts at the service hatch. On Luna, it tries to dock early and then waits for the alignment window. On Sol it queues the first trip immediately after Home and queues the second after a 1.5-second wait. The interaction uses only the original player controls.
+
+```sh
+node --test scripts/test-gear-route.mjs
+node scripts/world-navigation.mjs --gear 294
+node scripts/world-navigation.mjs --gear 294/sol/01
+```
+
+Each trip reports the workshop state, sampled world scale of the same mechanic, motion through the gear center and return to the hatch. `largest` is the biggest measured step in that player's scene units. `durationMs` is the time between the two samples at that step. Models use different scales, so compare departures within the same scene.
+
+The original crossing check looks for at least three animation frames within two units of the center on the x axis and no step of two units or more. A missing actor, an unsupported route, or a sampling gap above 250 ms makes the crossing inconclusive. The final workshop message and an uninterrupted ride are separate observations.
+
 ### Find the airship from the square
 
 Use [Airship Arrival](benchmark-batch-293-296-2026-12-29.md#airship-arrival) to check whether a flight, a landing and a walk through the streets connect to the same airship. The replay sends ordinary controls and observes the Three.js camera and scene in the local test player.

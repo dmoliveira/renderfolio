@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { browserArgs } from "./browser-args.mjs";
+import { gearPlan, exerciseGear } from "./gear-route.mjs";
 import { airshipPlan, exerciseAirship } from "./airship-route.mjs";
 import { riverPlan, exerciseRiver } from "./river-route.mjs";
 import { terrainPlan, exerciseTerrain } from "./terrain-stream.mjs";
@@ -19,6 +20,7 @@ import { assess } from "./camera-pose.mjs";
 import { stagePlan, exerciseStages } from "./world-stages.mjs";
 import { frame } from "../src/frame.js";
 import { engine, replayInputs } from "./replay-inputs.mjs";
+const gear = process.argv[2] === "--gear";
 const airship = process.argv[2] === "--airship";
 const river = process.argv[2] === "--river";
 const terrain = process.argv[2] === "--terrain";
@@ -27,17 +29,18 @@ const trails = process.argv[2] === "--trails";
 const snow = process.argv[2] === "--snow";
 const summit = process.argv[2] === "--summit";
 const sun = process.argv[2] === "--sun";
-const requested = process.argv.slice(
-  river || terrain || stages || trails || sun || snow || summit || airship
-    ? 3
-    : 2,
-);
+const mode = [river, terrain, stages, trails, sun, snow, summit, airship, gear];
+const requested = process.argv.slice(mode.some(Boolean) ? 3 : 2);
 const runs = replayInputs(requested);
 for (const [id, entry] of runs) {
   assert(
     entry.task.class === "3D worlds" && !entry.task.asset,
     "Select a 3D world without an external input",
   );
+  if (gear) {
+    entry.gearControls = gearPlan(id);
+    assert(entry.gearControls, "No gear controls for " + id);
+  }
   if (airship) {
     entry.airshipControls = airshipPlan(id);
     assert(entry.airshipControls, "No airship controls for " + id);
@@ -111,6 +114,7 @@ async function exercise(
     terrainControls,
     snowControls,
     summitControls,
+    gearControls,
     airshipControls,
   },
 ) {
@@ -156,6 +160,7 @@ async function exercise(
         window.__renderfolioShaderPose?.() || window.__renderfolioPose || null,
     );
   await page.waitForTimeout(plan ? 1600 : 1200);
+  if (gearControls) return exerciseGear(page, view, gearControls);
   if (airshipControls) return exerciseAirship(page, view, airshipControls);
   if (summitControls) return exerciseSummit(page, view, summitControls);
   if (riverControls) return exerciseRiver(page, view, riverControls);
@@ -219,7 +224,8 @@ try {
       await page.close();
     }
     if (errors.length) {
-      if (airship) result.airship = "inconclusive";
+      if (gear) result.gear = "inconclusive";
+      else if (airship) result.airship = "inconclusive";
       else if (summit) result.summit = "inconclusive";
       else if (river) result.river = "inconclusive";
       else if (terrain) result.terrain = "inconclusive";

@@ -1,0 +1,81 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "295",
+  "started": "2026-12-29T22:00:20.011493+00:00",
+  "promptHash": "6a240deacaa21fca7ae807e8d6d6a513722064c4f9d65755dfa2b07d1392f103",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 30.65,
+  "diskStartReserveGiB": 5.5,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 32.0,
+  "limitSeconds": 300,
+  "seconds": 296.15,
+  "wallSeconds": 296.15,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 0.76,
+  "firstUsageSeconds": 11.58,
+  "lastUsageSeconds": 296.02,
+  "usageReports": 14,
+  "input": 332505,
+  "output": 14785,
+  "cached": 302278,
+  "reasoning": 2953,
+  "total": 347290,
+  "calls": 11,
+  "cost": 0.01343798,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "295/luna/01",
+  "iteration": 1,
+  "bytes": 30368,
+  "lines": 228,
+  "sha256": "d705042ffba44680c53f16fb408af320828d5e06d757b3fbbe9acfabc2f74aea",
+  "test": {
+    "frames": 170,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 1244,
+    "triangles": 171762,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1646,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Visit all three houses using the engraved map",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:08:03.363Z"
+      },
+      {
+        "name": "The position marker reaches each selected house and the trunk",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:08:03.363Z"
+      },
+      {
+        "name": "Show intermediate positions on each carved branch",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:08:03.363Z"
+      },
+      {
+        "name": "A transfer between branches passes through the mapped trunk junction",
+        "status": "failed",
+        "testedAt": "2026-12-29T22:08:03.363Z"
+      },
+      {
+        "name": "Home returns to the opening camera and junction",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:08:03.363Z"
+      }
+    ]
+  },
+  "savedSeconds": 293.27,
+  "estimate": "2026-12-25",
+  "attempt": 2
+}
