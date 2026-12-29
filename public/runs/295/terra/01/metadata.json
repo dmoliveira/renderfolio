@@ -1,0 +1,95 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "295",
+  "started": "2026-12-29T07:16:54.017673+00:00",
+  "promptHash": "6a240deacaa21fca7ae807e8d6d6a513722064c4f9d65755dfa2b07d1392f103",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 88.04,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 122.78,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 122.78 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "limitSeconds": 300,
+  "seconds": 271.92,
+  "wallSeconds": 271.93,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 8,
+  "input": 227516,
+  "output": 9296,
+  "cached": 203459,
+  "reasoning": 1747,
+  "total": 236812,
+  "calls": 7,
+  "cost": 0.08070995,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "295/terra/01",
+  "iteration": 1,
+  "bytes": 17347,
+  "lines": 55,
+  "sha256": "1c40457e631bee1eac70e82a5399bdddc2fb1831ade4b260267741fe3a2f4a11",
+  "test": {
+    "frames": 179,
+    "fps": 59.3,
+    "minFps": 20,
+    "draws": 2205,
+    "triangles": 89584,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1414,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:28:13.317Z"
+      },
+      {
+        "name": "Home view",
+        "status": "inconclusive",
+        "testedAt": "2026-12-29T07:28:13.317Z"
+      },
+      {
+        "name": "Map route to lookout reaches the expected place",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:25:14.591Z"
+      },
+      {
+        "name": "Map route to nest reaches the expected place",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:25:14.591Z"
+      },
+      {
+        "name": "Map route to studio reaches the expected place",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:25:14.591Z"
+      },
+      {
+        "name": "Map route to home reaches the expected place",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:25:14.591Z"
+      },
+      {
+        "name": "Position marker matches all three houses and the return point",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:25:14.591Z"
+      },
+      {
+        "name": "Travel between houses passes through the branches shown on the map",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:25:14.591Z"
+      }
+    ]
+  },
+  "savedSeconds": 259.41,
+  "estimate": "2026-12-25"
+}

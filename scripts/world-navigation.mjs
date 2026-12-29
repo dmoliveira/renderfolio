@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { browserArgs } from "./browser-args.mjs";
+import { riverPlan, exerciseRiver } from "./river-route.mjs";
 import { terrainPlan, exerciseTerrain } from "./terrain-stream.mjs";
 import { cavePlan, exerciseCave } from "./cavern-routes.mjs";
 import { trailPlan, exerciseTrail } from "./canopy-routes.mjs";
@@ -16,13 +17,14 @@ import { assess } from "./camera-pose.mjs";
 import { stagePlan, exerciseStages } from "./world-stages.mjs";
 import { frame } from "../src/frame.js";
 import { engine, replayInputs } from "./replay-inputs.mjs";
+const river = process.argv[2] === "--river";
 const terrain = process.argv[2] === "--terrain";
 const stages = process.argv[2] === "--stages";
 const trails = process.argv[2] === "--trails";
 const snow = process.argv[2] === "--snow";
 const sun = process.argv[2] === "--sun";
 const requested = process.argv.slice(
-  terrain || stages || trails || sun || snow ? 3 : 2,
+  river || terrain || stages || trails || sun || snow ? 3 : 2,
 );
 const runs = replayInputs(requested);
 for (const [id, entry] of runs) {
@@ -30,6 +32,10 @@ for (const [id, entry] of runs) {
     entry.task.class === "3D worlds" && !entry.task.asset,
     "Select a 3D world without an external input",
   );
+  if (river) {
+    entry.riverControls = riverPlan(id);
+    assert(entry.riverControls, "No river controls for " + id);
+  }
   if (terrain) {
     entry.terrainControls = terrainPlan(id);
     assert(entry.terrainControls, "No terrain controls for " + id);
@@ -80,7 +86,16 @@ function observe() {
 
 async function exercise(
   page,
-  { run, source, task, plan, trail, terrainControls, snowControls },
+  {
+    run,
+    source,
+    task,
+    plan,
+    trail,
+    riverControls,
+    terrainControls,
+    snowControls,
+  },
 ) {
   const lens = shaderCamera(run.id);
   const observer = lens
@@ -124,6 +139,7 @@ async function exercise(
         window.__renderfolioShaderPose?.() || window.__renderfolioPose || null,
     );
   await page.waitForTimeout(plan ? 1600 : 1200);
+  if (riverControls) return exerciseRiver(page, view, riverControls);
   if (terrainControls) return exerciseTerrain(page, view, terrainControls);
   if (snowControls) return exerciseSnow(page, view, snowControls);
   if (sun) return exerciseDaylight(page, view);
@@ -184,7 +200,8 @@ try {
       await page.close();
     }
     if (errors.length) {
-      if (terrain) result.terrain = "inconclusive";
+      if (river) result.river = "inconclusive";
+      else if (terrain) result.terrain = "inconclusive";
       else if (snow) result.snow = "inconclusive";
       else if (sun) result.sun = "inconclusive";
       else if (trails) result.trails = "inconclusive";

@@ -1,0 +1,82 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "296",
+  "started": "2026-12-29T07:22:08.872460+00:00",
+  "promptHash": "18d3306be3cdbd21e2937bd5df00d1e00fab8c251ae270e9b4cfdb98d1ead211",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 71.01,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 83.46,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 83.46 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.03,
+  "wallSeconds": 300.04,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 9,
+  "partialUsage": true,
+  "input": 168178,
+  "output": 8112,
+  "cached": 155697,
+  "reasoning": 915,
+  "total": 176290,
+  "calls": 8,
+  "cost": 0.4866068,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "296/astra/01",
+  "iteration": 1,
+  "bytes": 14058,
+  "lines": 178,
+  "sha256": "042b31f34a7cbb0ee937fec5146d7a49f7a61a4960463224aebf4565a1523bc8",
+  "test": {
+    "frames": 178,
+    "fps": 59.7,
+    "minFps": 30,
+    "draws": 21,
+    "triangles": 363325,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 676,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Follow the river from the spring through rapids and farms to the estuary",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:36:22.118Z"
+      },
+      {
+        "name": "Pause the journey in the farmland while rendering continues",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:36:22.118Z"
+      },
+      {
+        "name": "Travel upstream and then resume the downstream trip",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:36:22.118Z"
+      },
+      {
+        "name": "Sample one continuous scene with small camera steps along the river",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:36:22.118Z"
+      },
+      {
+        "name": "Home restores the opening river position from the estuary",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:45:11.825Z"
+      }
+    ]
+  },
+  "savedSeconds": 189.8,
+  "estimate": "2026-12-25"
+}

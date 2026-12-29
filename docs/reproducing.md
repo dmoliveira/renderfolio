@@ -129,6 +129,18 @@ node scripts/world-navigation.mjs --trails 286/astra/01
 
 The route visits both branches, the link, the far exit and the entrance. Luna’s shortcut leads back to the entrance. In the other caves it connects the two arms. A passing visit requires every waypoint in order, the expected place label and a final position within half a scene unit of the target. Terra also needs to reveal its hidden passage on the map. The JSON output preserves the visits and any partial leg if the walker stalls. All movement happens during replay, outside generation time.
 
+### Follow a river to its mouth
+
+Start with Home in prompt 296. Play downstream through the rapids, pause in the farming region, travel back at least two percent of the route and then continue to the sea. The replay uses the default playback speed. Allow several minutes for all four trips.
+
+```sh
+node --test scripts/test-river-route.mjs
+node scripts/world-navigation.mjs --river 296
+node scripts/world-navigation.mjs --river 296/sol/01
+```
+
+Each line of JSON gives the route labels, progress, camera depth and number of frames at each stop. To confirm the pause, progress must hold steady for at least five frames. The upstream check requires the camera and progress marker to reverse together. The trace covers the trip from departure to the estuary and ends before Home. It requires one scene, at least 300 samples and a travel distance above 90% of the river’s axial extent. Each camera step must stay below 1% of that extent and each change of direction below 15 degrees. The thresholds flag large cuts in this replay. They do not measure frame rate or certify smoothness on other devices.
+
 ### Revisit streamed terrain
 
 Prompt 291 tests whether the scenery stays consistent as the viewer leaves and returns. Walk out twice, using Home after each leg. The replay holds W for roughly 2.65 and 4.65 tile widths and uses Shift in Luna and Astra. Each model has its own tile size.

@@ -1,0 +1,87 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "294",
+  "started": "2026-12-29T07:11:13.324235+00:00",
+  "promptHash": "5de2747a5e232941033a6d35512d3915e023d5282d20dfd31658276097760ec5",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 84.25,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 89.14,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 89.14 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.04,
+  "wallSeconds": 300.04,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 11,
+  "partialUsage": true,
+  "input": 327216,
+  "output": 9331,
+  "cached": 294548,
+  "reasoning": 1109,
+  "total": 336547,
+  "calls": 19,
+  "cost": 0.1881008,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "294/sol/01",
+  "iteration": 1,
+  "bytes": 16004,
+  "lines": 384,
+  "sha256": "b89a6e13da01943c7c049ebe3040a3cf3515011eaa5936a010236632105453b2",
+  "test": {
+    "frames": 190,
+    "fps": 54.8,
+    "minFps": 15,
+    "draws": 481,
+    "triangles": 171812,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 845,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Observe intermediate positions on both sides of the gear center",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:27:37.379Z"
+      },
+      {
+        "name": "Board the gear and ride it away from the hatch",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:27:37.379Z"
+      },
+      {
+        "name": "Reach the workshop after the crossing",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:27:37.379Z"
+      },
+      {
+        "name": "Home returns the mechanic to the hatch",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:27:37.379Z"
+      },
+      {
+        "name": "The same mechanic keeps its model scale throughout the trip",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:27:37.379Z"
+      },
+      {
+        "name": "After missing the first alignment, the mechanic crosses without a jump",
+        "status": "failed",
+        "testedAt": "2026-12-29T07:22:58.889Z"
+      }
+    ]
+  },
+  "savedSeconds": 258.49,
+  "estimate": "2026-12-25"
+}

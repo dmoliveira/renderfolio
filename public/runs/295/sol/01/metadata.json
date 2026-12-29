@@ -1,0 +1,97 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "295",
+  "started": "2026-12-29T07:16:54.015371+00:00",
+  "promptHash": "6a240deacaa21fca7ae807e8d6d6a513722064c4f9d65755dfa2b07d1392f103",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 88.04,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 122.78,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 122.78 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.04,
+  "wallSeconds": 300.05,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 11,
+  "partialUsage": true,
+  "input": 273240,
+  "output": 8734,
+  "cached": 257385,
+  "reasoning": 973,
+  "total": 281974,
+  "calls": 20,
+  "cost": 0.1447885,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "295/sol/01",
+  "iteration": 1,
+  "bytes": 15683,
+  "lines": 209,
+  "sha256": "35088d80752c634084da68167c2fb19aec27cb930515a26926420efef4ec98ce",
+  "test": {
+    "frames": 170,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 1729,
+    "triangles": 54464,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 404,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:24:52.708Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:24:52.708Z"
+      },
+      {
+        "name": "Map route to Ember Nest reaches the expected place",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:28:42.423Z"
+      },
+      {
+        "name": "Map route to Sky Loft reaches the expected place",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:28:42.423Z"
+      },
+      {
+        "name": "Map route to Moss Hall reaches the expected place",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:28:42.423Z"
+      },
+      {
+        "name": "Map route to Trailhead reaches the expected place",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:28:42.423Z"
+      },
+      {
+        "name": "Position marker matches all three houses and the return point",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:28:42.423Z"
+      },
+      {
+        "name": "Travel between houses passes through the branches shown on the map",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:28:42.423Z"
+      }
+    ]
+  },
+  "savedSeconds": 299.92,
+  "estimate": "2026-12-25"
+}

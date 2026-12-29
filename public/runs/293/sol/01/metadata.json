@@ -1,0 +1,92 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "293",
+  "started": "2026-12-29T07:04:44.421566+00:00",
+  "promptHash": "7125824e54fabb6580e333ab3d0443845ebd4ba1a85fa80299eb728b2d43d32b",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 67.52,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 105.25,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 105.25 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.07,
+  "wallSeconds": 300.09,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 14,
+  "partialUsage": true,
+  "input": 290439,
+  "output": 7408,
+  "cached": 276704,
+  "reasoning": 993,
+  "total": 297847,
+  "calls": 24,
+  "cost": 0.1292204,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "293/sol/01",
+  "iteration": 1,
+  "bytes": 11286,
+  "lines": 212,
+  "sha256": "617e564c6b6a4707b7b9c63e96f252bf9f7a887946faedcae04c1c8f546b2a6f",
+  "test": {
+    "frames": 170,
+    "fps": 59.3,
+    "minFps": 20,
+    "draws": 14,
+    "triangles": 550428,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1122,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:20:44.579Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:20:44.579Z"
+      },
+      {
+        "name": "Fly more than ten units above town before docking",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:21:52.020Z"
+      },
+      {
+        "name": "Dock and leave the airship at walking height",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:21:52.020Z"
+      },
+      {
+        "name": "Walk from the landing to the central square",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:21:52.020Z"
+      },
+      {
+        "name": "Turn back to frame the same moored airship from the square",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:21:52.020Z"
+      },
+      {
+        "name": "Home returns to the opening flight position",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:21:52.020Z"
+      }
+    ]
+  },
+  "savedSeconds": 293.69,
+  "estimate": "2026-12-25"
+}

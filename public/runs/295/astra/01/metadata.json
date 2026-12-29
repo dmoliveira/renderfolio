@@ -1,0 +1,97 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "295",
+  "started": "2026-12-29T07:16:54.079509+00:00",
+  "promptHash": "6a240deacaa21fca7ae807e8d6d6a513722064c4f9d65755dfa2b07d1392f103",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 88.04,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 122.78,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 122.78 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.04,
+  "wallSeconds": 300.04,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 8,
+  "partialUsage": true,
+  "input": 191063,
+  "output": 8035,
+  "cached": 155076,
+  "reasoning": 964,
+  "total": 199098,
+  "calls": 7,
+  "cost": 0.6713264,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "295/astra/01",
+  "iteration": 1,
+  "bytes": 13436,
+  "lines": 157,
+  "sha256": "19ddfaf44160ba1d947fda79c1f0e0605a7a4750f38f877f1855453d4800c496",
+  "test": {
+    "frames": 169,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 7,
+    "triangles": 380870,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 345,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:25:02.149Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:25:02.149Z"
+      },
+      {
+        "name": "Map route to Ember reaches the expected place",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:29:26.549Z"
+      },
+      {
+        "name": "Map route to Sunrise reaches the expected place",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:29:26.549Z"
+      },
+      {
+        "name": "Map route to Willow reaches the expected place",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:29:26.549Z"
+      },
+      {
+        "name": "Map route to Trailhead reaches the expected place",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:29:26.549Z"
+      },
+      {
+        "name": "Position marker matches all three houses and the return point",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:29:26.549Z"
+      },
+      {
+        "name": "Travel between houses passes through the branches shown on the map",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:29:26.549Z"
+      }
+    ]
+  },
+  "savedSeconds": 269.76,
+  "estimate": "2026-12-25"
+}

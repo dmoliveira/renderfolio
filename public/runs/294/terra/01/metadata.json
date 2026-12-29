@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "294",
+  "started": "2026-12-29T07:11:13.305562+00:00",
+  "promptHash": "5de2747a5e232941033a6d35512d3915e023d5282d20dfd31658276097760ec5",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 84.25,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 89.14,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 89.14 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.02,
+  "wallSeconds": 300.02,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 12,
+  "partialUsage": true,
+  "input": 306219,
+  "output": 9859,
+  "cached": 282578,
+  "reasoning": 2440,
+  "total": 316078,
+  "calls": 12,
+  "cost": 0.0870649,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "294/terra/01",
+  "iteration": 1,
+  "bytes": 14429,
+  "lines": 53,
+  "sha256": "579484720676c250f15f54a7f7296d3ae0cba0b0501ea8b574cf5ecbf659904e",
+  "test": {
+    "frames": 188,
+    "fps": 58.4,
+    "minFps": 10,
+    "draws": 493,
+    "triangles": 42572,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 2221,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Board the gear and ride it away from the hatch",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:22:35.191Z"
+      },
+      {
+        "name": "Reach the workshop after the crossing",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:22:35.191Z"
+      },
+      {
+        "name": "Home returns the mechanic to the hatch",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:22:35.191Z"
+      },
+      {
+        "name": "The same mechanic keeps its model scale throughout the trip",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:22:35.191Z"
+      }
+    ]
+  },
+  "savedSeconds": 214.83,
+  "estimate": "2026-12-25"
+}
