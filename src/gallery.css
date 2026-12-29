@@ -1733,3 +1733,101 @@ dialog.split-view[open] {
 .run-alert button:focus-visible {
   background: #ffffff26;
 }
+
+.check-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  margin: 18px 0 0;
+  font-size: 13px;
+}
+.check-picker label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-weight: 600;
+  min-width: 0;
+}
+.check-picker select {
+  font-weight: 500;
+  max-width: 100%;
+}
+.check-picker div {
+  line-height: 1.55;
+}
+.check-picker small {
+  display: block;
+  color: var(--mut);
+  font-size: 12px;
+  max-width: 68ch;
+}
+.run-table .row-checks {
+  gap: 8px;
+}
+.run-table .row-checks span {
+  align-items: center;
+  display: inline-flex;
+  gap: 4px;
+}
+.run-table .row-checks:hover {
+  text-decoration: underline;
+}
+.run-table .row-checks .failed {
+  color: var(--warning);
+}
+.run-table .row-checks .passed {
+  color: var(--hi);
+}
+.run-table .row-checks .inconclusive {
+  color: var(--secondary);
+}
+.run-table .checks-none {
+  color: var(--mut);
+}
+.run-table td.checks-empty {
+  position: static;
+  white-space: normal;
+  background: var(--surface);
+}
+.run-table td.checks-empty button {
+  margin-left: 10px;
+  text-decoration: underline;
+}
+@media (max-width: 550px) {
+  .check-picker label {
+    display: grid;
+    width: 100%;
+  }
+  .check-picker select {
+    width: 100%;
+  }
+}
+.run-table .checked-prompt > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.run-table .checks-none {
+  font-size: 11px;
+}
+@media (max-width: 760px) {
+  .run-table .checked-prompt > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+    white-space: normal;
+    width: clamp(135px, 46vw, 230px);
+  }
+  .run-table .checked-prompt .row-checks {
+    flex-wrap: wrap;
+    gap: 3px 9px;
+    min-height: 27px;
+    text-align: left;
+  }
+  .run-table .checked-prompt .row-checks span {
+    white-space: nowrap;
+  }
+}

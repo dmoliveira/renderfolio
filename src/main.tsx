@@ -1,4 +1,10 @@
-import { CheckNotice, InteractionChecks } from "./interaction-checks";
+import { filterChecks } from "./check-filter.js";
+import {
+  CheckCell,
+  CheckPicker,
+  CheckNotice,
+  InteractionChecks,
+} from "./interaction-checks";
 import { PromptNav, type PromptGroups } from "./prompt-nav";
 import { SaveButton, useBookmarks } from "./bookmarks";
 import { SplitView } from "./split";
@@ -82,6 +88,7 @@ import "./style.css";
 import "./studio.css";
 import "./gallery.css";
 import { type Run, type Prompt, type Archive } from "./types";
+const statsPageSize = 75;
 const git = "https://github.com/dmoliveira/renderfolio";
 
 const root = createRoot(document.querySelector("#root")!);
@@ -546,15 +553,21 @@ function App({ runs, prompts, progress, reports }: Archive) {
 
   if (!compare && get("challenge"))
     filtered = filtered.filter((r) => label(r) === get("challenge"));
-  const overlapCount = matched
-    ? new Set(
-        filtered
-          .filter((r) => timingOverlap.has(r.prompt))
-          .map((r) => r.prompt),
-      ).size
-    : 0;
+  const beforeOverlap = filtered;
   if (excludeOverlap)
     filtered = filtered.filter((r) => !timingOverlap.has(r.prompt));
+  const checkSelection =
+    tab === "Statistics"
+      ? filterChecks(filtered, get("checks"), matched)
+      : null;
+  if (checkSelection) filtered = checkSelection.rows;
+  const overlapCount = matched
+    ? filterChecks(
+        beforeOverlap.filter((r) => timingOverlap.has(r.prompt)),
+        get("checks"),
+        true,
+      ).selected
+    : 0;
   const sorters: Record<string, (r: Run) => number> = {
     "Playable first": (r) => Number(!canPlay(r)),
     "Oldest first": (r) => Date.parse(r.started),
@@ -668,7 +681,8 @@ function App({ runs, prompts, progress, reports }: Archive) {
   }, [returnCard, modal]);
   function open(r: Run) {
     returnLive.current = live.includes(r.id) ? r.id : null;
-    const n = Math.floor(filtered.indexOf(r) / size) + 1;
+    const pageSize = tab === "Statistics" ? statsPageSize : size;
+    const n = Math.max(1, Math.floor(filtered.indexOf(r) / pageSize) + 1);
     go(
       {
         detail: blind ? "slot-" + (filtered.indexOf(r) + 1) : r.id,
@@ -691,7 +705,7 @@ function App({ runs, prompts, progress, reports }: Archive) {
     }
     if (detail && document.querySelector(".controller-toggle.connected"))
       setReturnCard(detail.id);
-    go({ page: String(page) }, false, true);
+    go({ page: String(tab === "Statistics" ? statsPage : page) }, false, true);
     if (detail && returnLive.current === detail.id && shown.includes(detail))
       play([detail.id]);
     returnLive.current = null;
@@ -1196,7 +1210,10 @@ function App({ runs, prompts, progress, reports }: Archive) {
       {category && subPicker}
     </>
   );
-  const activeCount = activeFields.length + Number(!!get("challenge"));
+  const activeCount =
+    activeFields.length +
+    Number(!!get("challenge")) +
+    Number(!!checkSelection?.scope);
 
   // Keep the last comparison and library page in this tab. Explicit links
   // to a prompt, model or filter take priority over this shortcut.
@@ -1255,7 +1272,10 @@ function App({ runs, prompts, progress, reports }: Archive) {
   };
   const statsPage = Math.max(
     1,
-    Math.min(Math.ceil(filtered.length / 75) || 1, parseInt(get("page")) || 1),
+    Math.min(
+      Math.ceil(filtered.length / statsPageSize) || 1,
+      parseInt(get("page")) || 1,
+    ),
   );
   useEffect(() => {
     if (!notice) return;
@@ -1907,6 +1927,13 @@ function App({ runs, prompts, progress, reports }: Archive) {
               )}
               {tab === "Statistics" ? (
                 <>
+                  {checkSelection && (
+                    <CheckPicker
+                      selection={checkSelection}
+                      matched={matched}
+                      change={(checks) => go({ checks })}
+                    />
+                  )}
                   <Measurements
                     runs={filtered}
                     tasks={byId}
@@ -2015,7 +2042,7 @@ function App({ runs, prompts, progress, reports }: Archive) {
                         <tr>
                           {[
                             "Model",
-                            "Prompt",
+                            "Prompt and checks",
                             "Date",
                             "Run",
                             "Effort",
@@ -2034,8 +2061,23 @@ function App({ runs, prompts, progress, reports }: Archive) {
                         </tr>
                       </thead>
                       <tbody>
+                        {!filtered.length && (
+                          <tr>
+                            <td colSpan={14} className="checks-empty">
+                              No results match these filters.
+                              {checkSelection?.scope && (
+                                <button onClick={() => go({ checks: "" })}>
+                                  Clear interaction filter
+                                </button>
+                              )}
+                            </td>
+                          </tr>
+                        )}
                         {filtered
-                          .slice((statsPage - 1) * 75, statsPage * 75)
+                          .slice(
+                            (statsPage - 1) * statsPageSize,
+                            statsPage * statsPageSize,
+                          )
                           .map((r) => (
                             <tr key={r.id}>
                               <td>
@@ -2043,13 +2085,19 @@ function App({ runs, prompts, progress, reports }: Archive) {
                                   {r.model}
                                 </button>
                               </td>
-                              <td>
-                                {label(r)}
-                                {!canPlay(r)
-                                  ? " · " + (r.missing ? "No file" : "Error")
-                                  : r.interruption
-                                    ? " · Partial"
-                                    : ""}
+                              <td className="checked-prompt">
+                                <div>
+                                  <span>
+                                    {label(r)}
+                                    {!canPlay(r)
+                                      ? " · " +
+                                        (r.missing ? "No file" : "Error")
+                                      : r.interruption
+                                        ? " · Partial"
+                                        : ""}
+                                  </span>
+                                  <CheckCell run={r} open={() => open(r)} />
+                                </div>
                               </td>
                               <td>{r.started.slice(0, 10)}</td>
                               <td>
@@ -2082,7 +2130,7 @@ function App({ runs, prompts, progress, reports }: Archive) {
                   <div className="results-line end">
                     <Pager
                       page={statsPage}
-                      count={Math.ceil(filtered.length / 75)}
+                      count={Math.ceil(filtered.length / statsPageSize)}
                       change={(n) => {
                         go({ page: String(n) });
                         document.querySelector(".run-table")?.scrollIntoView();

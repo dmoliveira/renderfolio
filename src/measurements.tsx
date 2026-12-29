@@ -481,7 +481,7 @@ export function AttemptSummary({
         are excluded.
       </p>
       <div className="table">
-        <table>
+        <table aria-label="Attempts by model">
           <thead>
             <tr>
               {[

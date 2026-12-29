@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build --base ./",
-    "check": "node scripts/check.mjs && node --test scripts/test-release-notes.mjs",
+    "check": "node scripts/check.mjs && node --test scripts/test-release-notes.mjs scripts/test-check-filter.mjs",
     "preview": "vite preview",
     "prebuild": "node scripts/vendor.mjs",
     "predev": "node scripts/vendor.mjs"

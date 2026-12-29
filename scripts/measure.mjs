@@ -142,10 +142,11 @@ try {
     await p.setViewportSize({ width: 390, height: 844 });
   }
   await p.locator(".attempts summary").click();
-  assert.equal(await p.locator(".attempts tbody tr").count(), 4);
+  const attemptTable = p.getByRole("table", { name: "Attempts by model" });
+  assert.equal(await attemptTable.locator("tbody tr").count(), 4);
   assert(await p.evaluate(() => document.body.scrollWidth <= innerWidth));
-  const totals = await p
-    .locator(".attempts tbody tr td:nth-child(2)")
+  const totals = await attemptTable
+    .locator("tbody tr td:nth-child(2)")
     .allTextContents();
   for (const [i, f] of families.entries())
     assert.equal(Number(totals[i]), progress.attempts[f].finished);

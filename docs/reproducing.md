@@ -79,6 +79,12 @@ Exit status 0 means the scan found no matching shell, 1 means a process deserves
 
 Choose a result by its model name to see **Interaction checks**. A warning triangle marks a failed check. A question mark marks one the test could not resolve. These details stay hidden during a blind comparison. Some older results have only the original browser capture. A clean initial load cannot guarantee error-free playback on another device or a later visit.
 
+On [Statistics](https://dmoliveira.github.io/renderfolio/?tab=Statistics&checks=review), choose **Interaction checks → Needs review** to find results with at least one failed or inconclusive check. Open a label beside the prompt to read the observations and replay that result. A result can appear in both individual filters. **Needs review** counts it once. **No checks** means no recorded interaction test. **All passed** requires at least one test and no failures or unresolved checks.
+
+[Matched four-way](https://dmoliveira.github.io/renderfolio/?tab=Statistics&matched=1&checks=review) counts prompts. One failed or inconclusive check brings all four submissions into the review, including the CSV. **All passed** requires successful checks on every model. **No checks** requires all four to lack checks. For some prompts we tested different aspects of each interface. Use the individual observations and report before comparing behavior.
+
+Run `node scripts/check-statistics-filters.mjs http://127.0.0.1:4173/` against a local production preview to test selection, export, pagination, small screens and blind mode.
+
 To check for intermittent script errors, install Playwright Chromium and run the following from the repository root.
 
 ```sh
