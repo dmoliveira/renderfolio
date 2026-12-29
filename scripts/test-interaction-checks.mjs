@@ -38,6 +38,8 @@ try {
     ["119/terra/01", 1440, "failed"],
     ["119/terra/02", 390, "failed"],
     ["261/terra/01", 820, "inconclusive"],
+    ["268/sol/01", 390, "failed"],
+    ["268/astra/01", 820, "failed"],
     ["262/luna/01", 1440, null],
   ]) {
     const run = runs.find((r) => r.id === id);

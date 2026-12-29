@@ -100,6 +100,20 @@ The probe measures the rendered Three.js perspective camera in world coordinates
 
 An unrecognized camera, continuous camera motion, an unusual input or an unavailable button can produce an inconclusive check. Inspect that run manually. A passing return check does not establish a clear line of sight, collision handling or correct simulation behavior. The probe supports worlds without separate input assets. It is independent of benchmark capture and timing.
 
+### Follow all three crowns
+
+[Branch Paths](benchmark-batch-268-2026-12-29.md) uses four different ways to navigate the canopy. The replay checks three destinations in each model's own coordinate system. Select an individual run to repeat just one route.
+
+```sh
+node --test scripts/test-canopy-routes.mjs
+node scripts/world-navigation.mjs --trails 268
+node scripts/world-navigation.mjs --trails 268/sol/01
+```
+
+The replay clicks Luna’s labeled perches and waits for each arrival message. For Terra and Astra it sends directional key events to the frame, using the visible map marker or camera to steer. Sol’s squirrel follows taps in the overhead view. The test uses the nest position when the last label is hidden. It leaves the avatar, camera, map and archived source under the submission’s control.
+
+The JSON output lists the three visits and any errors. An arrival requires the expected label for Luna, the matching location and marker for Terra, the squirrel position for Sol, or the first-person camera position for Astra. Measured positions must be within half a scene unit of the target in the horizontal plane. A timeout or incomplete route stays inconclusive. The separate visual check asks whether the map showed all three locations at 960 × 540.
+
 ### Replay a change in a 3D world
 
 The stage replay supports Windfall, Living Lanterns, Fruit Calendar, High Marsh and Reef Divide. A prompt ID selects the available first iterations. A full run ID also lets you replay a supported later iteration, including the [ten-minute Fruit Calendar submissions](fruit-calendar-10m-2026-12-29.md). The command checks the archived task, rules, time limit, hashes and local engine before opening the same isolated viewer as the camera replay.

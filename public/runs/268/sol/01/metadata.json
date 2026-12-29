@@ -1,0 +1,82 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "268",
+  "started": "2026-12-29T04:29:24.591739+00:00",
+  "promptHash": "3941fe4f977924d40f9624bd56ef2fd55c0c61ffccc48350c3fa8d9d9ae17428",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 290.28,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 374.6,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 374.60 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.1,
+  "wallSeconds": 300.11,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 12,
+  "partialUsage": true,
+  "input": 314869,
+  "output": 8419,
+  "cached": 295147,
+  "reasoning": 963,
+  "total": 323288,
+  "calls": 24,
+  "cost": 0.1531487,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "268/sol/01",
+  "iteration": 1,
+  "bytes": 14870,
+  "lines": 373,
+  "sha256": "c8654514421df4839bd15f3a96c3e3de3effec6f8087bd76e607e34b17acb329",
+  "test": {
+    "frames": 175,
+    "fps": 59.7,
+    "minFps": 30,
+    "draws": 15,
+    "triangles": 400180,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1249,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Overhead route view opens and closes",
+        "status": "passed",
+        "testedAt": "2026-12-29T04:40:46.321Z"
+      },
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T04:40:46.321Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T04:40:46.321Z"
+      },
+      {
+        "name": "The trail connects all three tree crowns",
+        "status": "passed",
+        "testedAt": "2026-12-29T04:45:53.075Z"
+      },
+      {
+        "name": "All three crown locations are clear on the overhead map at 960 \u00d7 540",
+        "status": "failed",
+        "testedAt": "2026-12-29T04:46:45+00:00"
+      }
+    ]
+  },
+  "savedSeconds": 290.96,
+  "estimate": "2026-12-25"
+}

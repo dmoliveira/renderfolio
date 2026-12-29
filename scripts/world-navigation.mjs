@@ -2,18 +2,24 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { browserArgs } from "./browser-args.mjs";
+import { trailPlan, exerciseTrail } from "./canopy-routes.mjs";
 import { assess } from "./camera-pose.mjs";
 import { stagePlan, exerciseStages } from "./world-stages.mjs";
 import { frame } from "../src/frame.js";
 import { engine, replayInputs } from "./replay-inputs.mjs";
 const stages = process.argv[2] === "--stages";
-const requested = process.argv.slice(stages ? 3 : 2);
+const trails = process.argv[2] === "--trails";
+const requested = process.argv.slice(stages || trails ? 3 : 2);
 const runs = replayInputs(requested);
 for (const [id, entry] of runs) {
   assert(
     entry.task.class === "3D worlds" && !entry.task.asset,
     "Select a 3D world without an external input",
   );
+  if (trails) {
+    entry.trail = trailPlan(id);
+    assert(entry.trail, "No trail controls for " + id);
+  }
   if (stages) {
     entry.plan = stagePlan(id);
     assert(entry.plan, "No stage controls for " + id);
@@ -44,7 +50,7 @@ function observe() {
   THREE = { ...THREE, WebGLRenderer: ObservedRenderer };
 }
 
-async function exercise(page, { source, task, plan }) {
+async function exercise(page, { source, task, plan, trail }) {
   await page.route("**/*", (r) => r.abort());
   await page.setContent(
     '<style>*{margin:0;border:0}</style><iframe sandbox="allow-scripts" width="960" height="540"></iframe>',
@@ -68,6 +74,7 @@ async function exercise(page, { source, task, plan }) {
     .catch(() => {});
   const pose = () => view.evaluate(() => window.__renderfolioPose || null);
   await page.waitForTimeout(plan ? 1600 : 1200);
+  if (trail) return exerciseTrail(page, view, trail);
   if (plan) return exerciseStages(page, view, plan);
   const samples = { opening: await pose() };
   if (!samples.opening)
@@ -123,7 +130,8 @@ try {
       await page.close();
     }
     if (errors.length) {
-      if (stages) result.stages = "inconclusive";
+      if (trails) result.trails = "inconclusive";
+      else if (stages) result.stages = "inconclusive";
       else result.home = result.movement = "inconclusive";
       process.exitCode = 1;
     }

@@ -1,0 +1,80 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "268",
+  "started": "2026-12-29T04:29:24.597428+00:00",
+  "promptHash": "3941fe4f977924d40f9624bd56ef2fd55c0c61ffccc48350c3fa8d9d9ae17428",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 290.28,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 315.69,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 315.69 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "limitSeconds": 300,
+  "seconds": 237.41,
+  "wallSeconds": 237.42,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 10,
+  "input": 286852,
+  "output": 7829,
+  "cached": 263154,
+  "reasoning": 1474,
+  "total": 294681,
+  "calls": 9,
+  "cost": 0.0760007,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "268/terra/01",
+  "iteration": 1,
+  "bytes": 14809,
+  "lines": 61,
+  "sha256": "df07920cabc60488923261a07259cb257b9a8f6fe53a8acde5b21ed034620a12",
+  "test": {
+    "frames": 176,
+    "fps": 59.7,
+    "minFps": 30,
+    "draws": 673,
+    "triangles": 70766,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 594,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Drag navigation",
+        "status": "passed",
+        "testedAt": "2026-12-29T04:39:23.599Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T04:39:23.599Z"
+      },
+      {
+        "name": "The overhead map marker moves with the keyboard and returns Home",
+        "status": "passed",
+        "testedAt": "2026-12-29T04:42:32.342Z"
+      },
+      {
+        "name": "The trail connects all three tree crowns",
+        "status": "passed",
+        "testedAt": "2026-12-29T04:43:33.347Z"
+      },
+      {
+        "name": "All three crown locations are clear on the overhead map at 960 \u00d7 540",
+        "status": "passed",
+        "testedAt": "2026-12-29T04:46:45+00:00"
+      }
+    ]
+  },
+  "savedSeconds": 217.89,
+  "estimate": "2026-12-25"
+}
