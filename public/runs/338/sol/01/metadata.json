@@ -1,0 +1,83 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "338",
+  "started": "2026-12-29T22:13:10.069483+00:00",
+  "promptHash": "9a25179bbbc71b59624476849f11d960631a32067bb903c27e1a933f901e1a7d",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 17.71,
+  "diskStartReserveGiB": 6.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 40.6,
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "assetHash": "726c7fa8fb7985f38bbfdf3b7db35b486091af7c1862e8b3693e8af8eac17612",
+  "seconds": 300.01,
+  "wallSeconds": 299.99,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 0.81,
+  "firstUsageSeconds": 12.66,
+  "lastUsageSeconds": 297.74,
+  "usageReports": 29,
+  "partialUsage": true,
+  "input": 760048,
+  "output": 11504,
+  "cached": 732796,
+  "reasoning": 1171,
+  "total": 771552,
+  "calls": 44,
+  "cost": 0.2428236,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "338/sol/01",
+  "iteration": 1,
+  "bytes": 17449,
+  "lines": 395,
+  "sha256": "e071d95954dd11fdc591a4be876aa1e65caa2ecb23fd2754746f340b97edbccd",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 340,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Decode the supplied 1536 \u00d7 1024 sheet",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:22:19.035Z"
+      },
+      {
+        "name": "Toggle the edge preview over the separated props",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:22:19.035Z"
+      },
+      {
+        "name": "Identify at least nine separate images with transparent and visible pixels",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:22:19.035Z"
+      },
+      {
+        "name": "Drag each layer at least 20 CSS pixels",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:22:19.035Z"
+      },
+      {
+        "name": "Keep all neighboring layers still during each drag",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:22:19.035Z"
+      },
+      {
+        "name": "Reset every prop to its starting position",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:22:19.035Z"
+      }
+    ]
+  },
+  "savedSeconds": 294.97,
+  "estimate": "2026-12-25"
+}

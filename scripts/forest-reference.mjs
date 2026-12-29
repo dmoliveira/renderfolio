@@ -1,7 +1,31 @@
 import { landmarks } from "../src/forest-poses.js";
+import { itemLandmarks } from "../src/forest-items.js";
 export { landmarks };
 export function coverage(crops) {
-  const bins = landmarks.map(([name, label, points]) => ({
+  return summarize(crops, landmarks);
+}
+
+// Count distinct source reads around known item points. A broad read can
+// contain unmarked artwork. Test masking and independent motion separately.
+export function itemCoverage(crops) {
+  const groups = Object.entries(itemLandmarks).map(([name, items]) => [
+    name,
+    null,
+    items.map(([, x, y]) => [x, y]),
+  ]);
+  const stats = summarize(crops, [...landmarks, ...groups], true);
+  return Object.fromEntries(
+    stats.grouped
+      .slice(landmarks.length)
+      .map(({ name, columns }) => [
+        name,
+        columns.map((i) => itemLandmarks[name][i][0]),
+      ]),
+  );
+}
+
+function summarize(crops, references, withColumns = false) {
+  const bins = references.map(([name, label, points]) => ({
     name,
     label,
     visible: points.length,
@@ -28,7 +52,7 @@ export function coverage(crops) {
     if (unique.has(key)) continue;
     unique.add(key);
     const inside = [];
-    landmarks.forEach(([, , marks], row) =>
+    references.forEach(([, , marks], row) =>
       marks.forEach(([mx, my], col) => {
         if (mx >= x && my >= y && mx < x + w && my < y + h)
           inside.push([row, col]);
@@ -44,6 +68,7 @@ export function coverage(crops) {
     visible,
     label,
     single: seen.size,
+    ...(withColumns ? { columns: [...seen].sort((a, b) => a - b) } : {}),
   }));
   return {
     visible: grouped.reduce((n, r) => n + r.visible, 0),

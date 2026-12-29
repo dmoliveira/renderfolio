@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 290" width="1024" height="290" role="img" aria-labelledby="title desc">
+<title id="title">Four Directions at 960 by 540</title>
+<desc id="desc">The corners of each measured walk at the same scale. Longest side divided by shortest. Luna 1.000, Terra 2.459, Sol 2.783, Astra 1.005.</desc>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="20" height="20"><path d="M20 0H0V20" fill="none" stroke="#324154" stroke-width="1"/></pattern></defs>
+<rect width="1024" height="290" rx="17" fill="#0f1621"/>
+<g font-size="20" font-family="system-ui, sans-serif" text-anchor="middle">
+<g transform="translate(128,127)">
+ <rect x="-122" y="-114" width="244" height="228" rx="14" fill="#192332"/>
+ <text y="-82" font-weight="700" fill="#fff">Luna</text>
+ <rect x="-111" y="-70" width="222" height="140" rx="6" fill="url(#grid)"/>
+ <g stroke="#6ce3b8" stroke-width="3">
+  <polygon points="-52.44,-52.46 52.44,-52.46 52.44,52.46 -52.44,52.46" fill="#6ce3b8" fill-opacity=".1" stroke-linejoin="round"/>
+  <circle transform="translate(-52.44,-52.46)" r="4.5" fill="#15202d"/>
+  <circle transform="translate(52.44,-52.46)" r="4.5" fill="#15202d"/>
+  <circle transform="translate(52.44,52.46)" r="4.5" fill="#15202d"/>
+  <circle transform="translate(-52.44,52.46)" r="4.5" fill="#15202d"/>
+ </g>
+ <text y="97" fill="#6ce3b8" font-size="17">1.000 ×</text>
+</g>
+<g transform="translate(384,127)">
+ <rect x="-122" y="-114" width="244" height="228" rx="14" fill="#192332"/>
+ <text y="-82" font-weight="700" fill="#fff">Terra</text>
+ <rect x="-111" y="-70" width="222" height="140" rx="6" fill="url(#grid)"/>
+ <g stroke="#eab5fc" stroke-width="3">
+  <polygon points="-30.50,-13.56 44.06,-13.56 30.49,13.56 -44.06,13.56" fill="#eab5fc" fill-opacity=".1" stroke-linejoin="round"/>
+  <circle transform="translate(-30.50,-13.56)" r="4.5" fill="#15202d"/>
+  <circle transform="translate(44.06,-13.56)" r="4.5" fill="#15202d"/>
+  <circle transform="translate(30.49,13.56)" r="4.5" fill="#15202d"/>
+  <circle transform="translate(-44.06,13.56)" r="4.5" fill="#15202d"/>
+ </g>
+ <text y="97" fill="#eab5fc" font-size="17">2.459 ×</text>
+</g>
+<g transform="translate(640,127)">
+ <rect x="-122" y="-114" width="244" height="228" rx="14" fill="#192332"/>
+ <text y="-82" font-weight="700" fill="#fff">Sol</text>
+ <rect x="-111" y="-70" width="222" height="140" rx="6" fill="url(#grid)"/>
+ <g stroke="#ffbd78" stroke-width="3">
+  <polygon points="-103.97,-37.37 104.00,-37.37 103.95,37.37 -104.00,37.36" fill="#ffbd78" fill-opacity=".1" stroke-linejoin="round"/>
+  <circle transform="translate(-103.97,-37.37)" r="4.5" fill="#15202d"/>
+  <circle transform="translate(104.00,-37.37)" r="4.5" fill="#15202d"/>
+  <circle transform="translate(103.95,37.37)" r="4.5" fill="#15202d"/>
+  <circle transform="translate(-104.00,37.36)" r="4.5" fill="#15202d"/>
+ </g>
+ <text y="97" fill="#ffbd78" font-size="17">2.783 ×</text>
+</g>
+<g transform="translate(896,127)">
+ <rect x="-122" y="-114" width="244" height="228" rx="14" fill="#192332"/>
+ <text y="-82" font-weight="700" fill="#fff">Astra</text>
+ <rect x="-111" y="-70" width="222" height="140" rx="6" fill="url(#grid)"/>
+ <g stroke="#8cbfff" stroke-width="3">
+  <polygon points="-63.78,-63.78 63.78,-63.78 63.18,63.78 -63.78,63.78" fill="#8cbfff" fill-opacity=".1" stroke-linejoin="round"/>
+  <circle transform="translate(-63.78,-63.78)" r="4.5" fill="#15202d"/>
+  <circle transform="translate(63.78,-63.78)" r="4.5" fill="#15202d"/>
+  <circle transform="translate(63.18,63.78)" r="4.5" fill="#15202d"/>
+  <circle transform="translate(-63.78,63.78)" r="4.5" fill="#15202d"/>
+ </g>
+ <text y="97" fill="#8cbfff" font-size="17">1.005 ×</text>
+</g>
+<text x="512" y="271" fill="#c7d4e3" font-size="16">Longest side ÷ shortest side  ·  Same scale for all four paths  ·  960 × 540 viewport</text>
+</g>
+</svg>

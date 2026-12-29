@@ -8,8 +8,12 @@ import { observeSheet } from "./observe-sheet.mjs";
 import { placeStrips } from "./strip-matching.mjs";
 import { observeWalk, checkWalk } from "./walk-metrics.mjs";
 import { observeArcs, checkArcs } from "./arc-metrics.mjs";
+import { observePacking, checkPacking } from "./atlas-metrics.mjs";
+import { readInventory } from "./atlas-inventory.mjs";
+import { dragProps } from "./prop-drag.mjs";
+import { walkRoute } from "./sprite-path.mjs";
 import { checkPoses } from "./fox-controls.mjs";
-import { coverage } from "./forest-reference.mjs";
+import { coverage, itemCoverage } from "./forest-reference.mjs";
 
 const ids = process.argv.slice(2);
 assert(
@@ -44,6 +48,7 @@ async function inspect({ run, source, task, input }) {
     const model = run.id.split("/")[1];
     if (task.id === "335") await page.addInitScript(observeWalk, { model });
     if (task.id === "336") await page.addInitScript(observeArcs);
+    if (task.id === "337") await page.addInitScript(observePacking);
     await page.setContent(
       '<style>*{margin:0;border:0}</style><iframe sandbox="allow-scripts" width="960" height="540"></iframe>',
     );
@@ -65,6 +70,12 @@ async function inspect({ run, source, task, input }) {
     const poses =
       task.id === "334" ? await checkPoses(view, run.id.split("/")[1]) : null;
     const walk = task.id === "335" ? await checkWalk(view, model) : null;
+    const packing = task.id === "337" ? await checkPacking(view) : null;
+    const inventory = packing
+      ? await readInventory(view, model, packing)
+      : null;
+    const props = task.id === "338" ? await dragProps(view, model) : null;
+    const route = task.id === "339" ? await walkRoute(view, model) : null;
     assert.deepEqual(errors, [], run.id);
     const exact = raw.sources.length === 1 && raw.sources[0] === input;
     const arcs =
@@ -85,6 +96,9 @@ async function inspect({ run, source, task, input }) {
       embeddedCoverage: aligned.length ? coverage(aligned) : null,
       coverage: exact ? coverage(raw.rectangles) : null,
       rectangles: exact ? raw.rectangles : null,
+      ...(exact && Number(task.id) >= 337
+        ? { items: itemCoverage(raw.rectangles) }
+        : {}),
       partialWrites: cutouts.length,
       masks: {
         clear: cutouts.reduce((n, c) => n + c.clear, 0),
@@ -94,8 +108,12 @@ async function inspect({ run, source, task, input }) {
       },
       visibleSources: raw.visibleSources,
       ...(poses ? { poses } : {}),
+      ...(poses?.boxes ? { displayedBoxes: coverage(poses.boxes) } : {}),
       ...(walk ? { walk } : {}),
       ...(arcs ? { arcs } : {}),
+      ...(packing ? { packing, inventory } : {}),
+      ...(props ? { props } : {}),
+      ...(route ? { route } : {}),
     };
   } finally {
     await page.close();

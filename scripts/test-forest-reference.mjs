@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { landmarks, coverage } from "./forest-reference.mjs";
+import { landmarks, coverage, itemCoverage } from "./forest-reference.mjs";
 test("Count each visible pose once even if read every frame", () => {
   const boxes = landmarks.flatMap(([, , points]) =>
     points.map(([x, y]) => ({ x: x - 42, y: y - 20, w: 58, h: 42 })),
@@ -122,4 +122,27 @@ test("Named markers select colored pixels on the supplied artwork", () => {
       assert(Math.max(r, g, b) > 110, title);
     }
   }
+});
+
+test("Item reads use half-open source bounds, reject mixed crops, and count each item once", () => {
+  const crystal = { x: 1045, y: 723, w: 65, h: 12 };
+  const got = itemCoverage([
+    crystal,
+    crystal,
+    { x: 1045, y: 723, w: 66, h: 12 }, // also contains Heart
+    { x: 927, y: 568, w: 597, h: 76 }, // all breakables in one read
+    { x: 957, y: 612, w: 20, h: 20 },
+    { x: 1082, y: 580, w: 37, h: 49 },
+    { x: 40, y: 527, w: 923, h: 104 }, // crate and multiple hero poses
+    { x: 1480, y: 610, w: 80, h: 10 }, // outside the sheet
+  ]);
+  assert.deepEqual(got, {
+    Breakables: ["Crate", "Wood fragments"],
+    Collectibles: ["Crystal"],
+    "Blue slashes": [],
+  });
+  assert.deepEqual(
+    itemCoverage([{ x: 0, y: 0, w: 1536, h: 1024 }]).Breakables,
+    [],
+  );
 });

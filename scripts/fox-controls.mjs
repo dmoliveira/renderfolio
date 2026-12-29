@@ -31,6 +31,12 @@ const compare = (a, b) =>
 // row in the submission, then use the model's own frame buttons.
 export async function checkPoses(view, model) {
   const controls = {
+    luna: {
+      select: "#motionSelect",
+      preview: "#preview",
+      counter: "#frameName",
+      strip: "#strip .frame",
+    },
     terra: { select: "#animation", preview: "#hero", counter: "#stageIndex" },
     sol: { select: "#action", preview: "#preview", counter: "#count" },
     astra: { tabs: "nav button", preview: "#preview", counter: "#counter" },
@@ -40,12 +46,28 @@ export async function checkPoses(view, model) {
     if (controls.tabs) await view.locator(controls.tabs).nth(i).click();
     else await view.locator(controls.select).selectOption({ index: i });
   };
-  const step = async (direction) => view.locator("#" + direction).click();
+  // Luna exposes individual thumbnails, so the observer can choose an image
+  // on either side. This is a selection check, not a test of automatic wrap.
+  const step = async (direction) => {
+    if (!controls.strip) return view.locator("#" + direction).click();
+    const { index, length } = await read();
+    const delta = direction === "next" ? 1 : -1;
+    await view
+      .locator(controls.strip)
+      .nth((index - 1 + delta + length) % length)
+      .click();
+  };
   const read = async (pixels = false) =>
     view.evaluate(
       ({ controls, pixels }) => {
         const label = document.querySelector(controls.counter).textContent;
-        const [_, index, length] = label.match(/(\d+)\s*\/\s*(\d+)/) ?? [];
+        const [, index, length] = controls.strip
+          ? [
+              null,
+              label.match(/\d+/)?.[0],
+              document.querySelectorAll(controls.strip).length,
+            ]
+          : (label.match(/(\d+)\s*\/\s*(\d+)/) ?? []);
         if (!index || !length) throw Error("No numeric frame counter");
         const c = document.querySelector(controls.preview);
         const data = pixels
@@ -60,12 +82,33 @@ export async function checkPoses(view, model) {
       { controls, pixels },
     );
   const counts = [];
+  const boxes = [];
   for (let i = 0; i < 9; i++) {
     await choose(i);
-    counts.push((await read()).length);
+    const { length } = await read();
+    counts.push(length);
+    if (controls.strip) {
+      if (length > 30) throw RangeError("Unexpected number of frame buttons");
+      for (let j = 0; j < length; j++) {
+        await view.locator(controls.strip).nth(j).click();
+        boxes.push(
+          await view.evaluate(() => {
+            const [x, y] = document
+              .querySelector("#position")
+              .textContent.match(/-?\d+/g)
+              .map(Number);
+            const [w, h] = document
+              .querySelector("#dimensions")
+              .textContent.match(/\d+/g)
+              .map(Number);
+            return { x, y, w, h };
+          }),
+        );
+      }
+    }
   }
   await choose(1);
-  // Each of these submissions stops the automatic animation on Next.
+  // Selecting a frame also stops automatic playback.
   await step("next");
   const frames = [await read(true)];
   for (let i = 0; i < 7; i++) {
@@ -84,6 +127,9 @@ export async function checkPoses(view, model) {
   const repeat = await read(true);
   return {
     counts,
+    ...(controls.strip
+      ? { selection: "thumbnails", boxes }
+      : { selection: "prev-next" }),
     steps: frames.map((f) => f.index),
     inOrder: frames.every(
       (f, i) => f.length === 7 && f.index === ((first.index - 1 + i) % 7) + 1,

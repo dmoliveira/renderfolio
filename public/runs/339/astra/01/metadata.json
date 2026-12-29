@@ -1,0 +1,81 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "339",
+  "started": "2026-12-29T22:14:43.969113+00:00",
+  "promptHash": "3f5e170726f43f8cae2082a9fbb9b90293bb438244f5ab46ecaf7f7eeca6f204",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 14.98,
+  "diskStartReserveGiB": 6.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 40.6,
+  "limitSeconds": 300,
+  "assetHash": "726c7fa8fb7985f38bbfdf3b7db35b486091af7c1862e8b3693e8af8eac17612",
+  "seconds": 297.09,
+  "wallSeconds": 297.09,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 1.02,
+  "firstUsageSeconds": 9.22,
+  "lastUsageSeconds": 296.98,
+  "usageReports": 14,
+  "input": 329573,
+  "output": 12196,
+  "cached": 305738,
+  "reasoning": 1290,
+  "total": 341769,
+  "calls": 13,
+  "cost": 0.8008152,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "339/astra/01",
+  "iteration": 1,
+  "bytes": 22968,
+  "lines": 305,
+  "sha256": "8a31fe5c5ebead4469e4257ad97545cbdd60e02a6fe5ad1e860989b570a54858",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 865,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Decode the supplied 1536 \u00d7 1024 sheet",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:24:33.082Z"
+      },
+      {
+        "name": "Visit the four corners in order and return to the first",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:24:33.082Z"
+      },
+      {
+        "name": "Follow all four edges without cutting across the center",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:24:33.082Z"
+      },
+      {
+        "name": "Draw a square on screen with sides within 5% and angles within 3\u00b0",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:24:33.082Z"
+      },
+      {
+        "name": "Pause on one image",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:24:33.082Z"
+      },
+      {
+        "name": "Change the comparison to reveal the source",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:24:33.082Z"
+      }
+    ]
+  },
+  "savedSeconds": 293.38,
+  "estimate": "2026-12-25"
+}

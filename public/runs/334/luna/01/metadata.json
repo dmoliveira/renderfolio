@@ -1,0 +1,92 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "334",
+  "started": "2026-12-29T22:09:43.932444+00:00",
+  "promptHash": "102217f015a442ecd7b96e206a69899664d0d6b948431b890d1edc463aad1842",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 19.81,
+  "diskStartReserveGiB": 6.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 30.73,
+  "limitSeconds": 300,
+  "assetHash": "726c7fa8fb7985f38bbfdf3b7db35b486091af7c1862e8b3693e8af8eac17612",
+  "seconds": 294.03,
+  "wallSeconds": 294.02,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 0.78,
+  "firstUsageSeconds": 10.27,
+  "lastUsageSeconds": 293.9,
+  "usageReports": 15,
+  "input": 354614,
+  "output": 14254,
+  "cached": 332465,
+  "reasoning": 6050,
+  "total": 368868,
+  "calls": 10,
+  "cost": 0.01266655,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "334/luna/01",
+  "iteration": 1,
+  "bytes": 15438,
+  "lines": 157,
+  "sha256": "9f002b9e4178503f3339d2737d1baf9873b686780f643372b8d5355ed9ed8d44",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 839,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Decode the supplied 1536 \u00d7 1024 sheet",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:17:12.731Z"
+      },
+      {
+        "name": "Locate all 54 pose markers in the displayed frame rectangles",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:17:12.731Z"
+      },
+      {
+        "name": "Count the visible frames in all nine animation rows",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:17:12.731Z"
+      },
+      {
+        "name": "Pause playback on a stable walk pose",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:17:12.731Z"
+      },
+      {
+        "name": "Select seven distinct walk thumbnails and return to the same pose",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:17:12.731Z"
+      },
+      {
+        "name": "Re-select the final thumbnail and recover the same image",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:17:12.731Z"
+      },
+      {
+        "name": "Play a complete seven-frame loop and observe the return to frame one",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:17:12.731Z"
+      },
+      {
+        "name": "Change the comparison view",
+        "status": "passed",
+        "testedAt": "2026-12-29T22:17:12.731Z"
+      }
+    ]
+  },
+  "savedSeconds": 290.05,
+  "estimate": "2026-12-25",
+  "attempt": 3
+}
