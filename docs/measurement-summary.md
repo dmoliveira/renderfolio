@@ -1,6 +1,6 @@
 # Four-model benchmark
 
-Snapshot from 2026-12-29 11:46 UTC. **1,866 of 3,572 verified** across 893 prompts. [Compare the 449 complete sets](https://dmoliveira.github.io/renderfolio/?tab=Prompts&status=complete) or inspect the [full matrix](https://dmoliveira.github.io/renderfolio/?tab=Progress).
+Snapshot from 2026-12-29 12:12 UTC. **1,866 of 3,572 verified** across 893 prompts. [Compare the 449 complete sets](https://dmoliveira.github.io/renderfolio/?tab=Prompts&status=complete) or inspect the [full matrix](https://dmoliveira.github.io/renderfolio/?tab=Progress).
 
 ## Coverage
 
@@ -30,10 +30,26 @@ Counts below include failed and superseded attempts. An interrupted run can stil
 
 | Model | Finished | Retries | Held attempts | At limit | Hours | Tokens | Partial | Missing usage | Priced | Est. USD |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna | 513 | 39 | 59 | 338 | 41.99 | 121,730,464 | 331 | 8 | 505 | ≈ $5.531 |
+| gpt-6-luna | 514 | 40 | 60 | 338 | 42.06 | 122,010,756 | 332 | 8 | 506 | ≈ $5.542 |
 | gpt-6.1-terra | 479 | 5 | 6 | 42 | 26.60 | 88,527,870 | 43 | 0 | 479 | ≈ $31.107 |
 | gpt-6.2-sol | 501 | 27 | 34 | 269 | 42.59 | 292,957,147 | 262 | 4 | 497 | ≈ $107.922 |
 | gpt-6.3-astra | 487 | 13 | 15 | 226 | 41.21 | 174,878,497 | 222 | 8 | 479 | ≈ $349.165 |
+
+### Why attempts were held
+
+Each held attempt appears once, including earlier tries that a later result replaced. A stop at the disk reserve cuts the recording short. These runs are excluded from time comparisons. [Compare counts, tokens, time and costs by model](https://dmoliveira.github.io/renderfolio/?tab=Progress&attempts=1).
+
+| Cause | Luna | Terra | Sol | Astra | Total | Priced | Partial prices | Est. USD |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Browser error | 8 | 2 | 26 | 5 | 41 | 40/41 | 27 | ≈ $8.654 |
+| Incomplete script | 34 | 0 | 1 | 0 | 35 | 35/35 | 35 | ≈ $0.407 |
+| No file saved | 13 | 1 | 2 | 3 | 19 | 19/19 | 19 | ≈ $0.474 |
+| Low disk space | 4 | 2 | 3 | 3 | 12 | 12/12 | 12 | ≈ $1.610 |
+| Service unavailable | 0 | 0 | 0 | 3 | 3 | 0/3 | 0 | — |
+| Obstructed opening view | 0 | 0 | 1 | 1 | 2 | 2/2 | 1 | ≈ $0.994 |
+| Audio playback failed | 1 | 0 | 0 | 0 | 1 | 1/1 | 1 | ≈ $0.012 |
+| No change during playback | 0 | 0 | 1 | 0 | 1 | 1/1 | 1 | ≈ $0.072 |
+| Rate limit | 0 | 1 | 0 | 0 | 1 | 1/1 | 1 | ≈ $0.005 |
 
 ## Matched first attempts
 

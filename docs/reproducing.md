@@ -56,6 +56,8 @@ For a copy of the current matrix, leave the iteration at 1. For a new benchmark 
 
 The recorder and collector use a three-GiB free-space reserve by default. Set `RENDERFOLIO_RESERVE_GIB=8` to raise it, for example when storage is fluctuating. The recorder checks the cache volume before and during an attempt. If space falls below the reserve, it stops the affected process group, holds the partial result for an explicit retry, and pauses further scheduling. Collection checks both the worktree and cache volumes before capture and before importing a result. If space is below the reserve, it logs a deferral and leaves the saved attempt available to collect later; it does not mark the model as failed. A browser check already in progress is not stopped automatically.
 
+[Progress → All attempts and retry costs](https://dmoliveira.github.io/renderfolio/?tab=Progress&attempts=1) groups held attempts by the recorded cause. Switch between counts, elapsed time, input tokens, output tokens and estimated USD. A retry can replace a missing result while both attempts remain in the totals. A disk interruption is a recording failure and is excluded from matched timing, even when the process exits with the same code as a normal timeout. Token totals require both input and output counts. Asterisks mark incomplete coverage or partial usage. Each cell has a tooltip with coverage. Public data includes aggregate numbers and a fixed list of reasons. Private logs and withheld files stay local.
+
 For a larger launch buffer, set `RENDERFOLIO_START_RESERVE_GIB=12` alongside `RENDERFOLIO_RESERVE_GIB=8`. With `--wait-for-disk`, the recorder waits for the 12 GiB launch buffer instead of exiting when space is low; active attempts still stop at the 8 GiB reserve and remain held for an explicit retry. Combine it with `--wait-for-load` to wait for both resources. The selected launch and stop reserves are retained in attempt metadata and the private audit. The launch reserve must be at least the stop reserve.
 
 ```sh
@@ -234,6 +236,8 @@ For the treehouse scene the script samples six frames, averaging 2 × 2 blocks f
 For 327 Terra the replay also reads the blend before the guides are painted. For 330 Luna it reads the full-resolution result before display scaling. For 332 Luna it captures the 362 × 362 Alpha canvas drawn into the native-scale view. The checks use the interfaces of these specific submissions. A large edit, unchanged pixels or a close match can each be desirable in a different part of a picture. See the reports for example frames and limitations.
 
 ### Replay the sprite checks
+
+In **View prompt → Inspect image**, select **Breakables**, **Collectibles** or **Blue slashes** and turn on **Markers**. Use the arrows or choose an item by name. A marker gives a source pixel on the original image. At high zoom the view follows the selected point. The [21 item markers](../src/forest-items.js) are only used for review. The model receives the original artwork without labels or guides added by the gallery.
 
 In a built checkout, open **View prompt → Inspect image** to inspect the artwork supplied with an experiment. Choose a region and use **1:1**, **2×** or **4×**. Drag or use the arrow keys in the focused image to pan. On the fox sheet, **Markers** shows the poses we counted by eye in the selected row. The [landmarks](../src/forest-poses.js) belong to the viewer and the checks. Models receive only the benchmark inputs.
 

@@ -52,7 +52,7 @@ After installing Playwright’s WebKit and Firefox builds, use `node scripts/por
 
 When publishing a batch or a gallery change, add a dated entry to [the release notes](docs/releases/README.md). Group related checks and link the report, a comparison and any important limitations. Note retries and changes to the timing policy. Keep the results for each time limit separate.
 
-The **Progress → Release notes** panel reads that index at build time. Keep the dated rows newest first. Use the existing column order, dates such as `29 Dec 2026`, links to Markdown files relative to the index, and full gallery comparison URLs. The panel opens comparison links on the current site, including a local checkout. Run `node --test scripts/test-release-notes.mjs` and, after building, `node scripts/check-image-inspector.mjs` to check the links and layout.
+The **Progress → Release notes** panel reads that index at build time. Keep the dated rows newest first. Use the existing column order, dates such as `29 Dec 2026`, links to Markdown files relative to the index, and full gallery comparison URLs. The panel opens comparison links on the current site, including a local checkout. Run `node --test scripts/test-release-notes.mjs` to compare the newest counts with the progress snapshot and check links against local reports and playable runs. After building, use `node scripts/check-image-inspector.mjs` to check the layout.
 
 Run `python3 scripts/release_snapshot.py --since v0.2.0` from the repository root to compare the local catalog with the last release. Replace the tag as new releases ship. To check older release numbers, specify a commit or tag before `--since`. This reads Git history and local files without calling any models.
 

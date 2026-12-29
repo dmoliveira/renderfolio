@@ -148,6 +148,27 @@ def main():
         ],
         rows,
     )
+    if breakdown := matrix.get("heldBreakdown"):
+        print("### Why attempts were held\n")
+        print(
+            "Each held attempt appears once, including earlier tries that a later result replaced. "
+            "A stop at the disk reserve cuts the recording short. These runs are excluded from time comparisons. "
+            f"[Compare counts, tokens, time and costs by model]({BASE}?tab=Progress&attempts=1).\n"
+        )
+        failure_rows = []
+        for reason, group in breakdown.items():
+            counts = [group.get(key, {}).get("count", 0) for key in FAMILIES]
+            cost = sum(row["cost"] for row in group.values())
+            priced = sum(row["priced"] for row in group.values())
+            partial = sum(row["partialPrices"] for row in group.values())
+            failure_rows.append([
+                reason, *counts, sum(counts),
+                f"{priced}/{sum(counts)}", partial, money(cost) if priced else "—",
+            ])
+        table(
+            ["Cause", *(k.title() for k in FAMILIES), "Total", "Priced", "Partial prices", "Est. USD"],
+            sorted(failure_rows, key=lambda row: -row[1 + len(FAMILIES)]),
+        )
     print("## Matched first attempts\n")
     groups = list(matches(data, require_reports=False))
     print(

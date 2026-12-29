@@ -39,6 +39,25 @@ class EarlierAttemptTests(unittest.TestCase):
             **fields,
         }
 
+    def test_held_totals_keep_retry_costs_without_private_data(self):
+        result = progress.held_breakdown([
+            self.row(1, reason="interrupted: low disk space"),
+            self.row(2, reason="interrupted: disk pressure", seconds=None, output=None, cost=None),
+            self.row(3, "verified"),
+            self.row(1, reason="private error", model=record.models["sol"], output=0, cost=0),
+            self.row(1, "running"),
+        ])
+        self.assertEqual(set(result), {"Low disk space", "Validation failed"})
+        self.assertEqual(result["Low disk space"], {"luna": {
+            "count": 2, "timed": 1, "seconds": 60.5,
+            "reported": 1, "input": 110, "output": 23, "partial": 1,
+            "priced": 1, "partialPrices": 1, "cost": 0.001,
+        }})
+        sol = result["Validation failed"]["sol"]
+        self.assertEqual((sol["reported"], sol["output"], sol["priced"], sol["cost"]), (1, 0, 1, 0))
+        self.assertNotIn("private", json.dumps(result))
+        self.assertNotIn("255", json.dumps(result))
+
     def test_publish_prior_usage_in_order_without_private_fields(self):
         rows = [
             self.row(2, reason="sensitive error", cost=None, private="hidden"),
@@ -240,6 +259,11 @@ class TimingTests(unittest.TestCase):
         ]
         with patch.object(progress, "prompts", [task]):
             self.assertEqual(progress.first_delivery(rows)["prompts"], ["999"])
+            for reason in ("interrupted: low disk space", "interrupted: disk pressure"):
+                with self.subTest(reason=reason):
+                    held = dict(rows[2], status="held", reason=reason, exit=-9)
+                    self.assertFalse(record.comparable_timing(held))
+                    self.assertEqual(progress.first_delivery([*rows[:2], held, rows[3]])["prompts"], [])
             rows[2]["timingComparable"] = False
             self.assertEqual(progress.first_delivery(rows)["prompts"], [])
 
@@ -350,6 +374,8 @@ class ActiveDiskGuardTests(unittest.TestCase):
             saved = json.loads((folder / "record.json").read_text())
             held = json.loads((folder / "held.json").read_text())
             self.assertEqual(saved["interruption"], "Low disk space")
+            self.assertIs(saved["timingComparable"], False)
+            self.assertFalse(record.comparable_timing({"interruption": "Low disk space"}))
             self.assertGreaterEqual(saved["wallSeconds"], 0)
             self.assertNotEqual(saved["exit"], 0)
             self.assertEqual(held["reason"], "interrupted: low disk space")

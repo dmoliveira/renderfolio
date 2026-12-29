@@ -54,7 +54,10 @@ test("Each point is inside its named row. Selected views never crop beyond the s
     }
     if (prompt.asset === "assets/015/forest.png") {
       seenForest++;
-      assert.equal(areas.flatMap((a) => a.marks ?? []).length, 54);
+      assert.equal(
+        areas.filter((a) => a.printed).flatMap((a) => a.marks).length,
+        54,
+      );
       const selected = startingRegion(prompt.id);
       if (selected)
         assert(
@@ -84,4 +87,39 @@ test("Unknown layouts fall back to the whole image", () => {
       .length,
     1,
   );
+});
+
+import { itemLandmarks } from "../src/forest-items.js";
+import { PNG } from "pngjs";
+test("Named markers select colored pixels on the supplied artwork", () => {
+  const { data, width, height } = PNG.sync.read(
+    fs.readFileSync("public/assets/015/forest.png"),
+  );
+  const regions = referenceRegions(
+    { id: "338", asset: "assets/015/forest.png" },
+    width,
+    height,
+  );
+  const all = Object.values(itemLandmarks).flat();
+  assert.equal(new Set(all.map(([name]) => name)).size, 21);
+  for (const [name, list] of Object.entries(itemLandmarks)) {
+    const area = regions.find((r) => r.name === name);
+    assert.deepEqual(
+      area.names,
+      list.map(([title]) => title),
+    );
+    assert.deepEqual(
+      area.marks,
+      list.map(([, x, y]) => [x, y]),
+    );
+    for (const [title, x, y] of list) {
+      const start = (x + y * width) * 4;
+      const [r, g, b, a] = data.subarray(start, start + 4);
+      // The source itself has slight translucency, even inside solid shapes.
+      assert(a >= 240, title);
+      if (name === "Breakables") assert(r > b + 60, title);
+      if (name === "Blue slashes") assert(b > 219 && g > 200, title);
+      assert(Math.max(r, g, b) > 110, title);
+    }
+  }
 });

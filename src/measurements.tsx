@@ -1,3 +1,4 @@
+import { HeldAttempts } from "./held-attempts";
 import { Download, Equal, History, Timer } from "lucide-react";
 import { families, type Matrix, type Run, type Prompt } from "./types";
 import { comparableTiming } from "./timing.js";
@@ -415,11 +416,24 @@ export function FirstDelivery({ matrix }: { matrix: Matrix }) {
   );
 }
 
-export function AttemptSummary({ matrix }: { matrix: Matrix }) {
+export function AttemptSummary({
+  matrix,
+  open,
+  toggle,
+}: {
+  matrix: Matrix;
+  open: boolean;
+  toggle: () => void;
+}) {
   if (!matrix.attempts) return null;
   return (
-    <details className="attempts">
-      <summary>
+    <details className="attempts" open={open}>
+      <summary
+        onClick={(e) => {
+          e.preventDefault();
+          toggle();
+        }}
+      >
         <History size={15} /> All attempts and retry costs
       </summary>
       <p>
@@ -475,6 +489,7 @@ export function AttemptSummary({ matrix }: { matrix: Matrix }) {
           </tbody>
         </table>
       </div>
+      {open && <HeldAttempts matrix={matrix} />}
     </details>
   );
 }

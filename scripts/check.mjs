@@ -345,6 +345,63 @@ for (const [family, v] of Object.entries(progress.attempts)) {
   retries += v.retried;
 }
 assert(retries <= progress.retries);
+if (progress.heldBreakdown) {
+  const permitted = new Set([
+    "count",
+    "timed",
+    "seconds",
+    "reported",
+    "partial",
+    "input",
+    "output",
+    "priced",
+    "partialPrices",
+    "cost",
+  ]);
+  const totals = Object.fromEntries(
+    Object.keys(progress.models).map((k) => [k, 0]),
+  );
+  const reasons = new Set([
+    "Audio playback failed",
+    "Browser error",
+    "Capture failed",
+    "Incomplete script",
+    "No file saved",
+    "Low disk space",
+    "Obstructed opening view",
+    "No change during playback",
+    "Service unavailable",
+    "Rate limit",
+    "Usage limit",
+    "Missing input reference",
+    "Input mismatch",
+    "Validation failed",
+  ]);
+  for (const [label, byModel] of Object.entries(progress.heldBreakdown)) {
+    assert(reasons.has(label), "Unknown public hold reason");
+    for (const [key, m] of Object.entries(byModel)) {
+      assert(Object.hasOwn(progress.models, key));
+      assert.deepEqual(new Set(Object.keys(m)), permitted);
+      for (const [field, n] of Object.entries(m)) {
+        assert(Number.isFinite(n) && n >= 0);
+        if (field !== "seconds" && field !== "cost")
+          assert(Number.isSafeInteger(n));
+      }
+      assert(m.count > 0 && m.timed <= m.count && (m.timed || m.seconds === 0));
+      assert(m.reported <= m.count && m.partial <= m.reported);
+      assert(m.reported || (m.input === 0 && m.output === 0));
+      assert(
+        m.priced <= m.count &&
+          m.partialPrices <= m.priced &&
+          (m.priced || m.cost === 0),
+      );
+      totals[key] += m.count;
+    }
+  }
+  for (const [key, n] of Object.entries(totals))
+    assert.equal(progress.attempts[key].failed, n, key);
+}
+
 const sample = progress.firstDelivery;
 assert.equal(new Set(sample.prompts).size, sample.prompts.length);
 const results = new Map(runs.map((r) => [r.id, r]));

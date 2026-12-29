@@ -59,3 +59,72 @@ test("No entries are necessary between releases", () => {
   assert.equal(result.releases[0].verified, 2500);
   assert.equal(result.updates.length, 0);
 });
+
+test("The latest public figures match first-iteration coverage", () => {
+  const index = parseReleaseIndex(text);
+  const { states, models } = JSON.parse(
+    readFileSync("public/progress.json", "utf8"),
+  );
+  const latest = index.updates[0] ?? index.releases[0];
+  const families = Object.keys(models);
+  const rows = Object.values(states).map((row) => families.map((k) => row[k]));
+  const totals = rows.flat();
+  const message =
+    "Refresh docs/releases/README.md from python3 scripts/release_snapshot.py";
+  assert.equal(
+    latest.verified,
+    totals.filter((state) => state === "verified").length,
+    message,
+  );
+  assert.equal(
+    latest.sets,
+    rows.filter((row) => row.every((state) => state === "verified")).length,
+    message,
+  );
+  if (index.updates.length) {
+    assert.equal(
+      latest.held,
+      totals.filter((state) => state === "held").length,
+      message,
+    );
+  }
+});
+
+test("History, reports and comparison links resolve to local files or playable runs", () => {
+  const { releases, history, updates } = parseReleaseIndex(text);
+  const { runs } = JSON.parse(readFileSync("public/catalog.json", "utf8"));
+  const playable = new Set(
+    runs
+      .filter((r) => !r.missing && !r.test?.errors)
+      .map((r) => r.prompt + "/" + r.iteration),
+  );
+  const notes = new Set([
+    ...releases.map((r) => "releases/" + r.tag + ".md"),
+    ...history.map((r) => "releases/" + r.file),
+  ]);
+  for (const { note } of updates) {
+    for (const { href } of releaseText(note)) {
+      if (!href) continue;
+      if (href.startsWith("./?")) {
+        const query = new URLSearchParams(href.slice(2));
+        const id = query.get("prompt");
+        if (!id) {
+          assert(["Progress", "Library"].includes(query.get("tab")), href);
+          continue;
+        }
+        const iteration = query.get("iteration") ?? "Run 1";
+        assert.match(iteration, /^Run [1-9]\d*$/, href);
+        assert(playable.has(id + "/" + iteration.slice(4)), href);
+      } else {
+        const path = new URL(href).pathname;
+        assert(
+          path.startsWith("/dmoliveira/renderfolio/blob/main/docs/"),
+          href,
+        );
+        notes.add(path.split("/docs/")[1]);
+      }
+    }
+  }
+  for (const name of notes)
+    assert(readFileSync("docs/" + name, "utf8").trim(), name);
+});

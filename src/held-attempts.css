@@ -1,0 +1,155 @@
+.held-breakdown {
+  container-type: inline-size;
+  margin: 24px 0 16px;
+  max-width: 1040px;
+}
+.held-breakdown .held-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.held-breakdown h3 {
+  font-size: 15px;
+  margin: 0;
+}
+.held-breakdown select {
+  font-size: 13px;
+  min-height: 36px;
+  padding-block: 4px;
+}
+.held-breakdown p {
+  margin: 6px 0 12px;
+  line-height: 1.55;
+}
+.held-breakdown p a {
+  color: var(--hi);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.held-breakdown .table {
+  isolation: isolate;
+}
+.held-breakdown th,
+.held-breakdown td {
+  padding: 7px 11px;
+}
+.held-breakdown th[scope="row"] {
+  font-weight: 450;
+  border-top: 1px solid var(--line);
+  color: var(--fg);
+  background: var(--bg);
+}
+.held-breakdown th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  white-space: normal;
+  min-width: 124px;
+  width: 24%;
+  border-right: 1px solid var(--line);
+}
+.held-breakdown th:not(:first-child),
+.held-breakdown td {
+  text-align: right;
+  width: 19%;
+}
+.held-cell {
+  position: relative;
+  padding: 3px 7px;
+  min-width: 48px;
+}
+.held-cell i {
+  position: absolute;
+  inset: 0 0 0 auto;
+  background: color-mix(in srgb, var(--hi) 18%, transparent);
+  border-radius: 5px;
+}
+.held-cell b {
+  font-weight: 520;
+  position: relative;
+}
+.held-breakdown small {
+  display: block;
+  color: var(--mut);
+  margin: 8px 0;
+  line-height: 1.55;
+  font-size: 12px;
+}
+@media (max-width: 700px) {
+  .held-breakdown th,
+  .held-breakdown td {
+    padding: 6px 4px;
+  }
+  .held-breakdown .held-cell {
+    min-width: 32px;
+    padding: 3px 4px;
+  }
+  .held-breakdown th:first-child {
+    min-width: 94px;
+  }
+  .held-breakdown table,
+  .held-breakdown th {
+    font-size: 11px;
+  }
+}
+
+@container (max-width: 526px) {
+  .held-breakdown table:not([data-metric="count"]) {
+    display: block;
+    & thead {
+      position: absolute;
+      clip-path: inset(50%);
+      height: 1px;
+      width: 1px;
+      overflow: hidden;
+    }
+    & tbody {
+      display: block;
+    }
+    & tbody tr {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 8px;
+      gap: 4px 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    & tbody tr:last-child {
+      border-bottom: none;
+    }
+    & tbody th:first-child {
+      position: static;
+      width: auto;
+      background: transparent;
+      border: none;
+      grid-column: 1 / -1;
+      padding: 0;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    & td {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      justify-content: space-between;
+      width: auto;
+      padding: 0;
+      border: 0;
+      font-size: 11px;
+    }
+    & td::before {
+      content: attr(data-family);
+      text-transform: capitalize;
+      color: var(--mut);
+    }
+    & .held-cell {
+      flex: 1;
+      min-width: 0;
+      padding-inline: 3px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+}

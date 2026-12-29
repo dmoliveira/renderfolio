@@ -154,7 +154,10 @@ def attempt_summary(rows):
         "failed": sum(r["status"] == "held" for r in attempts),
         "retried": sum(r["attempt"] > 1 for r in attempts),
         "timedOut": sum(
-            r.get("exit") == -9 and r.get("limitSeconds") is not None for r in attempts
+            r.get("exit") == -9
+            and r.get("limitSeconds") is not None
+            and RETRY_REASONS.get(r.get("reason")) != "Low disk space"
+            for r in attempts
         ),
         "seconds": round(sum(r["seconds"] or 0 for r in attempts), 2),
         "reported": len(reported),
@@ -179,9 +182,45 @@ RETRY_REASONS = {
     "unchanged source throughout playback": "No change during playback",
     "HTTP 403": "Service unavailable",
     "HTTP 429": "Rate limit",
+    "HTTP 401": "Service unavailable",
+    "usage limit": "Usage limit",
     "asset reference": "Missing input reference",
     "changed input": "Input mismatch",
 }
+
+
+def held_breakdown(rows):
+    """Summarize each held attempt once without revealing unpublished material."""
+    families = {models[key]: key for key in FAMILIES}
+    grouped = {}
+    for row in rows:
+        if row["status"] != "held":
+            continue
+        family = families[row["model"]]
+        label = RETRY_REASONS.get(row["reason"], "Validation failed")
+        grouped.setdefault(label, {}).setdefault(family, []).append(row)
+
+    def totals(attempts):
+        reported = [r for r in attempts if r["input"] is not None and r["output"] is not None]
+        priced = [r for r in attempts if r["cost"] is not None]
+        timed = [r for r in attempts if r["seconds"] is not None]
+        return {
+            "count": len(attempts),
+            "timed": len(timed),
+            "seconds": round(sum(r["seconds"] for r in timed), 2),
+            "reported": len(reported),
+            "partial": sum(bool(r["partialUsage"]) for r in reported),
+            "input": sum(r["input"] for r in reported),
+            "output": sum(r["output"] for r in reported),
+            "priced": len(priced),
+            "partialPrices": sum(bool(r["partialUsage"]) for r in priced),
+            "cost": round(sum(r["cost"] for r in priced), 8),
+        }
+
+    return {
+        label: {key: totals(attempts) for key, attempts in items.items()}
+        for label, items in sorted(grouped.items())
+    }
 
 
 def earlier_attempts(rows):
@@ -303,6 +342,7 @@ def snapshot(*, paused=False):
         "models": {k: models[k] for k in FAMILIES},
         "states": states,
         "firstDelivery": first_delivery(rows),
+        "heldBreakdown": held_breakdown(rows),
         **({"earlierAttempts": earlier_attempts(rows)} if ITERATION == 1 else {}),
         "attempts": {
             key: attempt_summary([r for r in rows if r["model"] == models[key]])

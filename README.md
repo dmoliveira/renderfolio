@@ -32,7 +32,7 @@ Press **/** to jump to a prompt by name, number, idea ID or keyword. Use the lib
 
 - Select two or more cards in [Models](https://dmoliveira.github.io/renderfolio/?tab=Models), then choose a shared prompt and a grid. The selection follows you across prompts with a playable result for each model. Try [Luna and Astra on Mount Fuji](https://dmoliveira.github.io/renderfolio/?tab=Compare&prompt=011&versus=gpt-6-luna,gpt-6.3-astra&grid=2%C3%971).
 - [Matched four-way statistics](https://dmoliveira.github.io/renderfolio/?tab=Statistics&matched=1) compare the same questions and first-attempt conditions across all four GPT models. Use **Export CSV** for every filtered run. The medians describe delivery time, output tokens and estimated API cost among successful runs with complete usage.
-- Open **All attempts and retry costs** in [Progress](https://dmoliveira.github.io/renderfolio/?tab=Progress) to include failed and superseded attempts. A verified submission passed a browser smoke test. Check the actual output to assess quality and correctness.
+- Open [**All attempts and retry costs**](https://dmoliveira.github.io/renderfolio/?tab=Progress&attempts=1) to include failed and superseded attempts. A verified submission passed a browser smoke test. Check the actual output to assess quality and correctness.
 
 ### Reading the clock
 

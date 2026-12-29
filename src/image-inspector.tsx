@@ -1,5 +1,10 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
-import { Crosshair, ExternalLink } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Crosshair,
+  ExternalLink,
+} from "lucide-react";
 import type { Prompt } from "./types";
 import { referenceRegions, startingRegion } from "./image-regions.js";
 import "./image-inspector.css";
@@ -10,6 +15,7 @@ export function ImageInspector({ prompt }: { prompt: Prompt }) {
   const [size, setSize] = useState<[number, number] | null>(null);
   const [failed, setFailed] = useState(false);
   const [markers, mark] = useState(false);
+  const [activeMark, focusMark] = useState(-1);
   const [space, setSpace] = useState([0, 0]);
   const [point, pointAt] = useState("");
   const holder = useRef<HTMLDivElement>(null);
@@ -24,7 +30,8 @@ export function ImageInspector({ prompt }: { prompt: Prompt }) {
   const [iw, ih] = size ?? [1, 1];
   const regions = referenceRegions(prompt, iw, ih);
   const area = regions.find((r) => r.name === selected) ?? regions[0];
-  const { x, y, w, h, marks, printed } = area;
+  const { x, y, w, h, marks, printed, names } = area;
+  const target = markers && marks ? marks[activeMark] : undefined;
   const labelHeight = markers && marks ? 27 : 0;
   const scale =
     zoom || Math.min(space[0] / w, Math.max(0, space[1] - labelHeight) / h);
@@ -43,10 +50,14 @@ export function ImageInspector({ prompt }: { prompt: Prompt }) {
   }, []);
   useLayoutEffect(() => {
     const el = scroll.current!;
-    el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
-    el.scrollTop = (el.scrollHeight - el.clientHeight) / 2;
+    el.scrollLeft = target
+      ? (target[0] - x) * scale - el.clientWidth / 2
+      : (el.scrollWidth - el.clientWidth) / 2;
+    el.scrollTop = target
+      ? (target[1] - y) * scale - el.clientHeight / 2
+      : (el.scrollHeight - el.clientHeight) / 2;
     pointAt("");
-  }, [area.name, scale, space[0], space[1]]);
+  }, [area.name, scale, space[0], space[1], target?.[0], target?.[1]]);
   function locate(e: React.PointerEvent<HTMLDivElement>) {
     const r = e.currentTarget.getBoundingClientRect();
     const a = Math.floor(((e.clientX - r.left) * w) / r.width);
@@ -69,6 +80,7 @@ export function ImageInspector({ prompt }: { prompt: Prompt }) {
             aria-label="Image region"
             value={area.name}
             onChange={(e) => {
+              focusMark(-1);
               select(e.target.value);
               setZoom(0);
             }}
@@ -76,7 +88,9 @@ export function ImageInspector({ prompt }: { prompt: Prompt }) {
             {regions.map((r) => (
               <option key={r.name} value={r.name}>
                 {r.name}
-                {r.marks ? " · " + r.marks.length + " poses" : ""}
+                {r.marks
+                  ? " · " + r.marks.length + (r.names ? " items" : " poses")
+                  : ""}
               </option>
             ))}
           </select>
@@ -106,7 +120,7 @@ export function ImageInspector({ prompt }: { prompt: Prompt }) {
             className="image-markers"
             onClick={() => mark((v) => !v)}
             aria-pressed={markers}
-            title="Number the poses below the artwork"
+            title="Number the reference points below the artwork"
           >
             <Crosshair size={15} /> Markers
           </button>
@@ -231,7 +245,11 @@ export function ImageInspector({ prompt }: { prompt: Prompt }) {
                 style={{ height: labelHeight }}
               >
                 {marks.map(([a], i) => (
-                  <span key={i} style={{ left: (a - x) * scale }}>
+                  <span
+                    key={i}
+                    data-current={i === activeMark}
+                    style={{ left: (a - x) * scale }}
+                  >
                     {i + 1}
                   </span>
                 ))}
@@ -240,6 +258,36 @@ export function ImageInspector({ prompt }: { prompt: Prompt }) {
           </div>
         </div>
       </div>
+      {markers && marks && (
+        <div className="image-jump" role="group" aria-label="Jump to a marker">
+          <button
+            aria-label="Previous marker"
+            onClick={() =>
+              focusMark(activeMark <= 0 ? marks.length - 1 : activeMark - 1)
+            }
+          >
+            <ChevronLeft size={16} />
+          </button>
+          <select
+            aria-label="Image marker"
+            value={activeMark}
+            onChange={(e) => focusMark(Number(e.target.value))}
+          >
+            <option value={-1}>All markers</option>
+            {marks.map((_, i) => (
+              <option key={i} value={i}>
+                {names?.[i] ?? area.name + " " + (i + 1)}
+              </option>
+            ))}
+          </select>
+          <button
+            aria-label="Next marker"
+            onClick={() => focusMark((activeMark + 1) % marks.length)}
+          >
+            <ChevronRight size={16} />
+          </button>
+        </div>
+      )}
       {size && (
         <div className="image-caption">
           <span>
@@ -247,10 +295,14 @@ export function ImageInspector({ prompt }: { prompt: Prompt }) {
           </span>
           {marks && (
             <span>
-              {marks.length} visible · {printed} on label
+              {names
+                ? marks.length + " items"
+                : marks.length + " visible · " + printed + " on label"}
             </span>
           )}
-          <span>{point || "x " + x + " · y " + y}</span>
+          <span>
+            {point || "x " + (target?.[0] ?? x) + " · y " + (target?.[1] ?? y)}
+          </span>
         </div>
       )}
     </section>

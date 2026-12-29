@@ -1,6 +1,7 @@
+import { itemLandmarks } from "./forest-items.js";
 import { landmarks } from "./forest-poses.js";
 
-/** @typedef {{name:string,x:number,y:number,w:number,h:number,marks?:[number,number][],printed?:number}} Region */
+/** @typedef {{name:string,x:number,y:number,w:number,h:number,marks?:[number,number][],printed?:number,names?:string[]}} Region */
 const forestRows = [
   [367, 129, 530, 65],
   [367, 197, 530, 66],
@@ -19,6 +20,7 @@ const sections = [
   ["Breakables", 928, 568, 596, 76],
   ["Collectibles", 929, 689, 593, 67],
   ["Effects", 20, 822, 542, 167],
+  ["Blue slashes", 22, 829, 391, 85],
   ["Interface", 591, 822, 313, 173],
 ];
 
@@ -53,14 +55,24 @@ export function referenceRegions(prompt, width, height) {
     const [x, y, w, h] = forestRows[i];
     return { name, printed, marks, x, y, w, h };
   });
-  for (const [name, x, y, w, h] of sections)
+  for (const [name, x, y, w, h] of sections) {
+    const items = itemLandmarks[String(name)];
     crops.push({
+      ...(items
+        ? {
+            names: items.map(([label]) => label),
+            marks: items.map(
+              ([, a, b]) => /** @type {[number, number]} */ ([a, b]),
+            ),
+          }
+        : {}),
       name: String(name),
       x: Number(x),
       y: Number(y),
       w: Number(w),
       h: Number(h),
     });
+  }
   return [all, ...crops];
 }
 

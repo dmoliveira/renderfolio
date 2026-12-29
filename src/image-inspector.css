@@ -152,3 +152,33 @@
     padding-inline: 6px;
   }
 }
+
+.image-jump {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding: 6px;
+  border-top: 1px solid var(--line);
+}
+.image-jump select {
+  min-width: 0;
+  max-width: min(230px, calc(100% - 84px));
+  flex: 1 1 auto;
+  font-size: 12px;
+}
+.image-jump button {
+  min-width: 36px;
+  min-height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.pose-numbers span[data-current="true"] {
+  width: 20px;
+  height: 23px;
+  border-radius: 0 0 5px 5px;
+  color: var(--ink);
+  background: var(--hi);
+}

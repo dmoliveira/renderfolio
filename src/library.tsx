@@ -896,7 +896,20 @@ export function LibraryPage({
             total={nAll}
           />
           <FirstDelivery matrix={matrix} />
-          <AttemptSummary matrix={matrix} />
+          <AttemptSummary
+            matrix={matrix}
+            open={get("attempts") === "1"}
+            toggle={() =>
+              go(
+                {
+                  attempts: get("attempts") === "1" ? "" : "1",
+                  page: get("page"),
+                },
+                false,
+                true,
+              )
+            }
+          />
         </>
       )}
       <div className={"filter-bar" + (expanded ? " expanded-filters" : "")}>

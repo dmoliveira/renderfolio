@@ -125,6 +125,38 @@ try {
   await snap("run-mobile");
   await page.setViewportSize({ width: 320, height: 680 });
   await snap("run-small");
+  const marker = page.getByLabel("Image marker", { exact: true });
+  await region.selectOption("Breakables");
+  assert.equal(await page.locator(".pose-numbers span").count(), 9);
+  await button("4×").click();
+  await button("Next marker").click();
+  assert.equal(await marker.inputValue(), "0");
+  assert.equal(await viewport.evaluate((el) => el.scrollLeft), 0);
+  await button("Previous marker").click();
+  assert.equal(await marker.inputValue(), "8");
+  assert(
+    await viewport.evaluate(
+      (el) => el.scrollLeft > el.scrollWidth - el.clientWidth - 2,
+    ),
+  );
+  await snap("pot-small");
+  await region.selectOption("Collectibles");
+  assert.equal(await marker.inputValue(), "-1");
+  await marker.selectOption("1");
+  await button("2×").click();
+  assert.equal(
+    await page.locator('.pose-numbers span[data-current="true"]').innerText(),
+    "2",
+  );
+  await page.getByText("x 1045 · y 723", { exact: true }).waitFor();
+  await snap("crystal-small");
+  await region.selectOption("Blue slashes");
+  assert.equal(await page.locator(".pose-numbers span").count(), 4);
+  await marker.selectOption("2");
+  await snap("slashes-small");
+  await button("Markers").click();
+  await marker.waitFor({ state: "detached" });
+
   await tool.click();
   assert.equal(await viewport.count(), 0);
   await page.keyboard.press("Escape");

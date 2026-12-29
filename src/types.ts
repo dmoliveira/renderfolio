@@ -104,7 +104,20 @@ export type EarlierAttempt = Pick<
   Run,
   "seconds" | "input" | "output" | "cost" | "partialUsage"
 > & { outcome: string };
+export type HeldTotals = {
+  count: number;
+  timed: number;
+  seconds: number;
+  reported: number;
+  input: number;
+  output: number;
+  partial: number;
+  priced: number;
+  partialPrices: number;
+  cost: number;
+};
 export type Matrix = {
+  heldBreakdown?: Record<string, Partial<Record<Family, HeldTotals>>>;
   earlierAttempts?: Record<string, EarlierAttempt[]>;
   updated: string;
   paused?: boolean;

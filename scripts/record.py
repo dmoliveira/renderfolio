@@ -82,6 +82,10 @@ def timing_fields(started, finished, monotonic_seconds):
 
 def comparable_timing(data):
     """Exclude known unreliable timings while retaining older unknown records."""
+    if data.get("interruption") in ("Low disk space", "Disk pressure") or data.get("reason") in (
+        "interrupted: low disk space", "interrupted: disk pressure"
+    ):
+        return False
     if data.get("timingComparable") is False or data.get("wallClockAdjusted"):
         return False
     wall = data.get("wallSeconds")
@@ -355,6 +359,9 @@ def run(
         ),
         exit=process.returncode,
     )
+    if meta.get("interruption") == "Low disk space":
+        meta["timingComparable"] = False
+        meta.setdefault("timingNote", "Recording ended early at the free-space reserve.")
     tmp = folder / "record.tmp"
     tmp.write_text(json.dumps(meta))
     tmp.replace(folder / "record.json")
