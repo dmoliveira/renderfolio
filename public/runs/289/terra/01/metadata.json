@@ -1,0 +1,89 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "289",
+  "started": "2026-12-29T06:46:41.436011+00:00",
+  "promptHash": "a09d12d65494d65dded3b735662f26bb4cc698471471cab3498dae93e0ca99b7",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 44.42,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 54.64,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 54.64 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "limitSeconds": 300,
+  "seconds": 217.47,
+  "wallSeconds": 217.47,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 10,
+  "input": 231317,
+  "output": 10003,
+  "cached": 211671,
+  "reasoning": 2215,
+  "total": 241320,
+  "calls": 9,
+  "cost": 0.08024455,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "289/terra/01",
+  "iteration": 1,
+  "bytes": 15721,
+  "lines": 74,
+  "sha256": "8f36dd6d8ebfe20178755f17f0b8754c9549f328fd0f1d9d16def34786b06a0e",
+  "test": {
+    "frames": 197,
+    "fps": 59.1,
+    "minFps": 29.9,
+    "draws": 964,
+    "triangles": 19988,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1016,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:59:43.771Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:59:43.771Z"
+      },
+      {
+        "name": "Lift makes a vertical ascent with intermediate heights",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:02:31.190Z"
+      },
+      {
+        "name": "Bridge keeps the camera at the upper landing height",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:02:31.190Z"
+      },
+      {
+        "name": "No single observed movement exceeds one scene unit on the trip",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:02:31.190Z"
+      },
+      {
+        "name": "Arrive at the occupied terrace via the scene controls",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:02:31.190Z"
+      },
+      {
+        "name": "Home returns from the terrace to the lower landing",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:02:31.190Z"
+      }
+    ]
+  },
+  "savedSeconds": 183.98,
+  "estimate": "2026-12-25"
+}

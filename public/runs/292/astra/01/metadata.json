@@ -1,0 +1,92 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "292",
+  "started": "2026-12-29T06:59:01.352887+00:00",
+  "promptHash": "a46d385bf1188afb5e82aafd9d2c31cf11e6b708acd018b54874691f2b151ab5",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 87.96,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 95.24,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 95.24 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.11,
+  "wallSeconds": 300.11,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 11,
+  "partialUsage": true,
+  "input": 260684,
+  "output": 7821,
+  "cached": 242171,
+  "reasoning": 1110,
+  "total": 268505,
+  "calls": 10,
+  "cost": 0.5578124,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "292/astra/01",
+  "iteration": 1,
+  "bytes": 12704,
+  "lines": 66,
+  "sha256": "2fc0fa6ee5af24c30449592c5f63523e1e147ee97ae2c79194bea29a3e0861ff",
+  "test": {
+    "frames": 224,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 3,
+    "triangles": 98119,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 514,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:09:46.507Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:09:46.507Z"
+      },
+      {
+        "name": "Climb progress advances from the valley to 100 percent",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:11:24.748Z"
+      },
+      {
+        "name": "Pass the crossing and switchbacks before the summit",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:11:24.748Z"
+      },
+      {
+        "name": "Look back changes the viewpoint on the summit",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:11:24.748Z"
+      },
+      {
+        "name": "Look back points toward the valley in plan view",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:11:24.748Z"
+      },
+      {
+        "name": "Home resets climb progress after reaching the peak",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:11:24.748Z"
+      }
+    ]
+  },
+  "savedSeconds": 172.69,
+  "estimate": "2026-12-25"
+}

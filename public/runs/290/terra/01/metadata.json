@@ -1,0 +1,84 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "290",
+  "started": "2026-12-29T06:46:50.229010+00:00",
+  "promptHash": "94e9d46443ddb702d6082c92a44e2f572e33cb69107b709f7b36312dd7296b15",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 52.26,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 54.64,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 54.64 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "limitSeconds": 300,
+  "seconds": 180.68,
+  "wallSeconds": 180.69,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 7,
+  "input": 188888,
+  "output": 8865,
+  "cached": 166477,
+  "reasoning": 1785,
+  "total": 197753,
+  "calls": 6,
+  "cost": 0.07505985,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "290/terra/01",
+  "iteration": 1,
+  "bytes": 15900,
+  "lines": 59,
+  "sha256": "8a03629bf2495154ffe157d7d171428f31c18e1f98293d3378f534fadcb289a9",
+  "test": {
+    "frames": 171,
+    "fps": 59.3,
+    "minFps": 20,
+    "draws": 781,
+    "triangles": 73154,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1318,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:00:27.621Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:00:27.621Z"
+      },
+      {
+        "name": "Leave the airlock and travel out toward the sensor",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:04:20.338Z"
+      },
+      {
+        "name": "Approach within two horizontal units of the sensor",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:04:20.338Z"
+      },
+      {
+        "name": "Retrace the route to the airlock without using Home",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:04:20.338Z"
+      },
+      {
+        "name": "Turning toward the sensor brings its head to the center",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:14:54.026Z"
+      }
+    ]
+  },
+  "savedSeconds": 176.99,
+  "estimate": "2026-12-25"
+}

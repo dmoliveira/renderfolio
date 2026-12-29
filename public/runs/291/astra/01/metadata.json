@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "291",
+  "started": "2026-12-29T06:51:41.540902+00:00",
+  "promptHash": "afb38d5d7755a7657656a3d5e4e6653205cefa6a2c30fd779d2796cb497f16b5",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 41.11,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 90.92,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 90.92 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.03,
+  "wallSeconds": 300.03,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 28,
+  "partialUsage": true,
+  "input": 579101,
+  "output": 6764,
+  "cached": 562721,
+  "reasoning": 779,
+  "total": 585865,
+  "calls": 15,
+  "cost": 0.6266884,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "291/astra/01",
+  "iteration": 1,
+  "bytes": 10278,
+  "lines": 93,
+  "sha256": "4d5a9c7e5c5d78cf8f9b2dcca804c7e1b69f709b696f8ff075fbd51ec98ea89c",
+  "test": {
+    "frames": 167,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 257,
+    "triangles": 237572,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1009,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:01:32.754Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:01:32.754Z"
+      },
+      {
+        "name": "Terrain loads and evicts tiles within a bounded count on two trips",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:07:35.486Z"
+      },
+      {
+        "name": "Adjacent terrain tiles agree in height at shared vertices",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:07:35.486Z"
+      },
+      {
+        "name": "Returning twice rebuilds the same original terrain positions and colors",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:07:35.486Z"
+      },
+      {
+        "name": "Evicted opening terrain emits geometry disposal events",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:07:35.486Z"
+      }
+    ]
+  },
+  "savedSeconds": 268.94,
+  "estimate": "2026-12-25"
+}

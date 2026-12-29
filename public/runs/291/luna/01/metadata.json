@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "291",
+  "started": "2026-12-29T06:51:41.502736+00:00",
+  "promptHash": "afb38d5d7755a7657656a3d5e4e6653205cefa6a2c30fd779d2796cb497f16b5",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 41.11,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 90.92,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 90.92 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.03,
+  "wallSeconds": 300.03,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 17,
+  "partialUsage": true,
+  "input": 388106,
+  "output": 12505,
+  "cached": 370016,
+  "reasoning": 3992,
+  "total": 400611,
+  "calls": 11,
+  "cost": 0.01176166,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "291/luna/01",
+  "iteration": 1,
+  "bytes": 20627,
+  "lines": 258,
+  "sha256": "f19717e51007ef2e30d83a4a4f648628980f28b9e560e650e01a51bb8da1c547",
+  "test": {
+    "frames": 167,
+    "fps": 58.3,
+    "minFps": 12,
+    "draws": 258,
+    "triangles": 198794,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1221,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:00:58.178Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:00:58.178Z"
+      },
+      {
+        "name": "Terrain loads and evicts tiles within a bounded count on two trips",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:05:30.158Z"
+      },
+      {
+        "name": "Adjacent terrain tiles agree in height at shared vertices",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:05:30.158Z"
+      },
+      {
+        "name": "Returning twice rebuilds the same original terrain positions and colors",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:05:30.158Z"
+      },
+      {
+        "name": "Evicted opening terrain emits geometry disposal events",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:05:30.158Z"
+      }
+    ]
+  },
+  "savedSeconds": 231.11,
+  "estimate": "2026-12-25"
+}

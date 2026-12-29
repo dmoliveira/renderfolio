@@ -1,6 +1,6 @@
 # Four-model benchmark
 
-Snapshot from 2026-12-29 06:55 UTC. **1,772 of 3,572 verified** across 893 prompts. [Compare the 434 complete sets](https://dmoliveira.github.io/renderfolio/?tab=Prompts&status=complete) or inspect the [full matrix](https://dmoliveira.github.io/renderfolio/?tab=Progress).
+Snapshot from 2026-12-29 07:15 UTC. **1,787 of 3,572 verified** across 893 prompts. [Compare the 437 complete sets](https://dmoliveira.github.io/renderfolio/?tab=Prompts&status=complete) or inspect the [full matrix](https://dmoliveira.github.io/renderfolio/?tab=Progress).
 
 ## Coverage
 
@@ -8,10 +8,10 @@ Each prompt has one slot per version at xhigh. A fresh attempt after an error st
 
 | Model | Verified | On first try | Awaiting check | Running | Held | Queued |
 | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna | 437 | 411 | 2 | 1 | 9 | 444 |
-| gpt-6.1-terra | 446 | 441 | 3 | 0 | 0 | 444 |
-| gpt-6.2-sol | 443 | 422 | 2 | 1 | 3 | 444 |
-| gpt-6.3-astra | 446 | 434 | 2 | 1 | 0 | 444 |
+| gpt-6-luna | 441 | 415 | 1 | 1 | 9 | 441 |
+| gpt-6.1-terra | 450 | 445 | 1 | 1 | 0 | 441 |
+| gpt-6.2-sol | 446 | 425 | 1 | 1 | 4 | 441 |
+| gpt-6.3-astra | 450 | 438 | 1 | 1 | 0 | 441 |
 
 ## First attempts with a five-minute limit
 
@@ -30,10 +30,10 @@ Counts below include failed and superseded attempts. An interrupted run can stil
 
 | Model | Finished | Retries | Held attempts | At limit | Hours | Tokens | Partial | Missing usage | Priced | Est. USD |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna | 485 | 37 | 46 | 312 | 39.67 | 116,608,654 | 304 | 8 | 477 | ≈ $5.288 |
-| gpt-6.1-terra | 454 | 5 | 5 | 27 | 24.68 | 83,436,281 | 28 | 0 | 454 | ≈ $29.444 |
-| gpt-6.2-sol | 474 | 26 | 29 | 244 | 40.35 | 284,769,390 | 236 | 4 | 470 | ≈ $104.303 |
-| gpt-6.3-astra | 460 | 12 | 12 | 201 | 38.97 | 169,052,914 | 196 | 8 | 452 | ≈ $335.693 |
+| gpt-6-luna | 488 | 37 | 46 | 315 | 39.92 | 117,326,983 | 307 | 8 | 480 | ≈ $5.319 |
+| gpt-6.1-terra | 456 | 5 | 5 | 29 | 24.85 | 84,021,123 | 30 | 0 | 456 | ≈ $29.621 |
+| gpt-6.2-sol | 477 | 26 | 30 | 246 | 40.60 | 285,845,083 | 238 | 4 | 473 | ≈ $104.787 |
+| gpt-6.3-astra | 463 | 12 | 12 | 204 | 39.22 | 170,168,048 | 199 | 8 | 455 | ≈ $337.422 |
 
 ## Matched first attempts
 
@@ -68,7 +68,7 @@ On 60 of those prompts the CLI also recorded distinct cumulative usage updates. 
 | [Creative challenges](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Creative%20challenges) | 96 | 94 | 96 | 96 | 96 | 94 |
 | [Visual art and motion](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Visual%20art%20and%20motion) | 50 | 50 | 50 | 50 | 50 | 50 |
 | [3D objects and materials](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=3D%20objects%20and%20materials) | 50 | 48 | 50 | 50 | 50 | 48 |
-| [3D worlds](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=3D%20worlds) | 80 | 60 | 65 | 63 | 65 | 58 |
+| [3D worlds](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=3D%20worlds) | 80 | 64 | 69 | 66 | 69 | 61 |
 | [Image editing and asset handling](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Image%20editing%20and%20asset%20handling) | 70 | 21 | 21 | 21 | 21 | 21 |
 | [Physical simulation](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Physical%20simulation) | 100 | 19 | 19 | 18 | 19 | 18 |
 | [Visual applications](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Visual%20applications) | 70 | 23 | 23 | 23 | 23 | 23 |

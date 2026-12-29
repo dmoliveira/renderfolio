@@ -129,6 +129,20 @@ node scripts/world-navigation.mjs --trails 286/astra/01
 
 The route visits both branches, the link, the far exit and the entrance. Luna’s shortcut leads back to the entrance. In the other caves it connects the two arms. A passing visit requires every waypoint in order, the expected place label and a final position within half a scene unit of the target. Terra also needs to reveal its hidden passage on the map. The JSON output preserves the visits and any partial leg if the walker stalls. All movement happens during replay, outside generation time.
 
+### Revisit streamed terrain
+
+Prompt 291 tests whether the scenery stays consistent as the viewer leaves and returns. Walk out twice, using Home after each leg. The replay holds W for roughly 2.65 and 4.65 tile widths and uses Shift in Luna and Astra. Each model has its own tile size.
+
+```sh
+node --test scripts/test-terrain-stream.mjs
+node scripts/world-navigation.mjs --terrain 291
+node scripts/world-navigation.mjs --terrain 291/terra/01
+```
+
+The five stops record tile counts, shared edge heights, evictions, geometry disposal events and the terrain rebuilt on return. The observer compares the original ground positions and vertex colors element by element, excluding props appended to the same buffers. It checks shared heights to within 0.00001 scene units. Tile counts must fit each world’s configured radius, including Luna’s extra ring. Reruns can cross a different number of tile boundaries as frame rates vary.
+
+These checks cover the sampled terrain. They cannot establish a bound on total browser memory, texture use or long-term growth. The observer runs only during replay and leaves the archived HTML unchanged.
+
 ### Test a moving sun
 
 In [Valley Sundial](benchmark-batch-270-271-2026-12-29.md#valley-sundial), all four models use a Three.js directional light. Run the original time controls at 06:00, 12:00, 18:00 and 06:00 again.
