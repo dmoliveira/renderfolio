@@ -1,0 +1,87 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { landmarks, coverage } from "./forest-reference.mjs";
+test("Count each visible pose once even if read every frame", () => {
+  const boxes = landmarks.flatMap(([, , points]) =>
+    points.map(([x, y]) => ({ x: x - 42, y: y - 20, w: 58, h: 42 })),
+  );
+  assert.equal(boxes.length, 54);
+  const summary = coverage([...boxes, ...boxes]);
+  assert.equal(summary.single, 54);
+  assert.equal(summary.multi, 0);
+  assert.deepEqual(
+    summary.grouped.map((r) => r.visible),
+    [7, 7, 8, 6, 5, 5, 5, 5, 6],
+  );
+  assert.equal(
+    summary.grouped.reduce((n, q) => n + q.label, 0),
+    60,
+  );
+});
+test("A sheet, a read spanning a whole row and a source rectangle have distinct meanings", () => {
+  const summary = coverage([
+    { x: 0, y: 0, w: 1536, h: 1024 },
+    { x: 365, y: 208, w: 525, h: 50 },
+    { x: 375, y: 206, w: 55, h: 50 },
+    { x: -6, y: 20, w: 1, h: 1 },
+    { x: NaN, y: 0, w: 60, h: 20 },
+  ]);
+  assert.equal(summary.single, 1);
+  assert.equal(summary.multi, 1);
+  assert.equal(summary.offSheet, 2);
+  assert.equal(summary.grouped.find((row) => row.name === "Walk").single, 1);
+});
+
+import fs from "node:fs";
+import { referenceRegions, startingRegion } from "../src/image-regions.js";
+
+test("Each point is inside its named row. Selected views never crop beyond the source.", () => {
+  const prompts = JSON.parse(fs.readFileSync("prompts/index.json", "utf8"));
+  let seenPanels = 0,
+    seenForest = 0;
+  for (const prompt of prompts.filter((p) => p.asset?.endsWith(".png"))) {
+    const original = fs.readFileSync("public/" + prompt.asset);
+    const width = original.readUInt32BE(16),
+      height = original.readUInt32BE(20);
+    const areas = referenceRegions(prompt, width, height);
+    for (const { name, x, y, w, h, marks } of areas) {
+      assert(
+        x >= 0 && y >= 0 && w > 0 && h > 0 && x + w <= width && y + h <= height,
+        name,
+      );
+      for (const [a, b] of marks ?? [])
+        assert(x <= a && a < x + w && y <= b && b < y + h, name);
+    }
+    if (prompt.asset === "assets/015/forest.png") {
+      seenForest++;
+      assert.equal(areas.flatMap((a) => a.marks ?? []).length, 54);
+      const selected = startingRegion(prompt.id);
+      if (selected)
+        assert(
+          areas.some((a) => a.name === selected),
+          prompt.id,
+        );
+    }
+    if (prompt.panel) {
+      seenPanels++;
+      const [row, col] = prompt.panel;
+      assert.equal(areas[0].x, (col - 1) * 362);
+      assert.equal(areas[0].y, (row - 1) * 362);
+      assert.equal(areas[0].w, 362);
+      assert.equal(areas[0].h, 362);
+    }
+  }
+  assert(seenForest >= 25);
+  assert(seenPanels >= 30);
+});
+
+test("Unknown layouts fall back to the whole image", () => {
+  assert.deepEqual(referenceRegions({ id: "000", panel: [1, 7] }, 640, 480), [
+    { name: "Full sheet", x: 0, y: 0, w: 640, h: 480 },
+  ]);
+  assert.equal(
+    referenceRegions({ id: "063", asset: "assets/015/forest.png" }, 320, 240)
+      .length,
+    1,
+  );
+});

@@ -57,6 +57,8 @@ These offsets use the same clock as the run limit. The countdown starts before C
 
 The [model report](docs/measurement-summary.md) includes work across all attempts and matched first deliveries. The [drawing tool comparison](docs/drawing-tools-10m-2026-12-29.md) pairs five-minute and ten-minute results with reproducible interaction checks, token counts and estimated costs.
 
+For sprite animation, [compare the fox frames](https://dmoliveira.github.io/renderfolio/?prompt=334&iteration=Run%201&grid=2%C3%972&viewport=960). Open **View prompt → Inspect image**, select **Walk** and enable **Markers**. The sheet says eight. [See which seven poses are visible](docs/benchmark-334-2026-12-29.md) and [how the earlier repairs used them](docs/forest-sources-2026-12-29.md).
+
 For image editing, [slide from rain to sunset](https://dmoliveira.github.io/renderfolio/?prompt=330&iteration=Run%201&grid=2%C3%972&viewport=960) and follow a single drop across the change. See the [composites and panorama](docs/benchmark-batch-325-327-2026-12-29.md), [light, poster and rain comparisons](docs/benchmark-batch-328-330-2026-12-29.md), or [repeat the pixel measurements locally](docs/reproducing.md#replay-the-image-edits).
 
 In [Bicycle Matte](https://dmoliveira.github.io/renderfolio/?prompt=332&iteration=Run%201&grid=2%C3%972&viewport=960), switch each view to **Alpha** and compare the gaps between the spokes. The [image study](docs/benchmark-batch-331-333-2026-12-29.md) also follows the treehouse lantern in motion and checks where a rug meets the feet of a sofa.

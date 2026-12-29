@@ -233,6 +233,23 @@ For the treehouse scene the script samples six frames, averaging 2 × 2 blocks f
 
 For 327 Terra the replay also reads the blend before the guides are painted. For 330 Luna it reads the full-resolution result before display scaling. For 332 Luna it captures the 362 × 362 Alpha canvas drawn into the native-scale view. The checks use the interfaces of these specific submissions. A large edit, unchanged pixels or a close match can each be desirable in a different part of a picture. See the reports for example frames and limitations.
 
+### Replay the sprite checks
+
+In a built checkout, open **View prompt → Inspect image** to inspect the artwork supplied with an experiment. Choose a region and use **1:1**, **2×** or **4×**. Drag or use the arrow keys in the focused image to pan. On the fox sheet, **Markers** shows the poses we counted by eye in the selected row. The [landmarks](../src/forest-poses.js) belong to the viewer and the checks. Models receive only the benchmark inputs.
+
+```sh
+node --test scripts/test-{forest-reference,sheet-observer,strip-matching,fox-controls}.mjs
+node scripts/replay-sprite-checks.mjs 063 115 334
+node scripts/check-image-inspector.mjs
+```
+
+The replay verifies the archived prompt, implementation, image and engine against their digests. It opens one 960 × 540 sandboxed frame at a time in Chromium with network requests blocked. Each line of JSON describes a single five-minute submission. Use a full run ID such as `334/sol/01` to narrow the check. The final command exercises the viewer in a local production build from `npm run build`.
+
+- **Source.** `sheetConfirmed` identifies the exact supplied image in observed canvas reads. `coverage.single` counts each marked pose once if a source rectangle includes that point and no other. Whole-sheet loads do not count. Scaled copies and private intermediate buffers can hide crops. A missing observation is inconclusive.
+- **Embedded strips.** [The earlier repairs](forest-sources-2026-12-29.md) also use PNG strips embedded in the source. The script checks a bounded set of small, literal PNGs and their observed cells. Each supported match needs a unique source location and an exact RGB match for **every** pixel with alpha ≥ 128 in that cell. `unchanged` counts those where alpha also matches. `embeddedCoverage` applies the same landmarks.
+- **Masks.** `partialWrites` counts small canvas writes (up to 65,536 pixels, first 128 writes observed) with more than 20 transparent and 100 nontransparent pixels. `masks` totals transparent, partially transparent and opaque pixels across those writes. Writes can repeat. `truncated` flags more than 512 distinct source rectangles.
+- **Playback.** For supported [Fox Frames](benchmark-334-2026-12-29.md) controls the script selects all nine rows and steps the Walk preview forward and back. Frame indices, distinct images and pixel differences are separate observations. `changed` counts changed RGBA pixels once each, `above18` requires a channel difference greater than 18, and `max` is the largest absolute channel difference. Automatic playback can start on another frame. Readback and browser differences can affect individual color values.
+
 ## Measurements
 
 For new runs, the recorder samples the one-minute host load at launch and approximately every five seconds while a model works. The gallery and CSV show the starting load and highest observed sample when available. If a sample exceeds three times the logical CPU count, the recorder retains the result and marks its timing as ineligible for matched summaries. Older runs may only have a launch sample or a manual timing note.

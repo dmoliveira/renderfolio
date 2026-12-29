@@ -1,3 +1,4 @@
+import { ImageInspector } from "./image-inspector";
 import { SaveButton, type Bookmarks } from "./bookmarks";
 import { playable, AttemptSummary, FirstDelivery } from "./measurements";
 import React, { useEffect, useRef, useState } from "react";
@@ -527,13 +528,23 @@ export function PromptPanel({
   p,
   matrix,
   git,
+  reports,
+  iterations,
 }: {
   p: Prompt;
   matrix: Matrix;
   git: string;
+  reports?: Record<string, string>;
+  iterations: number[];
 }) {
+  const byReport = new Map<string, number[]>();
+  for (const run of [...new Set(iterations)].sort((a, b) => a - b)) {
+    const path = reports?.[p.id + "/" + run];
+    if (path) byReport.set(path, [...(byReport.get(path) ?? []), run]);
+  }
   const [busy, setBusy] = useState(false),
     [notice, say] = useState("");
+  const [inspecting, inspect] = useState(false);
   const wav = p.asset?.endsWith(".wav");
   const inputName = p.asset?.split("/").pop();
   async function download() {
@@ -567,6 +578,15 @@ export function PromptPanel({
           <Copy size={16} />
           Copy prompt
         </button>
+        {p.asset?.endsWith(".png") && (
+          <button
+            onClick={() => inspect((v) => !v)}
+            aria-expanded={inspecting}
+            aria-controls="prompt-image"
+          >
+            <ScanEye size={16} /> Inspect image
+          </button>
+        )}
         <a
           className="tag"
           href={git + "/blob/main/prompts/" + p.id + ".md"}
@@ -585,7 +605,24 @@ export function PromptPanel({
         </a>
       </div>
       <p role="status">{notice}</p>
+      {p.asset?.endsWith(".png") && (
+        <div id="prompt-image" hidden={!inspecting}>
+          {inspecting && <ImageInspector prompt={p} />}
+        </div>
+      )}
       <div className="prompt-text">{p.text}</div>
+      {[...byReport].map(([report, runs]) => (
+        <p key={report}>
+          <a
+            href={git + "/blob/main/docs/" + report}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Comparison notes and measurements ·{" "}
+            {runs.map((n) => "Run " + n).join(" + ")} <ArrowUpRight size={14} />
+          </a>
+        </p>
+      ))}
       <h3>Reproduction kit</h3>
       <p>
         Exact instructions, an offline viewer, a file manifest with SHA-256

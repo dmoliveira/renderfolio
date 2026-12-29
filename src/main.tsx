@@ -2593,7 +2593,16 @@ function App({ runs, prompts, progress, reports }: Archive) {
               <button className="play">Compare selected</button>
             </form>
           ) : (
-            <PromptPanel p={prompt} matrix={progress} git={git} />
+            <PromptPanel
+              key={prompt.id}
+              p={prompt}
+              matrix={progress}
+              git={git}
+              reports={blind ? undefined : reports}
+              iterations={filtered
+                .filter((r) => r.prompt === prompt.id)
+                .map((r) => r.iteration)}
+            />
           )}
         </dialog>
       )}
