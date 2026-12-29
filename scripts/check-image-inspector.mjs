@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
+import { checkReleasePanel } from "./check-release-panel.mjs";
 import { browserArgs } from "./browser-args.mjs";
 
 const dist = process.argv[2] || "dist";
@@ -181,7 +182,11 @@ try {
   await button("View prompt").click();
   assert.equal(await tool.count(), 0);
   assert.deepEqual(errors, []);
+  await page.keyboard.press("Escape");
+  await page.locator("dialog").waitFor({ state: "detached" });
   console.log("Inspector checks passed");
+  await checkReleasePanel(page, local, capture);
+  assert.deepEqual(errors, []);
 } finally {
   await browser.close();
 }

@@ -1,3 +1,4 @@
+import { ReleasePanel } from "./release-panel";
 import { ImageInspector } from "./image-inspector";
 import { SaveButton, type Bookmarks } from "./bookmarks";
 import { playable, AttemptSummary, FirstDelivery } from "./measurements";
@@ -818,6 +819,9 @@ export function LibraryPage({
     );
   const nDone = prompts.reduce((sum, p) => sum + tally(p, matrix), 0);
   const nAll = prompts.length * families.length;
+  const completeSets = progress
+    ? prompts.filter((p) => tally(p, matrix) === 4).length
+    : 0;
   return (
     <>
       {progress && (
@@ -828,8 +832,7 @@ export function LibraryPage({
               <span>/ {nAll.toLocaleString()} verified</span>
             </strong>
             <span>
-              {prompts.filter((p) => tally(p, matrix) === 4).length} complete
-              sets · {matrix.retries} retries
+              {completeSets} complete sets · {matrix.retries} retries
             </span>
             <small>
               Snapshot {matrix.updated.slice(0, 16).replace("T", " ")} UTC
@@ -876,6 +879,22 @@ export function LibraryPage({
               );
             })}
           </div>
+          <ReleasePanel
+            open={get("updates") === "1"}
+            toggle={() =>
+              go(
+                {
+                  updates: get("updates") === "1" ? "" : "1",
+                  page: get("page"),
+                },
+                false,
+                true,
+              )
+            }
+            verified={nDone}
+            sets={completeSets}
+            total={nAll}
+          />
           <FirstDelivery matrix={matrix} />
           <AttemptSummary matrix={matrix} />
         </>

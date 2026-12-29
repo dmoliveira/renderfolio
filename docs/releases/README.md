@@ -1,6 +1,6 @@
 # Release notes
 
-[Open the live gallery](https://dmoliveira.github.io/renderfolio/) · [GitHub releases](https://github.com/dmoliveira/renderfolio/releases) · [Latest measurements](../measurement-summary.md)
+[Release notes in the gallery](https://dmoliveira.github.io/renderfolio/?tab=Progress&updates=1) · [GitHub releases](https://github.com/dmoliveira/renderfolio/releases) · [Latest measurements](../measurement-summary.md)
 
 A complete set has a verified first-iteration result for each of Luna, Terra, Sol and Astra. New time limits and other providers count separately in the gallery. The figures in each release stay tied to its own snapshot.
 
@@ -13,9 +13,11 @@ A complete set has a verified first-iteration result for each of Luna, Terra, So
 
 | Date (UTC) | Complete sets | Verified | Held | Change |
 | --- | ---: | ---: | ---: | --- |
+| 29 Dec 2026 | 449 | 1,866 | 30 | Follow [the first 24 commits](before-v0.1.0.md) from two Terra previews to 893 prompts. Progress now shows recent experiments and coverage at each release. |
 | 29 Dec 2026 | 449 | 1,866 | 30 | Compare [walk alignment](https://dmoliveira.github.io/renderfolio/?prompt=335&iteration=Run%201&grid=2%C3%972&viewport=960) and [glowing slashes](https://dmoliveira.github.io/renderfolio/?prompt=336&iteration=Run%201&grid=2%C3%972&viewport=960). Eight new results and [pixel measurements](../benchmark-batch-335-336-2026-12-29.md). Four [Packed Atlas runs](packed-atlas-interruption.md) stopped early at the disk reserve. |
 | 29 Dec 2026 | 447 | 1,858 | 26 | Inspect source images at up to 4× and count poses with optional markers. The prompt panel links to the reports for the selected runs and hides them in blind mode. [Fox Frames](../benchmark-334-2026-12-29.md) adds [three players](https://dmoliveira.github.io/renderfolio/?prompt=334&iteration=Run%201&grid=2%C3%972&viewport=960) and 24 checks. Luna reached the cutoff without a file. [Eight older repairs](../forest-sources-2026-12-29.md) now have source checks. |
 
 ## Between releases
 
-- [26–29 December 2026](v0.1.0-to-v0.2.0.md) covers all 110 commits after v0.1.0 through the last experiment batch in v0.2.0. It records the changes in verified and held results at each milestone.
+- [26–29 December 2026](v0.1.0-to-v0.2.0.md) covers all 110 commits after v0.1.0 through the last experiment batch in v0.2.0. The [release commit](https://github.com/dmoliveira/renderfolio/commit/e8b536dad68fe2862b23e6f0cff356e03909ed85) added the notes and snapshot checks without changing the results.
+- [25–26 December 2026](before-v0.1.0.md) follows all 24 commits from the first two previews to the first release, including the shift from 15 prompts to 893.

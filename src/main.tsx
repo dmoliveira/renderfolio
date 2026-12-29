@@ -2168,6 +2168,7 @@ function App({ runs, prompts, progress, reports }: Archive) {
         {runs.length.toLocaleString()} runs · {versions.size} models · ≈
         estimated API cost · — unavailable ·{" "}
         {runs.some((r) => r.partialUsage) ? "* partial usage · " : ""}
+        <a href="./?tab=Progress&updates=1">Release notes</a> ·{" "}
         <a href={git + "#methodology"}>Methodology ↗</a>
       </footer>
       {split && canSplit && (
