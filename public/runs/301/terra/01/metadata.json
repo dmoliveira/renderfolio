@@ -1,0 +1,92 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "301",
+  "started": "2026-12-29T08:10:06.199448+00:00",
+  "promptHash": "0c24b9e45923d41efd5cf24f54b1f07103f9a32e6c39ea15d35420890bbd3902",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 241.68,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 337.93,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 337.93 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.07,
+  "wallSeconds": 300.07,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 7,
+  "partialUsage": true,
+  "input": 175316,
+  "output": 6670,
+  "cached": 151996,
+  "reasoning": 1317,
+  "total": 181986,
+  "calls": 5,
+  "cost": 0.0642698,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "301/terra/01",
+  "iteration": 1,
+  "bytes": 13289,
+  "lines": 49,
+  "sha256": "a54121a399ef879893e394b1b75135eddab58e9d5e56d5d8cc3a803baad5dbaf",
+  "test": {
+    "frames": 232,
+    "fps": 59.7,
+    "minFps": 30,
+    "draws": 623,
+    "triangles": 8140,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1430,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Cross the opening roofs and reach the junction",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:29:46.361Z"
+      },
+      {
+        "name": "Follow the blind branch to a blocked edge without winning",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:29:46.361Z"
+      },
+      {
+        "name": "Retrace the blind branch to the original junction",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:29:46.361Z"
+      },
+      {
+        "name": "Walk the other route until the bell tower goal triggers",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:29:46.361Z"
+      },
+      {
+        "name": "Reset both the route and the goal with Home",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:29:46.361Z"
+      },
+      {
+        "name": "Turn back toward the return path at the blocked edge",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:34:13.238Z"
+      },
+      {
+        "name": "Look upward at the destination without leaving the roof",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:34:13.238Z"
+      }
+    ]
+  },
+  "savedSeconds": 217.19,
+  "estimate": "2026-12-25"
+}

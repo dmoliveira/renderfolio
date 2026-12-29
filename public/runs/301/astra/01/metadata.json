@@ -1,0 +1,92 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "301",
+  "started": "2026-12-29T08:10:06.316291+00:00",
+  "promptHash": "0c24b9e45923d41efd5cf24f54b1f07103f9a32e6c39ea15d35420890bbd3902",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 241.68,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 337.93,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 337.93 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.04,
+  "wallSeconds": 300.04,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 4,
+  "partialUsage": true,
+  "input": 75121,
+  "output": 4836,
+  "cached": 65738,
+  "reasoning": 661,
+  "total": 79957,
+  "calls": 3,
+  "cost": 0.2947992,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "301/astra/01",
+  "iteration": 1,
+  "bytes": 10229,
+  "lines": 86,
+  "sha256": "535b9ab26d0a245816a25c3c2547465c0e2594b8e0b236f10298f9556019ded7",
+  "test": {
+    "frames": 211,
+    "fps": 59.2,
+    "minFps": 15,
+    "draws": 1,
+    "triangles": 14816,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1534,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Cross the opening roofs and reach the junction",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:31:06.013Z"
+      },
+      {
+        "name": "Follow the blind branch to a blocked edge without winning",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:31:06.013Z"
+      },
+      {
+        "name": "Retrace the blind branch to the original junction",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:31:06.013Z"
+      },
+      {
+        "name": "Walk the other route until the bell tower goal triggers",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:31:06.013Z"
+      },
+      {
+        "name": "Reset both the route and the goal with Home",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:31:06.013Z"
+      },
+      {
+        "name": "Turn back toward the return path at the blocked edge",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:35:52.843Z"
+      },
+      {
+        "name": "Look upward at the destination without leaving the roof",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:35:52.843Z"
+      }
+    ]
+  },
+  "savedSeconds": 228.55,
+  "estimate": "2026-12-25"
+}

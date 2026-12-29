@@ -1,0 +1,82 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "300",
+  "started": "2026-12-29T08:04:42.339980+00:00",
+  "promptHash": "91ac8dcfdd7a6d4c69d6fd91638e2ca12ae0f486c6463ade09c432c02a504cae",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 150.35,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 246.05,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 246.05 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.05,
+  "wallSeconds": 300.04,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 6,
+  "partialUsage": true,
+  "input": 103592,
+  "output": 4977,
+  "cached": 90405,
+  "reasoning": 977,
+  "total": 108569,
+  "calls": 10,
+  "cost": 0.0851845,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "300/sol/01",
+  "iteration": 1,
+  "bytes": 10650,
+  "lines": 162,
+  "sha256": "4bbdc0725cae7243acf563e58d9d08da910fe08dcd2a04117aad162e74ef9397",
+  "test": {
+    "frames": 254,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 5,
+    "triangles": 226754,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 2078,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Rotate the globe without moving the walker",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:28:43.643Z"
+      },
+      {
+        "name": "Pick a new destination and land close to sea level",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:28:43.643Z"
+      },
+      {
+        "name": "Walk from the landing inland onto higher ground",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:28:43.643Z"
+      },
+      {
+        "name": "Match the displayed coordinates to the globe marker and ground motion",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:28:43.643Z"
+      },
+      {
+        "name": "Return to a known starting point with Home",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:28:43.643Z"
+      }
+    ]
+  },
+  "savedSeconds": 208.86,
+  "estimate": "2026-12-25"
+}
