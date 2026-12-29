@@ -1,0 +1,87 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "302",
+  "started": "2026-12-29T08:36:41.019889+00:00",
+  "promptHash": "e89df0976cab14b6f7b55c68bc99e473ec34aeafe5e79598d0d3d561e8a6e1e2",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 157.15,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 251.43,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 251.43 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 301.42,
+  "wallSeconds": 301.42,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 5,
+  "partialUsage": true,
+  "input": 120174,
+  "output": 7453,
+  "cached": 99134,
+  "reasoning": 768,
+  "total": 127627,
+  "calls": 5,
+  "cost": 0.0632617,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "302/terra/01",
+  "iteration": 1,
+  "bytes": 16420,
+  "lines": 63,
+  "sha256": "9a45265fa4d2ac41d8675d2ae9c9c21a877722b2353c25cff410b9eed7eb5b34",
+  "test": {
+    "frames": 181,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 228,
+    "triangles": 19295,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 2385,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Walk through the two openings from berth to bridge and deck",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:48:25.911Z"
+      },
+      {
+        "name": "Reach the bow without a jump in local position",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:48:25.911Z"
+      },
+      {
+        "name": "Stay at a consistent eye height above the deck",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:48:25.911Z"
+      },
+      {
+        "name": "Scene horizon rolls relative to the viewer during the crossing",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:48:25.911Z"
+      },
+      {
+        "name": "Visible ship features stay fixed from the stationary bridge viewpoint",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:48:25.911Z"
+      },
+      {
+        "name": "Home returns the walker to the berth",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:48:25.911Z"
+      }
+    ]
+  },
+  "savedSeconds": 275.11,
+  "estimate": "2026-12-25"
+}

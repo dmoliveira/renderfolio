@@ -142,6 +142,24 @@ for (const r of runs) {
     if (r.hostCores && r.hostLoad1Max > 3 * r.hostCores)
       assert.equal(r.timingComparable, false, r.id);
   }
+  if (r.turnAcceptedSeconds !== undefined) {
+    assert.equal(r.capture, "Codex CLI stream", r.id);
+    assert(Number.isFinite(r.turnAcceptedSeconds), r.id);
+    assert(
+      r.turnAcceptedSeconds >= 0 && r.turnAcceptedSeconds <= r.seconds,
+      r.id,
+    );
+  }
+  if (r.firstUsageSeconds !== undefined || r.lastUsageSeconds !== undefined) {
+    assert(Number.isFinite(r.firstUsageSeconds), r.id);
+    assert(Number.isFinite(r.lastUsageSeconds), r.id);
+    assert(r.turnAcceptedSeconds <= r.firstUsageSeconds, r.id);
+    assert(
+      r.firstUsageSeconds <= r.lastUsageSeconds &&
+        r.lastUsageSeconds <= r.seconds,
+      r.id,
+    );
+  }
   if (r.timingComparable !== undefined)
     assert.equal(typeof r.timingComparable, "boolean", r.id);
   if (r.timingNote !== undefined)

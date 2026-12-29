@@ -34,6 +34,12 @@ Press **/** to jump to a prompt by name, number, idea ID or keyword. Use the lib
 - [Matched four-way statistics](https://dmoliveira.github.io/renderfolio/?tab=Statistics&matched=1) compare the same questions and first-attempt conditions across all four GPT models. Use **Export CSV** for every filtered run. The medians describe delivery time, output tokens and estimated API cost among successful runs with complete usage.
 - Open **All attempts and retry costs** in [Progress](https://dmoliveira.github.io/renderfolio/?tab=Progress) to include failed and superseded attempts. A verified submission passed a browser smoke test. Check the actual output to assess quality and correctness.
 
+### Reading the clock
+
+New Codex CLI runs show three offsets from the start of the recorder in run details and CSV exports. **CLI accepted turn** measures how long it took to start the CLI and receive its acknowledgement. **First output report** and **Last output report** mark usage updates with a positive cumulative output count. The first report can arrive well after the first token. A quiet interval at the end can include work that never appeared in a report.
+
+These offsets use the same clock as the run limit. The countdown starts before CLI startup. Blank fields mean no measurement was available. If the file timestamp falls outside the measured run, the final save time stays blank. Check the timing note before comparing durations.
+
 ### A few starting points
 
 | Comparison | What to inspect |

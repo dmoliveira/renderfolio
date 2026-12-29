@@ -20,14 +20,37 @@ for num, task in TASKS.items():
     )
 
 
+def stream_timing(events, duration):
+    """Use observed CLI acknowledgements and output-bearing reports only."""
+    if duration is None:
+        return {}
+    offsets = {}
+    for event in events:
+        stamp = event.get("elapsedSeconds")
+        if type(stamp) not in (float, int) or not 0 <= stamp <= duration:
+            continue
+        if event.get("type") == "turn.started":
+            offsets.setdefault("turnAcceptedSeconds", stamp)
+        elif (
+            event.get("type") == "turn.usage"
+            and (event.get("usage", {}).get("output_tokens") or 0) > 0
+            and "turnAcceptedSeconds" in offsets
+            and stamp >= offsets.get("lastUsageSeconds", offsets["turnAcceptedSeconds"])
+        ):
+            offsets.setdefault("firstUsageSeconds", stamp)
+            offsets["lastUsageSeconds"] = stamp
+    return offsets
+
+
 def extract(folder, key):
     data = json.loads((folder / "record.json").read_text())
     events = []
-    for line in (folder / "events").open():
-        try:
-            events.append(json.loads(line))
-        except ValueError:
-            pass
+    with (folder / "events").open() as stream:
+        for line in stream:
+            try:
+                events.append(json.loads(line))
+            except ValueError:
+                pass
     usage = {}
     calls = 0
     for e in events:
@@ -63,6 +86,7 @@ def extract(folder, key):
         ):
             calls += 1
     if data.get("capture") == "Codex CLI stream":
+        data.update(stream_timing(events, data.get("seconds")))
         reports = {
             e["usage"]["total_tokens"]
             for e in events

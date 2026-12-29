@@ -1,0 +1,85 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "303",
+  "started": "2026-12-29T08:49:17.123204+00:00",
+  "promptHash": "fd7d02081d1994253c72095084f54a2ffbf835ba70f50bd395157934d4a79a4f",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 155.69,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 208.18,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 208.18 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.05,
+  "wallSeconds": 300.04,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 10.73,
+  "firstUsageSeconds": 65.59,
+  "lastUsageSeconds": 284.85,
+  "usageReports": 7,
+  "partialUsage": true,
+  "input": 163061,
+  "output": 7213,
+  "cached": 148016,
+  "reasoning": 1226,
+  "total": 170274,
+  "calls": 7,
+  "cost": 0.0585108,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "303/terra/01",
+  "iteration": 1,
+  "bytes": 14372,
+  "lines": 78,
+  "sha256": "67d50532a350ffbc1a3d34c56c38c199f0a909280fd717af2d621995b71b5112",
+  "test": {
+    "frames": 321,
+    "fps": 59.6,
+    "minFps": 20,
+    "draws": 483,
+    "triangles": 12886,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 4670,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Orbit the bottle while staying outside its wall",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:57:27.518Z"
+      },
+      {
+        "name": "Arrive at street level inside the measured glass profile",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:57:27.518Z"
+      },
+      {
+        "name": "Show intermediate camera positions through the curved wall",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:57:27.518Z"
+      },
+      {
+        "name": "Restore the exterior camera with Home",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:57:27.518Z"
+      },
+      {
+        "name": "Trace a clear line of sight to the table from the street",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:57:27.518Z"
+      }
+    ]
+  },
+  "savedSeconds": 196.44,
+  "estimate": "2026-12-25"
+}

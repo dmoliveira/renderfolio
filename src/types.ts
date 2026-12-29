@@ -6,6 +6,9 @@ export type Run = {
   promptText?: string;
   assetHash?: string;
   usageReports?: number;
+  turnAcceptedSeconds?: number;
+  firstUsageSeconds?: number;
+  lastUsageSeconds?: number;
   workerLimit?: number;
   hostCores?: number;
   hostLoad1?: number;

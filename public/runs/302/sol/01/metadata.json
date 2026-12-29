@@ -1,0 +1,87 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "302",
+  "started": "2026-12-29T08:36:41.019339+00:00",
+  "promptHash": "e89df0976cab14b6f7b55c68bc99e473ec34aeafe5e79598d0d3d561e8a6e1e2",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 157.15,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 251.43,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 251.43 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 302.17,
+  "wallSeconds": 301.01,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 7,
+  "partialUsage": true,
+  "input": 167353,
+  "output": 6543,
+  "cached": 151528,
+  "reasoning": 509,
+  "total": 173896,
+  "calls": 14,
+  "cost": 0.1122328,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "302/sol/01",
+  "iteration": 1,
+  "bytes": 11628,
+  "lines": 260,
+  "sha256": "b1c9b23674b2ea22e87049c1e8c5a6b3270463af5c14c18d9aa7cf41065d0c3e",
+  "test": {
+    "frames": 208,
+    "fps": 59.7,
+    "minFps": 30,
+    "draws": 352,
+    "triangles": 58802,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1853,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Walk through the two openings from berth to bridge and deck",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:49:00.648Z"
+      },
+      {
+        "name": "Reach the bow without a jump in local position",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:49:00.648Z"
+      },
+      {
+        "name": "Stay at a consistent eye height above the deck",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:49:00.648Z"
+      },
+      {
+        "name": "Scene horizon rolls relative to the viewer during the crossing",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:49:00.648Z"
+      },
+      {
+        "name": "Visible ship features stay fixed from the stationary bridge viewpoint",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:49:00.648Z"
+      },
+      {
+        "name": "Home returns the walker to the berth",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:49:00.648Z"
+      }
+    ]
+  },
+  "savedSeconds": 236.81,
+  "estimate": "2026-12-25"
+}

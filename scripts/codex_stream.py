@@ -5,9 +5,11 @@ control events. Never persist reasoning, raw RPC messages or account details.
 """
 
 import json
+import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 
@@ -16,6 +18,15 @@ def emit(event, **details):
 
 
 def main(model, asset=None):
+    # The recorder and its child share a monotonic clock. Keep the clock
+    # origin out of the model process and only log relative measurements.
+    start = os.environ.pop("RENDERFOLIO_MONOTONIC_START", None)
+
+    def timing():
+        if start is None:
+            return {}
+        return {"elapsedSeconds": round(time.monotonic() - float(start), 2)}
+
     prompt = Path("../prompt.txt").read_text()
     proc = subprocess.Popen(
         [
@@ -101,7 +112,7 @@ def main(model, asset=None):
         if asset:
             inputs.insert(0, {"type": "localImage", "path": str(Path(asset).resolve())})
         call(3, "turn/start", threadId=tid, model=model, effort="xhigh", input=inputs)
-        emit("turn.started")
+        emit("turn.started", **timing())
         usage = {}
         for msg in messages():
             name = msg.get("method")
@@ -117,7 +128,7 @@ def main(model, asset=None):
                     "reasoning_output_tokens": total["reasoningOutputTokens"],
                     "total_tokens": total["totalTokens"],
                 }
-                emit("turn.usage", usage=usage)
+                emit("turn.usage", usage=usage, **timing())
             elif name == "item/completed":
                 kind = data["item"]["type"]
                 if kind in (

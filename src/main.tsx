@@ -2406,6 +2406,12 @@ function App({ runs, prompts, progress, reports }: Archive) {
                       cache reads separately from input and total.
                     </p>
                   )}
+                  {detail.turnAcceptedSeconds != null && (
+                    <p>
+                      Times start when the recorder launches. Output reports can
+                      arrive after the model has already generated tokens.
+                    </p>
+                  )}
                   <AttemptHistory run={detail} matrix={progress} />
                   <dl>
                     {Object.entries({
@@ -2471,6 +2477,20 @@ function App({ runs, prompts, progress, reports }: Archive) {
                                 " s; sleep or clock changes may affect comparison.",
                             }
                           : {}),
+                      ...(detail.turnAcceptedSeconds != null
+                        ? {
+                            "CLI accepted turn":
+                              detail.turnAcceptedSeconds + " s",
+                          }
+                        : {}),
+                      ...(detail.firstUsageSeconds != null
+                        ? {
+                            "First output report":
+                              detail.firstUsageSeconds + " s",
+                            "Last output report":
+                              detail.lastUsageSeconds + " s",
+                          }
+                        : {}),
                       ...(detail.firstOutput != null
                         ? { "First output": detail.firstOutput + " s" }
                         : {}),

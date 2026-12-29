@@ -330,6 +330,11 @@ def run(
         process = subprocess.Popen(
             cmd if capture else cmd + [prompt],
             cwd=work,
+            env=(
+                {**os.environ, "RENDERFOLIO_MONOTONIC_START": str(start)}
+                if capture
+                else None
+            ),
             stdout=out,
             stderr=err,
             stdin=subprocess.DEVNULL,

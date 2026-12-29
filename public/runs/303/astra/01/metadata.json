@@ -1,0 +1,85 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "303",
+  "started": "2026-12-29T08:49:17.185319+00:00",
+  "promptHash": "fd7d02081d1994253c72095084f54a2ffbf835ba70f50bd395157934d4a79a4f",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 155.69,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 208.18,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 208.18 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.03,
+  "wallSeconds": 300.03,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 5.27,
+  "firstUsageSeconds": 63.83,
+  "lastUsageSeconds": 291.98,
+  "usageReports": 7,
+  "partialUsage": true,
+  "input": 116100,
+  "output": 7507,
+  "cached": 101259,
+  "reasoning": 519,
+  "total": 123607,
+  "calls": 6,
+  "cost": 0.4595116,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "303/astra/01",
+  "iteration": 1,
+  "bytes": 14314,
+  "lines": 142,
+  "sha256": "434c0bc47397ba450f9e4f18f011db6fbbb6611f815fedc1682ae1ce5465da4c",
+  "test": {
+    "frames": 171,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 42,
+    "triangles": 48104,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1002,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Orbit the bottle while staying outside its wall",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:02:57.624Z"
+      },
+      {
+        "name": "Arrive at street level inside the measured glass profile",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:02:57.624Z"
+      },
+      {
+        "name": "Show intermediate camera positions through the curved wall",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:02:57.624Z"
+      },
+      {
+        "name": "Restore the exterior camera with Home",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:02:57.624Z"
+      },
+      {
+        "name": "Trace a clear line of sight to the table from the street",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:02:57.624Z"
+      }
+    ]
+  },
+  "savedSeconds": 266.69,
+  "estimate": "2026-12-25"
+}
