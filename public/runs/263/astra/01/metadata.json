@@ -1,0 +1,81 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "263",
+  "started": "2026-12-29T02:11:01.398457+00:00",
+  "promptHash": "0ab827c5b8fd512aa1ed73d65286a5def29a0b5ae122ee76639b42288d24dc0f",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 53.84,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 134.94,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 134.94 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.04,
+  "wallSeconds": 300.03,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 7,
+  "partialUsage": true,
+  "input": 145064,
+  "output": 8109,
+  "cached": 118504,
+  "reasoning": 677,
+  "total": 153173,
+  "calls": 7,
+  "cost": 0.5842416,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "263/astra/01",
+  "iteration": 1,
+  "bytes": 16015,
+  "lines": 110,
+  "sha256": "180650ee9efbb5a522689f8a82c1bc259f7587d490f028565d871dfdd104d3bf",
+  "test": {
+    "frames": 171,
+    "fps": 59.3,
+    "minFps": 20,
+    "draws": 19,
+    "triangles": 571530,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1449,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:29:03.683Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:29:03.683Z"
+      },
+      {
+        "name": "Season selection changes the orchard",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:30:29.265Z"
+      },
+      {
+        "name": "Picking a different tree updates the selection",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:32:29.399Z"
+      },
+      {
+        "name": "The selected tree stays identified through the four growth stages",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:32:29.399Z"
+      }
+    ]
+  },
+  "savedSeconds": 258.01,
+  "estimate": "2026-12-25"
+}

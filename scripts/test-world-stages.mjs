@@ -1,0 +1,109 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { assessStages, stagePlan, sceneSample } from "./world-stages.mjs";
+
+const reading = (value, setting = "0", position = [0, 0, 0]) => ({
+  setting,
+  pixels: [value, value, value, 255],
+  pose: { position, rotation: [0, 0, 0, 1] },
+});
+const series = () => [reading(10), reading(80, "100"), reading(12)];
+test("Only registered first iterations have a plan", () => {
+  for (const prompt of ["261", "262", "263", "264"]) {
+    for (const model of ["luna", "terra", "sol", "astra"]) {
+      const id = prompt + "/" + model + "/";
+      const plan = stagePlan(id + "01");
+      assert.ok(plan.wait > 0 && (plan.range || plan.buttons.length === 2));
+      assert.equal(stagePlan(id + "02"), null);
+    }
+  }
+  for (const id of ["265/sol/01", "261/unknown/01", "264/toString/01"])
+    assert.equal(stagePlan(id), null);
+});
+test("Two settings and a return distinguish change from drift", () => {
+  const result = assessStages({ brighter: true, fixed: true }, series());
+  assert.equal(result.stages, "passed");
+  assert.deepEqual(result.luma, [10, 80, 12]);
+  assert.equal(result.change, 70);
+  assert.equal(result.restore, 2);
+  for (const last of [reading(80), reading(70), reading(10, "50")]) {
+    const s = series();
+    s[2] = last;
+    assert.equal(assessStages({}, s).stages, "inconclusive");
+  }
+});
+test("Ignore alpha, negligible changes and non-moving sliders", () => {
+  for (const second of [
+    reading(10, "100"),
+    reading(12, "100"),
+    reading(70, "0"),
+  ]) {
+    const s = series();
+    s[1] = second;
+    s[1].pixels[3] = 0;
+    assert.equal(assessStages({}, s).stages, "inconclusive");
+  }
+});
+test("A light control must brighten the scene", () => {
+  const s = [reading(80), reading(45, "100"), reading(80)];
+  assert.equal(assessStages({}, s).stages, "passed");
+  assert.equal(assessStages({ brighter: true }, s).stages, "inconclusive");
+});
+test("The fixed view checks both the camera position and rotation at both steps", () => {
+  for (const i of [1, 2]) {
+    for (const pose of [
+      null,
+      { position: [0, 1, 0], rotation: [0, 0, 0, 1] },
+      { position: [0, 0, 0], rotation: [0, 1, 0, 0] },
+    ]) {
+      const s = series();
+      s[i].pose = pose;
+      assert.equal(assessStages({ fixed: true }, s).stages, "inconclusive");
+    }
+  }
+});
+test("Weak or incomplete readings stay inconclusive", () => {
+  for (const pixels of [[], [1, 2], [NaN, 40, 40, 255], null]) {
+    const s = series();
+    s[2].pixels = pixels;
+    assert.equal(assessStages({}, s).stages, "inconclusive");
+  }
+  assert.equal(assessStages({}, []).stages, "inconclusive");
+});
+
+test("Collapsed instances ignore translation and respect draw count", () => {
+  const matrices = new Float32Array(16 * 3);
+  matrices[12] = 28;
+  matrices[13] = 22;
+  matrices[14] = -6;
+  matrices[15] = 1;
+  matrices[16] = 1;
+  matrices[21] = 1;
+  matrices[26] = 1;
+  matrices[31] = 1;
+  const objects = [
+    { isMesh: true },
+    {
+      isMesh: true,
+      isInstancedMesh: true,
+      count: 2,
+      instanceMatrix: { array: matrices },
+    },
+  ];
+  globalThis.window = {
+    __renderfolioScene: {
+      traverseVisible(fn) {
+        objects.forEach(fn);
+      },
+    },
+  };
+  try {
+    const { meshes, collapsedInstances } = sceneSample();
+    assert.equal(meshes, 3);
+    assert.equal(collapsedInstances, 1);
+    objects[1].count = 4;
+    assert.equal(sceneSample().collapsedInstances, null);
+  } finally {
+    delete globalThis.window;
+  }
+});

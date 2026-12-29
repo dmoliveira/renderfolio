@@ -5,6 +5,7 @@ import fs from "node:fs";
 import { chromium } from "playwright";
 import { browserArgs } from "./browser-args.mjs";
 import { assess } from "./camera-pose.mjs";
+import { stagePlan, exerciseStages } from "./world-stages.mjs";
 import { frame } from "../src/frame.js";
 import { families } from "../src/types.ts";
 import { sourceText } from "../src/source.js";
@@ -19,7 +20,8 @@ assert.equal(
   "Use the pinned runtime from node scripts/vendor.mjs",
 );
 const catalog = read("public/catalog.json");
-const requested = process.argv.slice(2);
+const stages = process.argv[2] === "--stages";
+const requested = process.argv.slice(stages ? 3 : 2);
 assert(
   requested.length,
   "Supply a prompt ID or run ID, e.g. 259 or 259/sol/01",
@@ -60,7 +62,9 @@ for (const selector of requested) {
       assert.equal(item.engineHash, expectedEngine);
       if (item.iteration === 1) assert.equal(item.promptHash, task.hash);
     }
-    runs.set(run.id, { run, source, task });
+    const plan = stages ? stagePlan(run.id) : null;
+    assert(!stages || plan, "No stage controls for " + run.id);
+    runs.set(run.id, { run, source, task, plan });
   }
 }
 
@@ -74,6 +78,7 @@ function observe() {
       this.render = function (scene, camera) {
         const result = original.apply(this, arguments);
         if (!this.getRenderTarget() && camera?.isPerspectiveCamera) {
+          window.__renderfolioScene = scene;
           window.__renderfolioPose = {
             position: camera.getWorldPosition(new THREE.Vector3()).toArray(),
             rotation: camera
@@ -88,7 +93,7 @@ function observe() {
   THREE = { ...THREE, WebGLRenderer: ObservedRenderer };
 }
 
-async function exercise(page, { source, task }) {
+async function exercise(page, { source, task, plan }) {
   await page.route("**/*", (r) => r.abort());
   await page.setContent(
     '<style>*{margin:0;border:0}</style><iframe sandbox="allow-scripts" width="960" height="540"></iframe>',
@@ -111,7 +116,8 @@ async function exercise(page, { source, task }) {
     })
     .catch(() => {});
   const pose = () => view.evaluate(() => window.__renderfolioPose || null);
-  await page.waitForTimeout(1200);
+  await page.waitForTimeout(plan ? 1600 : 1200);
+  if (plan) return exerciseStages(page, view, plan);
   const samples = { opening: await pose() };
   if (!samples.opening)
     return { ...assess(samples), reason: "No perspective camera observed" };
@@ -166,7 +172,8 @@ try {
       await page.close();
     }
     if (errors.length) {
-      result.home = result.movement = "inconclusive";
+      if (stages) result.stages = "inconclusive";
+      else result.home = result.movement = "inconclusive";
       process.exitCode = 1;
     }
     console.log(JSON.stringify(result));

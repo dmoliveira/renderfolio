@@ -82,6 +82,22 @@ The probe measures the rendered Three.js perspective camera in world coordinates
 
 An unrecognized camera, continuous camera motion, an unusual input or an unavailable button can produce an inconclusive check. Inspect that run manually. A passing return check does not establish a clear line of sight, collision handling or correct simulation behavior. The probe supports worlds without separate input assets. It is independent of benchmark capture and timing.
 
+### Replay a change in a 3D world
+
+The stage replay supports Windfall, Living Lanterns, Fruit Calendar and High Marsh. Select a prompt or an individual published first iteration. The command uses the same isolated viewer and source checks as the camera replay.
+
+```sh
+node --test scripts/test-world-stages.mjs
+node scripts/world-navigation.mjs --stages 261 262
+node scripts/world-navigation.mjs --stages 263/terra/01 264/astra/01
+```
+
+Each run selects the first setting, the second and then the first again. This moves between damaged and recovered forest, minimum and maximum light, bloom and harvest, or low and high tide. Each step waits 1.15 to 1.7 seconds. For a slider, `values` records its actual reading. For a pair of buttons, it records the selectors clicked.
+
+The replay crops the central 780 × 380 pixels of a 960 × 540 JPEG and samples it at 64 × 36. `change` is the mean absolute RGB difference between the first two images on a 0–255 scale. `restore` compares the first and last to estimate movement unrelated to the control. A clear change exceeds 2.5 and exceeds 1.35 times the return difference. The forest also requires the camera to stay within 0.05 world units and 0.05 radians. The cave must start above a luma of 1 and brighten by more than 1.5.
+
+Small changes stay inconclusive. Review the view, visible mesh and instance counts, camera drift and luma together. For example, saplings near a distant log may affect only a few pixels. Some scenes hide blossoms by shrinking individual instances to a point. The separate `collapsedInstances` reading counts those zero-scale matrices and has no effect on the pass threshold. These measurements depend on the browser and the renderer. They cannot tell whether the intended species grew, a branch stayed in place or the shoreline is physically accurate.
+
 ### Replay the drawing tools
 
 Use the archived run IDs to compare the same gestures at two time limits. The replays verify the original HTML, complete prompt and runtime against the published digests. They run one at a time in isolated Chromium frames with external requests blocked.

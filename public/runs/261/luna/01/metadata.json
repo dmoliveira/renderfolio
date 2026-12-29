@@ -1,0 +1,72 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "261",
+  "started": "2026-12-29T02:03:48.058954+00:00",
+  "promptHash": "bb538027493c5d714a0bed49a76680065bda01ad3c899b40a1b406f3193d1c33",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 52.84,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 63.53,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 63.53 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.04,
+  "wallSeconds": 300.01,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 12,
+  "partialUsage": true,
+  "input": 290488,
+  "output": 12972,
+  "cached": 258310,
+  "reasoning": 2374,
+  "total": 303460,
+  "calls": 7,
+  "cost": 0.0122869,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "261/luna/01",
+  "iteration": 1,
+  "bytes": 28174,
+  "lines": 302,
+  "sha256": "420270a3461392f8412f67584c6417773d290440968d573f89ccbab7caa983d0",
+  "test": {
+    "frames": 251,
+    "fps": 59.8,
+    "minFps": 29.9,
+    "draws": 15,
+    "triangles": 599900,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1078,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:27:04.227Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:27:04.227Z"
+      },
+      {
+        "name": "Recovery stage changes the forest at a fixed viewpoint",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:28:01.844Z"
+      }
+    ]
+  },
+  "savedSeconds": 273.08,
+  "estimate": "2026-12-25",
+  "attempt": 2
+}

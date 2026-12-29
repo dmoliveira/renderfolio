@@ -1,0 +1,72 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "262",
+  "started": "2026-12-29T02:03:48.091556+00:00",
+  "promptHash": "1105ce71990ff2c0e17ab00fc54ff852359511f4c7c6e0f76a71d5c8b2ae9b7b",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 52.84,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 63.53,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 63.53 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.03,
+  "wallSeconds": 300.0,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 11,
+  "partialUsage": true,
+  "input": 282336,
+  "output": 12620,
+  "cached": 250987,
+  "reasoning": 2915,
+  "total": 294956,
+  "calls": 9,
+  "cost": 0.01195477,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "262/luna/01",
+  "iteration": 1,
+  "bytes": 25280,
+  "lines": 366,
+  "sha256": "e7542d60cfa62f7bbbaa7c1bf144fd833e6c0b0e600f223bdf3bb60927356728",
+  "test": {
+    "frames": 291,
+    "fps": 58.6,
+    "minFps": 8.6,
+    "draws": 40,
+    "triangles": 512303,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 4903,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:27:38.067Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:27:38.067Z"
+      },
+      {
+        "name": "Increasing colony brightness lights the scene",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:28:17.052Z"
+      }
+    ]
+  },
+  "savedSeconds": 240.14,
+  "estimate": "2026-12-25",
+  "attempt": 2
+}
