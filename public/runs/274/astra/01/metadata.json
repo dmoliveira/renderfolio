@@ -1,0 +1,82 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "274",
+  "started": "2026-12-29T05:35:25.113400+00:00",
+  "promptHash": "1934de684194d901a61767cd77e9d1d4d1dde9e623430ae0bd4973120630a3bf",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 369.23,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 371.9,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 371.90 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.05,
+  "wallSeconds": 300.06,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 8,
+  "partialUsage": true,
+  "input": 183887,
+  "output": 9256,
+  "cached": 166281,
+  "reasoning": 727,
+  "total": 193143,
+  "calls": 8,
+  "cost": 0.5776004,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "274/astra/01",
+  "iteration": 1,
+  "bytes": 17422,
+  "lines": 148,
+  "sha256": "5271a331895d5cdfa2288fabb6aa1fb7e44ee473d89e2fe067a27a93a77ad6c6",
+  "test": {
+    "frames": 194,
+    "fps": 58.8,
+    "minFps": 20,
+    "draws": 108,
+    "triangles": 88654,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 2507,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:44:49.816Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:44:49.816Z"
+      },
+      {
+        "name": "Sky turns above a stationary foreground",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:54:02.167Z"
+      },
+      {
+        "name": "Rotation axis points to the visible celestial pole",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:54:02.167Z"
+      },
+      {
+        "name": "Sky pause and speed controls",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:54:02.167Z"
+      }
+    ]
+  },
+  "savedSeconds": 226.44,
+  "estimate": "2026-12-25"
+}

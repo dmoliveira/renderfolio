@@ -1,0 +1,87 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "275",
+  "started": "2026-12-29T05:40:37.726801+00:00",
+  "promptHash": "1f7e40f18e6d2a223af17e864953776949cf94d59771e86c613058789babbb9a",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 80.2,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 347.75,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 347.75 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.15,
+  "wallSeconds": 300.18,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 6,
+  "partialUsage": true,
+  "input": 132406,
+  "output": 7006,
+  "cached": 117241,
+  "reasoning": 647,
+  "total": 139412,
+  "calls": 6,
+  "cost": 0.05605705,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "275/terra/01",
+  "iteration": 1,
+  "bytes": 16902,
+  "lines": 52,
+  "sha256": "2eff4ca654ee74457b7a8754cae265ca3b7a42e2155080e920fc252ccd9b853c",
+  "test": {
+    "frames": 197,
+    "fps": 59.7,
+    "minFps": 29.9,
+    "draws": 731,
+    "triangles": 17916,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 3809,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:49:36.782Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:49:36.782Z"
+      },
+      {
+        "name": "Stopping and restarting changes the water reading",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:54:59.281Z"
+      },
+      {
+        "name": "Rain streaks stop and restart",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:54:59.281Z"
+      },
+      {
+        "name": "Ripples animate during rain and fade when stopped",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:54:59.281Z"
+      },
+      {
+        "name": "Puddle footprints shrink then expand",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:54:59.281Z"
+      }
+    ]
+  },
+  "savedSeconds": 195.44,
+  "estimate": "2026-12-25"
+}

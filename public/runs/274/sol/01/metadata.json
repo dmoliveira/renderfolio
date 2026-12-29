@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "274",
+  "started": "2026-12-29T05:35:25.169977+00:00",
+  "promptHash": "1934de684194d901a61767cd77e9d1d4d1dde9e623430ae0bd4973120630a3bf",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 369.23,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 371.9,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 371.90 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.05,
+  "wallSeconds": 300.06,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 13,
+  "partialUsage": true,
+  "input": 317079,
+  "output": 7616,
+  "cached": 302141,
+  "reasoning": 974,
+  "total": 324695,
+  "calls": 24,
+  "cost": 0.1362501,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "274/sol/01",
+  "iteration": 1,
+  "bytes": 13165,
+  "lines": 315,
+  "sha256": "227af2f6e9d2d3ddf098d0c9286b06d331fafbbe6b4aafd8ea277459c9adb790",
+  "test": {
+    "frames": 186,
+    "fps": 59.7,
+    "minFps": 30,
+    "draws": 332,
+    "triangles": 221472,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 2665,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:44:33.556Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:44:33.556Z"
+      },
+      {
+        "name": "Sky turns above a stationary foreground",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:53:46.843Z"
+      },
+      {
+        "name": "Rotation axis points to the visible celestial pole",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:53:46.843Z"
+      }
+    ]
+  },
+  "savedSeconds": 276.88,
+  "estimate": "2026-12-25"
+}

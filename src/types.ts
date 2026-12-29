@@ -132,4 +132,9 @@ export type Matrix = {
     }
   >;
 };
-export type Archive = { prompts: Prompt[]; runs: Run[]; progress: Matrix };
+export type Archive = {
+  prompts: Prompt[];
+  runs: Run[];
+  progress: Matrix;
+  reports?: Record<string, string>;
+};

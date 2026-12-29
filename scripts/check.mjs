@@ -5,7 +5,22 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 const hash = (s) => createHash("sha256").update(s).digest("hex");
 const read = (f) => fs.readFileSync(f, "utf8");
-const { prompts, runs } = JSON.parse(read("public/catalog.json"));
+const { prompts, runs, reports } = JSON.parse(read("public/catalog.json"));
+for (const [key, file] of Object.entries(reports)) {
+  assert.match(key, /^\d{3}\/[1-9]\d*$/);
+  assert.match(file, /^[a-z0-9-]+-\d{4}-\d{2}-\d{2}\.md$/);
+  const [prompt, iteration] = key.split("/");
+  assert(
+    runs.some((r) => r.prompt === prompt && r.iteration === Number(iteration)),
+    key,
+  );
+  assert(
+    read("docs/" + file).includes(
+      "?prompt=" + prompt + "&iteration=Run%20" + iteration,
+    ),
+    key,
+  );
+}
 const ids = new Set();
 const tasks = JSON.parse(read("prompts/index.json"));
 assert.equal(

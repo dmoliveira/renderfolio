@@ -1,0 +1,78 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "324",
+  "started": "2026-12-29T05:55:51.197940+00:00",
+  "promptHash": "a2dd74028489e51c07b972147d6fd0fc89aebc11b97922465e446747c5972ea7",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 3,
+  "hostCores": 18,
+  "hostLoad1": 414.59,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 496.34,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 496.34 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "assetHash": "5941a4ea6c2815b95f1273d91945fa5b375c0f71066d99dc1e0a912b61b5d5f0",
+  "seconds": 300.06,
+  "wallSeconds": 300.07,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 5,
+  "partialUsage": true,
+  "input": 118345,
+  "output": 3800,
+  "cached": 89864,
+  "reasoning": 570,
+  "total": 122145,
+  "calls": 16,
+  "cost": 0.1039484,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "324/sol/01",
+  "iteration": 1,
+  "bytes": 7545,
+  "lines": 172,
+  "sha256": "c1aa0b1d08d69daa3edfc0b4ba4975bafb273255ebf98a41a3bb503c7688b163",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1245,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Uses the second row and second column of the supplied sheet",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:04:10.453Z"
+      },
+      {
+        "name": "Matte contains transparent, opaque and intermediate alpha values",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:04:10.453Z"
+      },
+      {
+        "name": "Native scale displays a 362 pixel panel at 1 to 1",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:04:10.453Z"
+      },
+      {
+        "name": "White, blue and checkerboard change the preview",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:04:10.453Z"
+      },
+      {
+        "name": "Source reveal changes the visible image",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:04:10.453Z"
+      }
+    ]
+  },
+  "savedSeconds": 210.19,
+  "estimate": "2026-12-25"
+}

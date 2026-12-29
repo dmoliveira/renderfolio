@@ -1,6 +1,6 @@
 # Four-model benchmark
 
-Snapshot from 2026-12-29 05:33 UTC. **1,711 of 3,572 verified** across 893 prompts. [Compare the 420 complete sets](https://dmoliveira.github.io/renderfolio/?tab=Prompts&status=complete) or inspect the [full matrix](https://dmoliveira.github.io/renderfolio/?tab=Progress).
+Snapshot from 2026-12-29 06:08 UTC. **1,725 of 3,572 verified** across 893 prompts. [Compare the 423 complete sets](https://dmoliveira.github.io/renderfolio/?tab=Prompts&status=complete) or inspect the [full matrix](https://dmoliveira.github.io/renderfolio/?tab=Progress).
 
 ## Coverage
 
@@ -8,10 +8,10 @@ Each prompt has one slot per version at xhigh. A fresh attempt after an error st
 
 | Model | Verified | On first try | Awaiting check | Running | Held | Queued |
 | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna | 425 | 399 | 0 | 1 | 6 | 461 |
-| gpt-6.1-terra | 431 | 426 | 0 | 1 | 0 | 461 |
-| gpt-6.2-sol | 427 | 406 | 0 | 1 | 2 | 463 |
-| gpt-6.3-astra | 428 | 416 | 0 | 1 | 0 | 464 |
+| gpt-6-luna | 426 | 400 | 1 | 1 | 8 | 457 |
+| gpt-6.1-terra | 434 | 429 | 1 | 1 | 0 | 457 |
+| gpt-6.2-sol | 431 | 410 | 1 | 1 | 3 | 457 |
+| gpt-6.3-astra | 434 | 422 | 1 | 1 | 0 | 457 |
 
 ## First attempts with a five-minute limit
 
@@ -30,10 +30,10 @@ Counts below include failed and superseded attempts. An interrupted run can stil
 
 | Model | Finished | Retries | Held attempts | At limit | Hours | Tokens | Partial | Missing usage | Priced | Est. USD |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna | 466 | 35 | 41 | 295 | 38.10 | 112,617,379 | 287 | 8 | 458 | ≈ $5.098 |
-| gpt-6.1-terra | 436 | 5 | 5 | 24 | 23.55 | 78,714,340 | 25 | 0 | 436 | ≈ $28.031 |
-| gpt-6.2-sol | 454 | 25 | 27 | 229 | 38.70 | 275,982,631 | 221 | 4 | 450 | ≈ $100.728 |
-| gpt-6.3-astra | 440 | 12 | 12 | 185 | 37.31 | 163,092,561 | 180 | 8 | 432 | ≈ $323.025 |
+| gpt-6-luna | 472 | 37 | 45 | 301 | 38.60 | 113,235,792 | 293 | 8 | 464 | ≈ $5.137 |
+| gpt-6.1-terra | 440 | 5 | 5 | 27 | 23.85 | 79,581,342 | 28 | 0 | 440 | ≈ $28.290 |
+| gpt-6.2-sol | 460 | 25 | 28 | 235 | 39.20 | 277,349,393 | 227 | 4 | 456 | ≈ $101.440 |
+| gpt-6.3-astra | 447 | 12 | 12 | 192 | 37.89 | 164,124,865 | 187 | 8 | 439 | ≈ $326.178 |
 
 ## Matched first attempts
 
@@ -68,9 +68,9 @@ On 60 of those prompts the CLI also recorded distinct cumulative usage updates. 
 | [Creative challenges](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Creative%20challenges) | 96 | 94 | 96 | 96 | 96 | 94 |
 | [Visual art and motion](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Visual%20art%20and%20motion) | 50 | 50 | 50 | 50 | 50 | 50 |
 | [3D objects and materials](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=3D%20objects%20and%20materials) | 50 | 48 | 50 | 50 | 50 | 48 |
-| [3D worlds](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=3D%20worlds) | 80 | 48 | 50 | 48 | 50 | 46 |
-| [Image editing and asset handling](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Image%20editing%20and%20asset%20handling) | 70 | 21 | 21 | 20 | 20 | 20 |
-| [Physical simulation](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Physical%20simulation) | 100 | 19 | 19 | 18 | 17 | 17 |
+| [3D worlds](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=3D%20worlds) | 80 | 49 | 53 | 51 | 53 | 47 |
+| [Image editing and asset handling](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Image%20editing%20and%20asset%20handling) | 70 | 21 | 21 | 21 | 21 | 21 |
+| [Physical simulation](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Physical%20simulation) | 100 | 19 | 19 | 18 | 19 | 18 |
 | [Visual applications](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Visual%20applications) | 70 | 23 | 23 | 23 | 23 | 23 |
 | [Games and interactive systems](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Games%20and%20interactive%20systems) | 150 | 22 | 22 | 22 | 22 | 22 |
 | [Diagrams and data visualization](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Diagrams%20and%20data%20visualization) | 50 | 16 | 16 | 16 | 16 | 16 |

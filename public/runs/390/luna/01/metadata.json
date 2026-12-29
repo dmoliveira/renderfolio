@@ -31,7 +31,34 @@
   "test": {
     "browser": "Chromium 161.0.8219.4",
     "visibleMs": 218,
-    "errors": 0
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Changing height and approach speed selects distinct trials",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:02:11.941Z"
+      },
+      {
+        "name": "Single step advances time in both trials",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:02:11.941Z"
+      },
+      {
+        "name": "Low fast trial clears the step",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:02:11.941Z"
+      },
+      {
+        "name": "High slow trial stops or rebounds",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:02:11.941Z"
+      },
+      {
+        "name": "Reset returns to zero and pausing holds time",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:02:11.941Z"
+      }
+    ]
   },
   "savedSeconds": 230.74,
   "estimate": "2026-12-25"

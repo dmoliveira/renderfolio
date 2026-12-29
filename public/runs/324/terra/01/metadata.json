@@ -30,7 +30,34 @@
   "test": {
     "browser": "Chromium 161.0.8219.4",
     "visibleMs": 658,
-    "errors": 0
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Uses the second row and second column of the supplied sheet",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:04:02.273Z"
+      },
+      {
+        "name": "Matte contains transparent, opaque and intermediate alpha values",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:04:02.273Z"
+      },
+      {
+        "name": "Native scale displays a 362 pixel panel at 1 to 1",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:04:02.273Z"
+      },
+      {
+        "name": "White, blue and checkerboard change the preview",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:04:02.273Z"
+      },
+      {
+        "name": "Source reveal changes the visible image",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:04:02.273Z"
+      }
+    ]
   },
   "savedSeconds": 228.96,
   "estimate": "2026-12-25"

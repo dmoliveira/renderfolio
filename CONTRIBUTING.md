@@ -32,6 +32,12 @@ node scripts/gamepad-audit.mjs http://127.0.0.1:4173/
 
 The first three also accept `firefox` or `webkit` as the second argument. The local Chromium audit sends simulated controller input to each available game. Pass a result pattern such as `'^015/'` as its second argument for a smaller check. This tests input delivery. Verify gameplay and device pairing separately.
 
+## Experiment reports
+
+To link a report from the result dialog, save it as a dated Markdown file such as `docs/storm-front-2026-12-29.md`. Use a lowercase, hyphenated name. Include a [comparison link](https://dmoliveira.github.io/renderfolio/?prompt=272&iteration=Run%201) for each prompt and iteration the report covers. Keep `?prompt=272&iteration=Run%201` at the start of the query and change the numbers as needed.
+
+Run `python3 scripts/catalog.py` and `npm run check`. The catalog indexes each combination once. For follow-ups, link related reports to each other with relative Markdown links. The result dialog hides report links during blind comparisons.
+
 ## Further checks
 
 Run `node scripts/sound-check.mjs` from the repository root to test **Splinter** and **Footfall Library** across all four models. It uses a muted browser and measures the Web Audio signal before Play, during playback and after Stop. No microphone, server, model quota or audible playback is required. This checks transport behavior only. Listen separately to judge the material and timing.

@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 import { browserArgs } from "./browser-args.mjs";
 const base = process.argv[2] || "http://127.0.0.1:4278/";
 assert(["localhost", "127.0.0.1", "[::1]"].includes(new URL(base).hostname));
-const runs = JSON.parse(fs.readFileSync("public/catalog.json")).runs;
+const { runs, reports } = JSON.parse(fs.readFileSync("public/catalog.json"));
 const browser = await chromium.launch({
   args: [...browserArgs, "--mute-audio"],
 });
@@ -40,6 +40,8 @@ try {
     ["261/terra/01", 820, "inconclusive"],
     ["268/sol/01", 390, "failed"],
     ["268/astra/01", 820, "failed"],
+    ["270/sol/01", 390, "failed"],
+    ["270/sol/02", 820, null],
     ["262/luna/01", 1440, null],
   ]) {
     const run = runs.find((r) => r.id === id);
@@ -60,6 +62,17 @@ try {
     }
     await card.locator(".info").click();
     await panel.waitFor();
+    const note = page.getByRole("link", { name: /Experiment report/ });
+    const file = reports[run.prompt + "/" + run.iteration];
+    assert.ok(file, id);
+    assert.equal(
+      await note.getAttribute("href"),
+      "https://github.com/dmoliveira/renderfolio/blob/main/docs/" + file,
+    );
+    assert.equal(await note.getAttribute("target"), "_blank");
+    assert(await note.isVisible());
+    if (id === "270/sol/01") assert.match(file, /batch-270-271/);
+    if (id === "270/sol/02") assert.match(file, /first-tracks-10m/);
     assert.equal(await panel.evaluate((el) => el.open), !!issue);
     if (!issue) await panel.locator("summary").click();
     const items = panel.locator("li");
@@ -144,6 +157,10 @@ try {
   await page.locator("dialog[open]").waitFor();
   assert.equal(await panel.count(), 0);
   assert(!page.url().includes("terra"));
+  assert.equal(
+    await page.getByRole("link", { name: /Experiment report/ }).count(),
+    0,
+  );
   await loaded.waitFor();
   await loaded.focus();
   assert(await loaded.evaluate((el) => document.activeElement === el));
@@ -154,6 +171,7 @@ try {
   const unchecked = runs.find(
     (r) =>
       r.iteration === 1 &&
+      !reports[r.prompt + "/1"] &&
       !r.test?.checks?.length &&
       !r.missing &&
       !r.test?.errors &&
@@ -166,6 +184,10 @@ try {
   );
   await page.getByRole("button", { name: "Download run" }).waitFor();
   assert.equal(await panel.count(), 0);
+  assert.equal(
+    await page.getByRole("link", { name: /Experiment report/ }).count(),
+    0,
+  );
   assert.deepEqual(errors, []);
   console.log(
     "Blind comparisons and unchecked entries hide interaction checks.",

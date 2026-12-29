@@ -1,0 +1,87 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "275",
+  "started": "2026-12-29T05:40:37.857010+00:00",
+  "promptHash": "1f7e40f18e6d2a223af17e864953776949cf94d59771e86c613058789babbb9a",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 80.2,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 347.75,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 347.75 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.14,
+  "wallSeconds": 300.17,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 5,
+  "partialUsage": true,
+  "input": 95983,
+  "output": 6190,
+  "cached": 83459,
+  "reasoning": 415,
+  "total": 102173,
+  "calls": 4,
+  "cost": 0.3811756,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "275/astra/01",
+  "iteration": 1,
+  "bytes": 13741,
+  "lines": 146,
+  "sha256": "44965d70631e4f24e79c9403f2501c3f50b7b5ffb8f406d61a983f0fba8681fb",
+  "test": {
+    "frames": 253,
+    "fps": 59.5,
+    "minFps": 30,
+    "draws": 36,
+    "triangles": 234078,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 2779,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:50:09.612Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:50:09.612Z"
+      },
+      {
+        "name": "Stopping and restarting changes the water reading",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:51:53.786Z"
+      },
+      {
+        "name": "Rain streaks stop and restart",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:51:53.786Z"
+      },
+      {
+        "name": "Surface changes while the water recedes",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:51:53.786Z"
+      },
+      {
+        "name": "Rain input to the surface shader stops and resumes",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:51:53.786Z"
+      }
+    ]
+  },
+  "savedSeconds": 259.39,
+  "estimate": "2026-12-25"
+}

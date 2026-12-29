@@ -2,6 +2,7 @@ import datetime
 import hashlib
 import json
 import pathlib
+import re
 
 from record import ITERATION, PRIVATE, ROOT, TASKS, instructions, models
 
@@ -179,6 +180,25 @@ def price_run(item, cards):
             item["estimate"] = card.stem[7:]
 
 
+def experiment_reports(runs):
+    """Index the comparison links in the dated reports, separately by time limit."""
+    available = {(r["prompt"], str(r["iteration"])) for r in runs}
+    links = re.compile(
+        r"https://dmoliveira\.github\.io/renderfolio/\?prompt=(\d{3})&iteration=Run%20([1-9]\d*)\b"
+    )
+    reports = {}
+    for path in sorted((ROOT / "docs").glob("*.md")):
+        if not re.fullmatch(r"[a-z0-9-]+-\d{4}-\d{2}-\d{2}\.md", path.name):
+            continue
+        for prompt, iteration in links.findall(path.read_text()):
+            if (prompt, iteration) not in available:
+                continue
+            key = f"{prompt}/{iteration}"
+            if reports.setdefault(key, path.name) != path.name:
+                raise ValueError(f"Conflicting experiment reports for {key}")
+    return dict(sorted(reports.items()))
+
+
 def build():
     runs = []
     cards = sorted((ROOT / "public").glob("prices-????-??-??.json"), reverse=True)
@@ -237,7 +257,7 @@ def build():
     temp = ROOT / "public/catalog.tmp"
     temp.write_text(
         json.dumps(
-            {"prompts": prompts, "runs": runs},
+            {"prompts": prompts, "runs": runs, "reports": experiment_reports(runs)},
             ensure_ascii=False,
             separators=(",", ":"),
         )

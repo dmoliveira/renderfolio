@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "434",
+  "started": "2026-12-29T05:45:56.001987+00:00",
+  "promptHash": "badcbf7a52e54477aa9edaf4edfc5b61e7ae6e4bccd8f4945348e0df61417e09",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 363.1,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 428.32,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 428.32 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.13,
+  "wallSeconds": 300.14,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 3,
+  "partialUsage": true,
+  "input": 52950,
+  "output": 5566,
+  "cached": 32394,
+  "reasoning": 758,
+  "total": 58516,
+  "calls": 3,
+  "cost": 0.4000456,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "434/astra/01",
+  "iteration": 1,
+  "bytes": 13322,
+  "lines": 192,
+  "sha256": "2f9a657647db2e4f5124bcffe8351fc9a10a4c1a84390bcb94405b96f67fcc9b",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 787,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Closed valve holds both levels over ten steps",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:01:32.188Z"
+      },
+      {
+        "name": "Opening the valve reduces the height difference",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:01:32.188Z"
+      },
+      {
+        "name": "Total volume agrees with both water heights",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:01:32.188Z"
+      },
+      {
+        "name": "Heights converge to total volume divided by combined area",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:01:32.188Z"
+      },
+      {
+        "name": "Reset restores separated water levels",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:01:32.188Z"
+      }
+    ]
+  },
+  "savedSeconds": 226.63,
+  "estimate": "2026-12-25"
+}

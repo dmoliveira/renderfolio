@@ -273,7 +273,7 @@ function track() {
     page_title: document.title,
   });
 }
-function App({ runs, prompts, progress }: Archive) {
+function App({ runs, prompts, progress, reports }: Archive) {
   const [collapsed, collapse] = useState(false);
   const [extra, showFilters] = useState(false);
   const [split, setSplit] = useState(false);
@@ -598,6 +598,8 @@ function App({ runs, prompts, progress }: Archive) {
     blind && /^slot-[1-9]\d*$/.test(get("detail"))
       ? filtered[Number(get("detail").slice(5)) - 1]
       : lookup.get(get("detail"));
+  const report =
+    detail && !blind ? reports?.[detail.prompt + "/" + detail.iteration] : null;
   const playable = shown.filter(canPlay);
   const playing =
     playable.length > 0 && playable.every((r) => live.includes(r.id));
@@ -2350,6 +2352,16 @@ function App({ runs, prompts, progress }: Archive) {
                   />
                 )}
                 <button onClick={share}>{notice || "Share ↗"}</button>
+                {report && (
+                  <a
+                    href={git + "/blob/main/docs/" + report}
+                    target="_blank"
+                    rel="noreferrer"
+                    title="Open the comparison and measurements for this iteration"
+                  >
+                    Experiment report ↗
+                  </a>
+                )}
                 {!blind && (
                   <a href={git + "/tree/main/public/runs/" + detail.id}>
                     {detail.missing ? "Record" : "Source"} ↗
@@ -2418,7 +2430,9 @@ function App({ runs, prompts, progress }: Archive) {
                         ? { "Host load at start (1 min)": detail.hostLoad1 }
                         : {}),
                       ...(detail.hostLoad1Max != null
-                        ? { "Highest sampled load (1 min)": detail.hostLoad1Max }
+                        ? {
+                            "Highest sampled load (1 min)": detail.hostLoad1Max,
+                          }
                         : {}),
                       ...(detail.hostCores != null
                         ? { "Logical cores": detail.hostCores }
@@ -2442,7 +2456,10 @@ function App({ runs, prompts, progress }: Archive) {
                           }
                         : {}),
                       ...(detail.wallClockAdjusted
-                        ? { "Wall clock": "Moved backward; duration unavailable" }
+                        ? {
+                            "Wall clock":
+                              "Moved backward; duration unavailable",
+                          }
                         : {}),
                       ...(detail.timingNote
                         ? { "Timing note": detail.timingNote }

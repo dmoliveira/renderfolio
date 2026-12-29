@@ -1,0 +1,82 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "275",
+  "started": "2026-12-29T05:40:37.854500+00:00",
+  "promptHash": "1f7e40f18e6d2a223af17e864953776949cf94d59771e86c613058789babbb9a",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 80.2,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 347.75,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 347.75 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.16,
+  "wallSeconds": 300.19,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 7,
+  "partialUsage": true,
+  "input": 135946,
+  "output": 4264,
+  "cached": 124006,
+  "reasoning": 445,
+  "total": 140210,
+  "calls": 16,
+  "cost": 0.0789206,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "275/sol/01",
+  "iteration": 1,
+  "bytes": 8240,
+  "lines": 90,
+  "sha256": "6036e9d3af7ce3d25206720b942fdfa8874ab5f3eceab8e06a131cf62bc9a6ed",
+  "test": {
+    "frames": 193,
+    "fps": 59.7,
+    "minFps": 30,
+    "draws": 15,
+    "triangles": 1384,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1365,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:49:56.691Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:49:56.691Z"
+      },
+      {
+        "name": "Stopping and restarting changes the water reading",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:55:54.326Z"
+      },
+      {
+        "name": "Rain streaks stop and restart",
+        "status": "failed",
+        "testedAt": "2026-12-29T05:55:54.326Z"
+      },
+      {
+        "name": "Surface changes while the water recedes",
+        "status": "failed",
+        "testedAt": "2026-12-29T05:55:54.326Z"
+      }
+    ]
+  },
+  "savedSeconds": 182.55,
+  "estimate": "2026-12-25"
+}

@@ -31,7 +31,34 @@
   "test": {
     "browser": "Chromium 161.0.8219.4",
     "visibleMs": 80,
-    "errors": 0
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Closed valve holds both levels over ten steps",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:01:24.128Z"
+      },
+      {
+        "name": "Opening the valve reduces the height difference",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:01:24.128Z"
+      },
+      {
+        "name": "Total volume agrees with both water heights",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:01:24.128Z"
+      },
+      {
+        "name": "Heights converge to total volume divided by combined area",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:01:24.128Z"
+      },
+      {
+        "name": "Reset restores separated water levels",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:01:24.128Z"
+      }
+    ]
   },
   "savedSeconds": 297.71,
   "estimate": "2026-12-25"

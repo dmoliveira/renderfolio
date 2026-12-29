@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "390",
+  "started": "2026-12-29T05:45:55.824340+00:00",
+  "promptHash": "2d4a341f7cff8346dd31d9df1271a5b04dc961d2165077f2160058250ef3dd53",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 363.1,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 428.32,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 428.32 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.15,
+  "wallSeconds": 300.16,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 6,
+  "partialUsage": true,
+  "input": 119383,
+  "output": 4947,
+  "cached": 102497,
+  "reasoning": 636,
+  "total": 124330,
+  "calls": 4,
+  "cost": 0.3739668,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "390/astra/01",
+  "iteration": 1,
+  "bytes": 11014,
+  "lines": 107,
+  "sha256": "826d6b88217b454052c76a5d75b9035446e654d2d2c5544c9ab1e5fd9e38707e",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1127,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Changing height and approach speed selects distinct trials",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:02:25.479Z"
+      },
+      {
+        "name": "Single step advances time in both trials",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:02:25.479Z"
+      },
+      {
+        "name": "Low fast trial clears the step",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:02:25.479Z"
+      },
+      {
+        "name": "High slow trial stops or rebounds",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:02:25.479Z"
+      },
+      {
+        "name": "Reset returns to zero and pausing holds time",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:02:25.479Z"
+      }
+    ]
+  },
+  "savedSeconds": 247.29,
+  "estimate": "2026-12-25"
+}
