@@ -42,6 +42,7 @@ Press **/** to jump to a prompt by name, number, idea ID or keyword. Use the lib
 | [Sketch to Reality](https://dmoliveira.github.io/renderfolio/?prompt=061&family=gpt&viewport=960) | Return each 3D lantern to the camera angle in the original sketch. |
 | [Vector Workshop](https://dmoliveira.github.io/renderfolio/?prompt=086&iteration=Run%202&grid=2%C3%972&viewport=960) | Subtract overlapping rectangles, undo, join them and drag one corner. |
 | [Visual Physics Editor](https://dmoliveira.github.io/renderfolio/?prompt=119&iteration=Run%202&grid=2%C3%972&viewport=960) | Connect two boxes, run, pause and add a third. Does Reset bring back just the original two? |
+| [Fruit Calendar](https://dmoliveira.github.io/renderfolio/?prompt=263&iteration=Run%202&grid=2%C3%972&viewport=960) | Pick one tree and watch its row change from bloom to harvest. Compare the [paired screenshots and run times](docs/fruit-calendar-10m-2026-12-29.md). |
 | [Plaid to Linen](https://dmoliveira.github.io/renderfolio/?prompt=304&family=gpt&viewport=960) | Zoom in on buttons, sleeves and fabric shading after the plaid is removed. |
 | [Break Point](https://dmoliveira.github.io/renderfolio/?prompt=374&family=gpt&viewport=960) | Step through the first collision and inspect momentum transfer. |
 | [Updraft Valley](https://dmoliveira.github.io/renderfolio/?prompt=545&family=gpt&viewport=960) | Enter a thermal, stall the glider, recover and attempt a landing. |

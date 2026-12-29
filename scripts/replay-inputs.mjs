@@ -59,12 +59,31 @@ export function replayInputs(requested) {
         input = "data:" + type + ";base64," + bytes.toString("base64");
       }
       const source = sourceText(read(base + "source.json"), input);
+      const extended = run.protocol === "benchmark-10m-v1";
+      const brief = fs.readFileSync("prompts/" + task.id + ".md", "utf8");
+      assert(/^[a-z0-9-]+$/.test(task.rules), "Invalid benchmark rules");
+      const rules = (name) =>
+        fs.readFileSync("prompts/" + name + ".md", "utf8");
+      assert.equal(task.text, brief + "\n" + rules(task.rules), run.id);
+      assert.equal(sha(task.text), task.hash, run.id);
+      if (extended)
+        assert(run.iteration >= 2 && task.rules === "benchmark", run.id);
+      const prompt = extended
+        ? brief + "\n" + rules("benchmark-10m")
+        : task.text;
       for (const item of [run, meta]) {
         assert.equal(item.id, run.id);
         assert.equal(item.sha256, sha(source));
         assert.equal(item.assetHash, task.assetHash);
         assert.equal(item.engineHash, expectedEngine);
-        if (item.iteration === 1) assert.equal(item.promptHash, task.hash);
+        assert.equal(item.iteration, Number(run.id.split("/")[2]));
+        assert.equal(item.prompt, task.id);
+        assert.equal(item.protocol, run.protocol);
+        assert.equal(item.promptHash, sha(prompt), run.id);
+        if (extended) {
+          assert.equal(item.promptText, prompt, run.id);
+          assert.equal(item.limitSeconds, 600, run.id);
+        }
       }
       runs.set(run.id, { run, source, task, input });
     }

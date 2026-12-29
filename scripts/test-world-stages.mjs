@@ -8,17 +8,21 @@ const reading = (value, setting = "0", position = [0, 0, 0]) => ({
   pose: { position, rotation: [0, 0, 0, 1] },
 });
 const series = () => [reading(10), reading(80, "100"), reading(12)];
-test("Only registered first iterations have a plan", () => {
+test("Stage plans use the controls for the selected iteration", () => {
   for (const prompt of ["261", "262", "263", "264", "266"]) {
     for (const model of ["luna", "terra", "sol", "astra"]) {
       const id = prompt + "/" + model + "/";
       const plan = stagePlan(id + "01");
-      if (id === "263/sol/") {
-        assert.equal(plan, null);
-        continue;
-      }
-      assert.ok(plan.wait > 0 && (plan.range || plan.buttons.length === 2));
-      assert.equal(stagePlan(id + "02"), null);
+      if (id === "263/sol/") assert.equal(plan, null);
+      else
+        assert.ok(plan.wait > 0 && (plan.range || plan.buttons.length === 2));
+      if (prompt === "263") {
+        const repeat = stagePlan(id + "02");
+        assert.ok(repeat.wait > 0);
+        assert.equal(repeat.buttons.length, 2);
+        assert.notDeepEqual(repeat.buttons, plan?.buttons);
+      } else assert.equal(stagePlan(id + "02"), null);
+      assert.equal(stagePlan(id + "03"), null);
     }
   }
   for (const id of ["265/sol/01", "261/unknown/01", "264/toString/01"])

@@ -1,4 +1,4 @@
-// Replay only known controls on archived first iterations. No model requests.
+// Replay known controls on specific archived iterations. No model requests.
 import { difference as poseChange } from "./camera-pose.mjs";
 import { difference as rgbChange } from "./drawing-metrics.mjs";
 
@@ -13,6 +13,24 @@ const orchard = {
   terra: ["[data-time='0']", "[data-time='100']"],
   astra: ["nav button:nth-child(2)", "nav button:nth-child(5)"],
 };
+const extendedOrchard = {
+  luna: {
+    buttons: ["[data-stage='0']", "[data-stage='3']"],
+    wait: 1750,
+  },
+  terra: {
+    buttons: ["[data-stage='0']", "[data-stage='3']"],
+    wait: 1500,
+  },
+  sol: {
+    buttons: ["footer button:nth-of-type(1)", "footer button:nth-of-type(4)"],
+    wait: 2000,
+  },
+  astra: {
+    buttons: [".bar button:nth-of-type(2)", ".bar button:nth-of-type(5)"],
+    wait: 1800,
+  },
+};
 const reef = {
   luna: { buttons: ["[data-station='1']", "[data-station='2']"], wait: 2500 },
   terra: { buttons: ["#edge", "#lagoon"], wait: 3500 },
@@ -24,7 +42,9 @@ const reef = {
 };
 export function stagePlan(id) {
   const [prompt, model, iteration] = id.split("/");
-  if (iteration !== "01" || !Object.hasOwn(forest, model)) return null;
+  if (!Object.hasOwn(forest, model)) return null;
+  if (iteration === "02" && prompt === "263") return extendedOrchard[model];
+  if (iteration !== "01") return null;
   switch (prompt) {
     case "261":
       return {

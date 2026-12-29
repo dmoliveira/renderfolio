@@ -102,16 +102,17 @@ An unrecognized camera, continuous camera motion, an unusual input or an unavail
 
 ### Replay a change in a 3D world
 
-The stage replay supports Windfall, Living Lanterns, Fruit Calendar, High Marsh and Reef Divide. Select a prompt or an individual published first iteration. The command uses the same isolated viewer and source checks as the camera replay.
+The stage replay supports Windfall, Living Lanterns, Fruit Calendar, High Marsh and Reef Divide. A prompt ID selects the available first iterations. A full run ID also lets you replay a supported later iteration, including the [ten-minute Fruit Calendar submissions](fruit-calendar-10m-2026-12-29.md). The command checks the archived task, rules, time limit, hashes and local engine before opening the same isolated viewer as the camera replay.
 
 ```sh
-node --test scripts/test-world-stages.mjs
+node --test scripts/test-replay-inputs.mjs scripts/test-world-stages.mjs
 node scripts/world-navigation.mjs --stages 261 262
 node scripts/world-navigation.mjs --stages 263/terra/01 264/astra/01
 node scripts/world-navigation.mjs --stages 266
+node scripts/world-navigation.mjs --stages 263/luna/02 263/terra/02 263/sol/02 263/astra/02
 ```
 
-Each run selects the first setting, the second and then the first again. This moves between damaged and recovered forest, minimum and maximum light, bloom and harvest, low and high tide, or the reef edge and lagoon. Each step waits 1.15 to 1.7 seconds for a change in place or 2.5 to 5.7 seconds for a reef crossing. For a slider, `values` records its actual reading. For a pair of buttons, it records the selectors clicked.
+Each run selects the first setting, the second and then the first again. This moves between damaged and recovered forest, minimum and maximum light, bloom and harvest, low and high tide, or the reef edge and lagoon. Each step waits 1.15 to 2 seconds for a change in place or 2.5 to 5.7 seconds for a reef crossing. For a slider, `values` records its actual reading. For a pair of buttons, it records the selectors clicked.
 
 The replay crops the central 780 × 380 pixels of a 960 × 540 JPEG and samples it at 64 × 36. `change` is the mean absolute RGB difference between the first two images on a 0–255 scale. `restore` compares the first and last to estimate movement unrelated to the control. A clear change exceeds 2.5 and exceeds 1.35 times the return difference. The forest also requires the camera to stay within 0.05 world units and 0.05 radians. The cave must start above a luma of 1 and brighten by more than 1.5. The reef camera must move over 1 world unit and return to within 0.5 units of its starting station.
 
