@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { browserArgs } from "./browser-args.mjs";
+import { airshipPlan, exerciseAirship } from "./airship-route.mjs";
 import { riverPlan, exerciseRiver } from "./river-route.mjs";
 import { terrainPlan, exerciseTerrain } from "./terrain-stream.mjs";
 import { cavePlan, exerciseCave } from "./cavern-routes.mjs";
@@ -18,6 +19,7 @@ import { assess } from "./camera-pose.mjs";
 import { stagePlan, exerciseStages } from "./world-stages.mjs";
 import { frame } from "../src/frame.js";
 import { engine, replayInputs } from "./replay-inputs.mjs";
+const airship = process.argv[2] === "--airship";
 const river = process.argv[2] === "--river";
 const terrain = process.argv[2] === "--terrain";
 const stages = process.argv[2] === "--stages";
@@ -26,7 +28,9 @@ const snow = process.argv[2] === "--snow";
 const summit = process.argv[2] === "--summit";
 const sun = process.argv[2] === "--sun";
 const requested = process.argv.slice(
-  river || terrain || stages || trails || sun || snow || summit ? 3 : 2,
+  river || terrain || stages || trails || sun || snow || summit || airship
+    ? 3
+    : 2,
 );
 const runs = replayInputs(requested);
 for (const [id, entry] of runs) {
@@ -34,6 +38,10 @@ for (const [id, entry] of runs) {
     entry.task.class === "3D worlds" && !entry.task.asset,
     "Select a 3D world without an external input",
   );
+  if (airship) {
+    entry.airshipControls = airshipPlan(id);
+    assert(entry.airshipControls, "No airship controls for " + id);
+  }
   if (summit) {
     entry.summitControls = summitPlan(id);
     assert(entry.summitControls, "No summit controls for " + id);
@@ -76,6 +84,7 @@ function observe() {
         if (!this.getRenderTarget() && camera?.isPerspectiveCamera) {
           window.__renderfolioShadows = this.shadowMap.enabled;
           window.__renderfolioScene = scene;
+          window.__renderfolioCamera = camera;
           window.__renderfolioPose = {
             position: camera.getWorldPosition(new THREE.Vector3()).toArray(),
             rotation: camera
@@ -102,6 +111,7 @@ async function exercise(
     terrainControls,
     snowControls,
     summitControls,
+    airshipControls,
   },
 ) {
   const lens = shaderCamera(run.id);
@@ -146,6 +156,7 @@ async function exercise(
         window.__renderfolioShaderPose?.() || window.__renderfolioPose || null,
     );
   await page.waitForTimeout(plan ? 1600 : 1200);
+  if (airshipControls) return exerciseAirship(page, view, airshipControls);
   if (summitControls) return exerciseSummit(page, view, summitControls);
   if (riverControls) return exerciseRiver(page, view, riverControls);
   if (terrainControls) return exerciseTerrain(page, view, terrainControls);
@@ -208,7 +219,8 @@ try {
       await page.close();
     }
     if (errors.length) {
-      if (summit) result.summit = "inconclusive";
+      if (airship) result.airship = "inconclusive";
+      else if (summit) result.summit = "inconclusive";
       else if (river) result.river = "inconclusive";
       else if (terrain) result.terrain = "inconclusive";
       else if (snow) result.snow = "inconclusive";

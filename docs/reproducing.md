@@ -143,6 +143,20 @@ node scripts/world-navigation.mjs --river 296/sol/01
 
 Each line of JSON gives the route labels, progress, camera depth and number of frames at each stop. To confirm the pause, progress must hold steady for at least five frames. The upstream check requires the camera and progress marker to reverse together. The trace covers the trip from departure to the estuary and ends before Home. It requires one scene, at least 300 samples and a travel distance above 90% of the river’s axial extent. Each camera step must stay below 1% of that extent and each change of direction below 15 degrees. The thresholds flag large cuts in this replay. They do not measure frame rate or certify smoothness on other devices.
 
+### Find the airship from the square
+
+Use [Airship Arrival](benchmark-batch-293-296-2026-12-29.md#airship-arrival) to check whether a flight, a landing and a walk through the streets connect to the same airship. The replay sends ordinary controls and observes the Three.js camera and scene in the local test player.
+
+```sh
+node --test scripts/test-airship-route.mjs
+node scripts/world-navigation.mjs --airship 293
+node scripts/world-navigation.mjs --airship 293/terra/01
+```
+
+The flight must move the camera over ten scene units at a height above 20. The dock drops the camera more than 12 units to a height below five. The walk must cover over five units, end within ten horizontal units of the square center and display the submitted square or ashore label. Home should bring the camera within 0.75 units of its starting point.
+
+The replay identifies the ship by its opening position and checks the same group at the mooring, in the square and after turning. It aims the camera within 0.1 normalized device units of the center of the frame. For each point on a 32 × 18 grid across the view, a ray counts toward the ship only if the closest opaque mesh inside the camera’s clipping planes belongs to that group. This estimate excludes the interface, lines and translucent effects. Walking speed, the precise stopping position and camera motion can change the count. Review the linked screenshots for composition.
+
 ### Replay the summit climb
 
 [Summit Path](benchmark-batch-289-292-2026-12-29.md#summit-path) asks for a river crossing, switchbacks, a summit shrine and a look back down the mountain. Replay all published first-iteration walks or select one model.
