@@ -1,0 +1,80 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "258",
+  "started": "2026-12-29T00:13:58.197447+00:00",
+  "promptHash": "01ede3a620e05a1e291ba0e6db0d05b3b41cf4b306af3d4b0f893445e7a6714c",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 5,
+  "hostCores": 18,
+  "hostLoad1": 52.48,
+  "diskStartReserveGiB": 6.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 52.96,
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.03,
+  "wallSeconds": 300.03,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 12,
+  "partialUsage": true,
+  "input": 297613,
+  "output": 10158,
+  "cached": 272478,
+  "reasoning": 1176,
+  "total": 307771,
+  "calls": 12,
+  "cost": 0.7163912,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "258/astra/01",
+  "iteration": 1,
+  "bytes": 19475,
+  "lines": 257,
+  "sha256": "88df303f43a8d9b05a6d367ab563cda7b8040c1540615306e8e64b5739c4c9d8",
+  "test": {
+    "frames": 169,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 233,
+    "triangles": 294571,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1476,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Scene groups move before navigation",
+        "status": "passed",
+        "testedAt": "2026-12-29T00:22:02.809Z"
+      },
+      {
+        "name": "Directional light moves over time",
+        "status": "passed",
+        "testedAt": "2026-12-29T00:22:02.809Z"
+      },
+      {
+        "name": "Pause and resume sunlight",
+        "status": "passed",
+        "testedAt": "2026-12-29T00:22:02.809Z"
+      },
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T00:22:02.809Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T00:22:02.809Z"
+      }
+    ]
+  },
+  "savedSeconds": 298.93,
+  "estimate": "2026-12-25",
+  "attempt": 2
+}

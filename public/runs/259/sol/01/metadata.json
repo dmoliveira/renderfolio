@@ -1,0 +1,74 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "259",
+  "started": "2026-12-29T00:13:58.206925+00:00",
+  "promptHash": "555b3d88d6a3584ac04eec027bf4e299be762cb894544f24bf097e34bde9a71e",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 5,
+  "hostCores": 18,
+  "hostLoad1": 52.48,
+  "diskStartReserveGiB": 6.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 52.96,
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.03,
+  "wallSeconds": 300.02,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 23,
+  "partialUsage": true,
+  "input": 641344,
+  "output": 10661,
+  "cached": 604000,
+  "reasoning": 1144,
+  "total": 652005,
+  "calls": 34,
+  "cost": 0.241698,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "259/sol/01",
+  "iteration": 1,
+  "bytes": 17510,
+  "lines": 431,
+  "sha256": "704c8e9a462d377ebb5ea50d333b1067853145c6bbf46eb4373e47f5eff2013e",
+  "test": {
+    "frames": 172,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 488,
+    "triangles": 194708,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1035,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Scene groups move before navigation",
+        "status": "passed",
+        "testedAt": "2026-12-29T01:06:19.116Z"
+      },
+      {
+        "name": "Drag navigation",
+        "status": "passed",
+        "testedAt": "2026-12-29T01:06:19.116Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T01:06:19.116Z"
+      },
+      {
+        "name": "A moving group rises and returns to its resting position",
+        "status": "passed",
+        "testedAt": "2026-12-29T01:10:25.455Z"
+      }
+    ]
+  },
+  "savedSeconds": 251.21,
+  "estimate": "2026-12-25"
+}

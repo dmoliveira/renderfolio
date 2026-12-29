@@ -1,0 +1,71 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "260",
+  "started": "2026-12-29T00:18:58.405471+00:00",
+  "promptHash": "b41481fc96b3b3489b43e88e3a66e9da3ad4a181d3d1a9b142fa36644af249d3",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 5,
+  "hostCores": 18,
+  "hostLoad1": 39.38,
+  "diskStartReserveGiB": 6.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 64.97,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 64.97 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.01,
+  "wallSeconds": 300.02,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 18,
+  "partialUsage": true,
+  "input": 437918,
+  "output": 8439,
+  "cached": 414182,
+  "reasoning": 928,
+  "total": 446357,
+  "calls": 16,
+  "cost": 0.6931208,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "260/astra/01",
+  "iteration": 1,
+  "bytes": 13314,
+  "lines": 144,
+  "sha256": "dcf46c96634a33d51abd0b06f915f75aa240f84f09e1ec46506951223d2cfe60",
+  "test": {
+    "frames": 170,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 9,
+    "triangles": 346358,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1243,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T01:08:25.779Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T01:08:25.779Z"
+      },
+      {
+        "name": "Walking forward reduces distance to the spring",
+        "status": "passed",
+        "testedAt": "2026-12-29T01:12:31.437Z"
+      }
+    ]
+  },
+  "savedSeconds": 232.26,
+  "estimate": "2026-12-25"
+}

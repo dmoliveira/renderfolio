@@ -1,0 +1,72 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "259",
+  "started": "2026-12-29T00:13:58.203904+00:00",
+  "promptHash": "555b3d88d6a3584ac04eec027bf4e299be762cb894544f24bf097e34bde9a71e",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 5,
+  "hostCores": 18,
+  "hostLoad1": 52.48,
+  "diskStartReserveGiB": 6.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 52.96,
+  "limitSeconds": 300,
+  "seconds": 133.89,
+  "wallSeconds": 133.89,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 7,
+  "input": 168765,
+  "output": 5845,
+  "cached": 148949,
+  "reasoning": 715,
+  "total": 174610,
+  "calls": 6,
+  "cost": 0.05648845,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "259/terra/01",
+  "iteration": 1,
+  "bytes": 12008,
+  "lines": 47,
+  "sha256": "3f1f6f6b3382c71d766492adfb8fb5021a9b2bf8f1ad1b7ad54c147407251698",
+  "test": {
+    "frames": 170,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 1113,
+    "triangles": 38054,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 354,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Scene groups move before navigation",
+        "status": "passed",
+        "testedAt": "2026-12-29T01:05:53.218Z"
+      },
+      {
+        "name": "Drag navigation",
+        "status": "passed",
+        "testedAt": "2026-12-29T01:05:53.218Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T01:05:53.218Z"
+      },
+      {
+        "name": "A moving group rises and returns to its resting position",
+        "status": "passed",
+        "testedAt": "2026-12-29T01:09:50.641Z"
+      }
+    ]
+  },
+  "savedSeconds": 129.81,
+  "estimate": "2026-12-25"
+}

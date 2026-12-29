@@ -1,0 +1,74 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "259",
+  "started": "2026-12-29T00:13:58.225721+00:00",
+  "promptHash": "555b3d88d6a3584ac04eec027bf4e299be762cb894544f24bf097e34bde9a71e",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 5,
+  "hostCores": 18,
+  "hostLoad1": 52.48,
+  "diskStartReserveGiB": 6.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 52.96,
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.03,
+  "wallSeconds": 300.03,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 18,
+  "partialUsage": true,
+  "input": 456626,
+  "output": 8373,
+  "cached": 436320,
+  "reasoning": 1087,
+  "total": 464999,
+  "calls": 17,
+  "cost": 0.671896,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "259/astra/01",
+  "iteration": 1,
+  "bytes": 12568,
+  "lines": 99,
+  "sha256": "938cef531fa2b83ead8da0d6ac6fcb05a15914b97be0b074d18ff2dcd323ab2c",
+  "test": {
+    "frames": 167,
+    "fps": 58.9,
+    "minFps": 15,
+    "draws": 73,
+    "triangles": 198532,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 926,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Scene groups move before navigation",
+        "status": "passed",
+        "testedAt": "2026-12-29T00:22:39.986Z"
+      },
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T00:22:39.986Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T00:22:39.986Z"
+      },
+      {
+        "name": "Flight leaves and returns to the same perch",
+        "status": "passed",
+        "testedAt": "2026-12-29T01:19:05.320Z"
+      }
+    ]
+  },
+  "savedSeconds": 281.01,
+  "estimate": "2026-12-25"
+}

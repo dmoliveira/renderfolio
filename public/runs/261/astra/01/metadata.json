@@ -1,0 +1,76 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "261",
+  "started": "2026-12-29T00:29:39.304236+00:00",
+  "promptHash": "bb538027493c5d714a0bed49a76680065bda01ad3c899b40a1b406f3193d1c33",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 52.82,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 311.41,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 311.41 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.08,
+  "wallSeconds": 300.15,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 7,
+  "partialUsage": true,
+  "input": 152486,
+  "output": 6731,
+  "cached": 126919,
+  "reasoning": 556,
+  "total": 159217,
+  "calls": 6,
+  "cost": 0.5245436,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "261/astra/01",
+  "iteration": 1,
+  "bytes": 12869,
+  "lines": 78,
+  "sha256": "75f76b4ebb9df843464d288d943998a89000195cdccdfc5c4a45eb81383c3a94",
+  "test": {
+    "frames": 169,
+    "fps": 57,
+    "minFps": 6,
+    "draws": 11,
+    "triangles": 366315,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 906,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T01:13:38.271Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T01:13:38.271Z"
+      },
+      {
+        "name": "Recovery stage changes the forest at a fixed viewpoint",
+        "status": "passed",
+        "testedAt": "2026-12-29T01:16:15.424Z"
+      },
+      {
+        "name": "Visible mesh count changes and resets at the same camera pose",
+        "status": "passed",
+        "testedAt": "2026-12-29T01:16:15.424Z"
+      }
+    ]
+  },
+  "savedSeconds": 235.94,
+  "estimate": "2026-12-25"
+}
