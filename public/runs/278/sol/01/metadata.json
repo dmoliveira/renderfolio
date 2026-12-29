@@ -1,0 +1,82 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "278",
+  "started": "2026-12-29T06:12:30.104491+00:00",
+  "promptHash": "7f729c5746a7764d63d1e4d0f54f2eed3359199da5f8689687a7bc5e3c6aaa2b",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 66.33,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 75.52,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 75.52 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.05,
+  "wallSeconds": 299.97,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 22,
+  "partialUsage": true,
+  "input": 644009,
+  "output": 11220,
+  "cached": 618469,
+  "reasoning": 1391,
+  "total": 655229,
+  "calls": 37,
+  "cost": 0.2251269,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "278/sol/01",
+  "iteration": 1,
+  "bytes": 17178,
+  "lines": 378,
+  "sha256": "7b0a4866ec51533c59afd5cebbdd7ad927416ffc693e22c097f0ca113785d402",
+  "test": {
+    "frames": 173,
+    "fps": 59.3,
+    "minFps": 20,
+    "draws": 1,
+    "triangles": 2,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1609,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:22:11.524470+00:00"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:22:11.524470+00:00"
+      },
+      {
+        "name": "Dawn advances without moving the camera",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:23:08.907Z"
+      },
+      {
+        "name": "Illumination changes on the ice below the horizon",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:23:08.907Z"
+      },
+      {
+        "name": "Ice and trapped bubble textures use distinct samplers",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:23:08.907Z"
+      }
+    ]
+  },
+  "savedSeconds": 299.72,
+  "estimate": "2026-12-25"
+}

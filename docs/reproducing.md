@@ -89,14 +89,17 @@ After installing the dependencies and Playwright Chromium, run these commands fr
 
 ```sh
 node scripts/vendor.mjs
-node --test scripts/test-camera-pose.mjs
+node --test scripts/test-camera-pose.mjs scripts/test-shader-camera.mjs
+node scripts/world-navigation.mjs 273/luna/01 278/sol/01 278/astra/01
 node scripts/world-navigation.mjs 259
 node scripts/world-navigation.mjs 258/astra/01 260/sol/01
 ```
 
 A prompt ID tests the published first iterations. A run ID selects one model and iteration. The command verifies source and engine digests, opens each scene in a network-blocked 960 × 540 frame and prints one JSON record per result. It uses the archived files and consumes no model quota. It leaves the submission and gallery untouched.
 
-The probe measures the rendered Three.js perspective camera in world coordinates. It samples idle drift, holds **W** for 750 ms and tries a drag if needed. After a drag it allows two seconds for momentum to settle. It then looks for a Home or reset-view button and compares both position and orientation with the opening view. Distances use each scene's own units and angles use radians. Keep these measurements within each scene.
+The probe measures the rendered Three.js perspective camera in world coordinates. For the first Luna mountain-shadow run and the Sol and Astra frozen-lake runs, it reads the eye and viewing direction from the WebGL program that draws the world. These three pages steer the rays in a shader. The observer runs only during local replay and leaves the archived HTML unchanged.
+
+The navigation check uses the same thresholds for either camera source. It samples idle drift, holds **W** for 750 ms and tries a drag if needed. After a drag it allows two seconds for momentum to settle. It then looks for a Home or reset-view button and compares both position and orientation with the opening view. Distances use each scene's own units and angles use radians. Keep these measurements within each scene.
 
 An unrecognized camera, continuous camera motion, an unusual input or an unavailable button can produce an inconclusive check. Inspect that run manually. A passing return check does not establish a clear line of sight, collision handling or correct simulation behavior. The probe supports worlds without separate input assets. It is independent of benchmark capture and timing.
 

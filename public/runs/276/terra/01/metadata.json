@@ -1,0 +1,85 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "276",
+  "started": "2026-12-29T06:01:55.630291+00:00",
+  "promptHash": "aeefc54a4dee7e6784e805fc69a76b8c9433e8b816008dc9376dfd0fa1702c1b",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 378.67,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 378.67,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 378.67 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "limitSeconds": 300,
+  "seconds": 185.91,
+  "wallSeconds": 185.91,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 6,
+  "input": 143099,
+  "output": 5636,
+  "cached": 124029,
+  "reasoning": 696,
+  "total": 148735,
+  "calls": 5,
+  "cost": 0.05345145,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "276/terra/01",
+  "iteration": 1,
+  "bytes": 13501,
+  "lines": 51,
+  "sha256": "6beb7801994e3ccff3c5e6bc8d7d0c5dd69258e2e471259c4ca9d349b79723e1",
+  "test": {
+    "frames": 172,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 1808,
+    "triangles": 47756,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 404,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:12:50.523Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:12:50.523Z"
+      },
+      {
+        "name": "Descend reaches below the center of the mist layer",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:13:33.130Z"
+      },
+      {
+        "name": "Rising crosses the mist and changes the view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:13:33.130Z"
+      },
+      {
+        "name": "Drag points the camera down from above the canopy",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:13:33.130Z"
+      },
+      {
+        "name": "Home restores altitude and view direction",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:13:33.130Z"
+      }
+    ]
+  },
+  "savedSeconds": 130.55,
+  "estimate": "2026-12-25"
+}

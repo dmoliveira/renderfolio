@@ -1,0 +1,85 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "277",
+  "started": "2026-12-29T06:07:24.323983+00:00",
+  "promptHash": "0f07526b9f435b1b9eed4dccad7306f6f6d122e73a7558c7d451bf6666d193df",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 111.51,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 145.52,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 145.52 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "limitSeconds": 300,
+  "seconds": 299.82,
+  "wallSeconds": 299.82,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 14,
+  "input": 484935,
+  "output": 10240,
+  "cached": 440548,
+  "reasoning": 1635,
+  "total": 495175,
+  "calls": 13,
+  "cost": 0.1176144,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "277/terra/01",
+  "iteration": 1,
+  "bytes": 17268,
+  "lines": 68,
+  "sha256": "636347e5b817519402292c540ed70bdf4e86fee14fa2a73221b97ab472851516",
+  "test": {
+    "frames": 171,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 1250,
+    "triangles": 39187,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1108,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:15:02.382Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:15:02.382Z"
+      },
+      {
+        "name": "Lantern groups illuminate in stages",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:20:30.680Z"
+      },
+      {
+        "name": "Lighting changes at a fixed camera position",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:20:30.680Z"
+      },
+      {
+        "name": "Replay restarts the procession",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:20:30.680Z"
+      },
+      {
+        "name": "Point lights and pavement highlights follow the procession",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:20:30.680Z"
+      }
+    ]
+  },
+  "savedSeconds": 291.27,
+  "estimate": "2026-12-25"
+}

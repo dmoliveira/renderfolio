@@ -5,6 +5,11 @@ import { browserArgs } from "./browser-args.mjs";
 import { trailPlan, exerciseTrail } from "./canopy-routes.mjs";
 import { snowPlan, exerciseSnow } from "./snowfall.mjs";
 import { exerciseDaylight } from "./daylight.mjs";
+import {
+  shaderCamera,
+  shaderPose,
+  watchShaderCamera,
+} from "./shader-camera.mjs";
 import { assess } from "./camera-pose.mjs";
 import { stagePlan, exerciseStages } from "./world-stages.mjs";
 import { frame } from "../src/frame.js";
@@ -64,7 +69,20 @@ function observe() {
   THREE = { ...THREE, WebGLRenderer: ObservedRenderer };
 }
 
-async function exercise(page, { source, task, plan, trail, snowControls }) {
+async function exercise(
+  page,
+  { run, source, task, plan, trail, snowControls },
+) {
+  const lens = shaderCamera(run.id);
+  const observer = lens
+    ? "(" +
+      watchShaderCamera.toString() +
+      ")(" +
+      JSON.stringify(lens) +
+      "," +
+      shaderPose.toString() +
+      ");"
+    : "(" + observe.toString() + ")();";
   await page.route("**/*", (r) => r.abort());
   await page.setContent(
     '<style>*{margin:0;border:0}</style><iframe sandbox="allow-scripts" width="960" height="540"></iframe>',
@@ -76,17 +94,26 @@ async function exercise(page, { source, task, plan, trail, snowControls }) {
     },
     frame(
       source,
-      engine + "\n;(" + observe.toString() + ")();",
+      engine + "\n;" + observer,
       Boolean(task.controls || task.game),
     ),
   );
   const view = page.frames()[1];
   await view
-    .waitForFunction(() => Boolean(window.__renderfolioPose), null, {
-      timeout: 12000,
-    })
+    .waitForFunction(
+      () =>
+        Boolean(window.__renderfolioShaderPose?.() || window.__renderfolioPose),
+      null,
+      {
+        timeout: 12000,
+      },
+    )
     .catch(() => {});
-  const pose = () => view.evaluate(() => window.__renderfolioPose || null);
+  const pose = () =>
+    view.evaluate(
+      () =>
+        window.__renderfolioShaderPose?.() || window.__renderfolioPose || null,
+    );
   await page.waitForTimeout(plan ? 1600 : 1200);
   if (snowControls) return exerciseSnow(page, view, snowControls);
   if (sun) return exerciseDaylight(page, view);
@@ -94,7 +121,7 @@ async function exercise(page, { source, task, plan, trail, snowControls }) {
   if (plan) return exerciseStages(page, view, plan);
   const samples = { opening: await pose() };
   if (!samples.opening)
-    return { ...assess(samples), reason: "No perspective camera observed" };
+    return { ...assess(samples), reason: "No supported camera observed" };
   await page.waitForTimeout(800);
   samples.still = await pose();
   await el.focus();

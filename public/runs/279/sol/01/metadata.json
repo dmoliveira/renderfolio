@@ -1,0 +1,82 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "279",
+  "started": "2026-12-29T06:18:49.523084+00:00",
+  "promptHash": "505e2e517c675abe222bba67e644fd34ef6bd3f7cf60a9e822ada641eac254d0",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 27.34,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 33.56,
+  "limitSeconds": 300,
+  "seconds": 298.56,
+  "wallSeconds": 298.56,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 16,
+  "input": 448612,
+  "output": 12375,
+  "cached": 422866,
+  "reasoning": 867,
+  "total": 460987,
+  "calls": 32,
+  "cost": 0.2175286,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "279/sol/01",
+  "iteration": 1,
+  "bytes": 19048,
+  "lines": 472,
+  "sha256": "0f4fbbc03c2471e6f485ca813a97f5b5501780e91bc962bcaa0cb265aeaa8ebe",
+  "test": {
+    "frames": 165,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 5,
+    "triangles": 647838,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 801,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:24:48.760Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:24:48.760Z"
+      },
+      {
+        "name": "Cloud ceiling lowers over a stationary view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:25:55.389Z"
+      },
+      {
+        "name": "The mountain view changes as the ceiling lowers",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:25:55.389Z"
+      },
+      {
+        "name": "Descend crosses the top of the mist",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:25:55.389Z"
+      },
+      {
+        "name": "Home after descent restores the viewpoint",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:25:55.389Z"
+      }
+    ]
+  },
+  "savedSeconds": 284.22,
+  "estimate": "2026-12-25"
+}

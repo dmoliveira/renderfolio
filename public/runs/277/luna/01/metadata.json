@@ -1,0 +1,92 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "277",
+  "started": "2026-12-29T06:07:24.306944+00:00",
+  "promptHash": "0f07526b9f435b1b9eed4dccad7306f6f6d122e73a7558c7d451bf6666d193df",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 111.51,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 145.52,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 145.52 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.04,
+  "wallSeconds": 300.05,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 7,
+  "partialUsage": true,
+  "input": 140193,
+  "output": 13531,
+  "cached": 112315,
+  "reasoning": 1963,
+  "total": 153724,
+  "calls": 5,
+  "cost": 0.01067645,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "277/luna/01",
+  "iteration": 1,
+  "bytes": 30515,
+  "lines": 405,
+  "sha256": "fe160711dd6d4fe04878da0b0bf0004569ca5e330cdf688086d6b3fd4461f957",
+  "test": {
+    "frames": 172,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 179,
+    "triangles": 287628,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1821,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:14:56.070Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:14:56.070Z"
+      },
+      {
+        "name": "Lantern groups illuminate in stages",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:19:57.890Z"
+      },
+      {
+        "name": "Lighting changes at a fixed camera position",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:19:57.890Z"
+      },
+      {
+        "name": "Replay restarts the procession",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:19:57.890Z"
+      },
+      {
+        "name": "Pavement reflections and stall patterns illuminate in all nine sections",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:19:57.890Z"
+      },
+      {
+        "name": "Pause holds the lighting sequence and resume advances it",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:19:57.890Z"
+      }
+    ]
+  },
+  "savedSeconds": 276.82,
+  "estimate": "2026-12-25"
+}

@@ -1,0 +1,87 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "276",
+  "started": "2026-12-29T06:01:55.615990+00:00",
+  "promptHash": "aeefc54a4dee7e6784e805fc69a76b8c9433e8b816008dc9376dfd0fa1702c1b",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 378.67,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 378.67,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 378.67 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.04,
+  "wallSeconds": 300.05,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 13,
+  "partialUsage": true,
+  "input": 316180,
+  "output": 6553,
+  "cached": 300579,
+  "reasoning": 1016,
+  "total": 322733,
+  "calls": 21,
+  "cost": 0.1267899,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "276/sol/01",
+  "iteration": 1,
+  "bytes": 11193,
+  "lines": 259,
+  "sha256": "552f133be76b42ff7a99ecbc4d05e86c92ea8b0c8e70352c728f2f404e4c4e93",
+  "test": {
+    "frames": 167,
+    "fps": 58.9,
+    "minFps": 15,
+    "draws": 11,
+    "triangles": 690024,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1301,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:12:59.011Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:12:59.011Z"
+      },
+      {
+        "name": "Descend reaches below the center of the mist layer",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:15:30.742Z"
+      },
+      {
+        "name": "Rising crosses the mist and changes the view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:15:30.742Z"
+      },
+      {
+        "name": "Drag points the camera down from above the canopy",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:15:30.742Z"
+      },
+      {
+        "name": "Home restores altitude and view direction",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:15:30.742Z"
+      }
+    ]
+  },
+  "savedSeconds": 289.39,
+  "estimate": "2026-12-25"
+}

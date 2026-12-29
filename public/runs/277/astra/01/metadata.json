@@ -1,0 +1,92 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "277",
+  "started": "2026-12-29T06:07:24.341050+00:00",
+  "promptHash": "0f07526b9f435b1b9eed4dccad7306f6f6d122e73a7558c7d451bf6666d193df",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 111.51,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 145.52,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 145.52 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.02,
+  "wallSeconds": 300.03,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 9,
+  "partialUsage": true,
+  "input": 232245,
+  "output": 9891,
+  "cached": 202991,
+  "reasoning": 661,
+  "total": 242136,
+  "calls": 9,
+  "cost": 0.7108684,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "277/astra/01",
+  "iteration": 1,
+  "bytes": 20008,
+  "lines": 345,
+  "sha256": "eac08fa0700be0aad37b15156f4e2b75aabc75589b7867be46d6751b25f853b4",
+  "test": {
+    "frames": 171,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 15,
+    "triangles": 1385494,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1128,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:15:14.819Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:15:14.819Z"
+      },
+      {
+        "name": "Lantern groups illuminate in stages",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:21:13.005Z"
+      },
+      {
+        "name": "Lighting changes at a fixed camera position",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:21:13.005Z"
+      },
+      {
+        "name": "Replay restarts the procession",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:21:13.005Z"
+      },
+      {
+        "name": "Lantern and floor shaders share a clock and a reflection texture is bound",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:21:13.005Z"
+      },
+      {
+        "name": "Pause holds the lighting sequence and resume advances it",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:21:13.005Z"
+      }
+    ]
+  },
+  "savedSeconds": 297.79,
+  "estimate": "2026-12-25"
+}

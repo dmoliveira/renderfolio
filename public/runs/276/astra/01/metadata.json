@@ -1,0 +1,87 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "276",
+  "started": "2026-12-29T06:01:55.575372+00:00",
+  "promptHash": "aeefc54a4dee7e6784e805fc69a76b8c9433e8b816008dc9376dfd0fa1702c1b",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 378.67,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 378.67,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 378.67 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.04,
+  "wallSeconds": 300.04,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 8,
+  "partialUsage": true,
+  "input": 178012,
+  "output": 7710,
+  "cached": 160255,
+  "reasoning": 790,
+  "total": 185722,
+  "calls": 8,
+  "cost": 0.514558,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "276/astra/01",
+  "iteration": 1,
+  "bytes": 14575,
+  "lines": 210,
+  "sha256": "a2b62e4dde70ee80972ec1a7c368783230372252d4c3571723776b5024644b58",
+  "test": {
+    "frames": 170,
+    "fps": 59.7,
+    "minFps": 29.9,
+    "draws": 102,
+    "triangles": 356474,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1164,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:13:07.404Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:13:07.404Z"
+      },
+      {
+        "name": "Descend reaches below the center of the mist layer",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:13:59.175Z"
+      },
+      {
+        "name": "Rising crosses the mist and changes the view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:13:59.175Z"
+      },
+      {
+        "name": "Drag points the camera down from above the canopy",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:13:59.175Z"
+      },
+      {
+        "name": "Home restores altitude and view direction",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:13:59.175Z"
+      }
+    ]
+  },
+  "savedSeconds": 287.88,
+  "estimate": "2026-12-25"
+}

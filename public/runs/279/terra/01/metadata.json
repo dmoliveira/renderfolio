@@ -1,0 +1,82 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "279",
+  "started": "2026-12-29T06:18:49.527016+00:00",
+  "promptHash": "505e2e517c675abe222bba67e644fd34ef6bd3f7cf60a9e822ada641eac254d0",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 27.34,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 33.56,
+  "limitSeconds": 300,
+  "seconds": 216.17,
+  "wallSeconds": 216.17,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 10,
+  "input": 302170,
+  "output": 9435,
+  "cached": 262880,
+  "reasoning": 2231,
+  "total": 311605,
+  "calls": 9,
+  "cost": 0.099609,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "279/terra/01",
+  "iteration": 1,
+  "bytes": 14997,
+  "lines": 47,
+  "sha256": "eff2b26278f620dc2cfc739194a2d8ccdfc83fd7247a7c1e593bcbbd8deed78b",
+  "test": {
+    "frames": 164,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 455,
+    "triangles": 87450,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 305,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:24:42.793Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:24:42.793Z"
+      },
+      {
+        "name": "Cloud ceiling lowers over a stationary view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:26:25.572Z"
+      },
+      {
+        "name": "The mountain view changes as the ceiling lowers",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:26:25.572Z"
+      },
+      {
+        "name": "Descend crosses the top of the mist",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:26:25.572Z"
+      },
+      {
+        "name": "Home after descent restores the viewpoint",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:26:25.572Z"
+      }
+    ]
+  },
+  "savedSeconds": 206.15,
+  "estimate": "2026-12-25"
+}
