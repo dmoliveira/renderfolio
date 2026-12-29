@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "283",
+  "started": "2026-12-29T06:29:49.837497+00:00",
+  "promptHash": "a2ecb01675a7894f9a107aa5fafebca654b32b58eb61032d4751b33c440e9067",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 51.88,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 60.22,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 60.22 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.02,
+  "wallSeconds": 300.02,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 18,
+  "partialUsage": true,
+  "input": 447762,
+  "output": 13878,
+  "cached": 399549,
+  "reasoning": 3081,
+  "total": 461640,
+  "calls": 14,
+  "cost": 0.01575579,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "283/luna/01",
+  "iteration": 1,
+  "bytes": 26460,
+  "lines": 364,
+  "sha256": "18e5b193c2d4ca6e61cae4b0d55c655f7712a71c02fb75675655e2935745dbe0",
+  "test": {
+    "frames": 169,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 736,
+    "triangles": 246906,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 580,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:37:34.043Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:37:34.043Z"
+      },
+      {
+        "name": "Water surface and gauge rise together in two steps",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:38:45.902Z"
+      },
+      {
+        "name": "High water crosses the low path at the sampled section",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:38:45.902Z"
+      },
+      {
+        "name": "Raised route surface stays above maximum water at the sample",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:38:45.902Z"
+      },
+      {
+        "name": "Returning the slider restores the original water and gauge",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:38:45.902Z"
+      }
+    ]
+  },
+  "savedSeconds": 298.13,
+  "estimate": "2026-12-25"
+}

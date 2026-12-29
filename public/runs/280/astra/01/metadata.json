@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "280",
+  "started": "2026-12-29T06:22:25.711241+00:00",
+  "promptHash": "71b7a6e4401644b1823626a545615f0a7237e295e6e615565a5f036166b061f2",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 8.55,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 77.77,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 77.77 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.05,
+  "wallSeconds": 300.05,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 9,
+  "partialUsage": true,
+  "input": 175545,
+  "output": 10668,
+  "cached": 161654,
+  "reasoning": 859,
+  "total": 186213,
+  "calls": 8,
+  "cost": 0.6025096,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "280/astra/01",
+  "iteration": 1,
+  "bytes": 21499,
+  "lines": 143,
+  "sha256": "b2f3d2ef119de271b7b6d0c0c4f34cdbfb4464201d5ed6d548440d37d777cdeb",
+  "test": {
+    "frames": 167,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 194,
+    "triangles": 112130,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 805,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:31:06.085Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:31:06.085Z"
+      },
+      {
+        "name": "Low water walk reaches the lighthouse along the causeway",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:32:43.085Z"
+      },
+      {
+        "name": "Rising water submerges the old path and changes the route",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:32:43.085Z"
+      },
+      {
+        "name": "High quay leads to the same landing above the water",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:32:43.085Z"
+      },
+      {
+        "name": "Home returns the walker to the starting pier",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:32:43.085Z"
+      }
+    ]
+  },
+  "savedSeconds": 283.86,
+  "estimate": "2026-12-25"
+}

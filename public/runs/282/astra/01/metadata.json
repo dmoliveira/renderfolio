@@ -1,0 +1,79 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "282",
+  "started": "2026-12-29T06:29:49.821572+00:00",
+  "promptHash": "d767f0c2160ae9d960240868fe8b5a09e0886580a0c43e786553ff4ce76313ec",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 51.88,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 60.22,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 60.22 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "limitSeconds": 300,
+  "seconds": 296.1,
+  "wallSeconds": 296.1,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 16,
+  "input": 321169,
+  "output": 10587,
+  "cached": 305286,
+  "reasoning": 1376,
+  "total": 331756,
+  "calls": 14,
+  "cost": 0.6726584,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "282/astra/01",
+  "iteration": 1,
+  "bytes": 14244,
+  "lines": 169,
+  "sha256": "1ee66df3fdac6da3b487f39dda01f25f7bc11a91abc96803121d259fe3c94ebb",
+  "test": {
+    "frames": 164,
+    "fps": 58.6,
+    "minFps": 12,
+    "draws": 2,
+    "triangles": 74200,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 607,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:37:27.853Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:37:27.853Z"
+      },
+      {
+        "name": "Change observer height and keep the tower near the center",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:38:15.175Z"
+      },
+      {
+        "name": "Dust changes the view at the same camera position",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:38:15.175Z"
+      },
+      {
+        "name": "Local contrast across the tower falls by at least half",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:38:15.175Z"
+      }
+    ]
+  },
+  "savedSeconds": 290.11,
+  "estimate": "2026-12-25"
+}

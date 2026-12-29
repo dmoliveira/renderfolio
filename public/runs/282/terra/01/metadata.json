@@ -1,0 +1,79 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "282",
+  "started": "2026-12-29T06:29:49.825187+00:00",
+  "promptHash": "d767f0c2160ae9d960240868fe8b5a09e0886580a0c43e786553ff4ce76313ec",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 51.88,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 60.22,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 60.22 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "limitSeconds": 300,
+  "seconds": 157.4,
+  "wallSeconds": 157.4,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 8,
+  "input": 206564,
+  "output": 6781,
+  "cached": 185573,
+  "reasoning": 1670,
+  "total": 213345,
+  "calls": 7,
+  "cost": 0.06417465,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "282/terra/01",
+  "iteration": 1,
+  "bytes": 12593,
+  "lines": 65,
+  "sha256": "bec07eb614ff34d0737bf05a3a50b50000db1b5d282c2ad52308ed72926a071a",
+  "test": {
+    "frames": 166,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 488,
+    "triangles": 92741,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 313,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Drag navigation",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:37:12.926Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:37:12.926Z"
+      },
+      {
+        "name": "Change observer height and keep the tower near the center",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:38:20.723Z"
+      },
+      {
+        "name": "Dust changes the view at the same camera position",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:38:20.723Z"
+      },
+      {
+        "name": "Local contrast across the tower falls by at least half",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:38:20.723Z"
+      }
+    ]
+  },
+  "savedSeconds": 143.29,
+  "estimate": "2026-12-25"
+}

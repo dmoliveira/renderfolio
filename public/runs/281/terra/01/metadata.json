@@ -1,0 +1,84 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "281",
+  "started": "2026-12-29T06:23:49.655011+00:00",
+  "promptHash": "46bb337d56a02371d6702e9a72354ee90c1b52f1de891b4e15bd25f9028e6c17",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 16.34,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 87.48,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 87.48 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "limitSeconds": 300,
+  "seconds": 233.17,
+  "wallSeconds": 233.17,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 10,
+  "input": 236814,
+  "output": 8175,
+  "cached": 206844,
+  "reasoning": 1555,
+  "total": 244989,
+  "calls": 9,
+  "cost": 0.0811872,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "281/terra/01",
+  "iteration": 1,
+  "bytes": 14798,
+  "lines": 40,
+  "sha256": "cded971495b1a9aa72f1c6d824035ddaeb4279e3ecd23a375662c2367b6bf894",
+  "test": {
+    "frames": 172,
+    "fps": 59.7,
+    "minFps": 30,
+    "draws": 46,
+    "triangles": 176360,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 931,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:31:20.469Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:31:20.469Z"
+      },
+      {
+        "name": "Aurora changes in a fixed sky patch",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:35:21.443Z"
+      },
+      {
+        "name": "Snow lighting changes at the same stationary viewpoint",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:35:21.443Z"
+      },
+      {
+        "name": "Sky and snow materials advance on a shared clock",
+        "status": "passed",
+        "testedAt": "2026-12-29T06:35:21.443Z"
+      },
+      {
+        "name": "Small bright points remain visible as the sky changes",
+        "status": "inconclusive",
+        "testedAt": "2026-12-29T06:35:21.443Z"
+      }
+    ]
+  },
+  "savedSeconds": 227.27,
+  "estimate": "2026-12-25"
+}
