@@ -1,0 +1,71 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "266",
+  "started": "2026-12-29T02:43:12.623625+00:00",
+  "promptHash": "c803e96217d70452aae210ed7c3f590c4f9851a2c1012adef18ce14faa810b66",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 35.58,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 62.08,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 62.08 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.03,
+  "wallSeconds": 300.02,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 10,
+  "partialUsage": true,
+  "input": 203898,
+  "output": 13202,
+  "cached": 175746,
+  "reasoning": 2907,
+  "total": 217100,
+  "calls": 8,
+  "cost": 0.01117366,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "266/luna/01",
+  "iteration": 1,
+  "bytes": 27553,
+  "lines": 243,
+  "sha256": "2c8313dc8b2c306e110d79b751acb94fdd90b681d1236de2160807438fb43cf0",
+  "test": {
+    "frames": 173,
+    "fps": 59.7,
+    "minFps": 29.9,
+    "draws": 45,
+    "triangles": 197226,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 2250,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:50:53.335Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:50:53.335Z"
+      },
+      {
+        "name": "Crossing from the wave-facing edge to the lagoon changes the reef view",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:54:01.857Z"
+      }
+    ]
+  },
+  "savedSeconds": 266.21,
+  "estimate": "2026-12-25"
+}

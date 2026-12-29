@@ -1,0 +1,76 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "265",
+  "started": "2026-12-29T02:38:12.933455+00:00",
+  "promptHash": "a47d6033b7c035117a0a59b105492acdf5be8ebda8dc96e8cbd2d53041045110",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 46.83,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 65.96,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 65.96 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.02,
+  "wallSeconds": 300.02,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 15,
+  "partialUsage": true,
+  "input": 376664,
+  "output": 9272,
+  "cached": 350797,
+  "reasoning": 1012,
+  "total": 385936,
+  "calls": 14,
+  "cost": 0.7181348,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "265/astra/01",
+  "iteration": 1,
+  "bytes": 15905,
+  "lines": 177,
+  "sha256": "48ddf90c5257a710b47885fe02f261b5c54ee7a3af24f09062d93d95fc1cbb39",
+  "test": {
+    "frames": 169,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 74,
+    "triangles": 978689,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 902,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:45:03.020Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:45:03.020Z"
+      },
+      {
+        "name": "Moving uphill raises the displayed altitude",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:46:53.129Z"
+      },
+      {
+        "name": "Home restores the starting altitude",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:46:53.129Z"
+      }
+    ]
+  },
+  "savedSeconds": 261.21,
+  "estimate": "2026-12-25"
+}

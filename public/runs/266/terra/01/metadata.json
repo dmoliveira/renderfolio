@@ -1,0 +1,74 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "266",
+  "started": "2026-12-29T02:43:12.579187+00:00",
+  "promptHash": "c803e96217d70452aae210ed7c3f590c4f9851a2c1012adef18ce14faa810b66",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 35.58,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 62.08,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 62.08 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "limitSeconds": 300,
+  "seconds": 150.92,
+  "wallSeconds": 150.92,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 6,
+  "input": 124212,
+  "output": 5883,
+  "cached": 107181,
+  "reasoning": 740,
+  "total": 130095,
+  "calls": 5,
+  "cost": 0.05180505,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "266/terra/01",
+  "iteration": 1,
+  "bytes": 13276,
+  "lines": 49,
+  "sha256": "647d451e5f7d92aeed5ecf1712062412cdd085b72ae3741a64c211b497a5b2e2",
+  "test": {
+    "frames": 180,
+    "fps": 59.7,
+    "minFps": 29.9,
+    "draws": 3233,
+    "triangles": 255692,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1509,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Scene groups move before navigation",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:51:04.731Z"
+      },
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:51:04.731Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:51:04.731Z"
+      },
+      {
+        "name": "Crossing from the wave-facing edge to the lagoon changes the reef view",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:54:26.484Z"
+      }
+    ]
+  },
+  "savedSeconds": 113.29,
+  "estimate": "2026-12-25"
+}

@@ -1612,3 +1612,124 @@ dialog.split-view[open] {
 .tree .area-row:has([aria-pressed="true"]) .fold-area {
   color: var(--hi);
 }
+
+/* Keep the comparison image unobstructed. The detail sheet lists individual actions. */
+.check-notice {
+  flex: none;
+  color: var(--warning);
+}
+.check-notice.inconclusive {
+  color: var(--secondary);
+}
+.interaction-checks {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 14px 0;
+}
+.interaction-checks summary {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 12px 14px;
+  gap: 7px;
+  list-style: none;
+}
+.interaction-checks summary::-webkit-details-marker {
+  display: none;
+}
+.interaction-checks:not([open]) summary svg {
+  transform: rotate(-90deg);
+}
+.interaction-checks .check-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin-left: auto;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.interaction-checks ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 14px;
+}
+.interaction-checks li {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.interaction-checks li span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+.interaction-checks .passed {
+  color: var(--hi);
+}
+.interaction-checks .failed {
+  color: var(--warning);
+}
+.interaction-checks .inconclusive {
+  color: var(--secondary);
+}
+.interaction-checks small {
+  display: block;
+  color: var(--secondary);
+  padding: 5px 14px 13px;
+  line-height: 1.5;
+  font-size: 12px;
+}
+@media (max-width: 580px) {
+  .interaction-checks .check-summary {
+    margin: 0 0 0 22px;
+    flex-basis: 100%;
+  }
+  .interaction-checks li {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+}
+
+.run-alert {
+  position: absolute;
+  z-index: 2;
+  inset: 8px auto auto 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: max-content;
+  max-width: calc(100% - 12px);
+  gap: 3px 6px;
+  padding: 4px 5px 4px 10px;
+  border: 1px solid #ffca674f;
+  border-radius: 12px;
+  background: #151619f5;
+  color: #ffcc78;
+  box-shadow: 0 3px 16px #0003;
+  font-size: 12px;
+  font-weight: 600;
+}
+.run-alert button {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  min-height: 32px;
+  min-width: 32px;
+  background: transparent;
+  border: 0;
+  color: white;
+}
+.run-alert button:hover,
+.run-alert button:focus-visible {
+  background: #ffffff26;
+}

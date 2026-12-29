@@ -9,10 +9,14 @@ const reading = (value, setting = "0", position = [0, 0, 0]) => ({
 });
 const series = () => [reading(10), reading(80, "100"), reading(12)];
 test("Only registered first iterations have a plan", () => {
-  for (const prompt of ["261", "262", "263", "264"]) {
+  for (const prompt of ["261", "262", "263", "264", "266"]) {
     for (const model of ["luna", "terra", "sol", "astra"]) {
       const id = prompt + "/" + model + "/";
       const plan = stagePlan(id + "01");
+      if (id === "263/sol/") {
+        assert.equal(plan, null);
+        continue;
+      }
       assert.ok(plan.wait > 0 && (plan.range || plan.buttons.length === 2));
       assert.equal(stagePlan(id + "02"), null);
     }
@@ -106,4 +110,14 @@ test("Collapsed instances ignore translation and respect draw count", () => {
   } finally {
     delete globalThis.window;
   }
+});
+
+test("A reef crossing needs movement and a return near the original station", () => {
+  const plan = stagePlan("266/luna/01");
+  const samples = series();
+  assert.equal(assessStages(plan, samples).stages, "inconclusive");
+  samples[1].pose.position = [0, 0, 23];
+  assert.equal(assessStages(plan, samples).stages, "passed");
+  samples[2].pose.position = [0, 0, 3];
+  assert.equal(assessStages(plan, samples).stages, "inconclusive");
 });

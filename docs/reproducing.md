@@ -65,6 +65,24 @@ RENDERFOLIO_RESERVE_GIB=8 RENDERFOLIO_START_RESERVE_GIB=12 \
 
 To test a locally generated `index.html` without submitting it, place the file in a fresh directory called `work` inside an empty temporary folder. Run `node scripts/verify-run.mjs /path/to/temporary-folder 059` from this checkout. This writes a private preview and validation report into that temporary folder. The viewer injects the registered input and engine for the given prompt. Open the temporary folder only in a trusted local environment.
 
+### Replay startup and inspect checks
+
+Choose a result by its model name to see **Interaction checks**. A warning triangle marks a failed check. A question mark marks one the test could not resolve. These details stay hidden during a blind comparison. Some older results have only the original browser capture. A clean initial load cannot guarantee error-free playback on another device or a later visit.
+
+To check for intermittent script errors, install Playwright Chromium and run the following from the repository root.
+
+```sh
+node scripts/vendor.mjs
+node scripts/replay-starts.mjs 021
+node scripts/replay-starts.mjs 021/terra/01
+```
+
+The first command after setup replays every playable first iteration for [Dream Machine](https://dmoliveira.github.io/renderfolio/?prompt=021&grid=2%C3%972). The second selects Terra alone. Each submission gets eight fresh documents in a muted 960 × 540 Chromium frame, one at a time. The program checks the engine, prompt, source and any input file against the archive. It listens for uncaught script errors through 700 ms after each load. It prints one JSON line per submission and exits with status 1 if any start raises an error. It never writes results back to the archive. Browser timing can change the counts.
+
+On December 29, Luna, Sol and Astra each loaded cleanly eight times. Terra loaded cleanly five times. On starts 1, 3 and 7 its initial frame tried to read the name of a nonexistent scene. The animation uses the difference between the frame timestamp and an earlier call to `performance.now()`. When that difference is negative it can select a scene before the first one. The original successful capture remains in the archive alongside the failed repeat check. This measures startup reliability only.
+
+During live playback a script error inside an experiment offers **Restart** or dismissal. Restart affects just that frame. The gallery receives a generic notice from the affected frame and keeps the original script and its exception intact. The viewer does not upload an error message. To test the controls against a local production preview, run `node scripts/test-interaction-checks.mjs http://127.0.0.1:4173/` with the appropriate preview port.
+
 ### Recheck a 3D world's camera
 
 After installing the dependencies and Playwright Chromium, run these commands from the repository root.
@@ -84,17 +102,18 @@ An unrecognized camera, continuous camera motion, an unusual input or an unavail
 
 ### Replay a change in a 3D world
 
-The stage replay supports Windfall, Living Lanterns, Fruit Calendar and High Marsh. Select a prompt or an individual published first iteration. The command uses the same isolated viewer and source checks as the camera replay.
+The stage replay supports Windfall, Living Lanterns, Fruit Calendar, High Marsh and Reef Divide. Select a prompt or an individual published first iteration. The command uses the same isolated viewer and source checks as the camera replay.
 
 ```sh
 node --test scripts/test-world-stages.mjs
 node scripts/world-navigation.mjs --stages 261 262
 node scripts/world-navigation.mjs --stages 263/terra/01 264/astra/01
+node scripts/world-navigation.mjs --stages 266
 ```
 
-Each run selects the first setting, the second and then the first again. This moves between damaged and recovered forest, minimum and maximum light, bloom and harvest, or low and high tide. Each step waits 1.15 to 1.7 seconds. For a slider, `values` records its actual reading. For a pair of buttons, it records the selectors clicked.
+Each run selects the first setting, the second and then the first again. This moves between damaged and recovered forest, minimum and maximum light, bloom and harvest, low and high tide, or the reef edge and lagoon. Each step waits 1.15 to 1.7 seconds for a change in place or 2.5 to 5.7 seconds for a reef crossing. For a slider, `values` records its actual reading. For a pair of buttons, it records the selectors clicked.
 
-The replay crops the central 780 × 380 pixels of a 960 × 540 JPEG and samples it at 64 × 36. `change` is the mean absolute RGB difference between the first two images on a 0–255 scale. `restore` compares the first and last to estimate movement unrelated to the control. A clear change exceeds 2.5 and exceeds 1.35 times the return difference. The forest also requires the camera to stay within 0.05 world units and 0.05 radians. The cave must start above a luma of 1 and brighten by more than 1.5.
+The replay crops the central 780 × 380 pixels of a 960 × 540 JPEG and samples it at 64 × 36. `change` is the mean absolute RGB difference between the first two images on a 0–255 scale. `restore` compares the first and last to estimate movement unrelated to the control. A clear change exceeds 2.5 and exceeds 1.35 times the return difference. The forest also requires the camera to stay within 0.05 world units and 0.05 radians. The cave must start above a luma of 1 and brighten by more than 1.5. The reef camera must move over 1 world unit and return to within 0.5 units of its starting station.
 
 Small changes stay inconclusive. Review the view, visible mesh and instance counts, camera drift and luma together. For example, saplings near a distant log may affect only a few pixels. Some scenes hide blossoms by shrinking individual instances to a point. The separate `collapsedInstances` reading counts those zero-scale matrices and has no effect on the pass threshold. These measurements depend on the browser and the renderer. They cannot tell whether the intended species grew, a branch stayed in place or the shoreline is physically accurate.
 

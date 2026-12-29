@@ -64,6 +64,7 @@ export type Run = {
     captureMode?: string;
     checks?: {
       name: string;
+      startup?: { attempts: number; failures: number; errorHashes: string[] };
       status: "passed" | "failed" | "inconclusive";
       testedAt?: string;
     }[];

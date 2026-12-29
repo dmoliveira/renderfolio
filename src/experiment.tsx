@@ -1,4 +1,18 @@
+import { RotateCcw, X } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
+
+// Gallery only. A run may fail after its initial browser check. Never forward
+// exception text, hide the original error or change the submitted script.
+export const runtimeNotice = `
+;(() => {
+  const notify = () => {
+    removeEventListener("error", notify);
+    removeEventListener("unhandledrejection", notify);
+    parent.postMessage("renderfolio:runtime-error", "*");
+  };
+  addEventListener("error", notify);
+  addEventListener("unhandledrejection", notify);
+})();`;
 
 // Moving across attached DOM parents normally reloads an iframe. During the
 // same React commit, preserve a running experiment if the browser supports a
@@ -10,16 +24,19 @@ export function Experiment({
   viewer,
   game,
   fixed,
+  restart,
   load,
 }: {
   id: string;
   viewer: boolean;
   game: boolean;
   fixed: boolean;
+  restart: () => void;
   load: () => Promise<string>;
 }) {
   const slot = useRef<HTMLDivElement>(null);
   const [loading, setLoading] = useState(true);
+  const [issue, showIssue] = useState(false);
   const fetchHTML = useRef(load);
   useLayoutEffect(() => {
     const host = slot.current!;
@@ -49,6 +66,20 @@ export function Experiment({
       setLoading(false);
       if (viewer && game) el.focus({ preventScroll: true });
     };
+    const failed = (event: MessageEvent) => {
+      if (
+        !active ||
+        event.data !== "renderfolio:runtime-error" ||
+        event.origin !== "null" ||
+        !event.source ||
+        event.source !== el.contentWindow
+      )
+        return;
+      el.dataset.issue = "true";
+      showIssue(true);
+    };
+    window.addEventListener("message", failed);
+    showIssue(el.dataset.issue === "true");
     if (node) ready();
     else {
       el.setAttribute("sandbox", "allow-scripts");
@@ -70,6 +101,7 @@ export function Experiment({
     }
     return () => {
       active = false;
+      window.removeEventListener("message", failed);
       el.removeEventListener("load", ready);
       if (!el.dataset.loaded || !el.isConnected || !document.body.moveBefore)
         return;
@@ -113,6 +145,25 @@ export function Experiment({
         </div>
       )}
       <div className="experiment" ref={slot} />
+      {issue && (
+        <div className="run-alert" role="status">
+          <span>Experiment error</span>
+          <button onClick={restart} aria-label="Restart this render">
+            <RotateCcw size={14} aria-hidden="true" />
+            Restart
+          </button>
+          <button
+            aria-label="Dismiss experiment error"
+            onClick={() => {
+              const el = slot.current?.querySelector("iframe");
+              if (el) delete el.dataset.issue;
+              showIssue(false);
+            }}
+          >
+            <X size={16} aria-hidden="true" />
+          </button>
+        </div>
+      )}
     </>
   );
 }

@@ -1,0 +1,82 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "264",
+  "started": "2026-12-29T02:38:12.932295+00:00",
+  "promptHash": "229223bb9df9202bd91d2fc214ba9495a17a2f060abc3ad8cb7cd0cbd20bab50",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 46.83,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 65.96,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 65.96 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.03,
+  "wallSeconds": 300.03,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 16,
+  "partialUsage": true,
+  "input": 423917,
+  "output": 11982,
+  "cached": 392016,
+  "reasoning": 2570,
+  "total": 435899,
+  "calls": 11,
+  "cost": 0.01310126,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "264/luna/01",
+  "iteration": 1,
+  "bytes": 24883,
+  "lines": 379,
+  "sha256": "e82a961f2f40dbeac45cda336807b8e85c80a2af1a3a19a6583ce29e05ac8613",
+  "test": {
+    "frames": 168,
+    "fps": 59.6,
+    "minFps": 30,
+    "draws": 26,
+    "triangles": 741458,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 691,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:44:33.833Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:44:33.833Z"
+      },
+      {
+        "name": "Tide control changes the shoreline view",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:45:38.902Z"
+      },
+      {
+        "name": "Zone controls select and identify each labeled boundary",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:45:47.910Z"
+      },
+      {
+        "name": "Each zone has a distinct readable description",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:45:47.910Z"
+      }
+    ]
+  },
+  "savedSeconds": 244.53,
+  "estimate": "2026-12-25",
+  "attempt": 2
+}

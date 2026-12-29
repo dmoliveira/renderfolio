@@ -11,8 +11,16 @@ const forest = {
 const orchard = {
   luna: ["[data-time='100']", "[data-time='930']"],
   terra: ["[data-time='0']", "[data-time='100']"],
-  sol: ["[data-day='14']", "[data-day='157']"],
   astra: ["nav button:nth-child(2)", "nav button:nth-child(5)"],
+};
+const reef = {
+  luna: { buttons: ["[data-station='1']", "[data-station='2']"], wait: 2500 },
+  terra: { buttons: ["#edge", "#lagoon"], wait: 3500 },
+  sol: { range: "#cross", wait: 2500 },
+  astra: {
+    buttons: ["nav button:first-child", "nav button:last-child"],
+    wait: 5700,
+  },
 };
 export function stagePlan(id) {
   const [prompt, model, iteration] = id.split("/");
@@ -31,12 +39,15 @@ export function stagePlan(id) {
         wait: 1150,
       };
     case "263":
+      if (!orchard[model]) return null;
       return {
         buttons: orchard[model],
         wait: ["luna", "terra"].includes(model) ? 1700 : 1600,
       };
     case "264":
       return { range: "#tide", wait: 1150 };
+    case "266":
+      return { ...reef[model], crossing: true };
     default:
       return null;
   }
@@ -72,11 +83,13 @@ export function assessStages(plan, samples) {
     change > 2.5 &&
     change > restore * 1.35;
   const brighter = light[0] > 1 && light[1] - light[0] > 1.5;
+  const crossed = camera[0]?.distance > 1 && camera[1]?.distance < 0.5;
   const passed =
     controls &&
     visible &&
     light.every(Number.isFinite) &&
     (!plan.fixed || stable) &&
+    (!plan.crossing || crossed) &&
     (!plan.brighter || brighter);
   const round = (n) => (Number.isFinite(n) ? Number(n.toFixed(3)) : null);
   return {

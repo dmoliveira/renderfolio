@@ -144,6 +144,23 @@ for (const r of runs) {
       assert(check.name.trim() && !checkNames.has(check.name), r.id);
       checkNames.add(check.name);
       assert(["passed", "failed", "inconclusive"].includes(check.status), r.id);
+      if (check.startup) {
+        const { attempts, failures, errorHashes } = check.startup;
+        assert(Number.isInteger(attempts) && attempts > 0, r.id);
+        assert(
+          Number.isInteger(failures) && failures >= 0 && failures <= attempts,
+          r.id,
+        );
+        assert.equal(check.status, failures ? "failed" : "passed", r.id);
+        assert(
+          Array.isArray(errorHashes) &&
+            errorHashes.every(
+              (hash) => typeof hash === "string" && /^[0-9a-f]{64}$/.test(hash),
+            ),
+          r.id,
+        );
+        assert.equal(errorHashes.length > 0, failures > 0, r.id);
+      }
       if (check.testedAt !== undefined) {
         assert.equal(typeof check.testedAt, "string", r.id);
         assert(Number.isFinite(Date.parse(check.testedAt)), r.id);

@@ -1,74 +1,25 @@
 // Replay navigation on a public world locally. This never records or edits a submission.
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import fs from "node:fs";
 import { chromium } from "playwright";
 import { browserArgs } from "./browser-args.mjs";
 import { assess } from "./camera-pose.mjs";
 import { stagePlan, exerciseStages } from "./world-stages.mjs";
 import { frame } from "../src/frame.js";
-import { families } from "../src/types.ts";
-import { sourceText } from "../src/source.js";
-
-const read = (name) => JSON.parse(fs.readFileSync(name, "utf8"));
-const sha = (content) => createHash("sha256").update(content).digest("hex");
-const engine = fs.readFileSync("public/three.js", "utf8");
-const expectedEngine = read("prompts/engine.json").files["three.js"];
-assert.equal(
-  sha(engine),
-  expectedEngine,
-  "Use the pinned runtime from node scripts/vendor.mjs",
-);
-const catalog = read("public/catalog.json");
+import { engine, replayInputs } from "./replay-inputs.mjs";
 const stages = process.argv[2] === "--stages";
 const requested = process.argv.slice(stages ? 3 : 2);
-assert(
-  requested.length,
-  "Supply a prompt ID or run ID, e.g. 259 or 259/sol/01",
-);
-const runs = new Map();
-function order(run) {
-  const index = families.indexOf(run.id.split("/")[1]);
-  return index < 0 ? families.length : index;
-}
-for (const selector of requested) {
+const runs = replayInputs(requested);
+for (const [id, entry] of runs) {
   assert(
-    /^\d{3}(?:\/[a-z0-9-]+\/\d{2})?$/.test(selector),
-    "Invalid run selector",
-  );
-  const task = catalog.prompts.find((p) => p.id === selector.slice(0, 3));
-  assert(
-    task?.class === "3D worlds" && !task.asset,
+    entry.task.class === "3D worlds" && !entry.task.asset,
     "Select a 3D world without an external input",
   );
-  const selected = catalog.runs.filter(
-    (r) =>
-      (selector === r.id || (selector === r.prompt && r.iteration === 1)) &&
-      !r.missing &&
-      !r.test?.errors,
-  );
-  assert(selected.length, "No published results for " + selector);
-  for (const run of selected.sort((a, b) => order(a) - order(b))) {
-    assert(
-      /^\d{3}\/[a-z0-9-]+\/\d{2}$/.test(run.id) &&
-        run.id.startsWith(task.id + "/"),
-    );
-    const base = "public/runs/" + run.id + "/";
-    const meta = read(base + "metadata.json");
-    const source = sourceText(read(base + "source.json"));
-    for (const item of [run, meta]) {
-      assert.equal(item.id, run.id);
-      assert.equal(item.sha256, sha(source));
-      assert.equal(item.engineHash, expectedEngine);
-      if (item.iteration === 1) assert.equal(item.promptHash, task.hash);
-    }
-    const plan = stages ? stagePlan(run.id) : null;
-    assert(!stages || plan, "No stage controls for " + run.id);
-    runs.set(run.id, { run, source, task, plan });
+  if (stages) {
+    entry.plan = stagePlan(id);
+    assert(entry.plan, "No stage controls for " + id);
   }
 }
 
-// Observe the rendered camera, including transformations inherited from a parent.
 function observe() {
   const Renderer = THREE.WebGLRenderer;
   class ObservedRenderer extends Renderer {

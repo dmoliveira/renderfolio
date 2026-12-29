@@ -25,7 +25,19 @@
   "test": {
     "browser": "Chromium 161.0.8219.4",
     "visibleMs": 230,
-    "errors": 0
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Starts without a script error on every load (8 of 8 clean)",
+        "status": "passed",
+        "testedAt": "2026-12-29T03:14:50.067+00:00",
+        "startup": {
+          "attempts": 8,
+          "failures": 0,
+          "errorHashes": []
+        }
+      }
+    ]
   },
   "savedSeconds": 476.7,
   "estimate": "2026-12-25",

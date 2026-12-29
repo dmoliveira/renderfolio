@@ -1,0 +1,71 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "265",
+  "started": "2026-12-29T02:38:12.938475+00:00",
+  "promptHash": "a47d6033b7c035117a0a59b105492acdf5be8ebda8dc96e8cbd2d53041045110",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 46.83,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 65.96,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 65.96 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.03,
+  "wallSeconds": 300.02,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 19,
+  "partialUsage": true,
+  "input": 629715,
+  "output": 9951,
+  "cached": 590769,
+  "reasoning": 1062,
+  "total": 639666,
+  "calls": 41,
+  "cost": 0.2364789,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "265/sol/01",
+  "iteration": 1,
+  "bytes": 12682,
+  "lines": 256,
+  "sha256": "0a2ea8fd85f47214f3df12c5497e037254ede6eecc2183470e78969b97bfa9f5",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 971,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:44:55.513Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:44:55.513Z"
+      },
+      {
+        "name": "Moving uphill raises the displayed altitude",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:46:34.270Z"
+      },
+      {
+        "name": "Home restores the starting altitude",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:46:34.270Z"
+      }
+    ]
+  },
+  "savedSeconds": 294.34,
+  "estimate": "2026-12-25"
+}

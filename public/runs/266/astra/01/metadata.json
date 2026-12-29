@@ -1,0 +1,71 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "266",
+  "started": "2026-12-29T02:43:12.580509+00:00",
+  "promptHash": "c803e96217d70452aae210ed7c3f590c4f9851a2c1012adef18ce14faa810b66",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 35.58,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 62.08,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 62.08 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.06,
+  "wallSeconds": 300.05,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 14,
+  "partialUsage": true,
+  "input": 286811,
+  "output": 10224,
+  "cached": 259431,
+  "reasoning": 1162,
+  "total": 297035,
+  "calls": 14,
+  "cost": 0.7317724,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "266/astra/01",
+  "iteration": 1,
+  "bytes": 15370,
+  "lines": 146,
+  "sha256": "0496a2da173d7229caf482a970c8f80d46bd30ab1e65a155aa4cc4126f3372a2",
+  "test": {
+    "frames": 171,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 205,
+    "triangles": 1145991,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 858,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:51:36.453Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:51:36.453Z"
+      },
+      {
+        "name": "Crossing from the wave-facing edge to the lagoon changes the reef view",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:55:17.391Z"
+      }
+    ]
+  },
+  "savedSeconds": 291.52,
+  "estimate": "2026-12-25"
+}

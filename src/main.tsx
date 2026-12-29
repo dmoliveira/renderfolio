@@ -1,3 +1,4 @@
+import { CheckNotice, InteractionChecks } from "./interaction-checks";
 import { PromptNav, type PromptGroups } from "./prompt-nav";
 import { SaveButton, useBookmarks } from "./bookmarks";
 import { SplitView } from "./split";
@@ -5,7 +6,7 @@ import { Controller } from "./gamepad/controller";
 import { isGame } from "./gamepad/profiles";
 import padBridge from "./gamepad/bridge.js?raw";
 import { TouchKeys } from "./touch";
-import { Experiment } from "./experiment";
+import { Experiment, runtimeNotice } from "./experiment";
 import { Appearance, LayoutChooser, TabIcon, layouts } from "./appearance";
 import {
   QuickPreview,
@@ -176,11 +177,13 @@ function shuffled(rows: Run[], pageSize: number, seed: number) {
 }
 const newSeed = () => String(1 + Math.floor(Math.random() * 4294967294));
 function Live({
+  restart,
   run,
   task,
   viewer = false,
   fixed = false,
 }: {
+  restart: (run: Run) => void;
   run: Run;
   task: Prompt;
   viewer?: boolean;
@@ -198,9 +201,8 @@ function Live({
     ]);
     return frame(
       sourceText(JSON.parse(source), image),
-      // Add the optional input bridge to the gallery runtime only. Source,
-      // benchmark capture and downloaded replays continue to use the original.
-      isGame(task) ? v + "\n;" + padBridge : v,
+      // The gallery adds input and error notices only during playback.
+      v + runtimeNotice + (isGame(task) ? "\n;" + padBridge : ""),
       game,
       image,
       task.asset?.split("/").pop(),
@@ -212,6 +214,7 @@ function Live({
       viewer={viewer}
       game={game}
       fixed={fixed}
+      restart={() => restart(run)}
       load={load}
     />
   );
@@ -995,6 +998,7 @@ function App({ runs, prompts, progress }: Archive) {
             </button>
           ) : on ? (
             <Live
+              restart={restartOne}
               key={epoch + "." + (restartIDs[r.id] ?? 0)}
               task={task(r)}
               run={r}
@@ -1045,6 +1049,7 @@ function App({ runs, prompts, progress }: Archive) {
                 #{r.iteration}
               </sup>
             )}
+            {!blind && <CheckNotice run={r} />}
             {!blind && <span>{screen === "grid" ? r.model : r.company}</span>}
             {!blind && <em>{r.effort}</em>}
             <div className="price">{blind ? "Inspect ↗" : price(r)}</div>
@@ -2267,6 +2272,7 @@ function App({ runs, prompts, progress }: Archive) {
                   className={screen === "viewer" ? "stage expanded" : "stage"}
                 >
                   <Live
+                    restart={restartOne}
                     viewer
                     task={task(detail)}
                     key={detail.id + "." + (restartIDs[detail.id] ?? 0)}
@@ -2352,6 +2358,7 @@ function App({ runs, prompts, progress }: Archive) {
               </div>
               {!blind && (
                 <>
+                  <InteractionChecks run={detail} key={detail.id} />
                   {detail.protocol === "draft-review-v1" && (
                     <p>
                       {detail.sharedDraft &&
@@ -2483,16 +2490,6 @@ function App({ runs, prompts, progress }: Archive) {
                         fmt(detail.test?.visibleMs ?? detail.test?.canvasMs) +
                         " ms",
                       "Page errors": fmt(detail.test?.errors),
-                      ...Object.fromEntries(
-                        (detail.test?.checks ?? []).map((check) => [
-                          `Check: ${check.name}`,
-                          check.status === "passed"
-                            ? "Passed"
-                            : check.status === "failed"
-                              ? "Failed"
-                              : "Inconclusive",
-                        ]),
-                      ),
                       ...(detail.test?.captureMode
                         ? { "Capture mode": detail.test.captureMode }
                         : {}),

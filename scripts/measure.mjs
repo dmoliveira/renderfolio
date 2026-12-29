@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
@@ -9,13 +10,39 @@ try {
     acceptDownloads: true,
     viewport: { width: 1440, height: 940 },
   });
-  const errors = [];
-  p.on("pageerror", (e) => errors.push(e.message));
   const { prompts, runs } = await (
     await p.request.get(base + "catalog.json")
   ).json();
   const progress = await (await p.request.get(base + "progress.json")).json();
   const byID = new Map(runs.map((r) => [r.id, r]));
+  const errors = [];
+  // Keep errors from the host separate from those thrown by a historical
+  // submission. Only an already documented startup failure can take this
+  // path, and it must also display a recovery control during the test.
+  const playbackErrors = new Set();
+  p.on("pageerror", (e) => {
+    const id = new URL(p.url()).searchParams.get("detail");
+    if (
+      id &&
+      /\n\s+at .*about:srcdoc:\d+/.test(e.stack ?? "") &&
+      byID
+        .get(id)
+        ?.test?.checks?.some(
+          (check) =>
+            check.status === "failed" &&
+            check.startup?.errorHashes.includes(
+              createHash("sha256").update(e.message).digest("hex"),
+            ),
+        )
+    ) {
+      playbackErrors.add(id);
+      console.warn(
+        "Recorded startup failure during history review",
+        id,
+        e.message,
+      );
+    } else errors.push(e.message);
+  });
   const families = Object.keys(progress.models);
   const selected = [];
   for (const task of prompts) {
@@ -184,8 +211,16 @@ try {
           await log.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
         );
       }
+      if (playbackErrors.has(id)) {
+        await p
+          .locator(".stage .run-alert")
+          .getByRole("button", { name: "Restart this render" })
+          .waitFor();
+        playbackErrors.delete(id);
+      }
     }
   }
+  assert.equal(playbackErrors.size, 0);
   assert.deepEqual(errors, []);
   console.log(
     "Matched",
