@@ -52,7 +52,15 @@ After installing Playwright’s WebKit and Firefox builds, use `node scripts/por
 
 When publishing a batch or a gallery change, add a dated entry to [the release notes](docs/releases/README.md). Group related checks and link the report, a comparison and any important limitations. Note retries and changes to the timing policy. Keep the results for each time limit separate.
 
-The **Progress → Release notes** panel reads that index at build time. Keep the dated rows newest first. Use the existing column order, dates such as `29 Dec 2026`, links to Markdown files relative to the index, and full gallery comparison URLs. The panel opens comparison links on the current site, including a local checkout. Run `node --test scripts/test-release-notes.mjs` to compare the newest counts with the progress snapshot and check links against local reports and playable runs. After building, use `node scripts/check-image-inspector.mjs` to check the layout.
+The **Progress → Release notes** panel reads that index at build time. After refreshing the catalog and progress snapshot, preview a one-line update from the repository root. Include a link to a result someone can try or a section that explains the change.
+
+```sh
+python3 scripts/release_snapshot.py --dry-run --note 'Inspect the [coverage table](../measurement-summary.md#coverage) for first attempts and retries.'
+```
+
+Replace the sample sentence with your own. Remove `--dry-run` to save the row, then review `git diff -- docs/releases/README.md`. The command reads the latest tag from the index, adds the UTC date and fills in complete sets, verified results and held slots from the local files. It checks the candidate before replacing the index. Running the same command twice on the same day with unchanged counts leaves a single row. The command only edits the local index.
+
+Keep the newest changes first. Use paths relative to the index for Markdown reports and full Renderfolio URLs for comparisons. The gallery opens those comparisons locally when running a preview. `npm run check` checks dates, current counts, links to playable iterations and report headings. To check just the release notes, run `node --test scripts/test-release-notes.mjs`. After building, use `node scripts/check-image-inspector.mjs` to check the layout.
 
 Run `python3 scripts/release_snapshot.py --since v0.2.0` from the repository root to compare the local catalog with the last release. Replace the tag as new releases ship. To check older release numbers, specify a commit or tag before `--since`. This reads Git history and local files without calling any models.
 

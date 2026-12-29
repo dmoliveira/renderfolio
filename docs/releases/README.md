@@ -13,6 +13,7 @@ A complete set has a verified first-iteration result for each of Luna, Terra, So
 
 | Date (UTC) | Complete sets | Verified | Held | Change |
 | --- | ---: | ---: | ---: | --- |
+| 29 Dec 2026 | 450 | 1,867 | 29 | Release notes now check [comparison totals](../measurement-summary.md#coverage), gallery links and report headings before publication. Links to a model run require a playable result for that iteration. |
 | 29 Dec 2026 | 450 | 1,867 | 29 | Try [matched statistics without possible browser overlap](https://dmoliveira.github.io/renderfolio/?tab=Statistics&matched=1&overlap=exclude). [See how excluding nine prompts changes the medians](../browser-audit.md). |
 | 29 Dec 2026 | 450 | 1,867 | 29 | From the square in [Airship Arrival](https://dmoliveira.github.io/renderfolio/?prompt=293&iteration=Run%201&grid=2%C3%972&viewport=960), the ship fills about 60% of Sol’s view, 19–20% of Terra’s and 4% of Astra’s. [Compare the two replays](../benchmark-batch-293-296-2026-12-29.md#how-much-of-the-view-is-the-airship) |
 | 29 Dec 2026 | 450 | 1,867 | 29 | [Summit Path](https://dmoliveira.github.io/renderfolio/?prompt=292&iteration=Run%201&grid=2%C3%972&viewport=960) now has all four climbs. Only Astra shows the bridge when you look back from the shrine. [See the four views](../benchmark-batch-289-292-2026-12-29.md#can-you-see-the-crossing) |

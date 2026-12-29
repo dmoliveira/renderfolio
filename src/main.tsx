@@ -77,20 +77,12 @@ import {
 } from "./library";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/inter";
+import { pages } from "./pages.js";
 import "./style.css";
 import "./studio.css";
 import "./gallery.css";
 import { type Run, type Prompt, type Archive } from "./types";
 const git = "https://github.com/dmoliveira/renderfolio";
-const pages = [
-  "Compare",
-  "Explore",
-  "Prompts",
-  "Models",
-  "Statistics",
-  "History",
-  "Progress",
-];
 
 const root = createRoot(document.querySelector("#root")!);
 const fmt = (n: number | null | undefined) =>

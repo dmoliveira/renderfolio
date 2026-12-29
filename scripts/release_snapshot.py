@@ -2,9 +2,12 @@
 
 from argparse import ArgumentParser
 from collections import Counter
+from datetime import datetime, timezone
 import json
 from pathlib import Path
+import re
 import subprocess
+from tempfile import TemporaryDirectory
 
 
 def coverage(matrix, catalog):
@@ -83,9 +86,75 @@ def summary(latest, previous=None):
         print(f"| {name} | {columns} |")
 
 
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+COLUMNS = (
+    "| Date (UTC) | Complete sets | Verified | Held | Change |\n"
+    "| --- | ---: | ---: | ---: | --- |\n"
+)
+
+
+def add_note(text, latest, note, day):
+    """Build a dated entry above earlier updates without changing a tagged snapshot."""
+    if not note.strip() or "|" in note or len(note.splitlines()) != 1:
+        raise ValueError("Use a single line of text without table separators")
+    note = note.strip()
+    version = re.search(r"^\| \[(v\d+\.\d+\.\d+)\]\(\1\.md\) \|", text, re.M)
+    if not version or text.count("## Between releases\n") != 1:
+        raise ValueError("Check the latest tag and the Between releases section")
+    heading = f"## Since {version[1]}\n\n{COLUMNS}"
+    if "## Since " not in text:
+        text = text.replace("## Between releases\n", heading + "\n## Between releases\n")
+    if text.count(heading) != 1 or text.count("## Since ") != 1:
+        raise ValueError(f"Expected one update table for {version[1]}")
+    before, _, previous = text.partition(heading)
+    held = sum(row[2] for row in latest["models"].values())
+    stamp = f"{day.day} {MONTHS[day.month - 1]} {day.year}"
+    row = (f"| {stamp} | {latest['complete']:,} | {latest['verified']:,} | "
+           f"{held:,} | {note} |\n")
+    if previous.startswith(row):
+        return text, row
+    if f" | {note} |\n" in previous.partition("## Between releases\n")[0]:
+        raise ValueError("That update is already in the release notes")
+    return before + heading + row + previous, row
+
+
+def publish_note(latest, note, dry_run):
+    path = Path("docs/releases/README.md")
+    original = path.read_text(encoding="utf-8")
+    candidate, row = add_note(original, latest, note, datetime.now(timezone.utc).date())
+    # Use the same parser and link checks as the public Progress panel.
+    check = subprocess.run(
+        ["node", "scripts/verify-release.mjs", "--stdin"],
+        input=candidate, capture_output=True, text=True,
+    )
+    if check.returncode:
+        raise ValueError("Release checks failed\n" + check.stdout + check.stderr)
+    if not dry_run and candidate != original:
+        with TemporaryDirectory(dir=path.parent) as directory:
+            temp = Path(directory) / path.name
+            temp.write_text(candidate, encoding="utf-8")
+            temp.chmod(path.stat().st_mode & 0o777)
+            if path.read_text(encoding="utf-8") != original:
+                raise ValueError("The index changed while checking it. Try again.")
+            temp.replace(path)
+    print(row, end="")
+
+
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("revision", nargs="?", help="Commit or tag, defaulting to local files")
     cli.add_argument("--since", help="Previous release tag or commit for net changes")
+    cli.add_argument("--note", help="Prepend a dated update using local first-iteration counts")
+    cli.add_argument("--dry-run", action="store_true", help="Validate and preview the new row")
     args = cli.parse_args()
-    summary(snapshot(args.revision), snapshot(args.since) if args.since else None)
+    if args.note is None:
+        if args.dry_run:
+            cli.error("--dry-run requires --note")
+        summary(snapshot(args.revision), snapshot(args.since) if args.since else None)
+    else:
+        if args.revision or args.since:
+            cli.error("--note uses the local catalog only")
+        try:
+            publish_note(snapshot(), args.note, args.dry_run)
+        except ValueError as exc:
+            cli.error(str(exc))
