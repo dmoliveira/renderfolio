@@ -13,7 +13,7 @@ What does a model do when you ask for a working escapement in one sentence? Comp
 
 **[📚 893 prompts](https://dmoliveira.github.io/renderfolio/?tab=Prompts) · [🧭 Progress](https://dmoliveira.github.io/renderfolio/?tab=Progress) · [🎛 Compare](https://dmoliveira.github.io/renderfolio/) · [🎮 Games](https://dmoliveira.github.io/renderfolio/?prompt=015&family=gpt&browse=games) · [🖼 Explore](https://dmoliveira.github.io/renderfolio/?tab=Explore) · [📊 Statistics](https://dmoliveira.github.io/renderfolio/?tab=Statistics) · [⏳ History](https://dmoliveira.github.io/renderfolio/?tab=History)**
 
-[📦 Release notes](https://github.com/dmoliveira/renderfolio/releases) · [First release snapshot](docs/releases/v0.1.0.md)
+[📦 Latest release · v0.2.0](https://github.com/dmoliveira/renderfolio/releases/tag/v0.2.0) · [Release notes and history](docs/releases/README.md) · [First release](docs/releases/v0.1.0.md)
 
 ## 🗺 Explore the benchmark
 

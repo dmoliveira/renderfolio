@@ -47,3 +47,11 @@ With a local site running, use `node scripts/studio.mjs http://localhost:5173/` 
 Run `node scripts/network.mjs http://localhost:5173/` to simulate an interrupted connection while loading the catalog, engine, image and submission. It also tests recovery of ZIP downloads, the one-retry limit and manual restarts for missing or rate-limited resources.
 
 After installing Playwright’s WebKit and Firefox builds, use `node scripts/portable.mjs http://localhost:5173/` to verify library navigation, appearance, quick previews, restart and blind comparisons in both engines. Add `webkit` or `firefox` as a second argument to run one engine.
+
+## Release notes
+
+When publishing a batch or a gallery change, add a dated entry to [the release notes](docs/releases/README.md). Group related checks and link the report, a comparison and any important limitations. Note retries and changes to the timing policy. Keep the results for each time limit separate.
+
+Run `python3 scripts/release_snapshot.py --since v0.2.0` from the repository root to compare the local catalog with the last release. Replace the tag as new releases ship. To check older release numbers, specify a commit or tag before `--since`. This reads Git history and local files without calling any models.
+
+At a release, move the highlights into a versioned Markdown file, link the snapshot in the index and README, and use that same text for GitHub Releases. Keep earlier release files intact. The gallery links remain live, so use tag or commit links for frozen measurements.
