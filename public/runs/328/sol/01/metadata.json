@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "328",
+  "started": "2026-12-29T09:11:47.844730+00:00",
+  "promptHash": "676d71d0c7486d3a11116528da174b95e6af5b0152d97bc1431f1ff2f05b12b6",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 146.74,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 191.27,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 191.27 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "assetHash": "5941a4ea6c2815b95f1273d91945fa5b375c0f71066d99dc1e0a912b61b5d5f0",
+  "seconds": 300.04,
+  "wallSeconds": 300.05,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 3.98,
+  "firstUsageSeconds": 48.06,
+  "lastUsageSeconds": 270.38,
+  "usageReports": 10,
+  "partialUsage": true,
+  "input": 260098,
+  "output": 3976,
+  "cached": 241572,
+  "reasoning": 1026,
+  "total": 264074,
+  "calls": 17,
+  "cost": 0.1009692,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "328/sol/01",
+  "iteration": 1,
+  "bytes": 5432,
+  "lines": 125,
+  "sha256": "3d282a1426a4b5b81b488977e93214b8178cfc412b14c9a8ceb9441ceb8d7b73",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 3013,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Use the exact supplied window panel",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:34:51.552Z"
+      },
+      {
+        "name": "Generate the clipped 0.4\u00d7 frame in linear light",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:34:51.552Z"
+      },
+      {
+        "name": "Generate the clipped 2.4\u00d7 frame in linear light",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:34:51.552Z"
+      },
+      {
+        "name": "Show a merged frame distinct from the original",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:34:51.552Z"
+      },
+      {
+        "name": "Slide between the original and the merge",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:34:51.552Z"
+      },
+      {
+        "name": "Inspect the merged image at native scale",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:34:51.552Z"
+      }
+    ]
+  },
+  "savedSeconds": 157.81,
+  "estimate": "2026-12-25"
+}

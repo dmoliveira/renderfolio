@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "330",
+  "started": "2026-12-29T09:23:13.633255+00:00",
+  "promptHash": "85fafb518be1a54e88f41d7465addb36e4039fc3018d1e74ffc2854f98ca1850",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 128.24,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 134.55,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 134.55 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "assetHash": "6b1ae53d4ddaf3eddc6c7aa0107e9cfcd2097e17cdb6ad0b5fa5ff2077fa249b",
+  "seconds": 300.07,
+  "wallSeconds": 300.02,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 9.5,
+  "firstUsageSeconds": 67.2,
+  "lastUsageSeconds": 277.77,
+  "usageReports": 9,
+  "partialUsage": true,
+  "input": 199899,
+  "output": 3839,
+  "cached": 172178,
+  "reasoning": 583,
+  "total": 203738,
+  "calls": 7,
+  "cost": 0.4441992,
+  "inputMode": "Exact input embedded",
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "330/astra/01",
+  "iteration": 1,
+  "bytes": 4431834,
+  "lines": 125,
+  "sha256": "8b77d2d1813929858cdb5791af07d39c317d50b4d13c760d8f376cbc13f38651",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 3119,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Read the supplied rain panel at its original dimensions",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:50:37.422Z"
+      },
+      {
+        "name": "Show distinct source and result states",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:50:37.422Z"
+      },
+      {
+        "name": "Inspect at one CSS pixel per image pixel",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:50:37.422Z"
+      },
+      {
+        "name": "Retain more source edges in place than seven pixels to the right",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:50:37.422Z"
+      }
+    ]
+  },
+  "savedSeconds": 277.32,
+  "estimate": "2026-12-25"
+}

@@ -1,0 +1,91 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "329",
+  "started": "2026-12-29T09:17:04.825723+00:00",
+  "promptHash": "f3db0407c2b250b9233f79003b2e8ce31b507e4793254b2a0180ff851854f702",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 116.91,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 117.47,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 117.47 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "assetHash": "6b1ae53d4ddaf3eddc6c7aa0107e9cfcd2097e17cdb6ad0b5fa5ff2077fa249b",
+  "seconds": 300.14,
+  "wallSeconds": 300.15,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 1.63,
+  "firstUsageSeconds": 39.15,
+  "lastUsageSeconds": 284.6,
+  "usageReports": 10,
+  "partialUsage": true,
+  "input": 208692,
+  "output": 6776,
+  "cached": 191174,
+  "reasoning": 1320,
+  "total": 215468,
+  "calls": 9,
+  "cost": 0.4876536,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "329/astra/01",
+  "iteration": 1,
+  "bytes": 10381,
+  "lines": 170,
+  "sha256": "01c174c144d0de4b35054eecafe5fb6de9623d20bc4aab84e90a21dc78113c53",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1581,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Read the supplied wall panel at its original dimensions",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:39:50.133Z"
+      },
+      {
+        "name": "Show distinct source and result states",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:39:50.133Z"
+      },
+      {
+        "name": "Inspect at one CSS pixel per image pixel",
+        "status": "inconclusive",
+        "testedAt": "2026-12-29T09:39:50.133Z"
+      },
+      {
+        "name": "Place the print inside the wall and preserve the outer border",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:39:50.133Z"
+      },
+      {
+        "name": "Keep the dark foreground railing intact through the poster",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:39:50.133Z"
+      },
+      {
+        "name": "Display the native image in Side by side",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:41:17.816Z"
+      },
+      {
+        "name": "Keep the 1:1 scale in Slider and Result",
+        "status": "failed",
+        "testedAt": "2026-12-29T09:41:17.816Z"
+      }
+    ]
+  },
+  "savedSeconds": 262.02,
+  "estimate": "2026-12-25"
+}

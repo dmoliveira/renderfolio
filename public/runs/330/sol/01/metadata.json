@@ -1,0 +1,76 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "330",
+  "started": "2026-12-29T09:23:13.400313+00:00",
+  "promptHash": "85fafb518be1a54e88f41d7465addb36e4039fc3018d1e74ffc2854f98ca1850",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 128.24,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 134.62,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 134.62 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "assetHash": "6b1ae53d4ddaf3eddc6c7aa0107e9cfcd2097e17cdb6ad0b5fa5ff2077fa249b",
+  "seconds": 300.11,
+  "wallSeconds": 300.06,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 10.41,
+  "firstUsageSeconds": 59.53,
+  "lastUsageSeconds": 287.03,
+  "usageReports": 11,
+  "partialUsage": true,
+  "input": 285787,
+  "output": 4280,
+  "cached": 259429,
+  "reasoning": 679,
+  "total": 290067,
+  "calls": 22,
+  "cost": 0.1214589,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "330/sol/01",
+  "iteration": 1,
+  "bytes": 7876,
+  "lines": 183,
+  "sha256": "bcdee6fb09f3d9ae6d21494178ba74dcc6b7a2a307ff8708074a2c82737fab37",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 3143,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Read the supplied rain panel at its original dimensions",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:50:00.552Z"
+      },
+      {
+        "name": "Show distinct source and result states",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:50:00.552Z"
+      },
+      {
+        "name": "Inspect at one CSS pixel per image pixel",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:50:00.552Z"
+      },
+      {
+        "name": "Retain more source edges in place than seven pixels to the right",
+        "status": "passed",
+        "testedAt": "2026-12-29T09:50:00.552Z"
+      }
+    ]
+  },
+  "savedSeconds": 225.29,
+  "estimate": "2026-12-25"
+}

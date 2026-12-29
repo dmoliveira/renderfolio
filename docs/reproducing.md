@@ -207,6 +207,27 @@ node scripts/drawing-replay.mjs 119/sol/01 119/sol/02
 
 Each line of JSON identifies the run, the check outcomes and the sampled colors or image differences. The [drawing comparison](drawing-tools-10m-2026-12-29.md) explains the gestures, thresholds and limitations. A missing or low-contrast signal is inconclusive. Check the effects in the viewer before interpreting them.
 
+### Replay the image edits
+
+Use the PNGs and archived first attempts in this checkout to repeat the measurements in [Glass, a miniature hiker and a street panorama](benchmark-batch-325-327-2026-12-29.md) and [Window light, print on stone and rain on glass](benchmark-batch-328-330-2026-12-29.md). After the local setup above, run from the repository root.
+
+```sh
+node --test scripts/test-image-measures.mjs
+node scripts/replay-image-checks.mjs 327 328
+```
+
+Omit the numbers for all six prompts. The script checks the model ID and the digests of the complete brief, engine, source sheet and reconstructed HTML. It opens one submission at a time in a 960 × 540 Chromium frame with only scripts allowed and network requests blocked. It reads raw pixels and writes one JSON line per result to standard output. It makes no model calls and leaves the gallery unchanged. A missing result, integrity mismatch or failed interaction makes the command exit unsuccessfully.
+
+| Prompt | How to read the measurements |
+| --- | --- |
+| 325–326 | `changed` counts destination pixels where an RGB channel changed by more than 18. `border` counts those in the outer 15 pixels. |
+| 327 | `leftDiff` and `rightDiff` count mismatched RGBA bytes in each view. `matches` lists exact overlap widths in pixels. `blendDiff` and `displayDiff` count pixels differing from the original before and after any visible guides. |
+| 328 | `sourceDiff` counts input pixels that differ. `maxError` gives the largest channel discrepancy against the two reference exposures or Terra’s fixed blend. `meanChange` is per RGB channel. `before255` and `after255` count saturated channel values. |
+| 329 | `dark` counts low-brightness samples near the railing. `changed` counts edits to those pixels. `crossing` counts samples with edits both six pixels above and six below. |
+| 330 | `strong` counts source edges. `inPlace` and `shifted` count similar edges in the result at the original position and seven pixels to the right. |
+
+For 327 Terra the replay also reads the blend before the guides are painted. For 330 Luna it reads the full-resolution result before display scaling. The checks use the interfaces of these specific submissions. A large edit, unchanged pixels or a close match can each be desirable in a different part of a picture. See the reports for example frames and limitations.
+
 ## Measurements
 
 For new runs, the recorder samples the one-minute host load at launch and approximately every five seconds while a model works. The gallery and CSV show the starting load and highest observed sample when available. If a sample exceeds three times the logical CPU count, the recorder retains the result and marks its timing as ineligible for matched summaries. Older runs may only have a launch sample or a manual timing note.
