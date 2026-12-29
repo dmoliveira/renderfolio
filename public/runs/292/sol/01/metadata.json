@@ -1,0 +1,81 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "292",
+  "started": "2026-12-29T13:22:31.016433+00:00",
+  "promptHash": "a46d385bf1188afb5e82aafd9d2c31cf11e6b708acd018b54874691f2b151ab5",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 1,
+  "hostCores": 18,
+  "hostLoad1": 20.1,
+  "diskStartReserveGiB": 4.1,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 26.2,
+  "limitSeconds": 300,
+  "seconds": 287.46,
+  "wallSeconds": 287.47,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 1.76,
+  "firstUsageSeconds": 7.7,
+  "lastUsageSeconds": 287.34,
+  "usageReports": 26,
+  "input": 640113,
+  "output": 12078,
+  "cached": 609356,
+  "reasoning": 1335,
+  "total": 652191,
+  "calls": 27,
+  "cost": 0.2432296,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "292/sol/01",
+  "iteration": 1,
+  "bytes": 18231,
+  "lines": 421,
+  "sha256": "4b016f862e88a97e760a941fb67d96b06a0640884e02e37f7747408313d6323b",
+  "test": {
+    "frames": 168,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 8,
+    "triangles": 195708,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 584,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Climb progress advances from the valley to 100 percent",
+        "status": "passed",
+        "testedAt": "2026-12-29T13:28:13.351Z"
+      },
+      {
+        "name": "Pass the crossing and switchbacks before the summit",
+        "status": "passed",
+        "testedAt": "2026-12-29T13:28:13.351Z"
+      },
+      {
+        "name": "Look back changes the viewpoint on the summit",
+        "status": "passed",
+        "testedAt": "2026-12-29T13:28:13.351Z"
+      },
+      {
+        "name": "Look back points toward the valley in plan view",
+        "status": "passed",
+        "testedAt": "2026-12-29T13:28:13.351Z"
+      },
+      {
+        "name": "Home resets climb progress after reaching the peak",
+        "status": "passed",
+        "testedAt": "2026-12-29T13:28:13.351Z"
+      }
+    ]
+  },
+  "savedSeconds": 280.88,
+  "estimate": "2026-12-25",
+  "attempt": 2
+}

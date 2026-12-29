@@ -143,6 +143,20 @@ node scripts/world-navigation.mjs --river 296/sol/01
 
 Each line of JSON gives the route labels, progress, camera depth and number of frames at each stop. To confirm the pause, progress must hold steady for at least five frames. The upstream check requires the camera and progress marker to reverse together. The trace covers the trip from departure to the estuary and ends before Home. It requires one scene, at least 300 samples and a travel distance above 90% of the river’s axial extent. Each camera step must stay below 1% of that extent and each change of direction below 15 degrees. The thresholds flag large cuts in this replay. They do not measure frame rate or certify smoothness on other devices.
 
+### Replay the summit climb
+
+[Summit Path](benchmark-batch-289-292-2026-12-29.md#summit-path) asks for a river crossing, switchbacks, a summit shrine and a look back down the mountain. Replay all published first-iteration walks or select one model.
+
+```sh
+node --test scripts/test-summit-route.mjs
+node scripts/world-navigation.mjs --summit 292
+node scripts/world-navigation.mjs --summit 292/luna/01
+```
+
+The observer holds W, reads the displayed location and progress, then uses the player's look-back and Home controls. It checks the order of the crossing, winding ascent and shrine. The meter must advance from zero to 100 without falling. Fewer than 15 distinct progress values leave the progression check inconclusive. The input ends after 105 seconds, or 9.5 seconds with no change in either label.
+
+The turn angle includes pitch. The valley cosine compares the new horizontal heading with the direction from the camera to a reference point in the valley. Positive means the camera faces that half of the scene. A roof or wall can still obscure the trail. Check the linked frames before drawing conclusions about visibility.
+
 ### Revisit streamed terrain
 
 Prompt 291 tests whether the scenery stays consistent as the viewer leaves and returns. Walk out twice, using Home after each leg. The replay holds W for roughly 2.65 and 4.65 tile widths and uses Shift in Luna and Astra. Each model has its own tile size.

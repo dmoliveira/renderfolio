@@ -7,6 +7,7 @@ import { terrainPlan, exerciseTerrain } from "./terrain-stream.mjs";
 import { cavePlan, exerciseCave } from "./cavern-routes.mjs";
 import { trailPlan, exerciseTrail } from "./canopy-routes.mjs";
 import { snowPlan, exerciseSnow } from "./snowfall.mjs";
+import { summitPlan, exerciseSummit } from "./summit-route.mjs";
 import { exerciseDaylight } from "./daylight.mjs";
 import {
   shaderCamera,
@@ -22,9 +23,10 @@ const terrain = process.argv[2] === "--terrain";
 const stages = process.argv[2] === "--stages";
 const trails = process.argv[2] === "--trails";
 const snow = process.argv[2] === "--snow";
+const summit = process.argv[2] === "--summit";
 const sun = process.argv[2] === "--sun";
 const requested = process.argv.slice(
-  river || terrain || stages || trails || sun || snow ? 3 : 2,
+  river || terrain || stages || trails || sun || snow || summit ? 3 : 2,
 );
 const runs = replayInputs(requested);
 for (const [id, entry] of runs) {
@@ -32,6 +34,10 @@ for (const [id, entry] of runs) {
     entry.task.class === "3D worlds" && !entry.task.asset,
     "Select a 3D world without an external input",
   );
+  if (summit) {
+    entry.summitControls = summitPlan(id);
+    assert(entry.summitControls, "No summit controls for " + id);
+  }
   if (river) {
     entry.riverControls = riverPlan(id);
     assert(entry.riverControls, "No river controls for " + id);
@@ -95,6 +101,7 @@ async function exercise(
     riverControls,
     terrainControls,
     snowControls,
+    summitControls,
   },
 ) {
   const lens = shaderCamera(run.id);
@@ -139,6 +146,7 @@ async function exercise(
         window.__renderfolioShaderPose?.() || window.__renderfolioPose || null,
     );
   await page.waitForTimeout(plan ? 1600 : 1200);
+  if (summitControls) return exerciseSummit(page, view, summitControls);
   if (riverControls) return exerciseRiver(page, view, riverControls);
   if (terrainControls) return exerciseTerrain(page, view, terrainControls);
   if (snowControls) return exerciseSnow(page, view, snowControls);
@@ -200,7 +208,8 @@ try {
       await page.close();
     }
     if (errors.length) {
-      if (river) result.river = "inconclusive";
+      if (summit) result.summit = "inconclusive";
+      else if (river) result.river = "inconclusive";
       else if (terrain) result.terrain = "inconclusive";
       else if (snow) result.snow = "inconclusive";
       else if (sun) result.sun = "inconclusive";
