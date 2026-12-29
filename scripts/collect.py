@@ -95,6 +95,30 @@ def defer_for_disk(num, key):
     print("defer", num, key, "low disk space", flush=True)
 
 
+def verify_in_browser(folder, num):
+    """Give Playwright a chance to close its own browser on capture timeout."""
+    argv = ["node", "scripts/verify-run.mjs", str(folder), num]
+    with (
+        (folder / "browser.log").open("w") as log,
+        subprocess.Popen(argv, cwd=ROOT, stdout=log, stderr=log) as process,
+    ):
+        try:
+            code = process.wait(timeout=180)
+        except subprocess.TimeoutExpired:
+            # A hard kill skips Playwright's SIGTERM handler and can leave a
+            # detached Chromium running. Keep the capture failure even if
+            # shutting down the browser happens to produce a zero exit code.
+            process.terminate()
+            try:
+                process.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+            raise
+        if code:
+            raise subprocess.CalledProcessError(code, argv)
+
+
 def check(folder, task, key, refresh):
     num = task["id"]
     dest = ROOT / "public/runs" / num / key / f"{ITERATION:02d}"
@@ -168,15 +192,7 @@ def check(folder, task, key, refresh):
         or validation.stat().st_mtime < file.stat().st_mtime
     ):
         try:
-            with (folder / "browser.log").open("w") as log:
-                subprocess.run(
-                    ["node", "scripts/verify-run.mjs", str(folder), num],
-                    cwd=ROOT,
-                    timeout=180,
-                    check=True,
-                    stdout=log,
-                    stderr=log,
-                )
+            verify_in_browser(folder, num)
         except (subprocess.TimeoutExpired, subprocess.CalledProcessError):
             if not disk_reserve_available():
                 return defer_for_disk(num, key)

@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 import collect
 from collect import expected_prompt_hash, has_incomplete_script
@@ -29,6 +29,61 @@ class PromptIdentityTests(unittest.TestCase):
                 expected_prompt_hash(task, {**data, "promptText": prompt + "changed"})
         with patch.object(collect, "ITERATION", 1), self.assertRaises(ValueError):
             expected_prompt_hash(task, data)
+
+
+class BrowserProcessTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.path = Path(folder.name)
+        popen = patch.object(collect.subprocess, "Popen")
+        self.process = popen.start().return_value.__enter__.return_value
+        self.addCleanup(popen.stop)
+
+    def test_normal_exit_needs_no_signal(self):
+        self.process.wait.return_value = 0
+        collect.verify_in_browser(self.path, "260")
+        self.process.wait.assert_called_once_with(timeout=180)
+        self.process.terminate.assert_not_called()
+        self.process.kill.assert_not_called()
+
+    def test_capture_error_remains_an_error(self):
+        self.process.wait.return_value = 1
+        with self.assertRaises(subprocess.CalledProcessError):
+            collect.verify_in_browser(self.path, "260")
+        self.process.terminate.assert_not_called()
+
+    def test_timeout_allows_cleanup_but_never_imports_late_output(self):
+        timeout = subprocess.TimeoutExpired("browser", 180)
+        self.process.wait.side_effect = [timeout, 0]
+        with self.assertRaises(subprocess.TimeoutExpired) as raised:
+            collect.verify_in_browser(self.path, "260")
+        self.assertIs(raised.exception, timeout)
+        self.assertEqual(
+            self.process.method_calls,
+            [call.wait(timeout=180), call.terminate(), call.wait(timeout=15)],
+        )
+
+    def test_ignoring_termination_gets_a_bounded_fallback(self):
+        timeout = subprocess.TimeoutExpired("browser", 180)
+        self.process.wait.side_effect = [
+            timeout,
+            subprocess.TimeoutExpired("browser", 15),
+            -9,
+        ]
+        with self.assertRaises(subprocess.TimeoutExpired) as raised:
+            collect.verify_in_browser(self.path, "260")
+        self.assertIs(raised.exception, timeout)
+        self.assertEqual(
+            self.process.method_calls,
+            [
+                call.wait(timeout=180),
+                call.terminate(),
+                call.wait(timeout=15),
+                call.kill(),
+                call.wait(),
+            ],
+        )
 
 
 class DiskReserveTests(unittest.TestCase):
@@ -70,7 +125,7 @@ class DiskReserveTests(unittest.TestCase):
                 patch.object(collect, "models", {"luna": "fake"}),
                 patch.object(collect, "extract", return_value=data),
                 patch.object(collect, "disk_reserve_available", return_value=True),
-                patch.object(collect.subprocess, "run") as browser,
+                patch.object(collect, "verify_in_browser") as browser,
                 redirect_stdout(io.StringIO()),
             ):
                 collect.check(folder, task, "luna", True)
@@ -100,10 +155,12 @@ class DiskReserveTests(unittest.TestCase):
                 patch.object(collect, "ENGINE_HASH", engine_hash),
                 patch.object(collect, "models", {"luna": "fake"}),
                 patch.object(collect, "extract", return_value=data),
-                patch.object(collect, "disk_reserve_available", side_effect=[True, False]),
                 patch.object(
-                    collect.subprocess,
-                    "run",
+                    collect, "disk_reserve_available", side_effect=[True, False]
+                ),
+                patch.object(
+                    collect,
+                    "verify_in_browser",
                     side_effect=subprocess.CalledProcessError(1, "browser"),
                 ),
                 redirect_stdout(io.StringIO()),

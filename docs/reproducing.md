@@ -63,6 +63,23 @@ RENDERFOLIO_RESERVE_GIB=8 RENDERFOLIO_START_RESERVE_GIB=12 \
 
 To test a locally generated `index.html` without submitting it, place the file in a fresh directory called `work` inside an empty temporary folder. Run `node scripts/verify-run.mjs /path/to/temporary-folder 059` from this checkout. This writes a private preview and validation report into that temporary folder. The viewer injects the registered input and engine for the given prompt. Open the temporary folder only in a trusted local environment.
 
+### Recheck a 3D world's camera
+
+After installing the dependencies and Playwright Chromium, run these commands from the repository root.
+
+```sh
+node scripts/vendor.mjs
+node --test scripts/test-camera-pose.mjs
+node scripts/world-navigation.mjs 259
+node scripts/world-navigation.mjs 258/astra/01 260/sol/01
+```
+
+A prompt ID tests the published first iterations. A run ID selects one model and iteration. The command verifies source and engine digests, opens each scene in a network-blocked 960 × 540 frame and prints one JSON record per result. It uses the archived files and consumes no model quota. It leaves the submission and gallery untouched.
+
+The probe measures the rendered Three.js perspective camera in world coordinates. It samples idle drift, holds **W** for 750 ms and tries a drag if needed. After a drag it allows two seconds for momentum to settle. It then looks for a Home or reset-view button and compares both position and orientation with the opening view. Distances use each scene's own units and angles use radians. Keep these measurements within each scene.
+
+An unrecognized camera, continuous camera motion, an unusual input or an unavailable button can produce an inconclusive check. Inspect that run manually. A passing return check does not establish a clear line of sight, collision handling or correct simulation behavior. The probe supports worlds without separate input assets. It is independent of benchmark capture and timing.
+
 ## Measurements
 
 For new runs, the recorder samples the one-minute host load at launch and approximately every five seconds while a model works. The gallery and CSV show the starting load and highest observed sample when available. If a sample exceeds three times the logical CPU count, the recorder retains the result and marks its timing as ineligible for matched summaries. Older runs may only have a launch sample or a manual timing note.
@@ -77,7 +94,7 @@ The recorder retains monotonic elapsed time and, for new attempts, wall-clock el
 - The timer starts at process launch. Inputs are pinned before launch. The browser check occurs after generation. A file saved before a timeout can be displayed if it passes. A partial usage figure is marked with an asterisk and can exclude the unfinished request. Missing counts stay empty. Costs use [the rate card](../public/prices-2026-12-25.json) and are estimates of API equivalents.
 - Source, prompt, engine and input digests support content verification. The collector compares each archived GPT working copy with the registered bytes before importing a result. The HTML is stored as JSON and displayed inside a scripts-only frame with no same-origin access. For PNGs and WAVs the viewer replaces quoted local file names with data URLs. The capture browser aborts external requests.
 - Most `source.json` files contain an HTML string. When a model embeds the exact input as base64, the file contains `assetBase64Parts`. Join those strings with the base64 encoding of the registered input, without a prefix or line breaks. This reconstructs the submitted HTML byte for byte. The [decoder](../src/source.js) is shared by the checks and gallery. Every source is checked against the original SHA-256.
-- The collector holds submissions with incomplete script tags before browser capture. The browser loads each new render at 960 × 540, checks for exceptions and a nonblank preview, and exercises basic game input. For Audio-Only Adventure, Visual Synthesizer, Acoustic Architecture and Musical Ecosystem, it also checks sound startup and stopping when it finds recognizable controls; the result records whether the audio and stop checks ran. If the capture browser is busy, rerun the check with `python3 scripts/collect.py --refresh --workers 1 049` using the affected prompt ID. This reopens the saved file without asking the model for a new answer. Browser setup and screenshot timeouts are separate from generation limits. A passing render can still have incorrect calculations, incomplete interactions, a poor composition or missing sounds. Evaluate the actual result against the prompt.
+- The collector holds submissions with incomplete script tags before browser capture. The browser loads each new render at 960 × 540, checks for exceptions and a nonblank preview, and exercises basic game input. For Audio-Only Adventure, Visual Synthesizer, Acoustic Architecture and Musical Ecosystem, it also checks sound startup and stopping when it finds recognizable controls; the result records whether the audio and stop checks ran. If the capture browser is busy, rerun the check with `python3 scripts/collect.py --refresh --workers 1 049` using the affected prompt ID. This reopens the saved file without asking the model for a new answer. Browser setup and screenshot timeouts are separate from generation limits. If the 180-second browser check expires, the collector allows up to 15 seconds for Playwright to close Chromium. Late output stays on hold even if cleanup succeeds. A passing render can still have incorrect calculations, incomplete interactions, a poor composition or missing sounds. Evaluate the actual result against the prompt.
 - Public progress is a timestamped snapshot of the first four-model matrix. A held attempt has no playable submission. Prior historical records may include failed runs in History and Statistics. The public comparison grid excludes those errors. A retry uses the same task in a fresh folder. Its attempt number is shown separately from the iteration. A selected result’s time and cost describe that attempt.
 
 Frame-rate samples reflect the capture browser and machine, not just the submission. When capture conditions make those samples unreliable, the gallery omits FPS from comparisons and retains the raw observation with a reliability flag in the run metadata.
