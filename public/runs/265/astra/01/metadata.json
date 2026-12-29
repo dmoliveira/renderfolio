@@ -68,6 +68,16 @@
         "name": "Home restores the starting altitude",
         "status": "passed",
         "testedAt": "2026-12-29T02:46:53.129Z"
+      },
+      {
+        "name": "An extended climb ends higher and Home restores the starting elevation",
+        "status": "passed",
+        "testedAt": "2026-12-29T03:30:57.747Z"
+      },
+      {
+        "name": "The vegetation zone label changes during the climb",
+        "status": "passed",
+        "testedAt": "2026-12-29T03:30:57.747Z"
       }
     ]
   },
