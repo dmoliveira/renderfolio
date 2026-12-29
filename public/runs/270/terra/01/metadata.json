@@ -1,0 +1,80 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "270",
+  "started": "2026-12-29T04:44:41.900253+00:00",
+  "promptHash": "b17d735f746dcc6fb50cf3dc4166a3a3beb932c6fbc190373f507032e52d09e6",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 400.9,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 506.04,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 506.04 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "limitSeconds": 300,
+  "seconds": 268.78,
+  "wallSeconds": 268.79,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 8,
+  "input": 204961,
+  "output": 7469,
+  "cached": 183506,
+  "reasoning": 1199,
+  "total": 212430,
+  "calls": 7,
+  "cost": 0.0679753,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "270/terra/01",
+  "iteration": 1,
+  "bytes": 14912,
+  "lines": 72,
+  "sha256": "33f904e5c9784ca7f7a79533ce97bad469213cfe974312586be9c812b603ee72",
+  "test": {
+    "frames": 305,
+    "fps": 53,
+    "minFps": 12,
+    "draws": 1447,
+    "triangles": 35630,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 4725,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T04:54:01.215Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T04:54:01.215Z"
+      },
+      {
+        "name": "Snow builds on the roofs over time",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:02:41.299Z"
+      },
+      {
+        "name": "Existing footprints fade as snow accumulates",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:02:41.299Z"
+      },
+      {
+        "name": "Walking adds footprints to the path",
+        "status": "failed",
+        "testedAt": "2026-12-29T05:02:41.299Z"
+      }
+    ]
+  },
+  "savedSeconds": 242.81,
+  "estimate": "2026-12-25"
+}

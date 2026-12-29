@@ -1,0 +1,82 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "270",
+  "started": "2026-12-29T04:44:42.048235+00:00",
+  "promptHash": "b17d735f746dcc6fb50cf3dc4166a3a3beb932c6fbc190373f507032e52d09e6",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 400.9,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 506.04,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 506.04 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.03,
+  "wallSeconds": 300.04,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 12,
+  "partialUsage": true,
+  "input": 324932,
+  "output": 4427,
+  "cached": 305536,
+  "reasoning": 629,
+  "total": 329359,
+  "calls": 25,
+  "cost": 0.1136156,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "270/sol/01",
+  "iteration": 1,
+  "bytes": 7092,
+  "lines": 121,
+  "sha256": "a780f98ea99a9ac80d157ff32d9d475db95b786518c56d6be12c3fce7ceb4f0b",
+  "test": {
+    "frames": 190,
+    "fps": 59.7,
+    "minFps": 30,
+    "draws": 4,
+    "triangles": 68840,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1701,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keyboard movement",
+        "status": "passed",
+        "testedAt": "2026-12-29T04:54:11.597Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T04:54:11.597Z"
+      },
+      {
+        "name": "The snowfall slider changes the scene",
+        "status": "failed",
+        "testedAt": "2026-12-29T05:02:57.964Z"
+      },
+      {
+        "name": "Walking adds footprints to the path",
+        "status": "failed",
+        "testedAt": "2026-12-29T05:02:57.964Z"
+      },
+      {
+        "name": "Snow builds on the roofs over time",
+        "status": "failed",
+        "testedAt": "2026-12-29T05:02:57.964Z"
+      }
+    ]
+  },
+  "savedSeconds": 133.08,
+  "estimate": "2026-12-25"
+}

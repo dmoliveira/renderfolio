@@ -114,6 +114,17 @@ The replay clicks Luna’s labeled perches and waits for each arrival message. F
 
 The JSON output lists the three visits and any errors. An arrival requires the expected label for Luna, the matching location and marker for Terra, the squirrel position for Sol, or the first-person camera position for Astra. Measured positions must be within half a scene unit of the target in the horizontal plane. A timeout or incomplete route stays inconclusive. The separate visual check asks whether the map showed all three locations at 960 × 540.
 
+### Test a moving sun
+
+In [Valley Sundial](benchmark-batch-270-271-2026-12-29.md#valley-sundial), all four models use a Three.js directional light. Run the original time controls at 06:00, 12:00, 18:00 and 06:00 again.
+
+```sh
+node --test scripts/test-daylight.mjs
+node scripts/world-navigation.mjs --sun 271
+```
+
+Each reading waits 1.4 seconds after moving the slider. With a vector `(x, y, z)` from the light’s target to its source, a one-unit vertical pole projects its tip to `(−x/y, −z/y)` on the horizontal plane. The replay needs an active shadow map, a visible caster and receiver, and a single shadow-casting directional light above the horizon. It checks that the measured projection shortens at noon, turns through more than 90 degrees over the day and returns within 0.01 units at the next sunrise. The camera must stay within 0.05 units and 0.05 radians of its start. This test measures the lighting setup. Inspect the images for actual terrain shadows.
+
 ### Replay a change in a 3D world
 
 The stage replay supports Windfall, Living Lanterns, Fruit Calendar, High Marsh and Reef Divide. A prompt ID selects the available first iterations. A full run ID also lets you replay a supported later iteration, including the [ten-minute Fruit Calendar submissions](fruit-calendar-10m-2026-12-29.md). The command checks the archived task, rules, time limit, hashes and local engine before opening the same isolated viewer as the camera replay.

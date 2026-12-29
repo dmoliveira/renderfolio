@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "271",
+  "started": "2026-12-29T04:49:56.538062+00:00",
+  "promptHash": "afd45e363868510cac207c6d15a6c69e741b6246c80aac0b8a899b4e92d1310b",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 408.35,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 520.73,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 520.73 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.06,
+  "wallSeconds": 300.06,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 8,
+  "partialUsage": true,
+  "input": 155405,
+  "output": 5179,
+  "cached": 143792,
+  "reasoning": 436,
+  "total": 160584,
+  "calls": 22,
+  "cost": 0.0893952,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "271/sol/01",
+  "iteration": 1,
+  "bytes": 9369,
+  "lines": 210,
+  "sha256": "488c15944975eca73d978d1c91f15b8d17f5fd21ce7c2ffe5cdb85a12e4e772d",
+  "test": {
+    "frames": 351,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 151,
+    "triangles": 175790,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 5834,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Drag navigation",
+        "status": "passed",
+        "testedAt": "2026-12-29T04:58:49.625Z"
+      },
+      {
+        "name": "Home view",
+        "status": "passed",
+        "testedAt": "2026-12-29T04:58:49.625Z"
+      },
+      {
+        "name": "The sun changes direction and the projected shadow is shortest at noon",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:01:17+00:00"
+      },
+      {
+        "name": "The valley changes visibly with time and returns to its sunrise view",
+        "status": "passed",
+        "testedAt": "2026-12-29T05:05:17.876Z"
+      }
+    ]
+  },
+  "savedSeconds": 289.54,
+  "estimate": "2026-12-25"
+}

@@ -3,19 +3,26 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { browserArgs } from "./browser-args.mjs";
 import { trailPlan, exerciseTrail } from "./canopy-routes.mjs";
+import { exerciseDaylight } from "./daylight.mjs";
 import { assess } from "./camera-pose.mjs";
 import { stagePlan, exerciseStages } from "./world-stages.mjs";
 import { frame } from "../src/frame.js";
 import { engine, replayInputs } from "./replay-inputs.mjs";
 const stages = process.argv[2] === "--stages";
 const trails = process.argv[2] === "--trails";
-const requested = process.argv.slice(stages || trails ? 3 : 2);
+const sun = process.argv[2] === "--sun";
+const requested = process.argv.slice(stages || trails || sun ? 3 : 2);
 const runs = replayInputs(requested);
 for (const [id, entry] of runs) {
   assert(
     entry.task.class === "3D worlds" && !entry.task.asset,
     "Select a 3D world without an external input",
   );
+  if (sun)
+    assert(
+      /^271\/(luna|terra|sol|astra)\/01$/.test(id),
+      "No sun controls for " + id,
+    );
   if (trails) {
     entry.trail = trailPlan(id);
     assert(entry.trail, "No trail controls for " + id);
@@ -35,6 +42,7 @@ function observe() {
       this.render = function (scene, camera) {
         const result = original.apply(this, arguments);
         if (!this.getRenderTarget() && camera?.isPerspectiveCamera) {
+          window.__renderfolioShadows = this.shadowMap.enabled;
           window.__renderfolioScene = scene;
           window.__renderfolioPose = {
             position: camera.getWorldPosition(new THREE.Vector3()).toArray(),
@@ -74,6 +82,7 @@ async function exercise(page, { source, task, plan, trail }) {
     .catch(() => {});
   const pose = () => view.evaluate(() => window.__renderfolioPose || null);
   await page.waitForTimeout(plan ? 1600 : 1200);
+  if (sun) return exerciseDaylight(page, view);
   if (trail) return exerciseTrail(page, view, trail);
   if (plan) return exerciseStages(page, view, plan);
   const samples = { opening: await pose() };
@@ -130,7 +139,8 @@ try {
       await page.close();
     }
     if (errors.length) {
-      if (trails) result.trails = "inconclusive";
+      if (sun) result.sun = "inconclusive";
+      else if (trails) result.trails = "inconclusive";
       else if (stages) result.stages = "inconclusive";
       else result.home = result.movement = "inconclusive";
       process.exitCode = 1;
