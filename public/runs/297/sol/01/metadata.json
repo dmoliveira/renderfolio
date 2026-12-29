@@ -1,0 +1,82 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "297",
+  "started": "2026-12-29T07:27:23.994927+00:00",
+  "promptHash": "1fb018cfb13e88e568e1e2c260004dc9bcbd84036329bcd87c5fdcff6b769476",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 77.86,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 107.43,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 107.43 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.02,
+  "wallSeconds": 300.02,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 11,
+  "partialUsage": true,
+  "input": 239573,
+  "output": 8968,
+  "cached": 224238,
+  "reasoning": 773,
+  "total": 248541,
+  "calls": 25,
+  "cost": 0.1427738,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "297/sol/01",
+  "iteration": 1,
+  "bytes": 16102,
+  "lines": 378,
+  "sha256": "254501044b3cbcc303cae5835fe8635ebcbc9f68c7caec0c2f00740fc4fc46b4",
+  "test": {
+    "frames": 175,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 2109,
+    "triangles": 58090,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 614,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Surface control changes visible translucent geometry",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:52:11.191Z"
+      },
+      {
+        "name": "Overlay has transparent markers over every moving shaft",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:52:11.191Z"
+      },
+      {
+        "name": "Each cage travels between both underground levels and back",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:52:11.191Z"
+      },
+      {
+        "name": "The cage follows a vertical path below the surface",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:52:11.191Z"
+      },
+      {
+        "name": "The overlay retains its horizontal shaft position on the lower level",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:52:11.191Z"
+      }
+    ]
+  },
+  "savedSeconds": 244.03,
+  "estimate": "2026-12-25"
+}

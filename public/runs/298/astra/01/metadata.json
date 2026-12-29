@@ -1,0 +1,82 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "298",
+  "started": "2026-12-29T07:35:43.972183+00:00",
+  "promptHash": "053ab598a10651dc13568cb5442fa899e9453ce6e38846bf6d7abcc52c3a977f",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 71.43,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 93.34,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 93.34 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.03,
+  "wallSeconds": 300.02,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 9,
+  "partialUsage": true,
+  "input": 207017,
+  "output": 8095,
+  "cached": 187729,
+  "reasoning": 937,
+  "total": 215112,
+  "calls": 8,
+  "cost": 0.5531956,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "298/astra/01",
+  "iteration": 1,
+  "bytes": 15177,
+  "lines": 124,
+  "sha256": "330d73936685e760a9c5d3955bc2be513f9ac96450b177c571196f056ac0269f",
+  "test": {
+    "frames": 208,
+    "fps": 58.6,
+    "minFps": 20,
+    "draws": 21,
+    "triangles": 50120,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1222,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Reveal a cutaway with a different set of visible meshes",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:53:36.047Z"
+      },
+      {
+        "name": "Travel from the west room through the hidden gallery to the east room",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:53:36.047Z"
+      },
+      {
+        "name": "Stay within the measured centerline corridor through the wall",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:53:36.047Z"
+      },
+      {
+        "name": "Maintain eye height during the crossing",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:53:36.047Z"
+      },
+      {
+        "name": "Home restores the opening viewpoint after the walk",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:53:36.047Z"
+      }
+    ]
+  },
+  "savedSeconds": 260.45,
+  "estimate": "2026-12-25"
+}

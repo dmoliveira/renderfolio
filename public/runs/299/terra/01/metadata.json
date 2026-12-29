@@ -1,0 +1,77 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "299",
+  "started": "2026-12-29T07:41:07.378845+00:00",
+  "promptHash": "e5ef349fc8e55bba065a26029368aaba8df344f88a825f48244b31ad0ac4c9d3",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 96.54,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 144.0,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 144.00 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.16,
+  "wallSeconds": 300.16,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 9,
+  "partialUsage": true,
+  "input": 187151,
+  "output": 7380,
+  "cached": 170370,
+  "reasoning": 1069,
+  "total": 194531,
+  "calls": 7,
+  "cost": 0.0621995,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "299/terra/01",
+  "iteration": 1,
+  "bytes": 15043,
+  "lines": 59,
+  "sha256": "00bef441d894a8ef537904b330ea0efed83abee2339a7ea87fbabf2eb51f63e9",
+  "test": {
+    "frames": 178,
+    "fps": 59.7,
+    "minFps": 30,
+    "draws": 709,
+    "triangles": 25524,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 640,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Follow the same train through both changes of viewpoint",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:54:04.134Z"
+      },
+      {
+        "name": "Ride close to the lead car as it moves",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:54:04.134Z"
+      },
+      {
+        "name": "Look along the train\u2019s direction of travel",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:54:04.134Z"
+      },
+      {
+        "name": "Leave the train and restore the table view",
+        "status": "passed",
+        "testedAt": "2026-12-29T07:54:04.134Z"
+      }
+    ]
+  },
+  "savedSeconds": 297.89,
+  "estimate": "2026-12-25"
+}
