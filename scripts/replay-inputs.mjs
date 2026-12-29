@@ -73,6 +73,9 @@ export function replayInputs(requested) {
         : task.text;
       for (const item of [run, meta]) {
         assert.equal(item.id, run.id);
+        assert.equal(item.model, run.model, run.id);
+        assert.equal(item.effort, run.effort, run.id);
+        assert.equal(item.limitSeconds, run.limitSeconds, run.id);
         assert.equal(item.sha256, sha(source));
         assert.equal(item.assetHash, task.assetHash);
         assert.equal(item.engineHash, expectedEngine);

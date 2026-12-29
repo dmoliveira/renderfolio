@@ -56,6 +56,14 @@ class EarlierAttemptTests(unittest.TestCase):
         self.assertNotIn("sensitive", json.dumps(history))
         self.assertNotIn("hidden", json.dumps(history))
 
+    def test_unchanged_animation_needs_a_verified_retry_before_it_is_listed(self):
+        held = self.row(1, reason="unchanged source throughout playback")
+        self.assertEqual(progress.earlier_attempts([held]), {})
+        history = progress.earlier_attempts([held, self.row(2, "verified")])
+        self.assertEqual(
+            history["255/luna/01"][0]["outcome"], "No change during playback"
+        )
+
     def test_skip_unpublished_or_incomplete_history(self):
         for rows in (
             [self.row(1), self.row(2, "running")],

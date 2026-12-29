@@ -1,0 +1,96 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "331",
+  "started": "2026-12-29T09:34:18.006857+00:00",
+  "promptHash": "db4ee6c8210f634779c6d446eea767cd36597b03a3048978e7c01cfcc0c599f0",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 122.28,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 234.34,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 234.34 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "assetHash": "8b913a28f34fd3d122e96a839e2b14ea0f06c9f9337d7a7db221960eba87dc0c",
+  "seconds": 300.22,
+  "wallSeconds": 300.22,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 10.12,
+  "firstUsageSeconds": 79.19,
+  "lastUsageSeconds": 282.59,
+  "usageReports": 5,
+  "partialUsage": true,
+  "input": 106421,
+  "output": 3554,
+  "cached": 94216,
+  "reasoning": 406,
+  "total": 109975,
+  "calls": 4,
+  "cost": 0.2774864,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "331/astra/01",
+  "iteration": 1,
+  "bytes": 8008,
+  "lines": 84,
+  "sha256": "d5bc115b8017643851b4109ab8005e51400fe60697ef2166a28a1db337bbb3fa",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 2184,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Read the treehouse panel from row 2, column 2",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:08:27.687Z"
+      },
+      {
+        "name": "Switch the comparison and return to the moving scene",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:08:27.687Z"
+      },
+      {
+        "name": "Display the scene at the original 362-pixel scale",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:08:27.687Z"
+      },
+      {
+        "name": "Observe motion in multiple tracked regions",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:08:27.687Z"
+      },
+      {
+        "name": "Observe different movement in the village and near features",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:08:27.687Z"
+      },
+      {
+        "name": "Keep every canvas pixel opaque in the sampled frames",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:08:27.687Z"
+      },
+      {
+        "name": "Pause and resume the moving layers",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:08:27.687Z"
+      },
+      {
+        "name": "Detect relative motion at full depth",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:11:28.644Z"
+      }
+    ]
+  },
+  "savedSeconds": 282.16,
+  "estimate": "2026-12-25"
+}

@@ -216,7 +216,7 @@ node --test scripts/test-image-measures.mjs
 node scripts/replay-image-checks.mjs 327 328
 ```
 
-Omit the numbers for all six prompts. The script checks the model ID and the digests of the complete brief, engine, source sheet and reconstructed HTML. It opens one submission at a time in a 960 × 540 Chromium frame with only scripts allowed and network requests blocked. It reads raw pixels and writes one JSON line per result to standard output. It makes no model calls and leaves the gallery unchanged. A missing result, integrity mismatch or failed interaction makes the command exit unsuccessfully.
+Omit the numbers to replay all supported submissions from prompts 325–333. The script checks the model ID and the digests of the complete brief, engine, source sheet and reconstructed HTML. It opens one submission at a time in a 960 × 540 Chromium frame with only scripts allowed and network requests blocked. It reads raw pixels and writes one JSON line per result to standard output. It makes no model calls and leaves the gallery unchanged. A missing result, integrity mismatch or failed interaction makes the command exit unsuccessfully.
 
 | Prompt | How to read the measurements |
 | --- | --- |
@@ -225,8 +225,13 @@ Omit the numbers for all six prompts. The script checks the model ID and the dig
 | 328 | `sourceDiff` counts input pixels that differ. `maxError` gives the largest channel discrepancy against the two reference exposures or Terra’s fixed blend. `meanChange` is per RGB channel. `before255` and `after255` count saturated channel values. |
 | 329 | `dark` counts low-brightness samples near the railing. `changed` counts edits to those pixels. `crossing` counts samples with edits both six pixels above and six below. |
 | 330 | `strong` counts source edges. `inPlace` and `shifted` count similar edges in the result at the original position and seven pixels to the right. |
+| 331 | Look at the differences in motion between patches, the sampled frame times, and whether the image holds still during Pause and changes on resume. `unfilled` counts translucent backing pixels in each sample. |
+| 332 | The Alpha view shows the matte. `retained` counts bright, narrow samples still visible. `neighbors` counts visible samples on their flanks and `isolated` counts visible centers with both flanks clear. |
+| 333 | `above`, `under` and `front` count changes in three horizontal bands. `feet` compares 34 pixels inside each front foot and neighboring strips. `shade` and `light` give average brightness before and after in two floor patches. |
 
-For 327 Terra the replay also reads the blend before the guides are painted. For 330 Luna it reads the full-resolution result before display scaling. The checks use the interfaces of these specific submissions. A large edit, unchanged pixels or a close match can each be desirable in a different part of a picture. See the reports for example frames and limitations.
+For the treehouse scene the script samples six frames, averaging 2 × 2 blocks for the two double-resolution canvases. It tracks the same five patches in each frame and checks Pause and Play. Each offset is the largest difference in movement between a reliable patch and the distant village. A zero can also mean that there was no confident match. The pointer test for Terra pauses the scene and increases depth before hovering at 5%, 95% and 5% of the canvas width. The relative motion and sample times can vary on each replay. Consult the [treehouse, bicycle and rug comparison](benchmark-batch-331-333-2026-12-29.md) for the patch positions, assumptions and full first-attempt record.
+
+For 327 Terra the replay also reads the blend before the guides are painted. For 330 Luna it reads the full-resolution result before display scaling. For 332 Luna it captures the 362 × 362 Alpha canvas drawn into the native-scale view. The checks use the interfaces of these specific submissions. A large edit, unchanged pixels or a close match can each be desirable in a different part of a picture. See the reports for example frames and limitations.
 
 ## Measurements
 

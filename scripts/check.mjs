@@ -290,6 +290,7 @@ const retryOutcomes = new Set([
   "No file saved",
   "Low disk space",
   "Obstructed opening view",
+  "No change during playback",
   "Service unavailable",
   "Rate limit",
   "Missing input reference",

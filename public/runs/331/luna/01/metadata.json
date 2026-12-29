@@ -1,0 +1,92 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "331",
+  "started": "2026-12-29T10:28:03.953274+00:00",
+  "promptHash": "db4ee6c8210f634779c6d446eea767cd36597b03a3048978e7c01cfcc0c599f0",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 87.18,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 87.18,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 87.18 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "assetHash": "8b913a28f34fd3d122e96a839e2b14ea0f06c9f9337d7a7db221960eba87dc0c",
+  "seconds": 300.02,
+  "wallSeconds": 300.02,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 2.06,
+  "firstUsageSeconds": 20.28,
+  "lastUsageSeconds": 292.21,
+  "usageReports": 13,
+  "partialUsage": true,
+  "input": 332063,
+  "output": 12524,
+  "cached": 298729,
+  "reasoning": 5037,
+  "total": 344587,
+  "calls": 10,
+  "cost": 0.01258269,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "331/luna/01",
+  "iteration": 1,
+  "bytes": 16795,
+  "lines": 275,
+  "sha256": "72f1f170a458c63354a0d19a092dca66301df9a76b3d1a3f5e8760c4ce419deb",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 938,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Read the treehouse panel from row 2, column 2",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:39:54.125Z"
+      },
+      {
+        "name": "Switch the comparison and return to the moving scene",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:39:54.125Z"
+      },
+      {
+        "name": "Display the scene at the original 362-pixel scale",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:39:54.125Z"
+      },
+      {
+        "name": "Observe motion in multiple tracked regions",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:39:54.125Z"
+      },
+      {
+        "name": "Observe different movement in the village and near features",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:39:54.125Z"
+      },
+      {
+        "name": "Keep every canvas pixel opaque in the sampled frames",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:39:54.125Z"
+      },
+      {
+        "name": "Pause and resume the moving layers",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:39:54.125Z"
+      }
+    ]
+  },
+  "savedSeconds": 269.73,
+  "estimate": "2026-12-25",
+  "attempt": 2
+}

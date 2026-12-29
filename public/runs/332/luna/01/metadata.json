@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "332",
+  "started": "2026-12-29T10:28:03.986909+00:00",
+  "promptHash": "dfbf637a7752d67c1c77b6e5beb80c4d6086075df22392ce6a977b2edf672d27",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 87.18,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 87.18,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 87.18 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "limitSeconds": 300,
+  "assetHash": "6b1ae53d4ddaf3eddc6c7aa0107e9cfcd2097e17cdb6ad0b5fa5ff2077fa249b",
+  "seconds": 295.68,
+  "wallSeconds": 295.67,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 2.24,
+  "firstUsageSeconds": 22.75,
+  "lastUsageSeconds": 295.5,
+  "usageReports": 14,
+  "input": 391965,
+  "output": 11170,
+  "cached": 357215,
+  "reasoning": 3987,
+  "total": 403135,
+  "calls": 12,
+  "cost": 0.01263215,
+  "inputMode": "Exact input embedded",
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "332/luna/01",
+  "iteration": 1,
+  "bytes": 4440896,
+  "lines": 226,
+  "sha256": "37cb2528dff69d36c881856889e266867ab7b4e77f4e9df3c887959897b26b32",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1105,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Read the bicycle panel from the supplied sheet",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:38:58.166Z"
+      },
+      {
+        "name": "Switch between the original bicycle and a solid backing",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:38:58.166Z"
+      },
+      {
+        "name": "Show a grayscale matte with opaque and empty regions",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:38:58.166Z"
+      },
+      {
+        "name": "Clear the brick wall in the upper 70 rows",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:38:58.166Z"
+      },
+      {
+        "name": "Find rim coverage along the sampled wheel radii",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:38:58.166Z"
+      },
+      {
+        "name": "Inspect a 362-pixel panel at native scale",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:38:58.166Z"
+      }
+    ]
+  },
+  "savedSeconds": 206.65,
+  "estimate": "2026-12-25",
+  "attempt": 2
+}

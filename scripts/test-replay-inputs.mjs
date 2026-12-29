@@ -55,3 +55,25 @@ test("Reject unknown IDs and path segments", () => {
   ])
     assert.throws(() => replayInputs([id]), { code: "ERR_ASSERTION" });
 });
+
+test("Reject changes in model, effort or budget on a verified image result", (t) => {
+  const read = fs.readFileSync;
+  let mismatch;
+  t.mock.method(fs, "readFileSync", (filename, ...args) => {
+    const bytes = read(filename, ...args);
+    return filename === "public/runs/328/luna/01/metadata.json"
+      ? JSON.stringify({ ...JSON.parse(bytes), ...mismatch })
+      : bytes;
+  });
+  for (mismatch of [
+    { model: "other" },
+    { effort: "low" },
+    { limitSeconds: 600 },
+  ]) {
+    assert.throws(() => replayInputs(["328/luna/01"]), {
+      code: "ERR_ASSERTION",
+    });
+  }
+  mismatch = {};
+  assert.equal(replayInputs(["328/luna/01"]).size, 1);
+});

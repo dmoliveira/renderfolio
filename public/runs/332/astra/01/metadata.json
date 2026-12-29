@@ -1,0 +1,87 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "332",
+  "started": "2026-12-29T10:28:03.991607+00:00",
+  "promptHash": "dfbf637a7752d67c1c77b6e5beb80c4d6086075df22392ce6a977b2edf672d27",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 87.18,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 87.18,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 87.18 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "assetHash": "6b1ae53d4ddaf3eddc6c7aa0107e9cfcd2097e17cdb6ad0b5fa5ff2077fa249b",
+  "seconds": 300.02,
+  "wallSeconds": 300.02,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 2.09,
+  "firstUsageSeconds": 24.77,
+  "lastUsageSeconds": 300.0,
+  "usageReports": 17,
+  "partialUsage": true,
+  "input": 538315,
+  "output": 9055,
+  "cached": 507094,
+  "reasoning": 1006,
+  "total": 547370,
+  "calls": 17,
+  "cost": 0.8148056,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "332/astra/01",
+  "iteration": 1,
+  "bytes": 12979,
+  "lines": 67,
+  "sha256": "d70bea1314633756a1000cc118c0770e55475fe1c33f80c53402e0e75b9dfa03",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1100,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Read the bicycle panel from the supplied sheet",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:39:16.958Z"
+      },
+      {
+        "name": "Switch between the original bicycle and a solid backing",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:39:16.958Z"
+      },
+      {
+        "name": "Show a grayscale matte with opaque and empty regions",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:39:16.958Z"
+      },
+      {
+        "name": "Clear the brick wall in the upper 70 rows",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:39:16.958Z"
+      },
+      {
+        "name": "Find rim coverage along the sampled wheel radii",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:39:16.958Z"
+      },
+      {
+        "name": "Inspect a 362-pixel panel at native scale",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:39:16.958Z"
+      }
+    ]
+  },
+  "savedSeconds": 299.79,
+  "estimate": "2026-12-25",
+  "attempt": 2
+}

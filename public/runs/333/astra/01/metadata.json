@@ -1,0 +1,91 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "333",
+  "started": "2026-12-29T10:15:04.247912+00:00",
+  "promptHash": "f7fa1be796cd33a37a068e2eeeb70c88ccaa840123cbcf607c99009a60ec4bdd",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 102.01,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 121.27,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 121.27 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "assetHash": "5941a4ea6c2815b95f1273d91945fa5b375c0f71066d99dc1e0a912b61b5d5f0",
+  "seconds": 300.04,
+  "wallSeconds": 300.04,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 7.27,
+  "firstUsageSeconds": 46.9,
+  "lastUsageSeconds": 294.35,
+  "usageReports": 12,
+  "partialUsage": true,
+  "input": 279876,
+  "output": 5870,
+  "cached": 257305,
+  "reasoning": 485,
+  "total": 285746,
+  "calls": 11,
+  "cost": 0.51829,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "333/astra/01",
+  "iteration": 1,
+  "bytes": 9416,
+  "lines": 173,
+  "sha256": "1a63f86fd9706895133ed24a0ceb0d87a1a2ba67440f57ce7ed8674749c38375",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 975,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Read the supplied floor panel at its original dimensions",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:22:33.805Z"
+      },
+      {
+        "name": "Show distinct source and result states",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:22:33.805Z"
+      },
+      {
+        "name": "Inspect at one CSS pixel per image pixel",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:22:33.805Z"
+      },
+      {
+        "name": "Change the floor in front of the sofa",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:22:33.805Z"
+      },
+      {
+        "name": "Preserve the 68 sampled pixels inside the front feet",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:22:33.805Z"
+      },
+      {
+        "name": "Switch to indigo and sage without changing the upper room",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:23:28.725Z"
+      },
+      {
+        "name": "Restore the exact terracotta result",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:23:28.725Z"
+      }
+    ]
+  },
+  "savedSeconds": 293.29,
+  "estimate": "2026-12-25"
+}

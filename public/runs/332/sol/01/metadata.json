@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "332",
+  "started": "2026-12-29T09:40:30.140935+00:00",
+  "promptHash": "dfbf637a7752d67c1c77b6e5beb80c4d6086075df22392ce6a977b2edf672d27",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 310.78,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 495.75,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 495.75 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "assetHash": "6b1ae53d4ddaf3eddc6c7aa0107e9cfcd2097e17cdb6ad0b5fa5ff2077fa249b",
+  "seconds": 300.08,
+  "wallSeconds": 300.08,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 22.92,
+  "firstUsageSeconds": 84.2,
+  "lastUsageSeconds": 293.88,
+  "usageReports": 7,
+  "partialUsage": true,
+  "input": 166887,
+  "output": 2523,
+  "cached": 143308,
+  "reasoning": 133,
+  "total": 169410,
+  "calls": 12,
+  "cost": 0.0867188,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "332/sol/01",
+  "iteration": 1,
+  "bytes": 3871,
+  "lines": 104,
+  "sha256": "7c39224534ba87b536bfcd1f8274f9365618b51eb0d9dfa84b2c4298d1b5d1e8",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1082,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Read the bicycle panel from the supplied sheet",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:10:04.642Z"
+      },
+      {
+        "name": "Switch between the original bicycle and a solid backing",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:10:04.642Z"
+      },
+      {
+        "name": "Show a grayscale matte with opaque and empty regions",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:10:04.642Z"
+      },
+      {
+        "name": "Clear the brick wall in the upper 70 rows",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:10:04.642Z"
+      },
+      {
+        "name": "Find rim coverage along the sampled wheel radii",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:10:04.642Z"
+      },
+      {
+        "name": "Inspect a 362-pixel panel at native scale",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:10:04.642Z"
+      }
+    ]
+  },
+  "savedSeconds": 281.69,
+  "estimate": "2026-12-25"
+}

@@ -1,4 +1,4 @@
-// Read-only measurements for the 362-pixel panels in prompts 325–330.
+// Read-only measurements for the 362-pixel panels in the image editing suite.
 // Arrays hold unpremultiplied RGBA bytes. Matching counts include alpha.
 // Brightness and edit size refer only to displayed RGB channel values.
 import assert from "node:assert/strict";
@@ -158,4 +158,119 @@ export function exposure(source, { original, result, dark, bright }) {
     after255,
     meanChange: +(absolute / (side * side * 3)).toFixed(2),
   };
+}
+
+// The published Alpha buttons visualize the matte as opaque greyscale.
+// In the outer half of each wheel look for light, thin, roughly radial marks.
+// The darker neighbors are a local control for a matte that keeps the wall too.
+export function bicycle(source, mask) {
+  full(source);
+  full(mask);
+  let clear = 0,
+    opaque = 0,
+    wall = 0;
+  for (let i = 0; i < mask.length; i += 4) {
+    const v = mask[i];
+    if (mask[i + 1] !== v || mask[i + 2] !== v || mask[i + 3] !== 255)
+      throw Error("Expected a greyscale view of the alpha channel");
+    if (v === 0) clear++;
+    if (v === 255) opaque++;
+    if (i < 70 * stride && v > 40) wall++;
+  }
+  const wheels = [
+    [80, 235, -1],
+    [289, 238, 1],
+  ].map(([cx, cy, sign]) => {
+    let rim = 0,
+      highlights = 0,
+      retained = 0,
+      neighbors = 0,
+      isolated = 0;
+    const at = (x, y) => Math.round(y) * stride + 4 * Math.round(x);
+    // One hit per 5-degree ray, even for a thick tire. Stay inside the panel.
+    for (let j = 0; j < 72; j++) {
+      const theta = (j * Math.PI) / 36;
+      for (let r = 62; r <= 77; r++) {
+        const x = Math.round(cx + r * Math.cos(theta)),
+          y = Math.round(cy + r * Math.sin(theta));
+        if (x >= 0 && x < side && y >= 0 && y < side && mask[at(x, y)] > 150) {
+          rim++;
+          break;
+        }
+      }
+    }
+    for (let dy = -55; dy <= 55; dy++)
+      for (let u = 12; u <= 55; u++) {
+        const dx = sign * u,
+          radius = Math.hypot(dx, dy);
+        if (radius < 24 || radius > 55) continue;
+        const x = cx + dx,
+          y = cy + dy;
+        const p = at(x, y),
+          q = at(x - (3 * dy) / radius, y + (3 * dx) / radius),
+          r = at(x + (3 * dy) / radius, y - (3 * dx) / radius);
+        const light = brightness(source, p);
+        if (
+          light < 100 ||
+          light - Math.max(brightness(source, q), brightness(source, r)) < 32
+        )
+          continue;
+        highlights++;
+        const center = mask[p] > 40,
+          a = mask[q] > 40,
+          b = mask[r] > 40;
+        if (center) retained++;
+        if (a) neighbors++;
+        if (b) neighbors++;
+        if (center && !a && !b) isolated++;
+      }
+    return { rim, highlights, retained, neighbors, isolated };
+  });
+  return { clear, opaque, mixed: side * side - clear - opaque, wall, wheels };
+}
+
+// Compare two narrow strips inside the sofa feet and the neighboring floor.
+// A front edge below the feet may never touch those neighboring samples.
+export function rug(source, result) {
+  full(source);
+  full(result);
+  let above = 0,
+    under = 0,
+    front = 0;
+  for (let y = 0; y < side; y++)
+    for (let x = 0; x < side; x++) {
+      if (delta(source, result, y * stride + 4 * x) <= 18) continue;
+      if (y < 284) above++;
+      else if (y < 310) under++;
+      else front++;
+    }
+  const feet = [false, true].map((right) => {
+    let changes = 0,
+      leftNeighbor = 0,
+      rightNeighbor = 0;
+    for (let y = 290; y <= 306; y++) {
+      const leftEdge = right ? (y < 298 ? 316 : 317) : 62;
+      for (let x = leftEdge; x < leftEdge + 2; x++) {
+        const i = y * stride + 4 * x;
+        if (delta(source, result, i) > 18) changes++;
+        if (delta(source, result, i - 32) > 18) leftNeighbor++;
+        if (delta(source, result, i + 32) > 18) rightNeighbor++;
+      }
+    }
+    return { changes, leftNeighbor, rightNeighbor };
+  });
+  function patch(row) {
+    let before = 0,
+      after = 0,
+      count = 0;
+    for (let y = row; y < row + 8; y++)
+      for (let x = 120; x <= 250; x++) {
+        const i = y * stride + x * 4;
+        before += brightness(source, i);
+        after += brightness(result, i);
+        count++;
+      }
+    return [Math.round(before / count), Math.round(after / count)];
+  }
+  return { above, under, front, feet, shade: patch(295), light: patch(322) };
 }

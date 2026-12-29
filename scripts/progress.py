@@ -176,6 +176,7 @@ RETRY_REASONS = {
     "interrupted: low disk space": "Low disk space",
     "interrupted: disk pressure": "Low disk space",
     "occluded opening and Home view": "Obstructed opening view",
+    "unchanged source throughout playback": "No change during playback",
     "HTTP 403": "Service unavailable",
     "HTTP 429": "Rate limit",
     "asset reference": "Missing input reference",

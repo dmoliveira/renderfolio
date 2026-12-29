@@ -59,6 +59,8 @@ The [model report](docs/measurement-summary.md) includes work across all attempt
 
 For image editing, [slide from rain to sunset](https://dmoliveira.github.io/renderfolio/?prompt=330&iteration=Run%201&grid=2%C3%972&viewport=960) and follow a single drop across the change. See the [composites and panorama](docs/benchmark-batch-325-327-2026-12-29.md), [light, poster and rain comparisons](docs/benchmark-batch-328-330-2026-12-29.md), or [repeat the pixel measurements locally](docs/reproducing.md#replay-the-image-edits).
 
+In [Bicycle Matte](https://dmoliveira.github.io/renderfolio/?prompt=332&iteration=Run%201&grid=2%C3%972&viewport=960), switch each view to **Alpha** and compare the gaps between the spokes. The [image study](docs/benchmark-batch-331-333-2026-12-29.md) also follows the treehouse lantern in motion and checks where a rug meets the feet of a sofa.
+
 ## 🔍 Same prompt, four watches
 
 | **[Luna](https://dmoliveira.github.io/renderfolio/?detail=001/luna/01)** | **[Terra](https://dmoliveira.github.io/renderfolio/?detail=001/terra/01)** |

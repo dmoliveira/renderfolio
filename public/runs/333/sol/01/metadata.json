@@ -1,0 +1,81 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "333",
+  "started": "2026-12-29T10:15:04.225708+00:00",
+  "promptHash": "f7fa1be796cd33a37a068e2eeeb70c88ccaa840123cbcf607c99009a60ec4bdd",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 102.01,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 122.27,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 122.27 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "assetHash": "5941a4ea6c2815b95f1273d91945fa5b375c0f71066d99dc1e0a912b61b5d5f0",
+  "seconds": 300.04,
+  "wallSeconds": 300.04,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 10.35,
+  "firstUsageSeconds": 51.06,
+  "lastUsageSeconds": 299.77,
+  "usageReports": 12,
+  "partialUsage": true,
+  "input": 344656,
+  "output": 7171,
+  "cached": 318176,
+  "reasoning": 1005,
+  "total": 351827,
+  "calls": 26,
+  "cost": 0.1564876,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "333/sol/01",
+  "iteration": 1,
+  "bytes": 10604,
+  "lines": 292,
+  "sha256": "8aa9d67b9e6a8647b20fe41117d01c43b694c1dc61cc024c900ae46083d920c0",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 2959,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Read the supplied floor panel at its original dimensions",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:22:24.161Z"
+      },
+      {
+        "name": "Show distinct source and result states",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:22:24.161Z"
+      },
+      {
+        "name": "Inspect at one CSS pixel per image pixel",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:22:24.161Z"
+      },
+      {
+        "name": "Change the floor in front of the sofa",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:22:24.161Z"
+      },
+      {
+        "name": "Preserve the 68 sampled pixels inside the front feet",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:22:24.161Z"
+      }
+    ]
+  },
+  "savedSeconds": 283.15,
+  "estimate": "2026-12-25"
+}

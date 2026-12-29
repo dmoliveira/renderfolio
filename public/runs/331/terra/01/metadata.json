@@ -1,0 +1,100 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "331",
+  "started": "2026-12-29T09:34:18.097335+00:00",
+  "promptHash": "db4ee6c8210f634779c6d446eea767cd36597b03a3048978e7c01cfcc0c599f0",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 122.28,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 234.34,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 234.34 on 18 logical CPUs. Elapsed time is excluded from matched summaries. The file timestamp falls 1.38 s beyond the recorded duration. The final save time is unknown.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "assetHash": "8b913a28f34fd3d122e96a839e2b14ea0f06c9f9337d7a7db221960eba87dc0c",
+  "seconds": 300.1,
+  "wallSeconds": 300.1,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 9.59,
+  "firstUsageSeconds": 73.16,
+  "lastUsageSeconds": 263.96,
+  "usageReports": 5,
+  "partialUsage": true,
+  "input": 117876,
+  "output": 4986,
+  "cached": 102718,
+  "reasoning": 827,
+  "total": 122862,
+  "calls": 4,
+  "cost": 0.0452239,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "331/terra/01",
+  "iteration": 1,
+  "bytes": 11651,
+  "lines": 39,
+  "sha256": "ed89bc756c3fba835c0aadefa9e2ab7b8a76727b167654e4e4f66d9a571f0cd6",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 2189,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Read the treehouse panel from row 2, column 2",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:06:27.704Z"
+      },
+      {
+        "name": "Switch the comparison and return to the moving scene",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:06:27.704Z"
+      },
+      {
+        "name": "Display the scene at the original 362-pixel scale",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:06:27.704Z"
+      },
+      {
+        "name": "Observe motion in multiple tracked regions",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:06:27.704Z"
+      },
+      {
+        "name": "Observe different movement in the village and near features",
+        "status": "inconclusive",
+        "testedAt": "2026-12-29T10:06:27.704Z"
+      },
+      {
+        "name": "Keep every canvas pixel opaque in the sampled frames",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:06:27.704Z"
+      },
+      {
+        "name": "Pause and resume the moving layers",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:06:27.704Z"
+      },
+      {
+        "name": "At full depth, move the pointer across the paused treehouse",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:11:08.680Z"
+      },
+      {
+        "name": "Move the pointer back to restore the original relative positions",
+        "status": "passed",
+        "testedAt": "2026-12-29T10:11:08.680Z"
+      }
+    ]
+  },
+  "estimate": "2026-12-25"
+}
