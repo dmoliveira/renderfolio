@@ -679,5 +679,115 @@ class BatchStopTests(unittest.TestCase):
             self.assertFalse((root / "003").exists())
 
 
+class PromptGroupTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.cache = self.root / "cache"
+        self.cache.mkdir()
+        self.roster = ["luna", "terra", "sol", "astra"]
+        for name, value in (
+            ("PRIVATE", self.cache),
+            ("ROOT", self.root),
+            ("ITERATION", 1),
+            ("FREE_RESERVE", 0),
+            ("START_RESERVE", None),
+            ("TASKS", {"001": {}, "002": {}}),
+        ):
+            swap = patch.object(record, name, value)
+            swap.start()
+            self.addCleanup(swap.stop)
+
+    def test_group_wait_retains_roster_and_excludes_saved_work(self):
+        (self.cache / "001/luna").mkdir(parents=True)
+        published = self.root / "public/runs/001/terra/01/metadata.json"
+        published.parent.mkdir(parents=True)
+        published.write_text("{}")
+        with (
+            patch.object(record, "host_overloaded", side_effect=[True, False]) as load,
+            patch.object(
+                record, "disk_reserve_available", side_effect=[False, True, True]
+            ),
+            patch.object(record.time, "sleep") as sleep,
+            patch.object(record, "run") as run,
+            redirect_stdout(io.StringIO()),
+        ):
+            record.batch(
+                self.roster,
+                ["001"],
+                2,
+                True,
+                wait_for_disk=True,
+                wait_for_load=True,
+                group_by_prompt=True,
+            )
+        self.assertEqual(sleep.call_count, 2)
+        self.assertEqual(load.call_count, 2)
+        self.assertCountEqual(
+            [call.args for call in run.call_args_list],
+            [(m, "001", True, 2, False, False) for m in ("sol", "astra")],
+        )
+
+    def test_group_does_not_start_in_a_partial_set_of_slots(self):
+        # With three workers, two pairs must be admitted as two groups. The
+        # first wait observes only the first pair, independent of thread speed.
+        waits = []
+        real_wait = record.concurrent.futures.wait
+
+        def observe(pending, **kwargs):
+            waits.append(list(pending.values()))
+            return real_wait(pending, **kwargs)
+
+        with (
+            patch.object(record, "host_overloaded", return_value=False) as load,
+            patch.object(record.concurrent.futures, "wait", observe),
+            patch.object(record, "run") as run,
+        ):
+            record.batch(self.roster[:2], ["001", "002"], 3, group_by_prompt=True)
+        self.assertCountEqual(waits[0], [("luna", "001"), ("terra", "001")])
+        self.assertEqual(load.call_count, 2)
+        self.assertEqual(run.call_count, 4)
+
+    def test_too_few_workers_do_not_launch_half_a_prompt(self):
+        with (
+            patch.object(record, "run") as run,
+            self.assertRaisesRegex(ValueError, "needs 4"),
+        ):
+            record.batch(self.roster, ["001"], 3, group_by_prompt=True)
+        run.assert_not_called()
+
+    def test_new_files_are_skipped_after_wait(self):
+        def completed_elsewhere(_):
+            (self.cache / "001/luna").mkdir(parents=True)
+
+        with (
+            patch.object(record, "host_overloaded", side_effect=[True, False]),
+            patch.object(record.time, "sleep", completed_elsewhere),
+            patch.object(record, "run") as run,
+            redirect_stdout(io.StringIO()),
+        ):
+            record.batch(
+                self.roster[:2], ["001"], 2, wait_for_load=True, group_by_prompt=True
+            )
+        run.assert_called_once_with("terra", "001", False, 2, False, False)
+
+    def test_group_does_not_advance_after_an_account_limit(self):
+        def limited(key, num, *args):
+            d = self.cache / num / key
+            d.mkdir(parents=True)
+            (d / "record.json").write_text('{"exit":1}')
+            (d / "events").write_text('{"type":"error","message":"HTTP 429"}\n')
+
+        with (
+            patch.object(record, "host_overloaded", return_value=False),
+            patch.object(record, "run", limited),
+            redirect_stdout(io.StringIO()),
+            self.assertRaises(SystemExit),
+        ):
+            record.batch(self.roster[:2], ["001", "002"], 2, group_by_prompt=True)
+        self.assertFalse((self.cache / "002").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

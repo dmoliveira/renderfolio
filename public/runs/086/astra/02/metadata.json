@@ -1,0 +1,85 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "086",
+  "started": "2026-12-29T01:36:12.504507+00:00",
+  "promptHash": "f40d1348324626d7bd309edf6be2fe06ddc12cffd0a7e07fe3c1fcdf451b0a5b",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 87.86,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "protocol": "benchmark-10m-v1",
+  "variant": "10-minute matched run",
+  "promptText": "Build a vector illustration app with Boolean operations.\n\nLet users draw shapes, combine and subtract overlapping regions, edit points and undo a compound operation.\n\nDeliver a single original, responsive index.html with inline CSS and JavaScript. Work independently in this folder using browser APIs and optional local <script src=\"three.js\"></script> (global THREE r188 with THREE.OrbitControls). The viewer supplies that script. Use procedural assets and only the inputs named in the brief. No external requests, dependencies, storage, imports, navigation, subagents or additional files. This runs inside an opaque scripts-only iframe. Make the first frame useful at 960\u00d7540 and adapt to small screens. Keep controls clear of the subject. Sound must start only after a user gesture and have a stop control. Save a working version early. Limit total time to ten minutes from launch. Finish once the page works and give a brief summary.\n",
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 155.99,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 155.99 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Ten-minute limit",
+  "limitSeconds": 600,
+  "seconds": 600.04,
+  "wallSeconds": 599.95,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 14,
+  "partialUsage": true,
+  "input": 409280,
+  "output": 18319,
+  "cached": 370192,
+  "reasoning": 2279,
+  "total": 427599,
+  "calls": 10,
+  "cost": 1.1935408,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "086/astra/02",
+  "iteration": 2,
+  "bytes": 34226,
+  "lines": 264,
+  "sha256": "6e23323399b2c7d3cd5351b119bd56d16559f64b22d302958756cd3a18579fb6",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1001,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Two new layers cover both shapes and their overlap",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:07:13.542Z"
+      },
+      {
+        "name": "Subtract clears the overlap and keeps one outer region",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:07:13.542Z"
+      },
+      {
+        "name": "Undo restores both layers and the intersection",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:07:13.542Z"
+      },
+      {
+        "name": "Union retains both sides and leaves one combined layer",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:07:13.542Z"
+      },
+      {
+        "name": "Moving one corner clears its old area and keeps the interior",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:07:13.542Z"
+      },
+      {
+        "name": "Undo restores the edited corner",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:07:13.542Z"
+      }
+    ]
+  },
+  "savedSeconds": 567.72,
+  "estimate": "2026-12-25"
+}

@@ -40,13 +40,15 @@ Press **/** to jump to a prompt by name, number, idea ID or keyword. Use the lib
 | --- | --- |
 | [Gear train from a reference](https://dmoliveira.github.io/renderfolio/?prompt=059&family=gpt&viewport=960) | Compare the tooth counts, axle placement and motion to the supplied picture. |
 | [Sketch to Reality](https://dmoliveira.github.io/renderfolio/?prompt=061&family=gpt&viewport=960) | Return each 3D lantern to the camera angle in the original sketch. |
+| [Vector Workshop](https://dmoliveira.github.io/renderfolio/?prompt=086&iteration=Run%202&grid=2%C3%972&viewport=960) | Subtract overlapping rectangles, undo, join them and drag one corner. |
+| [Visual Physics Editor](https://dmoliveira.github.io/renderfolio/?prompt=119&iteration=Run%202&grid=2%C3%972&viewport=960) | Connect two boxes, run, pause and add a third. Does Reset bring back just the original two? |
 | [Plaid to Linen](https://dmoliveira.github.io/renderfolio/?prompt=304&family=gpt&viewport=960) | Zoom in on buttons, sleeves and fabric shading after the plaid is removed. |
 | [Break Point](https://dmoliveira.github.io/renderfolio/?prompt=374&family=gpt&viewport=960) | Step through the first collision and inspect momentum transfer. |
 | [Updraft Valley](https://dmoliveira.github.io/renderfolio/?prompt=545&family=gpt&viewport=960) | Enter a thermal, stall the glider, recover and attempt a landing. |
 | [Five Chairs](https://dmoliveira.github.io/renderfolio/?prompt=744&family=gpt&viewport=960) | Check the seating order and the argument for uniqueness. |
 | [Splinter](https://dmoliveira.github.io/renderfolio/?prompt=844&family=gpt&viewport=960) | Listen to the impact, fracture and settling sounds separately. |
 
-The [model report](docs/measurement-summary.md) includes work across all attempts and matched first deliveries.
+The [model report](docs/measurement-summary.md) includes work across all attempts and matched first deliveries. The [drawing tool comparison](docs/drawing-tools-10m-2026-12-29.md) pairs five-minute and ten-minute results with reproducible interaction checks, token counts and estimated costs.
 
 ## 🔍 Same prompt, four watches
 

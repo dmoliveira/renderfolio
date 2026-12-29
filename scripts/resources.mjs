@@ -57,6 +57,7 @@ try {
     const archive = unzipSync(fs.readFileSync(await download.path()));
     const manifest = JSON.parse(strFromU8(archive["manifest.json"]));
     assert.equal(manifest.prompt, id);
+    assert.equal(manifest.rules, "prompts/" + prompt.rules + ".md");
     assert.equal(strFromU8(archive["prompt.md"]), prompt.text);
     assert.equal(hash(archive["prompt.md"]), prompt.hash);
     assert.equal(

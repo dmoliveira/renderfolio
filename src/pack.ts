@@ -56,11 +56,13 @@ export async function downloadPrompt(
         throw new Error("Checksum failed for " + name);
     }),
   );
+  const rules =
+    run?.protocol === "benchmark-10m-v1" ? "benchmark-10m" : prompt.rules;
   const limit =
     run?.limitSeconds ??
-    (["grand", "sprites"].includes(prompt.rules)
+    (["grand", "sprites", "benchmark-10m"].includes(rules)
       ? 600
-      : prompt.rules === "common"
+      : rules === "common"
         ? null
         : 300);
   const image = asset ? await dataURI(asset, files[asset]) : undefined;
@@ -115,7 +117,7 @@ export async function downloadPrompt(
     area: prompt.class,
     topic: prompt.subclass,
     brief: "prompts/" + prompt.id + ".md",
-    rules: "prompts/" + prompt.rules + ".md",
+    rules: "prompts/" + rules + ".md",
     instructions: "prompt.md",
     input: asset ?? null,
     source: prompt.asset,

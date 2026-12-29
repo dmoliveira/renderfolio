@@ -1,4 +1,4 @@
-// Verify that a run download contains the exact extended prompt and limit.
+// Exercise the same challenge and model under both archived time limits.
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -8,100 +8,72 @@ import { browserArgs } from "./browser-args.mjs";
 
 const base = process.argv[2] || "http://127.0.0.1:4278/";
 assert(["localhost", "127.0.0.1", "[::1]"].includes(new URL(base).hostname));
-const task = JSON.parse(fs.readFileSync("public/catalog.json")).prompts.find(
-  (item) => item.id === "181",
-);
-const promptText =
-  fs.readFileSync("prompts/181.md", "utf8") +
-  "\n" +
-  fs.readFileSync("prompts/benchmark-10m.md", "utf8");
+const catalog = JSON.parse(fs.readFileSync("public/catalog.json"));
 const hash = (text) => crypto.createHash("sha256").update(text).digest("hex");
-const source = "<!doctype html><p>fixture</p>";
-const run = {
-  id: "181/luna/02",
-  prompt: "181",
-  model: "gpt-6-luna",
-  company: "OpenAI",
-  name: "Luna",
-  agent: "Codex",
-  effort: "xhigh",
-  started: "2026-12-27T00:00:00Z",
-  seconds: 590,
-  bytes: Buffer.byteLength(source),
-  lines: 1,
-  input: null,
-  output: null,
-  cached: null,
-  reasoning: null,
-  total: null,
-  calls: null,
-  cost: null,
-  variant: "10-minute matched run",
-  interruption: "Ten-minute limit",
-  iteration: 2,
-  protocol: "benchmark-10m-v1",
-  promptText,
-  promptHash: hash(promptText),
-  limitSeconds: 600,
-  sha256: hash(source),
-  test: { errors: 0, performanceReliable: false },
-};
 const browser = await chromium.launch({
   args: [...browserArgs, "--mute-audio"],
 });
 try {
   const page = await browser.newPage({ acceptDownloads: true });
-  await page.route("**/runs/181/luna/02/source.json", (route) =>
-    route.fulfill({ json: source }),
-  );
-  await page.goto(base, { waitUntil: "domcontentloaded" });
-  const [download] = await Promise.all([
-    page.waitForEvent("download"),
-    page.evaluate(
-      async ({ task, run }) => {
-        const { downloadPrompt } = await import("/src/pack.ts");
-        await downloadPrompt(task, {}, run);
-      },
-      { task, run },
-    ),
-  ]);
-  const stream = await download.createReadStream();
-  const chunks = [];
-  for await (const chunk of stream) chunks.push(chunk);
-  const files = unzipSync(Buffer.concat(chunks));
-  assert.equal(strFromU8(files["prompt.md"]), promptText);
-  assert.match(strFromU8(files["README.md"]), /600-second wall clock/);
-  assert.equal(
-    JSON.parse(strFromU8(files["submission/metadata.json"])).promptHash,
-    run.promptHash,
-  );
-  console.log(
-    "Extended run download preserves the exact prompt and 600-second limit",
-  );
-  const catalog = JSON.parse(fs.readFileSync("public/catalog.json"));
-  catalog.runs.push(run);
-  const compare = await browser.newPage();
-  await compare.route("**/catalog.json", (route) =>
-    route.fulfill({ json: catalog }),
-  );
-  await compare.route("**/runs/181/luna/02/source.json", (route) =>
-    route.fulfill({ json: source }),
-  );
-  await compare.goto(base + "?prompt=181&detail=181/luna/02", {
-    waitUntil: "domcontentloaded",
-  });
-  await compare.getByText(/Frame-rate measurements are omitted/).waitFor();
-  await compare.getByText("Ten-minute prompt and conditions").click();
-  await compare
-    .getByText(/This separate iteration uses a ten-minute limit/)
-    .waitFor();
-  await compare
-    .locator(".prompt-text")
-    .filter({ hasText: "ten minutes" })
-    .waitFor();
-  console.log(
-    "Extended run details display the exact prompt and separate conditions",
-  );
+  page.setDefaultTimeout(60000);
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  for (const [id, rules, limit] of [
+    ["181/terra/01", "benchmark", 300],
+    ["181/terra/02", "benchmark-10m", 600],
+  ]) {
+    const run = catalog.runs.find((item) => item.id === id);
+    await page.goto(base + "?prompt=181&detail=" + id, {
+      waitUntil: "domcontentloaded",
+    });
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("button", { name: "Download run" }).click(),
+    ]);
+    const files = unzipSync(fs.readFileSync(await download.path()));
+    await download.delete();
+    const manifest = JSON.parse(strFromU8(files["manifest.json"]));
+    assert.equal(manifest.submission, id);
+    assert.equal(manifest.brief, "prompts/181.md");
+    assert.equal(manifest.rules, "prompts/" + rules + ".md");
+    assert.equal(manifest.target.limitSeconds, limit);
+    const promptText =
+      fs.readFileSync(manifest.brief, "utf8") +
+      "\n" +
+      fs.readFileSync(manifest.rules, "utf8");
+    assert.equal(strFromU8(files["prompt.md"]), promptText);
+    assert.equal(hash(promptText), run.promptHash);
+    assert.equal(hash(files["submission/index.html.txt"]), run.sha256);
+    assert.deepEqual(
+      JSON.parse(strFromU8(files["submission/metadata.json"])),
+      run,
+    );
+    for (const [file, digest] of Object.entries(manifest.sha256))
+      assert.equal(hash(files[file]), digest, file);
+    assert.ok(
+      strFromU8(files["README.md"]).includes(limit + "-second wall clock"),
+    );
+    const conditions = page.getByText("Ten-minute prompt and conditions");
+    if (limit === 600) {
+      assert.equal(run.protocol, "benchmark-10m-v1");
+      await page.getByText(/Frame-rate measurements are omitted/).waitFor();
+      await conditions.click();
+      await page
+        .getByText(/This separate iteration uses a ten-minute limit/)
+        .waitFor();
+      assert.equal(
+        await page.locator(".prompt-text").textContent(),
+        promptText,
+      );
+    } else assert.equal(await conditions.count(), 0);
+    console.log(
+      id,
+      "preserves the prompt, rules, submission and",
+      limit,
+      "second limit",
+    );
+  }
+  assert.deepEqual(errors, []);
 } finally {
   await browser.close();
 }

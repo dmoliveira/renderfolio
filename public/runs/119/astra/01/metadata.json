@@ -31,7 +31,44 @@
   "test": {
     "browser": "Chromium 161.0.8219.4",
     "visibleMs": 875,
-    "errors": 0
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Drawing changes the canvas",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:13:31.577Z"
+      },
+      {
+        "name": "Connecting the bodies changes the drawing",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:13:31.577Z"
+      },
+      {
+        "name": "Running moves the scene beyond background drift",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:13:31.577Z"
+      },
+      {
+        "name": "Pausing holds the changed arrangement",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:13:31.577Z"
+      },
+      {
+        "name": "Reset returns the visible scene to its starting arrangement",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:13:31.577Z"
+      },
+      {
+        "name": "Adding a box while paused changes the drawing",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:13:31.577Z"
+      },
+      {
+        "name": "Reset after a paused edit returns to the initial view",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:13:31.577Z"
+      }
+    ]
   },
   "savedSeconds": 243.65,
   "estimate": "2026-12-25"

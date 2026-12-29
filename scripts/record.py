@@ -175,6 +175,11 @@ def mark_disk_interrupted(folder):
     tmp.replace(folder / "held.json")
 
 
+def published(num, key):
+    submission = ROOT / "public/runs" / num / key / f"{ITERATION:02d}"
+    return (submission / "metadata.json").exists()
+
+
 def run(
     key,
     num,
@@ -186,9 +191,7 @@ def run(
     model = models[key]
     assert num.isdigit()
     folder = PRIVATE / num / key
-    if (
-        ROOT / "public/runs" / num / key / f"{ITERATION:02d}" / "metadata.json"
-    ).exists():
+    if published(num, key):
         print("Already archived", num, key, ITERATION, flush=True)
         return
     if folder.exists():
@@ -413,6 +416,16 @@ def host_overloaded():
         return False
 
 
+def launch_groups(keys, numbers, group_by_prompt):
+    """Yield units to admit to the pool after checking disk and host load."""
+    for num in numbers:
+        if group_by_prompt:
+            yield [(key, num) for key in keys]
+        else:
+            for key in keys:
+                yield [(key, num)]
+
+
 def batch(
     keys,
     numbers,
@@ -422,6 +435,7 @@ def batch(
     allow_busy_host=False,
     extended_window=False,
     wait_for_disk=False,
+    group_by_prompt=False,
 ):
     if not set(keys) <= models.keys() or not set(numbers) <= TASKS.keys():
         raise ValueError("Unknown model or prompt")
@@ -436,20 +450,33 @@ def batch(
     interrupted = False
     error_streak = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-        jobs = iter((key, num) for num in numbers for key in keys)
+        jobs = launch_groups(keys, numbers, group_by_prompt)
         pending = {}
-        pair = None
+        group = None
         waiting = None
         while True:
             while not interrupted and len(pending) < workers:
-                if pair is None:
-                    pair = next(jobs, None)
-                if pair is None:
+                if group is None:
+                    group = next(jobs, None)
+                if group is None:
                     break
-                key, num = pair
-                if (PRIVATE / num / key).exists():
-                    pair = None
+                # Recheck after a wait in case another collector finished a run.
+                group = [
+                    (key, num)
+                    for key, num in group
+                    if not (PRIVATE / num / key).exists()
+                    and not (group_by_prompt and published(num, key))
+                ]
+                if not group:
+                    group = None
+                    waiting = None
                     continue
+                if len(group) > workers:
+                    raise ValueError(
+                        f"Prompt {group[0][1]} needs {len(group)} available workers"
+                    )
+                if len(pending) + len(group) > workers:
+                    break
                 disk_ready = (
                     disk_reserve_available()
                     if START_RESERVE is None
@@ -478,8 +505,8 @@ def batch(
                 if waiting:
                     print("Resources recovered; resuming", flush=True)
                 waiting = None
-                pending[
-                    pool.submit(
+                for key, num in group:
+                    future = pool.submit(
                         run,
                         key,
                         num,
@@ -488,8 +515,8 @@ def batch(
                         allow_busy_host,
                         extended_window,
                     )
-                ] = pair
-                pair = None
+                    pending[future] = (key, num)
+                group = None
             if not pending:
                 if waiting and not interrupted:
                     time.sleep(30)
@@ -533,6 +560,11 @@ if __name__ == "__main__":
     parser.add_argument("numbers", nargs="+")
     parser.add_argument("--workers", type=int, default=9)
     parser.add_argument(
+        "--group-by-prompt",
+        action="store_true",
+        help="Wait for enough free workers to launch each prompt's missing models together",
+    )
+    parser.add_argument(
         "--live-usage",
         action="store_true",
         help="Read running usage via Codex CLI stdio for the expanded suite",
@@ -570,4 +602,5 @@ if __name__ == "__main__":
         args.allow_busy_host,
         args.extended_window,
         args.wait_for_disk,
+        args.group_by_prompt,
     )

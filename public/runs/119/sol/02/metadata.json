@@ -1,0 +1,90 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "119",
+  "started": "2026-12-29T01:46:25.572861+00:00",
+  "promptHash": "bffe7f10393898f44f4f21ca804a62992ccd2a2cfc44613ef0bf5bfc0546d551",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 74.62,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "protocol": "benchmark-10m-v1",
+  "variant": "10-minute matched run",
+  "promptText": "Create a drawing tool whose objects immediately become physical bodies.\n\nDraw shapes and constraints, run the simulation, pause and edit, then reset to the exact original arrangement.\n\nDeliver a single original, responsive index.html with inline CSS and JavaScript. Work independently in this folder using browser APIs and optional local <script src=\"three.js\"></script> (global THREE r188 with THREE.OrbitControls). The viewer supplies that script. Use procedural assets and only the inputs named in the brief. No external requests, dependencies, storage, imports, navigation, subagents or additional files. This runs inside an opaque scripts-only iframe. Make the first frame useful at 960\u00d7540 and adapt to small screens. Keep controls clear of the subject. Sound must start only after a user gesture and have a stop control. Save a working version early. Limit total time to ten minutes from launch. Finish once the page works and give a brief summary.\n",
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 190.69,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 190.69 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Ten-minute limit",
+  "limitSeconds": 600,
+  "seconds": 600.02,
+  "wallSeconds": 600.01,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 30,
+  "partialUsage": true,
+  "input": 987511,
+  "output": 18327,
+  "cached": 954400,
+  "reasoning": 2688,
+  "total": 1005838,
+  "calls": 33,
+  "cost": 0.344932,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "119/sol/02",
+  "iteration": 2,
+  "bytes": 31132,
+  "lines": 787,
+  "sha256": "c523c70ef2a377c1d44c3bbac96f7a400f70e94cce6c2f0543200d95305361ea",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 728,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Drawing changes the canvas",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:09:07.573Z"
+      },
+      {
+        "name": "Connecting the bodies changes the drawing",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:09:07.573Z"
+      },
+      {
+        "name": "Running moves the scene beyond background drift",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:09:07.573Z"
+      },
+      {
+        "name": "Pausing holds the changed arrangement",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:09:07.573Z"
+      },
+      {
+        "name": "Reset returns the visible scene to its starting arrangement",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:09:07.573Z"
+      },
+      {
+        "name": "Adding a box while paused changes the drawing",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:09:07.573Z"
+      },
+      {
+        "name": "Reset after a paused edit returns to the initial view",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:09:07.573Z"
+      }
+    ]
+  },
+  "savedSeconds": 591.34,
+  "estimate": "2026-12-25"
+}

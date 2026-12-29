@@ -9,7 +9,7 @@
 3. Record the model ID, reasoning effort, agent version, start time, elapsed time, token usage and timeout status. Save the unmodified `index.html`. A regenerated answer may differ even when every input byte is identical.
 4. Open the extracted `viewer.html` in a browser and choose **Open HTML**. The viewer supplies the runtime and registered inputs to a scripts-only frame at 960 × 540. It works offline. Test the same viewport and the same user actions before drawing conclusions. Save a separate iteration for any change to a passing submission.
 
-The Git files behind a prompt are `prompts/NNN.md`, a single newline and `prompts/<rules>.md`, all encoded in UTF-8. The archive records the digest of that exact concatenation. Each task names its rules in the [index](../prompts/index.json). Keep the trailing newlines. The ZIP already contains this combined text. All inline datasets and starter fragments are included there.
+The Git files behind a prompt are `prompts/NNN.md`, a single newline and `prompts/<rules>.md`, all encoded in UTF-8. The archive records the digest of that exact concatenation. The [index](../prompts/index.json) names the default rules. For a repeat, use the exact `brief`, `rules` and `target.limitSeconds` from the run’s `manifest.json`. For example, the ten-minute iteration pairs the same brief with [benchmark-10m.md](../prompts/benchmark-10m.md) and a 600-second limit. Keep the trailing newlines. The ZIP already contains this combined text. All inline datasets and starter fragments are included there.
 
 ### Replay a submission
 
@@ -42,11 +42,13 @@ The small example below starts four independent submissions for one prompt. The 
 
 ```sh
 export RENDERFOLIO_ITERATION=2
-python3 scripts/record.py --live-usage --workers 4 luna,terra,sol,astra 059
+python3 scripts/record.py --live-usage --group-by-prompt --workers 4 luna,terra,sol,astra 059
 python3 scripts/collect.py 059
 npm run check
 npm run dev
 ```
+
+With `--group-by-prompt`, the recorder waits for enough idle workers to submit all missing models for the same prompt together. It checks the launch reserves and host load once per group. Use `--wait-for-load --wait-for-disk` to wait for recovery. The per-attempt disk monitor remains active. Four workers can admit one full four-model prompt, eight can overlap two. A smaller cap can handle a partial group if all missing models fit. Recorded start times can still differ due to setup and service scheduling. Omit the grouping flag to fill slots individually.
 
 For a matched ten-minute repeat of a benchmark prompt, use a new iteration and pass `--extended-window` to the recorder. This uses [the ten-minute shared rules](../prompts/benchmark-10m.md), records the exact prompt and hash for every run, and keeps the iteration separate from the five-minute results. A retry of that attempt must also pass `--extended-window`. Run downloads include the exact prompt and time limit for the selected iteration. With the local development server running, `node scripts/test-extended-pack.mjs http://127.0.0.1:4278/` checks the extended prompt display and downloaded kit.
 
@@ -79,6 +81,18 @@ A prompt ID tests the published first iterations. A run ID selects one model and
 The probe measures the rendered Three.js perspective camera in world coordinates. It samples idle drift, holds **W** for 750 ms and tries a drag if needed. After a drag it allows two seconds for momentum to settle. It then looks for a Home or reset-view button and compares both position and orientation with the opening view. Distances use each scene's own units and angles use radians. Keep these measurements within each scene.
 
 An unrecognized camera, continuous camera motion, an unusual input or an unavailable button can produce an inconclusive check. Inspect that run manually. A passing return check does not establish a clear line of sight, collision handling or correct simulation behavior. The probe supports worlds without separate input assets. It is independent of benchmark capture and timing.
+
+### Replay the drawing tools
+
+Use the archived run IDs to compare the same gestures at two time limits. The replays verify the original HTML, complete prompt and runtime against the published digests. They run one at a time in isolated Chromium frames with external requests blocked.
+
+```sh
+node --test scripts/test-drawing-metrics.mjs
+node scripts/drawing-replay.mjs 086/terra/01 086/terra/02
+node scripts/drawing-replay.mjs 119/sol/01 119/sol/02
+```
+
+Each line of JSON identifies the run, the check outcomes and the sampled colors or image differences. The [drawing comparison](drawing-tools-10m-2026-12-29.md) explains the gestures, thresholds and limitations. A missing or low-contrast signal is inconclusive. Check the effects in the viewer before interpreting them.
 
 ## Measurements
 

@@ -31,7 +31,39 @@
   "test": {
     "browser": "Chromium 161.0.8219.4",
     "visibleMs": 231,
-    "errors": 0
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Two new layers cover both shapes and their overlap",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:07:40.011Z"
+      },
+      {
+        "name": "Subtract clears the overlap and keeps one outer region",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:07:40.011Z"
+      },
+      {
+        "name": "Undo restores both layers and the intersection",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:07:40.011Z"
+      },
+      {
+        "name": "Union retains both sides and leaves one combined layer",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:07:40.011Z"
+      },
+      {
+        "name": "Moving one corner clears its old area and keeps the interior",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:07:40.011Z"
+      },
+      {
+        "name": "Undo restores the edited corner",
+        "status": "passed",
+        "testedAt": "2026-12-29T02:07:40.011Z"
+      }
+    ]
   },
   "savedSeconds": 252.35,
   "estimate": "2026-12-25",
