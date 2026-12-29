@@ -62,6 +62,8 @@ The following medians use **82 common prompts** with the same inputs, time allow
 | gpt-6.2-sol | 292.1 | 652,665.0 | 623,247.5 | 11,852.5 | 664,161.0 | ≈ $0.241 |
 | gpt-6.3-astra | 289.4 | 421,599.5 | 389,988.0 | 10,790.5 | 431,846.5 | ≈ $0.795 |
 
+A browser from a previous run may have been open during 9 of these prompts. [Compare the remaining 73](https://dmoliveira.github.io/renderfolio/?tab=Statistics&matched=1&overlap=exclude) or [review the timing audit](browser-audit.md).
+
 ### Additional model requests
 
 On 60 of those prompts the CLI also recorded distinct cumulative usage updates. These approximate the number of model requests inside one user turn. The last column flags extra steps relative to Luna at equal browser eligibility. Check the actual results before deciding whether the extra steps paid off.

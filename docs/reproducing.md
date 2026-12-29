@@ -67,6 +67,14 @@ RENDERFOLIO_RESERVE_GIB=8 RENDERFOLIO_START_RESERVE_GIB=12 \
 
 To test a locally generated `index.html` without submitting it, place the file in a fresh directory called `work` inside an empty temporary folder. Run `node scripts/verify-run.mjs /path/to/temporary-folder 059` from this checkout. This writes a private preview and validation report into that temporary folder. The viewer injects the registered input and engine for the given prompt. Open the temporary folder only in a trusted local environment.
 
+### Check for leftover test browsers
+
+On macOS or Linux, run `python3 -B scripts/browser_audit.py` after a batch, especially after a timeout. The read-only check looks for your own headless Chromium shells that have been reparented to PID 1 in a completed recording directory. It checks both current and archived attempts. On macOS it uses `lsof`. It reports process IDs and run identifiers locally without printing paths or command lines.
+
+Exit status 0 means the scan found no matching shell, 1 means a process deserves review, and 2 means the scan is incomplete. Other browser types, working directories and parent processes fall outside this check. A match alone does not show whether a browser is safe to close. Confirm that the recording ended, the process identity has not changed and there are no active clients or child jobs. The check never stops processes.
+
+[Review the timing audit](browser-audit.md) to compare the original sample with the same model groups after removing possible overlap.
+
 ### Replay startup and inspect checks
 
 Choose a result by its model name to see **Interaction checks**. A warning triangle marks a failed check. A question mark marks one the test could not resolve. These details stay hidden during a blind comparison. Some older results have only the original browser capture. A clean initial load cannot guarantee error-free playback on another device or a later visit.

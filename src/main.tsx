@@ -21,7 +21,8 @@ import {
   matchedIDs,
   playable as canPlay,
 } from "./measurements";
-import { timingGap } from "./timing.js";
+import { timingGap, overlapPrompts } from "./timing.js";
+import browserWindows from "../docs/browser-overlap.json";
 import { sourceText } from "./source";
 import { readStatic } from "./static";
 import React, { useEffect, useState } from "react";
@@ -475,6 +476,11 @@ function App({ runs, prompts, progress, reports }: Archive) {
     () => matchedIDs(lookup, prompts, progress),
     [lookup, prompts, progress],
   );
+  const timingOverlap = React.useMemo(
+    () => overlapPrompts(lookup, identical, browserWindows),
+    [lookup, identical],
+  );
+  const excludeOverlap = matched && get("overlap") === "exclude";
   const gpt = !matched && get("family") === "gpt";
   const all = (compare ? (byPrompt.get(prompt.id) ?? []) : ordered).filter(
     (r) =>
@@ -548,6 +554,15 @@ function App({ runs, prompts, progress, reports }: Archive) {
 
   if (!compare && get("challenge"))
     filtered = filtered.filter((r) => label(r) === get("challenge"));
+  const overlapCount = matched
+    ? new Set(
+        filtered
+          .filter((r) => timingOverlap.has(r.prompt))
+          .map((r) => r.prompt),
+      ).size
+    : 0;
+  if (excludeOverlap)
+    filtered = filtered.filter((r) => !timingOverlap.has(r.prompt));
   const sorters: Record<string, (r: Run) => number> = {
     "Playable first": (r) => Number(!canPlay(r)),
     "Oldest first": (r) => Date.parse(r.started),
@@ -1905,9 +1920,15 @@ function App({ runs, prompts, progress, reports }: Archive) {
                     tasks={byId}
                     matrix={progress}
                     matched={matched}
+                    overlapCount={overlapCount}
+                    excludeOverlap={excludeOverlap}
+                    toggleOverlap={() =>
+                      go({ overlap: excludeOverlap ? "" : "exclude" })
+                    }
                     toggle={() =>
                       go({
                         matched: matched ? "" : "1",
+                        overlap: "",
                         company: "",
                         model: "",
                         pick: "",

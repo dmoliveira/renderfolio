@@ -109,7 +109,11 @@ test("History, reports and comparison links resolve to local files or playable r
         const query = new URLSearchParams(href.slice(2));
         const id = query.get("prompt");
         if (!id) {
-          assert(["Progress", "Library"].includes(query.get("tab")), href);
+          if (query.get("tab") === "Statistics") {
+            assert.equal(query.get("matched"), "1");
+            assert.equal(query.get("overlap"), "exclude");
+          } else
+            assert(["Progress", "Library"].includes(query.get("tab")), href);
           continue;
         }
         const iteration = query.get("iteration") ?? "Run 1";

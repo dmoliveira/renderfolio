@@ -195,6 +195,13 @@ def main():
             ],
             rows,
         )
+    subset = list(matches(data, require_reports=False, exclude_browser_overlap=True))
+    if len(subset) < len(groups):
+        print(
+            f"A browser from a previous run may have been open during {len(groups) - len(subset)} of these prompts. "
+            f"[Compare the remaining {len(subset)}]({BASE}?tab=Statistics&matched=1&overlap=exclude) "
+            "or [review the timing audit](browser-audit.md).\n"
+        )
     measured = list(matches(data))
     if measured:
         print("### Additional model requests\n")

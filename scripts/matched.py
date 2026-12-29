@@ -8,13 +8,50 @@ same recorder. This describes browser eligibility, never semantic accuracy.
 import argparse
 import json
 import sys
+from datetime import datetime
 
 from progress import FAMILIES
 from record import ROOT, comparable_timing, models
 
 
-def matches(archive, require_reports=True):
+def stamp(value):
+    """Use millisecond timestamps to match the browser's Date.parse."""
+    return int(datetime.fromisoformat(value).timestamp() * 1000)
+
+
+def span(run):
+    start = stamp(run["started"])
+    wall = run.get("wallSeconds")
+    return start, start + round((run["seconds"] if wall is None else wall) * 1000)
+
+
+def documented_windows(by_id, records):
+    periods = []
+    for record in records:
+        source = by_id.get(record["source"])
+        if source and source.get("started") == record["started"]:
+            start, end = span(source)[1], stamp(record["closed"])
+            if start < end:
+                periods.append((start, end))
+    return periods
+
+
+def overlaps(group, windows):
+    for run in group.values():
+        if not run.get("started"):
+            continue
+        start, end = span(run)
+        if end > start and any(start < b and end > a for a, b in windows):
+            return True
+    return False
+
+
+def matches(archive, require_reports=True, exclude_browser_overlap=False):
     by_id = {run["id"]: run for run in archive["runs"]}
+    windows = []
+    if exclude_browser_overlap:
+        records = json.loads((ROOT / "docs/browser-overlap.json").read_text())
+        windows = documented_windows(by_id, records)
     for task in archive["prompts"]:
         group = {family: by_id.get(f"{task['id']}/{family}/01") for family in FAMILIES}
         if not all(
@@ -45,6 +82,8 @@ def matches(archive, require_reports=True):
             for family, r in group.items()
         ):
             continue
+        if windows and overlaps(group, windows):
+            continue
         yield group
 
 
@@ -69,13 +108,18 @@ def main():
     parser.add_argument("--baseline", choices=FAMILIES, default="luna")
     parser.add_argument("--candidate", choices=FAMILIES, required=True)
     parser.add_argument("--area", help="Exact class name")
+    parser.add_argument(
+        "--exclude-browser-overlap",
+        action="store_true",
+        help="Omit a whole group if a run overlaps a documented leftover browser",
+    )
     args = parser.parse_args()
     if args.baseline == args.candidate:
         parser.error("Choose different models")
     data = json.loads((ROOT / "public/catalog.json").read_text())
     if args.area:
         data["prompts"] = [p for p in data["prompts"] if p["class"] == args.area]
-    pairs = list(matches(data))
+    pairs = list(matches(data, exclude_browser_overlap=args.exclude_browser_overlap))
     if not pairs:
         parser.error("No matching four-way results with complete request counts")
     json.dump(

@@ -253,12 +253,18 @@ function exportRows(rows: Run[], tasks: Map<string, Prompt>, matrix: Matrix) {
 export function Measurements({
   runs,
   matched,
+  overlapCount,
+  excludeOverlap,
+  toggleOverlap,
   toggle,
   tasks,
   matrix,
 }: {
   runs: Run[];
   matched: boolean;
+  overlapCount: number;
+  excludeOverlap: boolean;
+  toggleOverlap: () => void;
   toggle: () => void;
   tasks: Map<string, Prompt>;
   matrix: Matrix;
@@ -320,14 +326,46 @@ export function Measurements({
       {matched && (
         <section className="matched-summary">
           <h2>Median per prompt</h2>
-          <p>
-            Each model finished the same {distinct} prompts at xhigh. This
-            sample excludes timeouts, retries, missing prices, browser failures
-            and runs flagged for unreliable timing, including recorded
-            wall-clock gaps over five seconds. Older runs may not have
-            wall-clock measurements. It measures resource use among successful
-            deliveries. It does not score quality.
+          <p aria-live="polite">
+            {distinct ? (
+              <>
+                All four models finished the same {distinct}{" "}
+                {distinct === 1 ? "prompt" : "prompts"} at xhigh.{" "}
+              </>
+            ) : (
+              "No matching prompts in this selection. "
+            )}
+            Medians exclude retries, timeouts, browser errors, missing prices
+            and unreliable timings, including clock differences over five
+            seconds. Older runs may lack wall time. These figures measure
+            resource use.
           </p>
+          {(overlapCount > 0 || excludeOverlap) && (
+            <div className="overlap-filter">
+              <label>
+                <input
+                  type="checkbox"
+                  aria-describedby="overlap-help"
+                  checked={excludeOverlap}
+                  onChange={toggleOverlap}
+                />
+                Exclude possible browser overlap ({overlapCount}{" "}
+                {overlapCount === 1 ? "prompt" : "prompts"})
+              </label>
+              <a
+                href="https://github.com/dmoliveira/renderfolio/blob/main/docs/browser-audit.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                How we checked ↗
+              </a>
+              <small id="overlap-help">
+                A browser from an earlier experiment may have stayed open. This
+                filter removes all four results for each affected prompt from
+                the statistics and CSV.
+              </small>
+            </div>
+          )}
           {runs.length > 0 && (
             <div className="medians">
               {families.map((f) => {
