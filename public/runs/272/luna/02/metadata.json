@@ -1,0 +1,85 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "272",
+  "started": "2026-12-29T07:54:20.648310+00:00",
+  "promptHash": "781d8f873b5b410af1fdc2668313ea754a2d4c2f9d6ed335075fad79d65065c9",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 90.79,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 8.0,
+  "diskStopReserveGiB": 3.0,
+  "protocol": "benchmark-10m-v1",
+  "variant": "10-minute matched run",
+  "promptText": "Design a coastal town during a passing thunderstorm.\n\nStage approaching clouds, wind, rain and clearing skies. Let users seek shelter and compare the street before and after.\n\nCreate a navigable 3D world with a composed opening view, working movement, a return-home control and clear scale cues. Show details at both near and far distances.\n\nDeliver a single original, responsive index.html with inline CSS and JavaScript. Work independently in this folder using browser APIs and optional local <script src=\"three.js\"></script> (global THREE r188 with THREE.OrbitControls). The viewer supplies that script. Use procedural assets and only the inputs named in the brief. No external requests, dependencies, storage, imports, navigation, subagents or additional files. This runs inside an opaque scripts-only iframe. Make the first frame useful at 960\u00d7540 and adapt to small screens. Keep controls clear of the subject. Sound must start only after a user gesture and have a stop control. Save a working version early. Limit total time to ten minutes from launch. Finish once the page works and give a brief summary.\n",
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 181.65,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 181.65 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Ten-minute limit",
+  "limitSeconds": 600,
+  "seconds": 600.05,
+  "wallSeconds": 600.06,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 15,
+  "partialUsage": true,
+  "input": 501803,
+  "output": 20662,
+  "cached": 458756,
+  "reasoning": 5597,
+  "total": 522465,
+  "calls": 10,
+  "cost": 0.01922326,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "272/luna/02",
+  "iteration": 2,
+  "bytes": 36584,
+  "lines": 385,
+  "sha256": "573f80830131ea241b78ca7aeee4e5caccdc0e1905668675bc717e809cb24253",
+  "test": {
+    "frames": 221,
+    "fps": 57.7,
+    "minFps": 12,
+    "draws": 146,
+    "triangles": 110586,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 2552,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Show a burst of rain that disappears on clearing",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:07:14.841Z"
+      },
+      {
+        "name": "Move the camera to shelter while rain stays active",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:07:14.841Z"
+      },
+      {
+        "name": "Return to the original street viewpoint",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:07:14.841Z"
+      },
+      {
+        "name": "Retain a wetter surface setting after the rain stops",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:07:14.841Z"
+      },
+      {
+        "name": "Detect overhead geometry only at the shelter viewpoint during rain",
+        "status": "passed",
+        "testedAt": "2026-12-29T08:07:14.841Z"
+      }
+    ]
+  },
+  "savedSeconds": 499.39,
+  "estimate": "2026-12-25"
+}
