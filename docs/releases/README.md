@@ -13,6 +13,7 @@ A complete set has a verified first-iteration result for each of Luna, Terra, So
 
 | Date (UTC) | Complete sets | Verified | Held | Change |
 | --- | ---: | ---: | ---: | --- |
+| 29 Dec 2026 | 449 | 1,866 | 30 | Compare [walk alignment](https://dmoliveira.github.io/renderfolio/?prompt=335&iteration=Run%201&grid=2%C3%972&viewport=960) and [glowing slashes](https://dmoliveira.github.io/renderfolio/?prompt=336&iteration=Run%201&grid=2%C3%972&viewport=960). Eight new results and [pixel measurements](../benchmark-batch-335-336-2026-12-29.md). Four [Packed Atlas runs](packed-atlas-interruption.md) stopped early at the disk reserve. |
 | 29 Dec 2026 | 447 | 1,858 | 26 | Inspect source images at up to 4× and count poses with optional markers. The prompt panel links to the reports for the selected runs and hides them in blind mode. [Fox Frames](../benchmark-334-2026-12-29.md) adds [three players](https://dmoliveira.github.io/renderfolio/?prompt=334&iteration=Run%201&grid=2%C3%972&viewport=960) and 24 checks. Luna reached the cutoff without a file. [Eight older repairs](../forest-sources-2026-12-29.md) now have source checks. |
 
 ## Between releases

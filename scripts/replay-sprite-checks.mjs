@@ -6,6 +6,8 @@ import { engine, replayInputs } from "./replay-inputs.mjs";
 import { browserArgs } from "./browser-args.mjs";
 import { observeSheet } from "./observe-sheet.mjs";
 import { placeStrips } from "./strip-matching.mjs";
+import { observeWalk, checkWalk } from "./walk-metrics.mjs";
+import { observeArcs, checkArcs } from "./arc-metrics.mjs";
 import { checkPoses } from "./fox-controls.mjs";
 import { coverage } from "./forest-reference.mjs";
 
@@ -39,6 +41,9 @@ async function inspect({ run, source, task, input }) {
       sheetWidth: 1536,
       sheetHeight: 1024,
     });
+    const model = run.id.split("/")[1];
+    if (task.id === "335") await page.addInitScript(observeWalk, { model });
+    if (task.id === "336") await page.addInitScript(observeArcs);
     await page.setContent(
       '<style>*{margin:0;border:0}</style><iframe sandbox="allow-scripts" width="960" height="540"></iframe>',
     );
@@ -59,8 +64,13 @@ async function inspect({ run, source, task, input }) {
     const raw = await view.evaluate(() => window.__sheetSample());
     const poses =
       task.id === "334" ? await checkPoses(view, run.id.split("/")[1]) : null;
+    const walk = task.id === "335" ? await checkWalk(view, model) : null;
     assert.deepEqual(errors, [], run.id);
     const exact = raw.sources.length === 1 && raw.sources[0] === input;
+    const arcs =
+      task.id === "336" && exact
+        ? await checkArcs(view, input, raw.rectangles)
+        : null;
     const embedded = placeStrips(source, input, raw.strips);
     const aligned = embedded.filter((b) => b.status === "exact");
     const cutouts = raw.writes.filter(
@@ -84,6 +94,8 @@ async function inspect({ run, source, task, input }) {
       },
       visibleSources: raw.visibleSources,
       ...(poses ? { poses } : {}),
+      ...(walk ? { walk } : {}),
+      ...(arcs ? { arcs } : {}),
     };
   } finally {
     await page.close();

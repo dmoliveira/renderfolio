@@ -1,0 +1,104 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "prompt": "335",
+  "started": "2026-12-29T11:27:36.097949+00:00",
+  "promptHash": "684c2dc87a6b48b2c1617188c519aded23ce98bd5e61258928ee23626ed29a33",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 4,
+  "hostCores": 18,
+  "hostLoad1": 100.91,
+  "hostLoadOverride": true,
+  "diskStartReserveGiB": 5.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 100.91,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 100.91 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "limitSeconds": 300,
+  "assetHash": "726c7fa8fb7985f38bbfdf3b7db35b486091af7c1862e8b3693e8af8eac17612",
+  "seconds": 292.96,
+  "wallSeconds": 292.96,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 2.43,
+  "firstUsageSeconds": 20.84,
+  "lastUsageSeconds": 292.73,
+  "usageReports": 16,
+  "input": 455144,
+  "output": 8320,
+  "cached": 428777,
+  "reasoning": 1431,
+  "total": 463464,
+  "calls": 13,
+  "cost": 0.7152468,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Astra",
+  "id": "335/astra/01",
+  "iteration": 1,
+  "bytes": 14145,
+  "lines": 111,
+  "sha256": "cbf1f19621f2cd89b483d1e88b0b9adf933c6d08765cfd2a38d41669f7d3ec94",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 845,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Decode the supplied 1536 \u00d7 1024 sheet",
+        "status": "passed",
+        "testedAt": "2026-12-29T11:35:09.389Z"
+      },
+      {
+        "name": "Observe seven individual crop calls on the Walk row",
+        "status": "passed",
+        "testedAt": "2026-12-29T11:35:09.389Z"
+      },
+      {
+        "name": "Visit seven distinct images with the frame controls",
+        "status": "passed",
+        "testedAt": "2026-12-29T11:35:09.389Z"
+      },
+      {
+        "name": "Hold a selected frame during pause",
+        "status": "passed",
+        "testedAt": "2026-12-29T11:35:09.389Z"
+      },
+      {
+        "name": "Resume motion on the aligned track",
+        "status": "passed",
+        "testedAt": "2026-12-29T11:35:09.389Z"
+      },
+      {
+        "name": "Compare a split view and an overlay",
+        "status": "passed",
+        "testedAt": "2026-12-29T11:35:09.389Z"
+      },
+      {
+        "name": "Toggle the ground guides",
+        "status": "passed",
+        "testedAt": "2026-12-29T11:35:09.389Z"
+      },
+      {
+        "name": "Inspect the whole sheet and return to playback",
+        "status": "passed",
+        "testedAt": "2026-12-29T11:35:09.389Z"
+      },
+      {
+        "name": "Match the same seven sprite masks across both tracks",
+        "status": "passed",
+        "testedAt": "2026-12-29T11:36:13.980Z"
+      },
+      {
+        "name": "Reduce vertical motion of the lower edge at two opacity levels",
+        "status": "passed",
+        "testedAt": "2026-12-29T11:36:13.980Z"
+      }
+    ]
+  },
+  "savedSeconds": 269.17,
+  "estimate": "2026-12-25"
+}

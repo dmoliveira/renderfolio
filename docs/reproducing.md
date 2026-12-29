@@ -238,8 +238,8 @@ For 327 Terra the replay also reads the blend before the guides are painted. For
 In a built checkout, open **View prompt → Inspect image** to inspect the artwork supplied with an experiment. Choose a region and use **1:1**, **2×** or **4×**. Drag or use the arrow keys in the focused image to pan. On the fox sheet, **Markers** shows the poses we counted by eye in the selected row. The [landmarks](../src/forest-poses.js) belong to the viewer and the checks. Models receive only the benchmark inputs.
 
 ```sh
-node --test scripts/test-{forest-reference,sheet-observer,strip-matching,fox-controls}.mjs
-node scripts/replay-sprite-checks.mjs 063 115 334
+node --test scripts/test-{forest-reference,sheet-observer,strip-matching,fox-controls,walk-metrics,arc-metrics}.mjs
+node scripts/replay-sprite-checks.mjs 063 115 334 335 336
 node scripts/check-image-inspector.mjs
 ```
 
@@ -249,6 +249,8 @@ The replay verifies the archived prompt, implementation, image and engine agains
 - **Embedded strips.** [The earlier repairs](forest-sources-2026-12-29.md) also use PNG strips embedded in the source. The script checks a bounded set of small, literal PNGs and their observed cells. Each supported match needs a unique source location and an exact RGB match for **every** pixel with alpha ≥ 128 in that cell. `unchanged` counts those where alpha also matches. `embeddedCoverage` applies the same landmarks.
 - **Masks.** `partialWrites` counts small canvas writes (up to 65,536 pixels, first 128 writes observed) with more than 20 transparent and 100 nontransparent pixels. `masks` totals transparent, partially transparent and opaque pixels across those writes. Writes can repeat. `truncated` flags more than 512 distinct source rectangles.
 - **Playback.** For supported [Fox Frames](benchmark-334-2026-12-29.md) controls the script selects all nine rows and steps the Walk preview forward and back. Frame indices, distinct images and pixel differences are separate observations. `changed` counts changed RGBA pixels once each, `above18` requires a channel difference greater than 18, and `max` is the largest absolute channel difference. Automatic playback can start on another frame. Readback and browser differences can affect individual color values.
+- **Ground Contact.** The replay uses the seven frame buttons and reads the masks drawn into each lane. It checks for seven different masks and requires both lanes to draw the same bytes for each pose. In `walk.spans`, 128 and 192 are alpha thresholds on a 0–255 scale. Each measurement uses the lowest row with at least two qualifying pixels. `canvas` is the vertical range of these edges in the preview buffer. `source` divides by the shared scale within a lane, or remains unknown if the scale changes. The measure includes shadows and any surviving background.
+- **Energy Arc.** `arcs.unique` groups byte-identical masks, counting how often each was written. The sampling limit is 32 writes of 40–512 × 40–128 pixels. `edge32` and `edge128` count border pixels at or above each alpha threshold, counting each corner once. `arcs.common` compares the same four regions in each entry using the observed source rectangles in extraction order. It is omitted from interpretation when the dimensions or frame counts disagree. A dark sample uses an original maximum color channel ≤ 50. A bright sample uses original green ≥ 180 and blue ≥ 190. The samples come from source colors. No hand-labeled masks are available.
 
 ## Measurements
 
