@@ -17,7 +17,7 @@
   "capture": "Codex CLI stream",
   "hostLoad1Max": 181.65,
   "timingComparable": false,
-  "timingNote": "Highest sampled one-minute host load was 181.65 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "timingNote": "Highest sampled one-minute host load was 181.65 on 18 logical CPUs. Elapsed time is excluded from matched summaries. The file timestamp falls 0.51 s beyond the recorded duration. The final save time is unknown.",
   "interruption": "Ten-minute limit",
   "limitSeconds": 600,
   "seconds": 600.06,

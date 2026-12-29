@@ -39,5 +39,7 @@
     "visibleMs": 710,
     "errors": 0
   },
-  "estimate": "2026-12-25"
+  "estimate": "2026-12-25",
+  "timingNote": "The file timestamp falls 0.10 s beyond the recorded duration. The final save time is unknown.",
+  "timingComparable": false
 }

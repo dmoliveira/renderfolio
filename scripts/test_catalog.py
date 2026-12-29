@@ -2,10 +2,60 @@
 
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
 import catalog
+
+
+class FileTimes(unittest.TestCase):
+    def setUp(self):
+        start = datetime(2026, 12, 29, tzinfo=timezone.utc)
+        self.start = start.timestamp()
+        self.run_data = {
+            "started": start.isoformat(),
+            "seconds": 600.06,
+            "wallSeconds": 600.06,
+            "interruption": "Ten-minute limit",
+        }
+
+    def test_timestamp_within_run_is_saved_once(self):
+        catalog.record_file_time(self.run_data, self.start + 530.127)
+        catalog.record_file_time(self.run_data, self.start + 600.57)
+        self.assertEqual(self.run_data["savedSeconds"], 530.13)
+        self.assertNotIn("timingNote", self.run_data)
+
+    def test_timestamp_after_limit_keeps_load_note_and_no_invented_time(self):
+        self.run_data["timingNote"] = "Busy host."
+        for _ in range(2):
+            catalog.record_file_time(self.run_data, self.start + 600.574)
+        self.assertNotIn("savedSeconds", self.run_data)
+        self.assertFalse(self.run_data["timingComparable"])
+        note = self.run_data["timingNote"]
+        self.assertTrue(note.startswith("Busy host."))
+        self.assertEqual(note.count("0.51 s"), 1)
+
+    def test_older_record_without_wall_clock(self):
+        self.run_data.pop("wallSeconds")
+        self.run_data.update(seconds=300, interruption="Five-minute limit")
+        catalog.record_file_time(self.run_data, self.start + 300.124)
+        self.assertNotIn("savedSeconds", self.run_data)
+        self.assertIn("0.12 s", self.run_data["timingNote"])
+
+    def test_ambiguous_clocks_and_non_limit_stops(self):
+        for delta, changes in [
+            (-3, {}),
+            (600.061, {}),
+            (1000, {"interruption": None}),
+            (610.3, {"wallSeconds": 610}),
+            (600.31, {"wallClockAdjusted": True}),
+            (600.31, {"interruption": "Low disk space"}),
+        ]:
+            data = {**self.run_data, **changes}
+            catalog.record_file_time(data, self.start + delta)
+            self.assertNotIn("savedSeconds", data)
+            self.assertNotIn("timingNote", data)
 
 
 class ReportLinks(unittest.TestCase):

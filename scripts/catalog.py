@@ -199,6 +199,36 @@ def experiment_reports(runs):
     return dict(sorted(reports.items()))
 
 
+def record_file_time(item, modified):
+    """Only report a save time that fits inside the observed recording."""
+    if "savedSeconds" in item or item.get("wallClockAdjusted"):
+        return
+    elapsed = item["seconds"]
+    wall = item.get("wallSeconds", elapsed)
+    delta = modified - datetime.datetime.fromisoformat(item["started"]).timestamp()
+    if 0 <= delta <= min(elapsed, wall):
+        item["savedSeconds"] = round(delta, 2)
+        return
+    # A timestamp is evidence about the file, not when the model stopped.
+    # The clocks are rounded to hundredths. Do not infer a late save inside
+    # that rounding margin or across disagreeing clocks.
+    if (
+        item.get("interruption") not in ("Five-minute limit", "Ten-minute limit")
+        or abs(wall - elapsed) > 5
+        or round(delta, 2) <= wall
+    ):
+        return
+    previous = item.get("timingNote") or ""
+    if "The file timestamp falls " in previous:
+        return
+    note = (
+        f"The file timestamp falls {delta - wall:.2f} s beyond the recorded duration. "
+        "The final save time is unknown."
+    )
+    item["timingNote"] = (previous + " " + note).strip()
+    item["timingComparable"] = False
+
+
 def build():
     runs = []
     cards = sorted((ROOT / "public").glob("prices-????-??-??.json"), reverse=True)
@@ -214,12 +244,7 @@ def build():
                 and item["iteration"] == ITERATION
                 and hashlib.sha256(local.read_bytes()).hexdigest() == item["sha256"]
             ):
-                delta = (
-                    local.stat().st_mtime
-                    - datetime.datetime.fromisoformat(item["started"]).timestamp()
-                )
-                if 0 <= delta <= item["seconds"]:
-                    item["savedSeconds"] = round(delta, 2)
+                record_file_time(item, local.stat().st_mtime)
         if item.get("exit") and "interruption" not in item:
             log = PRIVATE / item["prompt"] / item["id"].split("/")[1] / "events"
             item["interruption"] = (
