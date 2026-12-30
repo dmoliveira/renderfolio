@@ -29,7 +29,29 @@
   "test": {
     "browser": "Chromium 161.0.8219.4",
     "visibleMs": 347,
-    "errors": 0
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Mark 1 and 9 as the only mismatches for Odd",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:01:10+00:00"
+      },
+      {
+        "name": "Mark 2 as the only mismatch for Prime",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:01:10+00:00"
+      },
+      {
+        "name": "Find a perfect match for Odd prime",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:01:10+00:00"
+      },
+      {
+        "name": "Show the six exact mismatches for Not divisible by 3",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:01:10+00:00"
+      }
+    ]
   },
   "savedSeconds": 279.4,
   "estimate": "2026-12-25"

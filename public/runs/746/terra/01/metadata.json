@@ -29,7 +29,24 @@
   "test": {
     "browser": "Chromium 161.0.8219.4",
     "visibleMs": 150,
-    "errors": 0
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Show all six event times from 19:15 through 21:40",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:01:19+00:00"
+      },
+      {
+        "name": "Show the ten-minute overlap for a rehearsal already in progress at 19:15",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:01:19+00:00"
+      },
+      {
+        "name": "Start rehearsal at 19:20 and show five minutes of overlap",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:01:19+00:00"
+      }
+    ]
   },
   "savedSeconds": 88.8,
   "estimate": "2026-12-25"

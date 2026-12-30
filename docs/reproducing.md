@@ -138,6 +138,17 @@ node scripts/world-navigation.mjs --orbit 001/{luna,terra,sol,astra}/01
 
 Use Bash or Zsh for brace expansion. Replace `001` with `002` for the island or `003` for the marble machine. The replay reads the rendered perspective camera at 960 × 540. Each gesture must change its direction of motion on reversal. Both changes must exceed three times the idle change and a fixed minimum. Weak or missing responses are inconclusive. The checks do not assess scene quality or physics.
 
+### Replay the reasoning verifiers
+
+The [five comparisons](reasoning-verifiers-2026-12-30.md) use original Run 1 pages at 960 × 540. The independent answers live in [logic-cases.mjs](../scripts/logic-cases.mjs). The replay reads the displayed values or accessible labels after exercising the controls. For Opening Night, rehearsal and curtain changes are reported separately because the programs offer different choices.
+
+```sh
+node --test scripts/test-logic-cases.mjs
+node scripts/replay-logic-checks.mjs 744 745 746 747 748
+```
+
+To repeat a single result, give a selector such as `744/sol/01`. Each JSON line records the source digest, observations and check outcomes. A completed replay may still report a failed check. A page error or unknown interface stops measurement for that submission.
+
 ### Recheck a 3D world's camera
 
 After installing the dependencies and Playwright Chromium, run these commands from the repository root.

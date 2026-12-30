@@ -27,7 +27,24 @@
   "test": {
     "browser": "Chromium 161.0.8219.4",
     "visibleMs": 145,
-    "errors": 0
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Show the unique order with all four clues",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:01:40+00:00"
+      },
+      {
+        "name": "Show both exact orders without the final clue",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:01:40+00:00"
+      },
+      {
+        "name": "Return to the unique order after restoring the clue",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:01:40+00:00"
+      }
+    ]
   },
   "savedSeconds": 177.74,
   "estimate": "2026-12-25",

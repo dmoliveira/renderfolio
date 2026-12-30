@@ -13,6 +13,7 @@ A complete set has a verified first-iteration result for each of Luna, Terra, So
 
 | Date (UTC) | Complete sets | Verified | Held | Change |
 | --- | ---: | ---: | ---: | --- |
+| 30 Dec 2026 | 459 | 1,892 | 20 | [Five reasoning problems](../reasoning-verifiers-2026-12-30.md) now have independent checks on 20 pages. Remove a clue from [Five Chairs](https://dmoliveira.github.io/renderfolio/?prompt=744&iteration=Run%201&grid=2%C3%972&viewport=960) or change rehearsal time in [Opening Night](https://dmoliveira.github.io/renderfolio/?prompt=746&iteration=Run%201&grid=2%C3%972&viewport=960). |
 | 30 Dec 2026 | 459 | 1,892 | 20 | [Two camera replays](../early-camera-controls-2026-12-30.md) compare the watch, island and marble machine. All 12 scenes reversed on both gestures. Compare how far the same drag turns the [island](https://dmoliveira.github.io/renderfolio/?prompt=002&iteration=Run%201&grid=2%C3%972&viewport=960). |
 | 30 Dec 2026 | 459 | 1,892 | 20 | Use the arrow keys on the focused slider in [Express Blur](https://dmoliveira.github.io/renderfolio/?prompt=323&iteration=Run%201&grid=2%C3%972&viewport=960). Compare [12 image editors](../room-tile-and-train-2026-12-30.md) and [36,108 calendar and grid calls per replay](../calendar-and-tile-boundaries-2026-12-30.md) on the original submissions. |
 | 30 Dec 2026 | 459 | 1,892 | 20 | A shared machine can now [wait for steady conditions](../reproducing.md#wait-for-steady-conditions) before each model group or retry. The wait stays outside the experiment clock. Saved attempts stay in place during the wait. |

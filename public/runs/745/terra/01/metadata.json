@@ -28,7 +28,24 @@
   "test": {
     "browser": "Chromium 161.0.8219.4",
     "visibleMs": 86,
-    "errors": 0
+    "errors": 0,
+    "checks": [
+      {
+        "name": "At 10:09, show Kit as the only wrong witness",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:01:28+00:00"
+      },
+      {
+        "name": "Mark all three statements wrong at 10:10, 10:11 and 10:12",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:01:28+00:00"
+      },
+      {
+        "name": "At 10:13, show Ira and Jo as wrong and Kit as correct",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:01:28+00:00"
+      }
+    ]
   },
   "savedSeconds": 90.08,
   "estimate": "2026-12-25"

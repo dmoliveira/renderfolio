@@ -29,7 +29,24 @@
   "test": {
     "browser": "Chromium 161.0.8219.4",
     "visibleMs": 376,
-    "errors": 0
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Match the four truth values and the count in every assignment",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:00:57+00:00"
+      },
+      {
+        "name": "Match both stated maximum triples and their witnesses to the truth table",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:00:57+00:00"
+      },
+      {
+        "name": "Select 00, 01, 11 and 10 and follow the highlighted assignment",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:00:57+00:00"
+      }
+    ]
   },
   "savedSeconds": 60.06,
   "estimate": "2026-12-25"
