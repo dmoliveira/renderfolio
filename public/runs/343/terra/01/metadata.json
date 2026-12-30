@@ -1,0 +1,62 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "prompt": "343",
+  "started": "2026-12-30T02:07:54.472412+00:00",
+  "promptHash": "9c1af1ba720d87dca4f6a103bb42a544c223a5ec295eeb74641472ae22150409",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 4.91,
+  "diskStartReserveGiB": 10.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 233.43,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 233.43 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "limitSeconds": 300,
+  "assetHash": "726c7fa8fb7985f38bbfdf3b7db35b486091af7c1862e8b3693e8af8eac17612",
+  "seconds": 206.29,
+  "wallSeconds": 206.29,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 6,
+  "input": 161312,
+  "output": 7871,
+  "cached": 127092,
+  "reasoning": 2105,
+  "total": 169183,
+  "calls": 5,
+  "cost": 0.0799296,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Terra",
+  "id": "343/terra/01",
+  "iteration": 1,
+  "bytes": 15835,
+  "lines": 39,
+  "sha256": "1e30560b6ede03006464d102837b44e8052a1ae296bb2ec8d9ca2dc02bd28670",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1298,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Pause holds the selected frame",
+        "status": "passed"
+      },
+      {
+        "name": "Offer all five requested animation controls",
+        "status": "passed"
+      },
+      {
+        "name": "Step twice while paused",
+        "status": "passed"
+      }
+    ]
+  },
+  "savedSeconds": 194.87,
+  "estimate": "2026-12-25"
+}

@@ -1,4 +1,5 @@
 import { itemLandmarks } from "./forest-items.js";
+import { terrainLandmarks } from "./forest-terrain.js";
 import { landmarks } from "./forest-poses.js";
 
 /** @typedef {{name:string,x:number,y:number,w:number,h:number,marks?:[number,number][],printed?:number,names?:string[]}} Region */
@@ -16,6 +17,8 @@ const forestRows = [
 const sections = [
   ["Portrait", 16, 42, 286, 230],
   ["Platforms", 927, 125, 595, 158],
+  ["Blocks and falls", 927, 125, 595, 78],
+  ["Ledges", 927, 203, 430, 39],
   ["Forest", 926, 289, 599, 225],
   ["Breakables", 928, 568, 596, 76],
   ["Collectibles", 929, 689, 593, 67],
@@ -56,7 +59,7 @@ export function referenceRegions(prompt, width, height) {
     return { name, printed, marks, x, y, w, h };
   });
   for (const [name, x, y, w, h] of sections) {
-    const items = itemLandmarks[String(name)];
+    const items = itemLandmarks[String(name)] ?? terrainLandmarks[String(name)];
     crops.push({
       ...(items
         ? {

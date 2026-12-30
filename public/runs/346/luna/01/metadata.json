@@ -1,0 +1,58 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "346",
+  "started": "2026-12-30T02:20:55.449011+00:00",
+  "promptHash": "df4e488b0fcd42b077c9a89f9fd333b3a62a7c5f4e13efe5bebee310462f9695",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 39.33,
+  "diskStartReserveGiB": 10.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 74.88,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 74.88 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "limitSeconds": 300,
+  "assetHash": "726c7fa8fb7985f38bbfdf3b7db35b486091af7c1862e8b3693e8af8eac17612",
+  "seconds": 294.53,
+  "wallSeconds": 294.53,
+  "exit": 0,
+  "agentVersion": "0.180.0",
+  "usageReports": 12,
+  "input": 325911,
+  "output": 12271,
+  "cached": 292371,
+  "reasoning": 3580,
+  "total": 338182,
+  "calls": 10,
+  "cost": 0.01241321,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "346/luna/01",
+  "iteration": 1,
+  "bytes": 22010,
+  "lines": 218,
+  "sha256": "e091daff030ad5ae4d95a724f08a372695056bc5339952f5b244cbaac96db5bf",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 948,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Choose three tools at the same paused pose",
+        "status": "passed"
+      },
+      {
+        "name": "Keep each tool aligned with the grip through a run",
+        "status": "inconclusive"
+      }
+    ]
+  },
+  "savedSeconds": 290.89,
+  "estimate": "2026-12-25"
+}

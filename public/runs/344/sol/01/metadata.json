@@ -1,0 +1,60 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "344",
+  "started": "2026-12-30T02:14:54.594080+00:00",
+  "promptHash": "6e20b65be489e090103169acaa79e430464eaaaca67c213d67fc7ea4d7c9e390",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 19.47,
+  "diskStartReserveGiB": 10.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 54.62,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 54.62 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "assetHash": "726c7fa8fb7985f38bbfdf3b7db35b486091af7c1862e8b3693e8af8eac17612",
+  "seconds": 300.1,
+  "wallSeconds": 300.1,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "usageReports": 16,
+  "partialUsage": true,
+  "input": 456600,
+  "output": 8461,
+  "cached": 434454,
+  "reasoning": 1291,
+  "total": 465061,
+  "calls": 29,
+  "cost": 0.1723474,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "344/sol/01",
+  "iteration": 1,
+  "bytes": 12019,
+  "lines": 254,
+  "sha256": "655769fbf977e21231f671385c7c82e3550307f5e7b829613e779b1732bd849e",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1351,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Display inverse shuffled positions 2, 5, 4, 1, 6, 3",
+        "status": "passed"
+      },
+      {
+        "name": "Advance through six requested walk frames",
+        "status": "inconclusive"
+      }
+    ]
+  },
+  "savedSeconds": 255.67,
+  "estimate": "2026-12-25"
+}

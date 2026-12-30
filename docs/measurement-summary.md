@@ -1,6 +1,6 @@
 # Four-model benchmark
 
-Snapshot from 2026-12-30 02:06 UTC. **1,899 of 3,572 verified** across 893 prompts. [Compare the 465 complete sets](https://dmoliveira.github.io/renderfolio/?tab=Prompts&status=complete) or inspect the [full matrix](https://dmoliveira.github.io/renderfolio/?tab=Progress).
+Snapshot from 2026-12-30 02:41 UTC. **1,922 of 3,572 verified** across 893 prompts. [Compare the 470 complete sets](https://dmoliveira.github.io/renderfolio/?tab=Prompts&status=complete) or inspect the [full matrix](https://dmoliveira.github.io/renderfolio/?tab=Progress).
 
 ## Coverage
 
@@ -8,10 +8,10 @@ Each prompt has one slot per version at xhigh. A fresh attempt after an error st
 
 | Model | Verified | On first try | Awaiting check | Running | Held | Queued |
 | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna | 468 | 430 | 0 | 0 | 10 | 415 |
-| gpt-6.1-terra | 478 | 472 | 0 | 0 | 0 | 415 |
-| gpt-6.2-sol | 475 | 448 | 0 | 0 | 3 | 415 |
-| gpt-6.3-astra | 478 | 463 | 0 | 0 | 0 | 415 |
+| gpt-6-luna | 474 | 436 | 0 | 0 | 10 | 409 |
+| gpt-6.1-terra | 484 | 478 | 0 | 0 | 0 | 409 |
+| gpt-6.2-sol | 480 | 453 | 0 | 0 | 4 | 409 |
+| gpt-6.3-astra | 484 | 469 | 0 | 0 | 0 | 409 |
 
 ## First attempts with a five-minute limit
 
@@ -30,10 +30,10 @@ Counts below include failed and superseded attempts. An interrupted run can stil
 
 | Model | Finished | Retries | Held attempts | At limit | Hours | Tokens | Partial | Missing usage | Priced | Est. USD |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna | 529 | 51 | 61 | 349 | 43.29 | 126,088,470 | 343 | 8 | 521 | ≈ $5.726 |
-| gpt-6.1-terra | 484 | 6 | 6 | 43 | 26.92 | 89,655,532 | 44 | 0 | 484 | ≈ $31.529 |
-| gpt-6.2-sol | 512 | 34 | 37 | 276 | 43.47 | 298,815,086 | 270 | 4 | 508 | ≈ $110.283 |
-| gpt-6.3-astra | 493 | 15 | 15 | 228 | 41.70 | 176,687,959 | 224 | 8 | 485 | ≈ $353.654 |
+| gpt-6-luna | 535 | 51 | 61 | 354 | 43.79 | 127,740,448 | 348 | 8 | 527 | ≈ $5.795 |
+| gpt-6.1-terra | 490 | 6 | 6 | 43 | 27.29 | 90,944,605 | 44 | 0 | 490 | ≈ $31.990 |
+| gpt-6.2-sol | 518 | 34 | 38 | 280 | 43.96 | 301,892,748 | 274 | 4 | 514 | ≈ $111.400 |
+| gpt-6.3-astra | 499 | 15 | 15 | 234 | 42.20 | 178,781,807 | 230 | 8 | 491 | ≈ $358.528 |
 
 ### Why attempts were held
 
@@ -41,7 +41,7 @@ Each held attempt appears once, including earlier tries that a later result repl
 
 | Cause | Luna | Terra | Sol | Astra | Total | Priced | Partial prices | Est. USD |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Browser error | 8 | 2 | 27 | 5 | 42 | 41/42 | 28 | ≈ $8.787 |
+| Browser error | 8 | 2 | 28 | 5 | 43 | 42/43 | 29 | ≈ $8.964 |
 | Incomplete script | 35 | 0 | 1 | 0 | 36 | 36/36 | 36 | ≈ $0.418 |
 | No file saved | 13 | 1 | 3 | 3 | 20 | 20/20 | 20 | ≈ $0.691 |
 | Low disk space | 4 | 2 | 4 | 3 | 13 | 13/13 | 13 | ≈ $1.714 |
@@ -87,7 +87,7 @@ On 60 of those prompts the CLI also recorded distinct cumulative usage updates. 
 | [Visual art and motion](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Visual%20art%20and%20motion) | 50 | 50 | 50 | 50 | 50 | 50 |
 | [3D objects and materials](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=3D%20objects%20and%20materials) | 50 | 48 | 50 | 50 | 50 | 48 |
 | [3D worlds](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=3D%20worlds) | 80 | 74 | 80 | 78 | 80 | 72 |
-| [Image editing and asset handling](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Image%20editing%20and%20asset%20handling) | 70 | 38 | 38 | 37 | 38 | 37 |
+| [Image editing and asset handling](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Image%20editing%20and%20asset%20handling) | 70 | 44 | 44 | 42 | 44 | 42 |
 | [Physical simulation](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Physical%20simulation) | 100 | 19 | 19 | 19 | 19 | 19 |
 | [Visual applications](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Visual%20applications) | 70 | 23 | 23 | 23 | 23 | 23 |
 | [Games and interactive systems](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Games%20and%20interactive%20systems) | 150 | 22 | 22 | 22 | 22 | 22 |

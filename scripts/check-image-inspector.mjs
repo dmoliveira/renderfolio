@@ -154,6 +154,17 @@ try {
   assert.equal(await page.locator(".pose-numbers span").count(), 4);
   await marker.selectOption("2");
   await snap("slashes-small");
+  await region.selectOption("Blocks and falls");
+  assert.equal(await page.locator(".pose-numbers span").count(), 9);
+  assert.equal(await marker.inputValue(), "-1");
+  await marker.selectOption("8");
+  await page.getByText("x 1489 · y 163", { exact: true }).waitFor();
+  await region.selectOption("Ledges");
+  assert.equal(await page.locator(".pose-numbers span").count(), 4);
+  assert.equal(await marker.inputValue(), "-1");
+  await marker.selectOption("0");
+  await page.getByText("x 1007 · y 215", { exact: true }).waitFor();
+  await snap("terrain-small");
   await button("Markers").click();
   await marker.waitFor({ state: "detached" });
 

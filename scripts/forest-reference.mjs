@@ -1,5 +1,6 @@
 import { landmarks } from "../src/forest-poses.js";
 import { itemLandmarks } from "../src/forest-items.js";
+import { terrainLandmarks } from "../src/forest-terrain.js";
 export { landmarks };
 export function coverage(crops) {
   return summarize(crops, landmarks);
@@ -20,6 +21,27 @@ export function itemCoverage(crops) {
       .map(({ name, columns }) => [
         name,
         columns.map((i) => itemLandmarks[name][i][0]),
+      ]),
+  );
+}
+
+// A read containing another marked element is ambiguous, including props and poses.
+export function terrainCoverage(crops) {
+  const groups = (entries) =>
+    Object.entries(entries).map(([name, items]) => [
+      name,
+      null,
+      items.map(([, x, y]) => [x, y]),
+    ]);
+  const props = groups(itemLandmarks);
+  const terrain = groups(terrainLandmarks);
+  const stats = summarize(crops, [...landmarks, ...props, ...terrain], true);
+  return Object.fromEntries(
+    stats.grouped
+      .slice(landmarks.length + props.length)
+      .map(({ name, columns }) => [
+        name,
+        columns.map((i) => terrainLandmarks[name][i][0]),
       ]),
   );
 }

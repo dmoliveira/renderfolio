@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { landmarks, coverage, itemCoverage } from "./forest-reference.mjs";
+import {
+  landmarks,
+  coverage,
+  itemCoverage,
+  terrainCoverage,
+} from "./forest-reference.mjs";
 test("Count each visible pose once even if read every frame", () => {
   const boxes = landmarks.flatMap(([, , points]) =>
     points.map(([x, y]) => ({ x: x - 42, y: y - 20, w: 58, h: 42 })),
@@ -90,6 +95,7 @@ test("Unknown layouts fall back to the whole image", () => {
 });
 
 import { itemLandmarks } from "../src/forest-items.js";
+import { terrainLandmarks } from "../src/forest-terrain.js";
 import { PNG } from "pngjs";
 test("Named markers select colored pixels on the supplied artwork", () => {
   const { data, width, height } = PNG.sync.read(
@@ -144,5 +150,57 @@ test("Item reads use half-open source bounds, reject mixed crops, and count each
   assert.deepEqual(
     itemCoverage([{ x: 0, y: 0, w: 1536, h: 1024 }]).Breakables,
     [],
+  );
+});
+
+test("Terrain markers select visible points inside their matching source rows", () => {
+  const { data, width, height } = PNG.sync.read(
+    fs.readFileSync("public/assets/015/forest.png"),
+  );
+  const areas = referenceRegions(
+    { id: "342", asset: "assets/015/forest.png" },
+    width,
+    height,
+  );
+  for (const [name, entries] of Object.entries(terrainLandmarks)) {
+    const area = areas.find((a) => a.name === name);
+    assert.deepEqual(
+      area.names,
+      entries.map(([label]) => label),
+    );
+    assert.deepEqual(
+      area.marks,
+      entries.map(([, x, y]) => [x, y]),
+    );
+    for (const [label, x, y] of entries) {
+      assert(
+        x >= area.x &&
+          x < area.x + area.w &&
+          y >= area.y &&
+          y < area.y + area.h,
+        label,
+      );
+      const i = 4 * (y * width + x);
+      assert(
+        data[i + 3] >= 240 && Math.max(...data.subarray(i, i + 3)) > 110,
+        label,
+      );
+    }
+  }
+});
+
+test("Terrain coverage counts distinct isolated reads and rejects mixed rectangles", () => {
+  const first = { x: 940, y: 130, w: 45, h: 40 };
+  const mixed = { x: 940, y: 130, w: 130, h: 40 };
+  const props = { x: 928, y: 568, w: 596, h: 76 };
+  assert.deepEqual(
+    terrainCoverage([
+      first,
+      first,
+      mixed,
+      props,
+      { x: 0, y: 0, w: 1536, h: 1024 },
+    ]),
+    { "Blocks and falls": ["Earth block"], Ledges: [] },
   );
 });

@@ -15,7 +15,11 @@ import { checkScarf, observePairs } from "./scarf-replay.mjs";
 import { checkPickup } from "./pickup-replay.mjs";
 import { walkRoute } from "./sprite-path.mjs";
 import { checkPoses } from "./fox-controls.mjs";
-import { coverage, itemCoverage } from "./forest-reference.mjs";
+import {
+  coverage,
+  itemCoverage,
+  terrainCoverage,
+} from "./forest-reference.mjs";
 
 const ids = process.argv.slice(2);
 assert(
@@ -103,6 +107,9 @@ async function inspect({ run, source, task, input }) {
       rectangles: exact ? raw.rectangles : null,
       ...(exact && Number(task.id) >= 337
         ? { items: itemCoverage(raw.rectangles) }
+        : {}),
+      ...(exact && task.id === "342"
+        ? { terrain: terrainCoverage(raw.rectangles) }
         : {}),
       partialWrites: cutouts.length,
       masks: {
