@@ -435,3 +435,9 @@ python3 scripts/collect.py 059
 ```
 
 Retrying only applies to held attempts or attempts that saved no file. It moves the original into the private attempts directory. Never edit a submission by hand. A different prompt, different asset or feedback intervention belongs in a separately identified benchmark.
+
+## Tracing sheet panels
+
+For the four-by-three reference sheets, run `node scripts/replay-asset-panels.mjs 329/luna/01` to inspect an existing result, or pass a published prompt or run ID from 354–359. The replay checks the registered prompt, source, runtime and input hashes, then reports the expected panel and observed direct source reads as JSON lines. It runs the saved submission in a muted sandbox and does not edit it. Run `node --test scripts/test-panel-reference.mjs` to check the panel coordinates and intersection arithmetic.
+
+A direct read of a broad rectangle can include the intended panel without proving which pixels were used. Conversely, canvas copies and other transformations may hide later reads from the observer. This trace does not grade the edit, its visual accuracy, or its controls; inspect those separately.

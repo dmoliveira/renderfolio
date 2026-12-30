@@ -10,6 +10,12 @@ A complete set has a verified first-iteration result for each of Luna, Terra, So
 | [v0.2.0](v0.2.0.md) | 29 Dec 2026 | 447 | 1,855 | Split preview, saved prompts, controller support, longer comparisons and replayable checks |
 | [v0.1.0](v0.1.0.md) | 26 Dec 2026 | 295 | 1,191 | First public benchmark with 893 reproducible prompts |
 
+## Since v0.3.0
+
+| Date (UTC) | Complete sets | Verified | Held | Change |
+| --- | ---: | ---: | ---: | --- |
+| 30 Dec 2026 | 477 | 1,947 | 13 | Added a reproducible source-panel replay and tested panel coordinates for upcoming image-transformation comparisons; see [reproduction instructions](../reproducing.md#tracing-sheet-panels). |
+
 ## Between releases
 
 - [29–30 December 2026](v0.2.0-to-v0.3.0.md) records the gallery and benchmark updates through v0.3.0.
