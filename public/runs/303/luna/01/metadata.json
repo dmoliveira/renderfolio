@@ -1,0 +1,90 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "303",
+  "started": "2026-12-30T01:04:47.339855+00:00",
+  "promptHash": "fd7d02081d1994253c72095084f54a2ffbf835ba70f50bd395157934d4a79a4f",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 50.73,
+  "diskStartReserveGiB": 10.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 69.25,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 69.25 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.02,
+  "wallSeconds": 300.03,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 3.13,
+  "firstUsageSeconds": 19.3,
+  "lastUsageSeconds": 294.56,
+  "usageReports": 14,
+  "partialUsage": true,
+  "input": 361827,
+  "output": 13732,
+  "cached": 329691,
+  "reasoning": 4104,
+  "total": 375559,
+  "calls": 13,
+  "cost": 0.01337651,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "303/luna/01",
+  "iteration": 1,
+  "bytes": 23615,
+  "lines": 289,
+  "sha256": "5a1523056ec44350fab838db2b52f8133b59cc2edef6ee32b01633a9a8cac9d3",
+  "test": {
+    "frames": 169,
+    "fps": 59.7,
+    "minFps": 29.9,
+    "draws": 145,
+    "triangles": 70706,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 2016,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Orbit the bottle while staying outside its wall",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:13:22.055Z"
+      },
+      {
+        "name": "Arrive at street level inside the measured glass profile",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:13:22.055Z"
+      },
+      {
+        "name": "Show intermediate camera positions through the curved wall",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:13:22.055Z"
+      },
+      {
+        "name": "Restore the exterior camera with Home",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:13:22.055Z"
+      },
+      {
+        "name": "Trace a clear line of sight to the table from the street",
+        "status": "inconclusive",
+        "testedAt": "2026-12-30T01:11:26.538Z"
+      },
+      {
+        "name": "Look back across the street toward the table through the glass",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:13:22.055Z"
+      }
+    ]
+  },
+  "savedSeconds": 245.24,
+  "estimate": "2026-12-25",
+  "attempt": 2
+}

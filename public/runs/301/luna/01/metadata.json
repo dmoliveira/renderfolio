@@ -1,0 +1,95 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "301",
+  "started": "2026-12-30T01:04:46.945380+00:00",
+  "promptHash": "0c24b9e45923d41efd5cf24f54b1f07103f9a32e6c39ea15d35420890bbd3902",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 50.73,
+  "diskStartReserveGiB": 10.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 69.25,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 69.25 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.03,
+  "wallSeconds": 300.04,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 10.82,
+  "firstUsageSeconds": 19.38,
+  "lastUsageSeconds": 280.79,
+  "usageReports": 8,
+  "partialUsage": true,
+  "input": 168168,
+  "output": 13958,
+  "cached": 139760,
+  "reasoning": 3588,
+  "total": 182126,
+  "calls": 7,
+  "cost": 0.0112174,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "301/luna/01",
+  "iteration": 1,
+  "bytes": 24847,
+  "lines": 209,
+  "sha256": "2e3d259406c0936312c7312083aa03666288ea5280e983f465cbc1cc2d0c5e41",
+  "test": {
+    "frames": 163,
+    "fps": 57.5,
+    "minFps": 7.5,
+    "draws": 2,
+    "triangles": 134152,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 768,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Cross the opening roofs and reach the junction",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:12:01.190Z"
+      },
+      {
+        "name": "Follow the blind branch to a blocked edge without winning",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:12:01.190Z"
+      },
+      {
+        "name": "Retrace the blind branch to the original junction",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:12:01.190Z"
+      },
+      {
+        "name": "Walk the other route until the bell tower goal triggers",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:12:01.190Z"
+      },
+      {
+        "name": "Reset both the route and the goal with Home",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:12:01.190Z"
+      },
+      {
+        "name": "Turn back toward the return path at the blocked edge",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:13:58.652Z"
+      },
+      {
+        "name": "Look upward at the destination without leaving the roof",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:13:58.652Z"
+      }
+    ]
+  },
+  "savedSeconds": 249.21,
+  "estimate": "2026-12-25",
+  "attempt": 2
+}

@@ -1,0 +1,80 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "390",
+  "started": "2026-12-30T01:04:47.551536+00:00",
+  "promptHash": "2d4a341f7cff8346dd31d9df1271a5b04dc961d2165077f2160058250ef3dd53",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 50.73,
+  "diskStartReserveGiB": 10.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 69.25,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 69.25 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.02,
+  "wallSeconds": 300.03,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 3.49,
+  "firstUsageSeconds": 18.13,
+  "lastUsageSeconds": 296.91,
+  "usageReports": 16,
+  "partialUsage": true,
+  "input": 460640,
+  "output": 12306,
+  "cached": 423460,
+  "reasoning": 2007,
+  "total": 472946,
+  "calls": 31,
+  "cost": 0.239766,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Sol",
+  "id": "390/sol/01",
+  "iteration": 1,
+  "bytes": 16584,
+  "lines": 422,
+  "sha256": "a2fcdaa68ef2ee648124e487144f20f10b52270cdbedf7af12d05e27689591ab",
+  "test": {
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 357,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Changing height and approach speed selects distinct trials",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:11:09.576Z"
+      },
+      {
+        "name": "Single step advances time in both trials",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:11:09.576Z"
+      },
+      {
+        "name": "Low fast trial clears the step",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:11:09.576Z"
+      },
+      {
+        "name": "High slow trial stops or rebounds",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:11:09.576Z"
+      },
+      {
+        "name": "Reset returns to zero and pausing holds time",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:11:09.576Z"
+      }
+    ]
+  },
+  "savedSeconds": 290.56,
+  "estimate": "2026-12-25",
+  "attempt": 2
+}

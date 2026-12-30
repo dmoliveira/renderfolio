@@ -1,0 +1,85 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "299",
+  "started": "2026-12-30T01:04:46.488381+00:00",
+  "promptHash": "e5ef349fc8e55bba065a26029368aaba8df344f88a825f48244b31ad0ac4c9d3",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 49.58,
+  "diskStartReserveGiB": 10.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 69.25,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 69.25 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.02,
+  "wallSeconds": 300.03,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 3.78,
+  "firstUsageSeconds": 19.84,
+  "lastUsageSeconds": 296.87,
+  "usageReports": 8,
+  "partialUsage": true,
+  "input": 191411,
+  "output": 14633,
+  "cached": 158423,
+  "reasoning": 3681,
+  "total": 206044,
+  "calls": 7,
+  "cost": 0.01219953,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "299/luna/01",
+  "iteration": 1,
+  "bytes": 28636,
+  "lines": 436,
+  "sha256": "b2d7b0d0c2a43125ec36172a6551119a50d7a7886a7ce0a4d819bbcee1612e9e",
+  "test": {
+    "frames": 169,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 786,
+    "triangles": 104002,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 2950,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Follow the same train through both changes of viewpoint",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:12:44.753Z"
+      },
+      {
+        "name": "Ride in the first passenger car as it moves",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:12:44.753Z"
+      },
+      {
+        "name": "Look along the train\u2019s direction of travel",
+        "status": "inconclusive",
+        "testedAt": "2026-12-30T01:10:55.383Z"
+      },
+      {
+        "name": "Leave the train and restore the table view",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:12:44.753Z"
+      },
+      {
+        "name": "Drag inside the carriage to face forward along the track",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:12:44.753Z"
+      }
+    ]
+  },
+  "savedSeconds": 289.06,
+  "estimate": "2026-12-25",
+  "attempt": 2
+}

@@ -4,16 +4,18 @@
 
 ## [Hoop and Step](../prompts/390.md)
 
-Try the lowest step at the highest speed, then the tallest step at the lowest speed. Each simulation offers a different range. Luna and Astra use sliders, while Terra lets you pick a cell on its outcome map. The browser used each model's own limits.
+Try the lowest step at the highest speed, then the tallest step at the lowest speed. Each simulation offers a different range. Luna, Sol and Astra have sliders, while Terra lets you pick a cell on its outcome map. The browser used each model's own limits.
 
 | Model | Low and fast | High and slow |
 | --- | --- | --- |
 | GPT-6 Luna | [2 cm at 5 m/s](observations/390/luna-hoop-low.jpg) clears the step | [55 cm at 0.7 m/s](observations/390/luna-hoop-high.jpg) comes to rest |
 | GPT-6.1 Terra | [5 cm at 4.8 m/s](observations/390/terra-hoop-low.jpg) clears the step | [35 cm at 0.8 m/s](observations/390/terra-hoop-high.jpg) comes to rest |
-| GPT-6.2 Sol | Held after a script tried to assign a new value to a constant on startup | No interactive trial |
+| GPT-6.2 Sol | [2.5 cm at 4.8 m/s](observations/390/sol-hoop-low.jpg) clears the step | [45 cm at 0.2 m/s](observations/390/sol-hoop-high.jpg) comes to rest |
 | GPT-6.3 Astra | [1 cm at 3 m/s](observations/390/astra-hoop-low.jpg) clears the step | [20 cm at 0.1 m/s](observations/390/astra-hoop-high.jpg) comes to rest |
 
-Reset returned each working simulation to 0.00 s. The first manual step showed 0.02 s in both trials. The test advanced through the controls until the live scene showed a crossing or a stop. It then started each clock again and verified that two readings taken during pause were equal. This checks two extremes. It leaves the bounce boundary and the physical accuracy of the collision model open.
+Sol’s first version tried to reassign a constant on startup. The December 30 retry cleared the small step at 0.65 s on its simulation clock. The slow hoop came to rest at 6.73 s. You can also select an intermediate trial by choosing a cell on the outcome map.
+
+Reset returned each simulation to 0.00 s. The first manual step showed 0.02 s in both trials. The test advanced through the controls until the live scene showed a crossing or a stop. It then started each clock again and verified that two readings taken during pause were equal. This checks two extremes. It leaves the bounce boundary and the physical accuracy of the collision model open.
 
 ## [Linked Tanks](../prompts/434.md)
 
@@ -41,6 +43,16 @@ The simulations choose their own valve constants and step sizes. These readings 
 
 Each model received the same original prompt and five-minute xhigh limit for its task. The December 26 runs supply Luna and Terra on both prompts and Sol on Linked Tanks. Sol's hoop and Astra's two runs were attempted December 29 while the host was busy. The first sessions predate the additional host telemetry. A dash indicates missing data. The browser checks above were applied to all seven working originals on December 29.
 
+### Inside the recording window
+
+All times below run from the start of the same recorder clock. The first and last reports are usage updates with a positive output count. A report can follow several tool calls, so it cannot establish when the first token was generated. Earlier runs without these measurements are omitted from this table.
+
+| Model | Prompt | Try | CLI accepted turn | First output report | Last output report |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GPT-6.2 Sol | Hoop and Step | 2 | 3.49 s | 18.13 s | 296.91 s |
+
+### Attempt log
+
 | Model | Compare | Try | Outcome | Recorder | Wall | Input | Output | Reasoning | Est. USD | Workers | Load at start / highest |
 | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | GPT-6 Luna | [Hoop and Step](https://dmoliveira.github.io/renderfolio/?prompt=390&iteration=Run%201) | 1 | Verified at limit † | 300.01 s | — | 142,575 | 13,239 | 5,023 | $0.0096 | — | — / — |
@@ -48,6 +60,7 @@ Each model received the same original prompt and five-minute xhigh limit for its
 | GPT-6.1 Terra | [Hoop and Step](https://dmoliveira.github.io/renderfolio/?prompt=390&iteration=Run%201) | 1 | Verified | 235.08 s | — | 253,138 | 8,617 | 1,541 | $0.0737 | — | — / — |
 | GPT-6.1 Terra | [Linked Tanks](https://dmoliveira.github.io/renderfolio/?prompt=434&iteration=Run%201) | 1 | Verified | 171.56 s | — | 176,834 | 6,122 | 621 | $0.0595 | — | — / — |
 | GPT-6.2 Sol | [Hoop and Step](https://dmoliveira.github.io/renderfolio/?prompt=390&iteration=Run%201) | 1 | Held (browser errors) † ‡ | 300.19 s | 300.20 s | 130,058 | 5,780 | 584 | $0.1220 | 4 | 363.1 / 428.32 |
+| GPT-6.2 Sol | [Hoop and Step](https://dmoliveira.github.io/renderfolio/?prompt=390&iteration=Run%201) | 2 | Verified at limit † ‡ | 300.02 s | 300.03 s | 460,640 | 12,306 | 2,007 | $0.2398 | 8 | 50.73 / 69.25 |
 | GPT-6.2 Sol | [Linked Tanks](https://dmoliveira.github.io/renderfolio/?prompt=434&iteration=Run%201) | 1 | Verified at limit † | 300.01 s | — | 597,270 | 11,707 | 1,496 | $0.2263 | — | — / — |
 | GPT-6.3 Astra | [Hoop and Step](https://dmoliveira.github.io/renderfolio/?prompt=390&iteration=Run%201) | 1 | Verified at limit † ‡ | 300.15 s | 300.16 s | 119,383 | 4,947 | 636 | $0.3740 | 4 | 363.1 / 428.32 |
 | GPT-6.3 Astra | [Linked Tanks](https://dmoliveira.github.io/renderfolio/?prompt=434&iteration=Run%201) | 1 | Verified at limit † ‡ | 300.13 s | 300.14 s | 52,950 | 5,566 | 758 | $0.4000 | 4 | 363.1 / 428.32 |

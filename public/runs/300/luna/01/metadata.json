@@ -1,0 +1,85 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "300",
+  "started": "2026-12-30T01:04:46.611552+00:00",
+  "promptHash": "91ac8dcfdd7a6d4c69d6fd91638e2ca12ae0f486c6463ade09c432c02a504cae",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 49.58,
+  "diskStartReserveGiB": 10.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 69.25,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 69.25 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.07,
+  "wallSeconds": 300.08,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 3.63,
+  "firstUsageSeconds": 19.23,
+  "lastUsageSeconds": 298.95,
+  "usageReports": 12,
+  "partialUsage": true,
+  "input": 318595,
+  "output": 14301,
+  "cached": 286211,
+  "reasoning": 4424,
+  "total": 332896,
+  "calls": 9,
+  "cost": 0.01325101,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "300/luna/01",
+  "iteration": 1,
+  "bytes": 26725,
+  "lines": 141,
+  "sha256": "5fa204364e5c6b21347a0ed070a6abe697421c9d55c09934586b8816e4703d09",
+  "test": {
+    "frames": 161,
+    "fps": 59.3,
+    "minFps": 20,
+    "draws": 50,
+    "triangles": 158288,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 1898,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Rotate the globe without moving the ground camera",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:11:14.278Z"
+      },
+      {
+        "name": "Land close to a new coastal point selected on the globe",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:11:14.278Z"
+      },
+      {
+        "name": "Track ground movement on the globe within one marker update",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:11:14.278Z"
+      },
+      {
+        "name": "Climb inland from the selected shoreline",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:11:14.278Z"
+      },
+      {
+        "name": "Restore the initial camera and map marker with Home",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:11:14.278Z"
+      }
+    ]
+  },
+  "savedSeconds": 254.22,
+  "estimate": "2026-12-25",
+  "attempt": 2
+}

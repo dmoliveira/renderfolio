@@ -1,0 +1,95 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "prompt": "302",
+  "started": "2026-12-30T01:04:47.114349+00:00",
+  "promptHash": "e89df0976cab14b6f7b55c68bc99e473ec34aeafe5e79598d0d3d561e8a6e1e2",
+  "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727",
+  "workerLimit": 8,
+  "hostCores": 18,
+  "hostLoad1": 50.73,
+  "diskStartReserveGiB": 10.0,
+  "diskStopReserveGiB": 3.0,
+  "capture": "Codex CLI stream",
+  "hostLoad1Max": 69.25,
+  "timingComparable": false,
+  "timingNote": "Highest sampled one-minute host load was 69.25 on 18 logical CPUs. Elapsed time is excluded from matched summaries.",
+  "interruption": "Five-minute limit",
+  "limitSeconds": 300,
+  "seconds": 300.04,
+  "wallSeconds": 300.05,
+  "exit": -9,
+  "agentVersion": "0.180.0",
+  "turnAcceptedSeconds": 2.91,
+  "firstUsageSeconds": 19.08,
+  "lastUsageSeconds": 281.59,
+  "usageReports": 11,
+  "partialUsage": true,
+  "input": 247830,
+  "output": 13400,
+  "cached": 220298,
+  "reasoning": 2230,
+  "total": 261230,
+  "calls": 7,
+  "cost": 0.01165618,
+  "company": "OpenAI",
+  "agent": "Codex",
+  "name": "Luna",
+  "id": "302/luna/01",
+  "iteration": 1,
+  "bytes": 26794,
+  "lines": 240,
+  "sha256": "5dcb750de760f66c0692a9459030cef85e83b3b19f4b1fd1be420805d4149ba6",
+  "test": {
+    "frames": 168,
+    "fps": 60,
+    "minFps": 59.5,
+    "draws": 276,
+    "triangles": 92601,
+    "browser": "Chromium 161.0.8219.4",
+    "captureMode": "GPU-assisted Chromium (Metal requested)",
+    "performanceReliable": false,
+    "visibleMs": 2440,
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Walk through the two openings from berth to bridge and deck",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:14:48.931Z"
+      },
+      {
+        "name": "Reach the bow without a jump in local position",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:14:48.931Z"
+      },
+      {
+        "name": "Stay at a consistent eye height above the deck",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:14:48.931Z"
+      },
+      {
+        "name": "Scene horizon rolls relative to the viewer during the crossing",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:14:48.931Z"
+      },
+      {
+        "name": "Visible ship features stay fixed from the stationary bridge viewpoint",
+        "status": "inconclusive",
+        "testedAt": "2026-12-30T01:12:57.644Z"
+      },
+      {
+        "name": "Home returns the walker to the berth",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:14:48.931Z"
+      },
+      {
+        "name": "Track a fixed bridge feature after the final footstep settles",
+        "status": "passed",
+        "testedAt": "2026-12-30T01:14:48.931Z"
+      }
+    ]
+  },
+  "savedSeconds": 244.19,
+  "estimate": "2026-12-25",
+  "attempt": 2
+}
