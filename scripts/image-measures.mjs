@@ -274,3 +274,156 @@ export function rug(source, result) {
   }
   return { above, under, front, feet, shade: patch(295), light: patch(322) };
 }
+
+// Check fixed positions in the supplied panels, independent of the UI scale.
+// Coordinates include both ends. Luma is in display levels, not linear light.
+export function wall(source, result) {
+  full(source);
+  full(result);
+  function patch(x0, y0, x1, y1) {
+    let pixels = 0,
+      changed = 0,
+      blueGain = 0,
+      drift = 0;
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0; x <= x1; x++) {
+        const i = y * stride + x * 4;
+        pixels++;
+        if (delta(source, result, i) > 18) changed++;
+        blueGain +=
+          result[i + 2] - result[i + 1] - (source[i + 2] - source[i + 1]);
+        drift += Math.abs(brightness(result, i) - brightness(source, i));
+      }
+    }
+    return {
+      pixels,
+      changed,
+      blueGain: blueGain / pixels,
+      drift: drift / pixels,
+    };
+  }
+  return {
+    shade: patch(90, 20, 205, 82),
+    sun: patch(62, 148, 111, 177),
+    sofa: patch(137, 240, 300, 259),
+    floor: patch(95, 320, 280, 345),
+    lamp: patch(25, 89, 60, 110),
+    pole: patch(42, 130, 44, 219),
+  };
+}
+
+// Correlate high frequency wear and low frequency tone together. A flat
+// patch has no pattern to compare, so its correlation is undefined.
+function tilePatch(image, left, top) {
+  const samples = new Float64Array(70 * 70);
+  let sum = 0,
+    blue = 0,
+    n = 0;
+  for (let y = top; y < top + 70; y++) {
+    for (let x = left; x < left + 70; x++) {
+      const i = y * stride + x * 4;
+      if (image[i + 2] > image[i]) blue++;
+      samples[n++] = brightness(image, i);
+      sum += samples[n - 1];
+    }
+  }
+  const mean = sum / n;
+  let squares = 0;
+  for (let i = 0; i < n; i++) {
+    samples[i] -= mean;
+    squares += samples[i] * samples[i];
+  }
+  return { blue, samples, norm: Math.sqrt(squares) };
+}
+
+export function tile(source, result) {
+  full(source);
+  full(result);
+  const center = tilePatch(result, 279, 282);
+  let outside = 0,
+    grout = 0,
+    groutSize = 0,
+    closest = null;
+  for (let y = 0; y < side; y++) {
+    for (let x = 0; x < side; x++) {
+      const changed = delta(source, result, y * stride + x * 4) > 18;
+      if ((x < 260 || y < 265) && changed) outside++;
+      if (
+        (x >= 266 && x <= 272 && y >= 269) ||
+        (y >= 269 && y <= 275 && x >= 266)
+      ) {
+        groutSize++;
+        if (changed) grout++;
+      }
+    }
+  }
+  const blueCenters = [];
+  for (const [left, top] of [
+    [8, 10],
+    [188, 10],
+    [98, 101],
+    [279, 101],
+    [8, 192],
+    [188, 192],
+    [98, 282],
+  ]) {
+    blueCenters.push(tilePatch(source, left, top).blue);
+    if (center.norm < 1e-6) continue;
+    for (let dy = -3; dy <= 3; dy++)
+      for (let dx = -3; dx <= 3; dx++) {
+        const ref = tilePatch(source, left + dx, top + dy);
+        if (ref.norm < 1e-6) continue;
+        let product = 0;
+        for (let i = 0; i < center.samples.length; i++)
+          product += ref.samples[i] * center.samples[i];
+        const correlation = Math.max(
+          -1,
+          Math.min(1, product / (center.norm * ref.norm)),
+        );
+        if (!closest || correlation > closest.correlation)
+          closest = { x: left + dx, y: top + dy, correlation };
+      }
+  }
+  return { blue: center.blue, blueCenters, outside, grout, groutSize, closest };
+}
+
+export function train(source, low, high) {
+  full(source);
+  full(low);
+  full(high);
+  function windowBand(image) {
+    let gradient = 0,
+      overshoot = 0,
+      samples = 0;
+    for (let y = 146; y <= 190; y++) {
+      for (let x = 20; x <= 339; x++) {
+        const i = y * stride + x * 4;
+        const level = brightness(image, i);
+        let min = 255,
+          max = 0;
+        for (let dx = -6; dx <= 6; dx++) {
+          const v = brightness(source, i + dx * 4);
+          min = Math.min(min, v);
+          max = Math.max(max, v);
+        }
+        if (level < min - 12 || level > max + 12) overshoot++;
+        if (x > 20) gradient += Math.abs(level - brightness(image, i - 4));
+        samples++;
+      }
+    }
+    return { gradient: gradient / (samples - 45), overshoot, samples };
+  }
+  const original = windowBand(source);
+  function compare(image) {
+    const values = windowBand(image);
+    return {
+      ...values,
+      ratio:
+        original.gradient > 1e-9 ? values.gradient / original.gradient : null,
+    };
+  }
+  let responsive = 0;
+  for (let i = 0; i < low.length; i += 4)
+    if (delta(low, high, i) > 0) responsive++;
+  return { original, low: compare(low), high: compare(high), responsive };
+}

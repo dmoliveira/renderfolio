@@ -9,6 +9,9 @@ import {
   rain,
   bicycle,
   rug,
+  wall,
+  tile,
+  train,
 } from "./image-measures.mjs";
 
 import { shifts, points, measure } from "./panel-motion.mjs";
@@ -230,4 +233,78 @@ test("Measure both tilted sofa feet separately from the floor and the seat", () 
   assert.deepEqual(m.shade, [0, 0]);
   assert.deepEqual(m.light, [0, 75]);
   assert.throws(() => rug(src, result.slice(4)));
+});
+
+test("Wall patches separate relative blue from brightness and keep the lamp pole distinct", () => {
+  const a = panel(),
+    b = panel();
+  for (let y = 148; y <= 177; y++)
+    for (let x = 62; x <= 111; x++) {
+      b[index(x, y) + 1] = 5;
+      b[index(x, y) + 2] = 23;
+    }
+  b[index(42, 219)] = 19;
+  b[index(43, 218)] = 18;
+  b[index(41, 213)] = 20;
+  const r = wall(a, b);
+  assert.equal(r.sun.pixels, 1500);
+  assert.equal(r.sun.blueGain, 18);
+  assert(Math.abs(r.sun.drift - (5 * 0.7152 + 23 * 0.0722)) < 1e-9);
+  assert.equal(r.shade.changed, 0);
+  assert.equal(r.pole.changed, 1);
+  assert.equal(r.sofa.changed + r.lamp.changed + r.floor.changed, 0);
+  assert.throws(() => wall(a, b.slice(4)), /panel/);
+});
+
+test("A blue repair can still repeat a shifted copy of the source wear", () => {
+  const a = panel();
+  let n = 675;
+  for (let y = 0; y < 70; y++)
+    for (let x = 0; x < 70; x++) {
+      n = (n * 16807) % 2147483647;
+      a[index(190 + x, 191 + y) + 2] = 1 + (n % 160);
+    }
+  const b = a.slice();
+  for (let y = 0; y < 70; y++)
+    for (let x = 0; x < 70; x++)
+      b[index(279 + x, 282 + y) + 2] = a[index(190 + x, 191 + y) + 2] + 25;
+  b[index(266, 269)] = 19;
+  b[index(259, 270)] = 21;
+  b[index(285, 264)] = 19;
+  const r = tile(a, b);
+  assert.equal(r.blue, 4900);
+  assert.equal(r.grout, 1);
+  assert.equal(r.outside, 2);
+  assert.equal(r.groutSize, 7 * (93 + 96 - 7));
+  assert.equal(r.blueCenters.length, 7);
+  assert.deepEqual([r.closest.x, r.closest.y], [190, 191]);
+  assert(r.closest.correlation > 0.999999);
+  assert.equal(tile(b, panel()).closest, null);
+});
+
+test("Window contrast, local overshoot and slider response describe different effects", () => {
+  const a = panel();
+  for (let y = 146; y <= 190; y++)
+    for (let x = 20; x <= 339; x++) {
+      const i = index(x, y);
+      a.fill(x % 2 ? 100 : 90, i, i + 3);
+    }
+  const b = a.slice();
+  for (let y = 146; y <= 190; y++)
+    for (let x = 20; x <= 339; x += 2) {
+      const i = index(x, y);
+      b.fill(80, i, i + 3);
+    }
+  b[index(2, 2)] = 1;
+  const r = train(a, a, b);
+  assert.equal(r.high.samples, 14400);
+  assert.equal(r.low.ratio, 1);
+  assert(Math.abs(r.high.ratio - 2) < 1e-9);
+  assert.equal(r.high.overshoot, 0);
+  assert.equal(r.responsive, 7201);
+  b.fill(113, index(100, 180), index(100, 180) + 3);
+  assert.equal(train(a, a, b).high.overshoot, 1);
+  const flat = train(panel(), panel(), panel());
+  assert.equal(flat.low.ratio, null);
+  assert.equal(flat.responsive, 0);
 });

@@ -31,7 +31,29 @@
   "test": {
     "browser": "Chromium 161.0.8219.4",
     "visibleMs": 331,
-    "errors": 0
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Match the supplied 362 \u00d7 362 source panel byte for byte",
+        "status": "passed",
+        "testedAt": "2026-12-30T00:47:41+00:00"
+      },
+      {
+        "name": "Change the image when strength moves from 0% to 100%",
+        "status": "passed",
+        "testedAt": "2026-12-30T00:47:41+00:00"
+      },
+      {
+        "name": "Update the edge profile between the two strength settings",
+        "status": "passed",
+        "testedAt": "2026-12-30T00:47:41+00:00"
+      },
+      {
+        "name": "Raise mean horizontal contrast across the sampled windows at 100%",
+        "status": "passed",
+        "testedAt": "2026-12-30T00:47:41+00:00"
+      }
+    ]
   },
   "savedSeconds": 162.51,
   "estimate": "2026-12-25"

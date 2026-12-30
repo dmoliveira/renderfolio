@@ -1,0 +1,4 @@
+{"id":"322","model":"luna","metrics":{"blue":4879,"blueCenters":[4809,4899,4900,4900,4900,4899,4900],"outside":0,"grout":295,"groutSize":1274,"closest":{"x":185,"y":192,"correlation":0.45110261609263974}}}
+{"id":"322","model":"terra","metrics":{"blue":4900,"blueCenters":[4809,4899,4900,4900,4900,4899,4900],"outside":0,"grout":383,"groutSize":1274,"closest":{"x":188,"y":191,"correlation":0.8423161236733353}}}
+{"id":"322","model":"sol","metrics":{"blue":4900,"blueCenters":[4809,4899,4900,4900,4900,4899,4900],"outside":0,"grout":435,"groutSize":1274,"closest":{"x":279,"y":101,"correlation":0.616871594465365}}}
+{"id":"322","model":"astra","metrics":{"blue":4900,"blueCenters":[4809,4899,4900,4900,4900,4899,4900],"outside":0,"grout":597,"groutSize":1274,"closest":{"x":279,"y":101,"correlation":0.17337340678529853}}}

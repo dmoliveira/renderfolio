@@ -187,6 +187,8 @@ The default **Model capacity** order groups vendors, starting with OpenAI (Luna,
 | **Esc** | Leave fullscreen, then close the viewer |
 | **?** | Show shortcuts |
 
+When an editor slider has focus, **← / →** adjust the slider. Click outside the control to step between results again. Try the [train comparison](https://dmoliveira.github.io/renderfolio/?prompt=323&iteration=Run%201&grid=2%C3%972&viewport=960).
+
 The viewer keeps a live card running across fullscreen changes on browsers with state-preserving DOM moves. Other browsers can reload the experiment when switching between the grid and the viewer. Opening one result stops other running cards.
 
 The result viewer also has previous and next buttons. The arrows skip missing files and script errors. Older incomplete records remain available in History and Statistics.

@@ -29,7 +29,34 @@
   "test": {
     "browser": "Chromium 161.0.8219.4",
     "visibleMs": 202,
-    "errors": 0
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Keep New York wall time across the spring change (1,380 inputs in two browser zones)",
+        "status": "passed",
+        "testedAt": "2026-12-30T00:38:52+00:00"
+      },
+      {
+        "name": "Apply the stated missing-hour policy (60 inputs in two browser zones)",
+        "status": "passed",
+        "testedAt": "2026-12-30T00:38:52+00:00"
+      },
+      {
+        "name": "Keep New York wall time across the fall change (1,380 inputs in two browser zones)",
+        "status": "passed",
+        "testedAt": "2026-12-30T00:38:52+00:00"
+      },
+      {
+        "name": "Choose the first occurrence in the repeated hour by default (60 inputs in two browser zones)",
+        "status": "passed",
+        "testedAt": "2026-12-30T00:38:52+00:00"
+      },
+      {
+        "name": "Keep local time across month and year boundaries (30 inputs in two browser zones)",
+        "status": "passed",
+        "testedAt": "2026-12-30T00:38:52+00:00"
+      }
+    ]
   },
   "savedSeconds": 272.61,
   "estimate": "2026-12-25"

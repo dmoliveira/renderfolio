@@ -113,6 +113,20 @@ On December 29, Luna, Sol and Astra each loaded cleanly eight times. Terra loade
 
 During live playback a script error inside an experiment offers **Restart** or dismissal. Restart affects just that frame. The gallery receives a generic notice from the affected frame and keeps the original script and its exception intact. The viewer does not upload an error message. To test the controls against a local production preview, run `node scripts/test-interaction-checks.mjs http://127.0.0.1:4173/` with the appropriate preview port.
 
+### Replay calendar and grid cases
+
+Run the [boundary comparison](calendar-and-tile-boundaries-2026-12-30.md) with the archived first submissions from the repository root after browser setup.
+
+```sh
+node --test scripts/test-boundary-cases.mjs
+node scripts/replay-boundary-checks.mjs 807 811
+```
+
+Use a single run ID such as `807/luna/01` for a narrower check. Each JSON line includes the source digest, default browser time zone, case counts and the first discrepancy per group. Compare the `mismatches` counts even when the command exits successfully. An unsupported interface or a browser error interrupts the check.
+
+- **Calendar Day.** The reference enumerates possible New York clock readings minute by minute using the runtime’s time-zone database. It covers every minute of March 7 and October 31, 2026 plus 30 checks around month and year boundaries. The reference applies each program’s declared default policy for a skipped hour. For a repeated local time, the first occurrence is the default in all four programs. Repeating the cases with the browser set to UTC and Tokyo tests dependence on the machine’s local time zone.
+- **Tile Boundaries.** Check the reported cells against direct positive-area overlap with each tile in a bounded grid. Compare indices without regard to order, retaining duplicates. The 3,207 boxes include exact contacts, negative positions, empty boxes, subpixel differences of 1/4 and 1/1024 and a reproducible mixed sample.
+
 ### Recheck a 3D world's camera
 
 After installing the dependencies and Playwright Chromium, run these commands from the repository root.
@@ -288,10 +302,13 @@ node --test scripts/test-image-measures.mjs
 node scripts/replay-image-checks.mjs 327 328
 ```
 
-Omit the numbers to replay all supported submissions from prompts 325–333. The script checks the model ID and the digests of the complete brief, engine, source sheet and reconstructed HTML. It opens one submission at a time in a 960 × 540 Chromium frame with only scripts allowed and network requests blocked. It reads raw pixels and writes one JSON line per result to standard output. It makes no model calls and leaves the gallery unchanged. A missing result, integrity mismatch or failed interaction makes the command exit unsuccessfully.
+Omit the numbers to replay all supported submissions from prompts 305, 322–323 and 325–333. The script checks the model ID and the digests of the complete brief, engine, source sheet and reconstructed HTML. It opens one submission at a time in a 960 × 540 Chromium frame with only scripts allowed and network requests blocked. It reads raw pixels and writes one JSON line per result to standard output. It makes no model calls and leaves the gallery unchanged. A missing result, integrity mismatch or failed interaction makes the command exit unsuccessfully.
 
 | Prompt | How to read the measurements |
 | --- | --- |
+| 305 | In the [room comparison](room-tile-and-train-2026-12-30.md), `blueGain` measures the mean change in blue minus green. `drift` measures mean absolute luma change. `changed` counts pixels with an RGB channel change above 18. |
+| 322 | `blue` counts pixels with more blue than red in the 70 × 70 center of the repaired tile. `grout` and `outside` count changes above 18 in the adjacent seams and beyond the repair margin. `closest` locates the best luma correlation with seven intact blue tiles within a three-pixel shift. |
+| 323 | Compare strength at 0 and 100%. `responsive` counts pixels that change, `profileChanged` tracks the edge display, `ratio` compares mean horizontal luma differences to the source, and `overshoot` counts samples more than 12 levels outside the source range within six pixels horizontally. |
 | 325–326 | `changed` counts destination pixels where an RGB channel changed by more than 18. `border` counts those in the outer 15 pixels. |
 | 327 | `leftDiff` and `rightDiff` count mismatched RGBA bytes in each view. `matches` lists exact overlap widths in pixels. `blendDiff` and `displayDiff` count pixels differing from the original before and after any visible guides. |
 | 328 | `sourceDiff` counts input pixels that differ. `maxError` gives the largest channel discrepancy against the two reference exposures or Terra’s fixed blend. `meanChange` is per RGB channel. `before255` and `after255` count saturated channel values. |

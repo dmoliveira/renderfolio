@@ -16,11 +16,32 @@ import {
   rain,
   bicycle,
   rug,
+  wall,
+  tile,
+  train,
 } from "./image-measures.mjs";
 
 const home = (s) => [s, "Home"];
 const end = (s) => [s, "End"];
 const specs = {
+  305: {
+    luna: ["view view", "[data-mode=original]"],
+    terra: ["result source"],
+    sol: ["result original"],
+    astra: ["result source"],
+  },
+  322: {
+    luna: ["@tile @tile", "[data-mode=source]"],
+    terra: ["after before"],
+    sol: ["restored original"],
+    astra: ["restored original"],
+  },
+  323: {
+    luna: ["result source resultPath"],
+    terra: ["view view chart"],
+    sol: ["result source plot"],
+    astra: ["dst src graph"],
+  },
   325: {
     luna: ["scene", home("#mix")],
     terra: ["result", home("#slider")],
@@ -101,6 +122,18 @@ function observe({ task, model, side }) {
   const draw = proto.drawImage;
   proto.drawImage = function (image, ...args) {
     const result = draw.call(this, image, ...args);
+    // The tile viewer resizes the display. Read its 1:1 backing image
+    // at the draw call, and verify the source state before switching.
+    if (
+      task === "322" &&
+      model === "luna" &&
+      this.canvas.id === "view" &&
+      image instanceof HTMLCanvasElement &&
+      image.width === side &&
+      image.height === side
+    )
+      window.__seenTile = image;
+
     if (
       image instanceof HTMLImageElement &&
       image.naturalWidth === 4 * side &&
@@ -124,6 +157,20 @@ function observe({ task, model, side }) {
         .getImageData(0, 0, side, side).data;
     return result;
   };
+  if (task === "323") {
+    const put = proto.putImageData;
+    window.__strengthRenders = 0;
+    proto.putImageData = function (data, ...args) {
+      const result = put.call(this, data, ...args);
+      if (
+        ["result", "dst", "view"].includes(this.canvas.id) &&
+        data.width === side &&
+        data.height === side
+      )
+        window.__strengthRenders++;
+      return result;
+    };
+  }
   const guides = task === "327" && model === "terra";
   const buffer = task === "330" && model === "luna";
   if (!guides && !buffer) return;
@@ -185,6 +232,81 @@ async function centeredRoom(child, source) {
   return rug(source, Buffer.from(await readPanel(), "base64"));
 }
 
+async function nativePixels(child, id) {
+  const b64 = await child.evaluate(
+    async ({ id, side }) => {
+      await new Promise((done) =>
+        requestAnimationFrame(() => requestAnimationFrame(done)),
+      );
+      const c =
+        id === "@tile" ? window.__seenTile : document.getElementById(id);
+      if (!c || c.width !== side || c.height !== side)
+        throw Error("No native panel for " + id);
+      const pixels = c.getContext("2d").getImageData(0, 0, side, side).data;
+      return new Uint8Array(pixels.buffer).toBase64();
+    },
+    { id, side },
+  );
+  const data = Buffer.from(b64, "base64");
+  for (let i = 3; i < data.length; i += 4)
+    if (data[i] !== 255) throw Error("Unexpected transparency in " + id);
+  return data;
+}
+
+async function editedPanel(child, id, model, [dest, src, graph], source) {
+  const trainView = id === "323" && model === "terra";
+  let sourceMatches = true;
+  if (trainView) {
+    // Only one canvas. Expose both ends of the wipe with the keyboard.
+    await child.waitForFunction(() =>
+      document.body.textContent.includes("Ready · correction applied locally"),
+    );
+    const wipe = child.locator("#imageWrap");
+    async function slide(key, value) {
+      for (let i = 0; i <= 51; i++) {
+        if ((await wipe.getAttribute("aria-valuenow")) === value) return;
+        await wipe.press(key);
+      }
+      throw Error("Comparison control did not reach " + value);
+    }
+    await slide("ArrowRight", "100");
+    sourceMatches = (await nativePixels(child, src)).equals(source);
+    await slide("ArrowLeft", "0");
+  } else sourceMatches = (await nativePixels(child, src)).equals(source);
+  assert(sourceMatches, "Source panel differs from the supplied crop");
+  if (id !== "323") {
+    if (model === "luna") await child.locator("[data-mode=result]").click();
+    const result = await nativePixels(child, dest);
+    return id === "305" ? wall(source, result) : tile(source, result);
+  }
+  async function sample(key, value) {
+    const renders = await child.evaluate(() => window.__strengthRenders);
+    const control = child.locator("#strength");
+    await control.press(key);
+    assert.equal(await control.inputValue(), value);
+    // Terra debounces the slider then computes in a later task. Wait for
+    // an actual image write for every model rather than a fixed delay.
+    await child.waitForFunction((n) => window.__strengthRenders > n, renders);
+    const image = await nativePixels(child, dest);
+    const profile = await child.locator("#" + graph).evaluate((el) => {
+      if (el instanceof SVGPathElement) return el.getAttribute("d");
+      if (!el.width || !el.height) throw Error("No profile canvas");
+      const bytes = el
+        .getContext("2d")
+        .getImageData(0, 0, el.width, el.height).data;
+      return new Uint8Array(bytes.buffer).toBase64();
+    });
+    assert(profile, "Missing edge profile");
+    return { image, profile };
+  }
+  const low = await sample("Home", "0"),
+    high = await sample("End", "100");
+  return {
+    ...train(source, low.image, high.image),
+    profileChanged: low.profile !== high.profile,
+  };
+}
+
 async function replay(
   browser,
   { task, source: html, input: image, run: meta },
@@ -221,6 +343,17 @@ async function replay(
       else if (Array.isArray(action))
         await child.locator(action[0]).press(action[1]);
       else await child.locator(action.select).selectOption(action.value);
+    }
+    if (["305", "322", "323"].includes(task.id)) {
+      const metrics = await editedPanel(
+        child,
+        task.id,
+        model,
+        canvasIDs.split(" "),
+        source,
+      );
+      assert.deepEqual(errors, [], meta.id);
+      return metrics;
     }
     if (task.id === "333" && model === "luna") {
       const metrics = await centeredRoom(child, source);

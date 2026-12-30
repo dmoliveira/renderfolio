@@ -30,7 +30,24 @@
   "test": {
     "browser": "Chromium 161.0.8219.4",
     "visibleMs": 285,
-    "errors": 0
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Match the supplied 362 \u00d7 362 source panel byte for byte",
+        "status": "passed",
+        "testedAt": "2026-12-30T00:47:15+00:00"
+      },
+      {
+        "name": "Restore blue above red in at least 95% of the sampled tile interior",
+        "status": "passed",
+        "testedAt": "2026-12-30T00:47:15+00:00"
+      },
+      {
+        "name": "Keep RGB changes within 18 levels outside the repair margin",
+        "status": "passed",
+        "testedAt": "2026-12-30T00:47:15+00:00"
+      }
+    ]
   },
   "savedSeconds": 283.15,
   "estimate": "2026-12-25"

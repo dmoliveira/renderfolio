@@ -29,7 +29,39 @@
   "test": {
     "browser": "Chromium 161.0.8219.4",
     "visibleMs": 158,
-    "errors": 0
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Exclude exact upper grid boundaries on both axes (196 boxes)",
+        "status": "passed",
+        "testedAt": "2026-12-30T00:39:52+00:00"
+      },
+      {
+        "name": "Return no cells for zero-area boxes (147 boxes)",
+        "status": "passed",
+        "testedAt": "2026-12-30T00:39:52+00:00"
+      },
+      {
+        "name": "Resolve touches and crossings at tile corners (196 boxes)",
+        "status": "passed",
+        "testedAt": "2026-12-30T00:39:52+00:00"
+      },
+      {
+        "name": "Cover negative cell indices near boundaries (32 boxes)",
+        "status": "passed",
+        "testedAt": "2026-12-30T00:39:52+00:00"
+      },
+      {
+        "name": "Distinguish subpixel contacts on both axes (588 boxes)",
+        "status": "passed",
+        "testedAt": "2026-12-30T00:39:52+00:00"
+      },
+      {
+        "name": "Match direct overlap on mixed test boxes (2,048 boxes)",
+        "status": "passed",
+        "testedAt": "2026-12-30T00:39:52+00:00"
+      }
+    ]
   },
   "savedSeconds": 202.91,
   "estimate": "2026-12-25"

@@ -24,9 +24,14 @@ export function frame(
     policy +
     '"><style>body{margin:0}</style><script>' +
     `addEventListener("keydown",e=>{
-      if(!${shortcuts}||!e.isTrusted||e.repeat||e.ctrlKey||e.metaKey||e.altKey||
-        e.target.closest?.("input,textarea,select,[contenteditable=true]"))return;
+      if(!${shortcuts}||!e.isTrusted||e.defaultPrevented||e.isComposing||e.repeat||
+        e.ctrlKey||e.metaKey||e.altKey||e.target.isContentEditable||
+        e.target.closest?.("input,textarea,select,[role=textbox],[role=searchbox],[role=combobox]"))return;
       const key=e.key.length===1?e.key.toLowerCase():e.key;
+      // An editor's focused widget owns its plain arrow keys. Keep viewer
+      // actions like fullscreen and close available on custom sliders.
+      if(!e.shiftKey&&(key==="ArrowLeft"||key==="ArrowRight")&&
+        e.target.closest?.("[role=slider],[role=spinbutton],[role=tablist],[role=listbox],[role=radiogroup],[role=tree],[role=grid],[role=menu],[role=menubar],[role=toolbar]"))return;
       if(key==="r" ? !e.shiftKey : e.shiftKey!==${game})return;
       if(["ArrowLeft","ArrowRight","f","r"].includes(key)||(key==="x"&&(${game}||window.name==="viewer"))){
         e.preventDefault();e.stopImmediatePropagation();
