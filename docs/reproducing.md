@@ -127,6 +127,17 @@ Use a single run ID such as `807/luna/01` for a narrower check. Each JSON line i
 - **Calendar Day.** The reference enumerates possible New York clock readings minute by minute using the runtime’s time-zone database. It covers every minute of March 7 and October 31, 2026 plus 30 checks around month and year boundaries. The reference applies each program’s declared default policy for a skipped hour. For a repeated local time, the first occurrence is the default in all four programs. Repeating the cases with the browser set to UTC and Tokyo tests dependence on the machine’s local time zone.
 - **Tile Boundaries.** Check the reported cells against direct positive-area overlap with each tile in a bounded grid. Compare indices without regard to order, retaining duplicates. The 3,207 boxes include exact contacts, negative positions, empty boxes, subpixel differences of 1/4 and 1/1024 and a reproducible mixed sample.
 
+### Replay the early camera controls
+
+Use the four explicit model names to leave other engines out. The [camera report](early-camera-controls-2026-12-30.md) gives results and limits of the checks.
+
+```sh
+node --test scripts/test-orbit-checks.mjs scripts/test-camera-pose.mjs
+node scripts/world-navigation.mjs --orbit 001/{luna,terra,sol,astra}/01
+```
+
+Use Bash or Zsh for brace expansion. Replace `001` with `002` for the island or `003` for the marble machine. The replay reads the rendered perspective camera at 960 × 540. Each gesture must change its direction of motion on reversal. Both changes must exceed three times the idle change and a fixed minimum. Weak or missing responses are inconclusive. The checks do not assess scene quality or physics.
+
 ### Recheck a 3D world's camera
 
 After installing the dependencies and Playwright Chromium, run these commands from the repository root.

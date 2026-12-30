@@ -31,7 +31,19 @@
     "triangles": 936891,
     "browser": "Chromium 161.0.8219.4",
     "canvasMs": 3650,
-    "errors": 0
+    "errors": 0,
+    "checks": [
+      {
+        "name": "Reverse the displayed camera heading with opposite drags",
+        "status": "passed",
+        "testedAt": "2026-12-30T00:51:24+00:00"
+      },
+      {
+        "name": "Reverse camera depth with opposite wheel inputs",
+        "status": "passed",
+        "testedAt": "2026-12-30T00:51:24+00:00"
+      }
+    ]
   },
   "engineHash": "75ecc063878840b3078bbbd43c2a0b9537e160125125c9017245280cfa045727"
 }

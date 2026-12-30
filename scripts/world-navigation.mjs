@@ -16,10 +16,12 @@ import {
   shaderPose,
   watchShaderCamera,
 } from "./shader-camera.mjs";
+import { exerciseOrbit } from "./orbit-checks.mjs";
 import { assess } from "./camera-pose.mjs";
 import { stagePlan, exerciseStages } from "./world-stages.mjs";
 import { frame } from "../src/frame.js";
 import { engine, replayInputs } from "./replay-inputs.mjs";
+const orbit = process.argv[2] === "--orbit";
 const gear = process.argv[2] === "--gear";
 const airship = process.argv[2] === "--airship";
 const river = process.argv[2] === "--river";
@@ -29,10 +31,30 @@ const trails = process.argv[2] === "--trails";
 const snow = process.argv[2] === "--snow";
 const summit = process.argv[2] === "--summit";
 const sun = process.argv[2] === "--sun";
-const mode = [river, terrain, stages, trails, sun, snow, summit, airship, gear];
+const mode = [
+  orbit,
+  river,
+  terrain,
+  stages,
+  trails,
+  sun,
+  snow,
+  summit,
+  airship,
+  gear,
+];
 const requested = process.argv.slice(mode.some(Boolean) ? 3 : 2);
 const runs = replayInputs(requested);
 for (const [id, entry] of runs) {
+  if (orbit) {
+    assert(
+      /^00[123]\/(luna|terra|sol|astra)\/01$/.test(id) &&
+        entry.task.class === "3D scenes" &&
+        !entry.task.asset,
+      "Use an original scene ID such as 001/luna/01",
+    );
+    continue;
+  }
   assert(
     entry.task.class === "3D worlds" && !entry.task.asset,
     "Select a 3D world without an external input",
@@ -88,6 +110,7 @@ function observe() {
           window.__renderfolioShadows = this.shadowMap.enabled;
           window.__renderfolioScene = scene;
           window.__renderfolioCamera = camera;
+          window.__renderfolioRenders = (window.__renderfolioRenders || 0) + 1;
           window.__renderfolioPose = {
             position: camera.getWorldPosition(new THREE.Vector3()).toArray(),
             rotation: camera
@@ -150,7 +173,7 @@ async function exercise(
         Boolean(window.__renderfolioShaderPose?.() || window.__renderfolioPose),
       null,
       {
-        timeout: 12000,
+        timeout: orbit ? 60000 : 12000,
       },
     )
     .catch(() => {});
@@ -160,6 +183,7 @@ async function exercise(
         window.__renderfolioShaderPose?.() || window.__renderfolioPose || null,
     );
   await page.waitForTimeout(plan ? 1600 : 1200);
+  if (orbit) return exerciseOrbit(page, view);
   if (gearControls) return exerciseGear(page, view, gearControls);
   if (airshipControls) return exerciseAirship(page, view, airshipControls);
   if (summitControls) return exerciseSummit(page, view, summitControls);
@@ -224,7 +248,8 @@ try {
       await page.close();
     }
     if (errors.length) {
-      if (gear) result.gear = "inconclusive";
+      if (orbit) result.zoom = result.drag = { status: "inconclusive" };
+      else if (gear) result.gear = "inconclusive";
       else if (airship) result.airship = "inconclusive";
       else if (summit) result.summit = "inconclusive";
       else if (river) result.river = "inconclusive";
