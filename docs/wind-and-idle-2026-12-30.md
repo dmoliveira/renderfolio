@@ -11,4 +11,15 @@ The first check used the global Pause control. That stopped both wind and idle, 
 
 Both samples support wind-driven canvas changes while the base idle control is off. The numbers vary with the captured animation phase and canvas size. They are not comparable scores, and the measurement does not establish that each tuft, scarf and tail layer was independently extracted. Luna’s idle-speed control has a minimum of 0.25×, so we could not run the same zero-idle test through its interface. Sol’s original attempt is held after a startup error and its retry is queued.
 
+## One control at a time
+
+We repeated the check with idle off and full wind, first disabling all three controls, then enabling only the tuft, scarf or tail. Each pair is at least 1.1 seconds apart. Each cell lists two independent samples. Terra keeps a disabled layer visible and stops its movement. Astra hides a disabled layer. Their canvas sizes differ, so compare the two samples within each model rather than comparing counts between models.
+
+| Model | All three off | Tuft only | Scarf only | Tail only | Views |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GPT-6.1 Terra | 0, 0 | 2,667, 3,499 | 1,844, 5 | 943, 11,610 | [Tuft](observations/347/terra-layer-tuft-first.jpg) → [Later](observations/347/terra-layer-tuft-later.jpg) · [Scarf](observations/347/terra-layer-scarf-first.jpg) → [Later](observations/347/terra-layer-scarf-later.jpg) · [Tail](observations/347/terra-layer-tail-first.jpg) → [Later](observations/347/terra-layer-tail-later.jpg) |
+| GPT-6.3 Astra | 0, 0 | 3,628, 3,599 | 2,211, 1,996 | 22,613, 21,627 | [Tuft](observations/347/astra-layer-tuft-first.jpg) → [Later](observations/347/astra-layer-tuft-later.jpg) · [Scarf](observations/347/astra-layer-scarf-first.jpg) → [Later](observations/347/astra-layer-scarf-later.jpg) · [Tail](observations/347/astra-layer-tail-first.jpg) → [Later](observations/347/astra-layer-tail-later.jpg) |
+
+Each named control produced a change with the other two off. The five-pixel Terra scarf sample is small and timing-dependent. These tests do not prove that the moving pixels match the anatomical boundary or preserve every unrelated detail. The [individual-control observations](observations/347/wind-layers.jsonl) and [replay script](../scripts/replay-wind-layers.mjs) are available for inspection.
+
 The prior [six-prompt comparison](benchmark-batch-342-347-2026-12-30.md) retains the first check, source observations, generation times, token counts and cost estimates. To reproduce this follow-up, install the repository dependencies and run `node scripts/replay-wind-independence.mjs terra` or `node scripts/replay-wind-independence.mjs astra`. Set `RENDERFOLIO_EVIDENCE_DIR` to choose where screenshots and JSON are saved.
