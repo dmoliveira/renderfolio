@@ -1,0 +1,109 @@
+{
+  "id": "350",
+  "model": "luna",
+  "sha256": "2014e8f864519012b525e75daf53eb2e1e3b0007f16b1b1413091fd1b0ad44e8",
+  "testedAt": "2026-12-30T07:02:41.704Z",
+  "errors": [],
+  "checks": [
+    {
+      "name": "Pause keeps the visible page unchanged for 800 ms",
+      "status": "passed"
+    },
+    {
+      "name": "Replay button can be clicked without a recorded page error",
+      "status": "passed"
+    },
+    {
+      "name": "Two exchanges and speech-cue timing",
+      "status": "inconclusive"
+    }
+  ],
+  "before": {
+    "text": "✦\nFOREST SCENE LAB\nForest Signal\nSilent playback\nPause\n↺ Replay\nSilent timing track\n0:01 / 0:18\n1\n2\n3\n4\n5\n6\n7\n8\nSound on\nSUPPLIED SOURCE · 1536 × 1024\nFRAME COMPARISON · DRAG TO COMPARE\nSource crop\nCutout\nCANVAS EXTRACTION\n\nLive frame from the supplied sheet.\n\nInspect 1:1 ↗",
+    "ranges": [
+      {
+        "id": "scrub",
+        "value": "1280",
+        "min": "0",
+        "max": "18000"
+      },
+      {
+        "id": "wipe",
+        "value": "48",
+        "min": "0",
+        "max": "100"
+      }
+    ]
+  },
+  "paused": {
+    "text": "✦\nFOREST SCENE LAB\nForest Signal\nPaused · Silent playback\nPlay\n↺ Replay\nSilent timing track\n0:03 / 0:18\n1\n2\n3\n4\n5\n6\n7\n8\nSound on\nSUPPLIED SOURCE · 1536 × 1024\nFRAME COMPARISON · DRAG TO COMPARE\nSource crop\nCutout\nCANVAS EXTRACTION\n\nLive frame from the supplied sheet.\n\nInspect 1:1 ↗",
+    "ranges": [
+      {
+        "id": "scrub",
+        "value": "3980",
+        "min": "0",
+        "max": "18000"
+      },
+      {
+        "id": "wipe",
+        "value": "48",
+        "min": "0",
+        "max": "100"
+      }
+    ]
+  },
+  "first": "6222db79cfc7b4eb41abb7b8e32d04c72222f8fd67a20501d7ba5fcbf7392e3c",
+  "later": {
+    "text": "✦\nFOREST SCENE LAB\nForest Signal\nPaused · Silent playback\nPlay\n↺ Replay\nSilent timing track\n0:03 / 0:18\n1\n2\n3\n4\n5\n6\n7\n8\nSound on\nSUPPLIED SOURCE · 1536 × 1024\nFRAME COMPARISON · DRAG TO COMPARE\nSource crop\nCutout\nCANVAS EXTRACTION\n\nLive frame from the supplied sheet.\n\nInspect 1:1 ↗",
+    "ranges": [
+      {
+        "id": "scrub",
+        "value": "3980",
+        "min": "0",
+        "max": "18000"
+      },
+      {
+        "id": "wipe",
+        "value": "48",
+        "min": "0",
+        "max": "100"
+      }
+    ]
+  },
+  "second": "6222db79cfc7b4eb41abb7b8e32d04c72222f8fd67a20501d7ba5fcbf7392e3c",
+  "seeked": {
+    "text": "✦\nFOREST SCENE LAB\nForest Signal\nPaused · Silent playback\nPlay\n↺ Replay\nSilent timing track\n0:09 / 0:18\n1\n2\n3\n4\n5\n6\n7\n8\nSound on\nSUPPLIED SOURCE · 1536 × 1024\nFRAME COMPARISON · DRAG TO COMPARE\nSource crop\nCutout\nCANVAS EXTRACTION\n\nLive frame from the supplied sheet.\n\nInspect 1:1 ↗",
+    "ranges": [
+      {
+        "id": "scrub",
+        "value": "9000",
+        "min": "0",
+        "max": "18000"
+      },
+      {
+        "id": "wipe",
+        "value": "48",
+        "min": "0",
+        "max": "100"
+      }
+    ]
+  },
+  "replayed": {
+    "text": "✦\nFOREST SCENE LAB\nForest Signal\nSilent playback\nPause\n↺ Replay\nSilent timing track\n0:00 / 0:18\n1\n2\n3\n4\n5\n6\n7\n8\nSound on\nSUPPLIED SOURCE · 1536 × 1024\nFRAME COMPARISON · DRAG TO COMPARE\nSource crop\nCutout\nCANVAS EXTRACTION\n\nLive frame from the supplied sheet.\n\nInspect 1:1 ↗",
+    "ranges": [
+      {
+        "id": "scrub",
+        "value": "230",
+        "min": "0",
+        "max": "18000"
+      },
+      {
+        "id": "wipe",
+        "value": "48",
+        "min": "0",
+        "max": "100"
+      }
+    ]
+  },
+  "replayCapture": "7aba78d478d752f14ffe758b6d7e70a1a53c5dbe5e093c0c5dab3f5fccf8ba2d"
+}

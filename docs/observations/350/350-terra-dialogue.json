@@ -1,0 +1,68 @@
+{
+  "id": "350",
+  "model": "terra",
+  "sha256": "f0606ba22c6e8695d2c2acae5caa572e0300267aea894aca7cd96346e831a629",
+  "testedAt": "2026-12-30T07:03:44.436Z",
+  "errors": [],
+  "checks": [
+    {
+      "name": "Pause keeps the visible page unchanged for 800 ms",
+      "status": "passed"
+    },
+    {
+      "name": "Replay button can be clicked without a recorded page error",
+      "status": "passed"
+    },
+    {
+      "name": "Two exchanges and speech-cue timing",
+      "status": "inconclusive"
+    }
+  ],
+  "before": {
+    "text": "A LITTLE STORY IN PIXELS ✳\nWhispers in the Wildwood\n✳\n\nA forest encounter, brought to life from a single sprite sheet.\n\nA tiny scene in four moments\nSCENE 01\nTHE FOREST CLEARING\nOriginal artwork → animated scene\nTHE SCENE\nSOURCE\nSCENE\nⅡ   Pause\n↻   Replay\n♪   Sound off\n⊕   Native scale\nSILENT TIMING TRACK\n00:02 / 00:16\n01   A discovery\n02   A reply\n03   The invitation\n04   Together\n✳   Sprites and scenery extracted from the supplied artwork\nDrag the slider to compare · Sound is optional",
+    "ranges": [
+      {
+        "id": "compare",
+        "value": "0",
+        "min": "0",
+        "max": "100"
+      }
+    ]
+  },
+  "paused": {
+    "text": "A LITTLE STORY IN PIXELS ✳\nWhispers in the Wildwood\n✳\n\nA forest encounter, brought to life from a single sprite sheet.\n\nA tiny scene in four moments\nSCENE 01\nTHE FOREST CLEARING\nOriginal artwork → animated scene\nTHE SCENE\nSOURCE\nSCENE\n▶ Play\n↻   Replay\n♪   Sound off\n⊕   Native scale\nSILENT TIMING TRACK\n00:04 / 00:16\n01   A discovery\n02   A reply\n03   The invitation\n04   Together\n✳   Sprites and scenery extracted from the supplied artwork\nDrag the slider to compare · Sound is optional",
+    "ranges": [
+      {
+        "id": "compare",
+        "value": "0",
+        "min": "0",
+        "max": "100"
+      }
+    ]
+  },
+  "first": "647e594b2b1d14fe58e028ef839015e383dcae9e0b77dfaf98d7259690e98d71",
+  "later": {
+    "text": "A LITTLE STORY IN PIXELS ✳\nWhispers in the Wildwood\n✳\n\nA forest encounter, brought to life from a single sprite sheet.\n\nA tiny scene in four moments\nSCENE 01\nTHE FOREST CLEARING\nOriginal artwork → animated scene\nTHE SCENE\nSOURCE\nSCENE\n▶ Play\n↻   Replay\n♪   Sound off\n⊕   Native scale\nSILENT TIMING TRACK\n00:04 / 00:16\n01   A discovery\n02   A reply\n03   The invitation\n04   Together\n✳   Sprites and scenery extracted from the supplied artwork\nDrag the slider to compare · Sound is optional",
+    "ranges": [
+      {
+        "id": "compare",
+        "value": "0",
+        "min": "0",
+        "max": "100"
+      }
+    ]
+  },
+  "second": "647e594b2b1d14fe58e028ef839015e383dcae9e0b77dfaf98d7259690e98d71",
+  "replayed": {
+    "text": "A LITTLE STORY IN PIXELS ✳\nWhispers in the Wildwood\n✳\n\nA forest encounter, brought to life from a single sprite sheet.\n\nA tiny scene in four moments\nSCENE 01\nTHE FOREST CLEARING\nOriginal artwork → animated scene\nTHE SCENE\nSOURCE\nSCENE\nⅡ Pause\n↻   Replay\n♪   Sound off\n⊕   Native scale\nSILENT TIMING TRACK\n00:00 / 00:16\n01   A discovery\n02   A reply\n03   The invitation\n04   Together\n✳   Sprites and scenery extracted from the supplied artwork\nDrag the slider to compare · Sound is optional",
+    "ranges": [
+      {
+        "id": "compare",
+        "value": "0",
+        "min": "0",
+        "max": "100"
+      }
+    ]
+  },
+  "replayCapture": "0ef44cb9437b6ee27efb5d2627d5a5537b512579cc6f6b90c31fe7b987a19027"
+}
