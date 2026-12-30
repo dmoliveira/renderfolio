@@ -1,0 +1,79 @@
+{
+  "id": "350",
+  "model": "sol",
+  "sha256": "dd654aaac9e4b467efee851c0acbac097b488ba1d47fe9415e911288688eedc9",
+  "testedAt": "2026-12-30T08:11:38.621Z",
+  "errors": [],
+  "checks": [
+    {
+      "name": "Pause keeps the visible page unchanged for 800 ms",
+      "status": "passed"
+    },
+    {
+      "name": "Replay button can be clicked without a recorded page error",
+      "status": "passed"
+    },
+    {
+      "name": "Two exchanges and speech-cue timing",
+      "status": "inconclusive"
+    }
+  ],
+  "before": {
+    "text": "Whisperwood\nScene\nSource\n1:1\nPIP\nDid that tree just blink?\n0:01\n/ 0:16\nSilent",
+    "ranges": [
+      {
+        "id": "seek",
+        "value": "1.33",
+        "min": "0",
+        "max": "16"
+      }
+    ]
+  },
+  "paused": {
+    "text": "Whisperwood\nScene\nSource\n1:1\nPIP\nDid that tree just blink?\n0:02\n/ 0:16\nSilent",
+    "ranges": [
+      {
+        "id": "seek",
+        "value": "2.07",
+        "min": "0",
+        "max": "16"
+      }
+    ]
+  },
+  "first": "13a61b91692a118afe1dd68a2c6e898f58ace822fa8edb3536806ddf30812cd2",
+  "later": {
+    "text": "Whisperwood\nScene\nSource\n1:1\nPIP\nDid that tree just blink?\n0:02\n/ 0:16\nSilent",
+    "ranges": [
+      {
+        "id": "seek",
+        "value": "2.07",
+        "min": "0",
+        "max": "16"
+      }
+    ]
+  },
+  "second": "13a61b91692a118afe1dd68a2c6e898f58ace822fa8edb3536806ddf30812cd2",
+  "seeked": {
+    "text": "Whisperwood\nScene\nSource\n1:1\nPIP\nDid that tree just blink?\n0:02\n/ 0:16\nSilent",
+    "ranges": [
+      {
+        "id": "seek",
+        "value": "2.07",
+        "min": "0",
+        "max": "16"
+      }
+    ]
+  },
+  "replayed": {
+    "text": "Whisperwood\nScene\nSource\n1:1\nPIP\nDid that tree just blink?\n0:00\n/ 0:16\nSilent",
+    "ranges": [
+      {
+        "id": "seek",
+        "value": "0.22",
+        "min": "0",
+        "max": "16"
+      }
+    ]
+  },
+  "replayCapture": "d53f22990546aa839d5bd76232747dd86aad2f01ce70721904f76312039b2a0d"
+}

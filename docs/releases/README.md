@@ -14,6 +14,7 @@ A complete set has a verified first-iteration result for each of Luna, Terra, So
 
 | Date (UTC) | Complete sets | Verified | Held | Change |
 | --- | ---: | ---: | ---: | --- |
+| 30 Dec 2026 | 477 | 1,947 | 13 | Completed the [dialogue pause and replay review](../dialogue-controls-2026-12-30.md) across Luna, Terra, Sol and Astra, retaining screenshots and review limitations. |
 | 30 Dec 2026 | 477 | 1,947 | 13 | Added a reproducible [pause and replay review](../dialogue-controls-2026-12-30.md) for two dialogue scenes, with the other two observations deferred. |
 | 30 Dec 2026 | 477 | 1,947 | 13 | Added a reproducible source-panel replay and tested panel coordinates for upcoming image-transformation comparisons; see [reproduction instructions](../reproducing.md#tracing-sheet-panels). |
 

@@ -1,0 +1,40 @@
+{
+  "id": "350",
+  "model": "astra",
+  "sha256": "63cb057b29a1d206015bb76f8579ba1875ac21fdbc99ba36d352333625a7ef6a",
+  "testedAt": "2026-12-30T08:11:47.730Z",
+  "errors": [],
+  "checks": [
+    {
+      "name": "Pause keeps the visible page unchanged for 800 ms",
+      "status": "passed"
+    },
+    {
+      "name": "Replay button can be clicked without a recorded page error",
+      "status": "passed"
+    },
+    {
+      "name": "Two exchanges and speech-cue timing",
+      "status": "inconclusive"
+    }
+  ],
+  "before": {
+    "text": "Whisperwood\nScene\nSource\nCompare\n0:01/ 0:16\nExchange 1 of 2\nSilent track\n1:1\nRune: Pip, did that key just sneeze?",
+    "ranges": []
+  },
+  "paused": {
+    "text": "Whisperwood\nScene\nSource\nCompare\n0:01/ 0:16\nExchange 1 of 2\nSilent track\n1:1\nRune: Pip, did that key just sneeze?",
+    "ranges": []
+  },
+  "first": "93df199e03799568683e8dcb663dbfbae20520e84ab53c2b17efa6f02a6446de",
+  "later": {
+    "text": "Whisperwood\nScene\nSource\nCompare\n0:01/ 0:16\nExchange 1 of 2\nSilent track\n1:1\nRune: Pip, did that key just sneeze?",
+    "ranges": []
+  },
+  "second": "93df199e03799568683e8dcb663dbfbae20520e84ab53c2b17efa6f02a6446de",
+  "replayed": {
+    "text": "Whisperwood\nScene\nSource\nCompare\n0:00/ 0:16\nExchange 1 of 2\nSilent track\n1:1\nRune: Pip, did that key just sneeze?",
+    "ranges": []
+  },
+  "replayCapture": "7a77d54680b6f4e738c23ef239cd56ae31d71b3b22f145e6029c37abbfb138fe"
+}
