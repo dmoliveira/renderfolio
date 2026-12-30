@@ -1,3 +1,5 @@
+import { openSection } from "./section-nav.mjs";
+import { pickCatalog } from "./catalog-picker.mjs";
 // The gallery can be exercised against the local production build or Pages.
 // This checks saved previews and local preferences without generating any runs.
 import assert from "node:assert/strict";
@@ -26,11 +28,7 @@ try {
   const click = (name) => button(name).click();
   const key = (k) => p.keyboard.press(k);
   const param = (k) => new URL(p.url()).searchParams.get(k);
-  const tab = (name) =>
-    p
-      .getByRole("navigation")
-      .getByRole("button", { name, exact: true })
-      .click();
+  const tab = (name) => openSection(p, name);
   const width = async (w, h = 844) => {
     await p.setViewportSize({ width: w, height: h });
     await p.evaluate(() => document.fonts.ready);
@@ -211,20 +209,14 @@ try {
     "001/sol/01",
   );
   await click("Browse library");
-  await p
-    .locator("#mobile-library")
-    .getByLabel("Class", { exact: true })
-    .selectOption("Games");
+  await pickCatalog(p.locator("#mobile-library"), "Area", "Original games");
   assert.equal(param("prompt"), "004");
-  await p
-    .locator("#mobile-library")
-    .getByLabel("Subclass")
-    .selectOption("Puzzles");
+  await pickCatalog(p.locator("#mobile-library"), "Topic", "Puzzles");
   await click("Close library");
   assert.equal(param("prompt"), "005");
   await tab("Prompts");
   await click("Prompt filters");
-  await p.getByLabel("Input type").selectOption("audio");
+  await pickCatalog(p, "Input type", "Audio files");
   await click("Prompt filters");
   assert.equal(
     await p.locator(".prompt-shelf article").count(),

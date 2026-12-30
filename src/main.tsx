@@ -1,3 +1,16 @@
+import {
+  snapshot,
+  useSavedViews,
+  SavedViews,
+  SaveView,
+  RunMeasurements,
+} from "./comparison-workspace";
+import {
+  areaOptions,
+  CatalogPicker,
+  Glyph,
+  orderedAreas,
+} from "./catalog-navigation";
 import { filterChecks } from "./check-filter.js";
 import {
   CheckCell,
@@ -37,6 +50,9 @@ import { commands, useScreen } from "./controls";
 import { createRoot } from "react-dom/client";
 import { frame } from "./frame";
 import {
+  LayoutGrid,
+  Table2,
+  Building2,
   ArrowUpRight,
   ArrowRight,
   ArrowDownWideNarrow,
@@ -73,11 +89,11 @@ import {
 } from "lucide-react";
 import {
   Sidebar,
+  PromptQueue,
   PromptPanel,
   Find,
   LibraryPage,
   Pager,
-  Glyph,
   tally,
   type Index,
 } from "./library";
@@ -87,6 +103,7 @@ import { pages } from "./pages.js";
 import "./style.css";
 import "./studio.css";
 import "./gallery.css";
+import "./comparison-workspace.css";
 import { type Run, type Prompt, type Archive } from "./types";
 const statsPageSize = 75;
 const git = "https://github.com/dmoliveira/renderfolio";
@@ -287,6 +304,7 @@ function App({ runs, prompts, progress, reports }: Archive) {
     [prompts],
   );
   const bookmarks = useBookmarks(byId);
+  const saved = useSavedViews(byId);
   const lookup = React.useMemo(
     () => new Map(runs.map((r) => [r.id, r])),
     [runs],
@@ -401,7 +419,10 @@ function App({ runs, prompts, progress, reports }: Archive) {
   const prompt = library.find((p) => p.id === get("prompt")) || library[0];
   const task = (r: Run) => byId.get(r.prompt)!;
   const label = (r: Run) => task(r).name;
-  const classes = unique(library.map((p) => p.class));
+  const areaCounts = new Map<string, number>();
+  for (const p of library)
+    areaCounts.set(p.class, (areaCounts.get(p.class) ?? 0) + 1);
+  const classes = orderedAreas([...areaCounts.keys()]);
   const category = compare
     ? prompt.class
     : classes.includes(get("class"))
@@ -466,6 +487,7 @@ function App({ runs, prompts, progress, reports }: Archive) {
     (tab === "History" ? "2×1" : compare ? "2×2" : "3×2");
   const size = +layout[0] * +layout[2],
     blind = (compare || tab === "Explore") && get("blind") === "1";
+  const metrics = tab === "Compare" && !blind && get("display") === "metrics";
   const fixed = get("viewport") === "960";
   const [epoch, restart] = useState(0);
   const mix = (compare || tab === "Explore") && get("mix");
@@ -770,6 +792,13 @@ function App({ runs, prompts, progress, reports }: Archive) {
         go({ detail: k === "/" ? "find" : "help", page: String(page) });
         return true;
       }
+      if (metrics && !detail) {
+        if (k === "[" || k === "]") {
+          movePrompt(k === "[" ? -1 : 1);
+          return true;
+        }
+        return false;
+      }
       if (!matrix && !detail) return false;
       if (
         detail &&
@@ -918,7 +947,7 @@ function App({ runs, prompts, progress, reports }: Archive) {
     ? canPlay(detail) && isGame(task(detail))
       ? [detail]
       : []
-    : matrix && !modal && !peek && !split
+    : matrix && !metrics && !modal && !peek && !split
       ? playable.filter((r) => isGame(task(r)))
       : [];
   const controller = controllerGames.length > 0 && (
@@ -1178,31 +1207,30 @@ function App({ runs, prompts, progress, reports }: Archive) {
   const quickFind = () => go({ detail: "find", page: String(page) });
   const libraryPage = tab === "Prompts" || tab === "Progress";
   const subPicker = (
-    <select
-      aria-label="Subclass"
+    <CatalogPicker
+      label="Topic"
       value={sub}
-      onChange={(e) => {
-        e.currentTarget.blur();
-        chooseSub(e.target.value);
-      }}
-    >
-      {subclasses.length !== 1 && <option value="">All topics</option>}
-      {subclasses.map((c) => (
-        <option key={c}>{c}</option>
-      ))}
-    </select>
+      choose={chooseSub}
+      icon={<Layers3 size={15} />}
+      choices={[
+        ...(subclasses.length === 1
+          ? []
+          : [{ value: "", label: "All topics" }]),
+        ...subclasses.map((value) => ({ value, label: value })),
+      ]}
+    />
   );
   const classPicker = (
-    <select
-      aria-label="Class"
+    <CatalogPicker
+      label="Area"
       value={category}
-      onChange={(e) => chooseClass(e.target.value)}
-    >
-      {!compare && <option value="">All areas</option>}
-      {classes.map((c) => (
-        <option key={c}>{c}</option>
-      ))}
-    </select>
+      choose={chooseClass}
+      icon={<Layers3 size={15} />}
+      choices={[
+        ...(compare ? [] : [{ value: "", label: "All areas" }]),
+        ...areaOptions(classes, areaCounts),
+      ]}
+    />
   );
   const areas = (
     <>
@@ -1261,6 +1289,31 @@ function App({ runs, prompts, progress, reports }: Archive) {
           );
       });
   };
+  const currentView = snapshot(q, prompt.id, layout, page);
+  const closeLibrary = () =>
+    document.getElementById("mobile-library")?.hidePopover();
+  const queue = (
+    <PromptQueue
+      rows={browsing}
+      prompt={prompt}
+      byPrompt={byPrompt}
+      choose={(next) => {
+        closeLibrary();
+        choosePrompt(next, activeScope ? "" : sub, activeScope);
+      }}
+    />
+  );
+  const savedViews = (
+    <SavedViews
+      saved={saved}
+      prompts={byId}
+      runs={lookup}
+      restore={(values) => {
+        closeLibrary();
+        go({ ...values, tab: "Compare" }, true);
+      }}
+    />
+  );
   const tabDescriptions: Record<string, string> = {
     Prompts: "Find a prompt, preview results or download its files.",
     Progress: progress.paused
@@ -1310,17 +1363,21 @@ function App({ runs, prompts, progress, reports }: Archive) {
             Renderfolio
           </a>
           <nav aria-label="Main">
-            {pages.map((t) => (
+            {[
+              "Prompts",
+              "Compare",
+              ...(!["Prompts", "Compare"].includes(tab) ? [tab] : []),
+            ].map((t) => (
               <button
                 key={t}
                 aria-current={tab === t ? "page" : undefined}
                 className={tab === t ? "on" : ""}
-                title={t}
-                aria-label={t}
+                title={t === "Prompts" ? "Library" : t}
+                aria-label={t === "Prompts" ? "Library" : t}
                 onClick={() => goTab(t)}
               >
                 <TabIcon name={t} />
-                <span>{t}</span>
+                <span>{t === "Prompts" ? "Library" : t}</span>
                 {t === "Progress" && !progress.paused && <i />}
               </button>
             ))}
@@ -1340,7 +1397,8 @@ function App({ runs, prompts, progress, reports }: Archive) {
               aria-label="All sections"
               popoverTarget="site-sections"
             >
-              <Menu size={20} />
+              <Menu size={18} />
+              <span>More</span>
             </button>
             <div
               className="floating-panel"
@@ -1370,7 +1428,7 @@ function App({ runs, prompts, progress, reports }: Archive) {
                   }}
                 >
                   <TabIcon name={t} />
-                  {t}
+                  {t === "Prompts" ? "Library" : t}
                   <ChevronRight size={16} />
                 </button>
               ))}
@@ -1423,6 +1481,7 @@ function App({ runs, prompts, progress, reports }: Archive) {
               go({ tab: "Prompts", saved: "1", prompt: prompt.id }, true)
             }
             classes={classes}
+            areaCounts={areaCounts}
             group={group}
             byPrompt={byPrompt}
             chooseClass={chooseClass}
@@ -1430,6 +1489,8 @@ function App({ runs, prompts, progress, reports }: Archive) {
               choosePrompt(p, p.class === category ? sub : "")
             }
             subPicker={subPicker}
+            queue={queue}
+            savedViews={savedViews}
             browse={allPrompts}
             find={quickFind}
             matrix={progress}
@@ -1486,8 +1547,9 @@ function App({ runs, prompts, progress, reports }: Archive) {
                         <X size={17} />
                       </button>
                     </div>
-                    <label>Area {classPicker}</label>
-                    <label>Topic {subPicker}</label>
+                    {queue}
+                    {classPicker}
+                    {subPicker}
                     <button
                       className="browse-choice"
                       onClick={(e) => {
@@ -1498,7 +1560,14 @@ function App({ runs, prompts, progress, reports }: Archive) {
                       <Search size={16} />
                       Find a prompt
                     </button>
-                    <button className="browse-choice" onClick={allPrompts}>
+                    {savedViews}
+                    <button
+                      className="browse-choice"
+                      onClick={() => {
+                        closeLibrary();
+                        allPrompts();
+                      }}
+                    >
                       All prompts
                       <ArrowRight size={15} />
                     </button>
@@ -1540,7 +1609,9 @@ function App({ runs, prompts, progress, reports }: Archive) {
               )}
             </div>
             <div className="row hero-row">
-              <h1>{compare ? prompt.name : tab}</h1>
+              <h1>
+                {compare ? prompt.name : tab === "Prompts" ? "Library" : tab}
+              </h1>
               <div className="actions">
                 {compare && (
                   <button
@@ -1552,6 +1623,12 @@ function App({ runs, prompts, progress, reports }: Archive) {
                     <FileText size={16} /> <span>View prompt</span>{" "}
                     {prompt.asset && <i />}
                   </button>
+                )}
+                {tab === "Compare" && (
+                  <SaveView
+                    active={saved.views.includes(currentView)}
+                    toggle={() => saved.toggle(currentView)}
+                  />
                 )}
                 {compare && (
                   <SaveButton prompt={prompt} bookmarks={bookmarks} current />
@@ -1644,6 +1721,52 @@ function App({ runs, prompts, progress, reports }: Archive) {
                   >
                     Show all
                   </button>
+                </div>
+              )}
+              {tab === "Compare" && !blind && (
+                <div className="workspace-bar">
+                  <div
+                    className="workspace-switch"
+                    role="group"
+                    aria-label="Comparison display"
+                  >
+                    {(["renders", "metrics"] as const).map((mode) => (
+                      <button
+                        key={mode}
+                        aria-pressed={metrics === (mode === "metrics")}
+                        onClick={() => {
+                          if (metrics !== (mode === "metrics"))
+                            go({
+                              display: mode === "metrics" ? "metrics" : "",
+                              page: String(page),
+                              arrange: get("arrange"),
+                            });
+                        }}
+                      >
+                        {mode === "renders" ? (
+                          <LayoutGrid size={15} />
+                        ) : (
+                          <Table2 size={15} />
+                        )}{" "}
+                        {mode === "renders" ? "Renders" : "Measurements"}
+                      </button>
+                    ))}
+                  </div>
+                  {!comparingModels && !selected.length && (
+                    <CatalogPicker
+                      label="Provider"
+                      value={get("company")}
+                      icon={<Building2 size={15} />}
+                      choices={[
+                        { value: "", label: "All providers" },
+                        ...unique(all.map((r) => r.company)).map((value) => ({
+                          value,
+                          label: value,
+                        })),
+                      ]}
+                      choose={(company) => go({ company, model: "", pick: "" })}
+                    />
+                  )}
                 </div>
               )}
               {(!compare ||
@@ -1784,7 +1907,7 @@ function App({ runs, prompts, progress, reports }: Archive) {
                       )}
                   </div>
                   <span className="push" />
-                  {tab !== "Statistics" && (
+                  {tab !== "Statistics" && !metrics && (
                     <>
                       {count > 1 && (
                         <div className="result-pager">
@@ -2138,6 +2261,16 @@ function App({ runs, prompts, progress, reports }: Archive) {
                     />
                   </div>
                 </>
+              ) : metrics ? (
+                filtered.length > 0 && (
+                  <RunMeasurements
+                    rows={filtered}
+                    open={open}
+                    duration={duration}
+                    price={price}
+                    fmt={fmt}
+                  />
+                )
               ) : (
                 <div
                   className={"grid" + (move.active ? " rearranging" : "")}
@@ -2152,7 +2285,7 @@ function App({ runs, prompts, progress, reports }: Archive) {
                   {move.overlay}
                 </div>
               )}
-              {matrix && count > 1 && (
+              {matrix && !metrics && count > 1 && (
                 <div className="bottom-pager">
                   <small>
                     {(page - 1) * size + 1}–{(page - 1) * size + shown.length}{" "}

@@ -23,7 +23,7 @@ import {
 
 const palettes = [
   { name: "Night", icon: MoonStar, ink: "#bcfa82", base: "#111416" },
-  { name: "Day", icon: Sun, ink: "#186147", base: "#fcfcf6" },
+  { name: "Day", icon: Sun, ink: "#65498c", base: "#faf9f6" },
   { name: "Tide", icon: Waves, ink: "#60e9e3", base: "#081e2a" },
   { name: "Bloom", icon: Flower2, ink: "#873768", base: "#ffeff4" },
 ];

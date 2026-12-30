@@ -1,3 +1,5 @@
+import { openSection } from "./section-nav.mjs";
+import { pickCatalog } from "./catalog-picker.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const browser = await chromium.launch();
@@ -13,12 +15,21 @@ try {
   page.on("pageerror", (e) => errors.push(e.message));
   const query = (key) => new URL(page.url()).searchParams.get(key);
   const choose = async (name) => {
+    if (await page.locator(".library").isVisible())
+      await page
+        .getByRole("button", { name: "All areas", exact: true })
+        .click();
     if (await page.locator(".classes").count())
       await page
         .locator(".classes")
         .getByRole("button", { name, exact: true })
         .click();
-    else await page.selectOption('select[aria-label="Class"]', name);
+    else
+      await pickCatalog(
+        page,
+        "Area",
+        name === "Games" ? "Original games" : name,
+      );
   };
   await page.goto(site + "?family=gpt&grid=2×2");
   await page.click("text=Choose runs");
@@ -33,7 +44,7 @@ try {
   ]);
   await page.keyboard.press("g");
   await choose("Games");
-  await page.selectOption('[aria-label="Subclass"]', "Puzzles");
+  await pickCatalog(page, "Topic", "Puzzles");
   assert.equal(await page.locator(".tabs button").count(), 2);
   assert.equal(query("prompt"), "005");
   await page.keyboard.press("]");
@@ -49,7 +60,7 @@ try {
   assert.equal(query("prompt"), "007");
   await choose("Art");
   assert.equal(query("prompt"), "010");
-  await page.selectOption('[aria-label="Subclass"]', "Famous places");
+  await pickCatalog(page, "Topic", "Famous places");
   await page.click('[aria-label="Previous prompt"]');
   assert.equal(query("prompt"), "014");
   assert.equal(await page.locator(".tabs button").count(), 5);
@@ -62,9 +73,9 @@ try {
   });
   await page.setViewportSize({ width: 1440, height: 950 });
   for (const tab of ["Prompts", "Explore", "Statistics"]) {
-    await page.getByRole("navigation").getByText(tab, { exact: true }).click();
+    await openSection(page, tab);
     await choose("Games");
-    await page.selectOption('[aria-label="Subclass"]', "Puzzles");
+    await pickCatalog(page, "Topic", "Puzzles");
     assert.equal(
       await page
         .locator(

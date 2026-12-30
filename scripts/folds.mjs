@@ -1,3 +1,4 @@
+import { pickCatalog } from "./catalog-picker.mjs";
 import { chromium, firefox, webkit } from "playwright";
 import { browserArgs } from "./browser-args.mjs";
 import { controllerPage } from "./gamepad-harness.mjs";
@@ -19,6 +20,31 @@ try {
   await p.waitForSelector("article iframe[data-loaded]");
   const frame = await p.locator("article iframe").elementHandle();
   const start = p.url();
+  await button("All areas").click();
+  const jump = side.getByRole("button", { name: /^Jump to area:/ });
+  await jump.click();
+  const directory = side.getByRole("dialog", { name: "Jump to area" });
+  const areaNames = await side
+    .locator(".area-row .area span")
+    .allTextContents();
+  assert.equal(areaNames[0], "3D worlds");
+  assert.deepEqual(
+    await directory.locator(".catalog-option span").allTextContents(),
+    areaNames,
+  );
+  await directory.getByRole("searchbox").fill("sprites");
+  assert.equal(await directory.locator(".catalog-option").count(), 1);
+  await p.keyboard.press("ArrowDown");
+  assert.equal(
+    await p.locator(":focus").getAttribute("aria-label"),
+    "Images & sprites",
+  );
+  await p.keyboard.press("Escape");
+  assert.equal(
+    await jump.evaluate((el) => el === document.activeElement),
+    true,
+  );
+  assert.equal(p.url(), start);
   await button("Expand Games").click();
   await topic.focus();
   await p.keyboard.press("Enter");
@@ -102,10 +128,7 @@ try {
   assert(await side.evaluate((el) => el.scrollWidth <= el.clientWidth));
   await p.setViewportSize({ width: 390, height: 844 });
   await p.getByRole("button", { name: "Browse library" }).click();
-  await p
-    .locator("#mobile-library")
-    .getByLabel("Class", { exact: true })
-    .selectOption("Art");
+  await pickCatalog(p.locator("#mobile-library"), "Area", "Famous places");
   assert.equal(new URL(p.url()).searchParams.get("prompt"), "010");
   assert.deepEqual(errors, []);
   console.log(

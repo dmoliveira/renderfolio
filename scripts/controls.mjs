@@ -26,6 +26,7 @@ try {
   await press("l");
   assert.equal(query("grid"), "3×2");
   await press("Shift+g");
+  await p.getByRole("button", { name: "All areas", exact: true }).click();
   await p.click(".tabs button:nth-child(3)");
   assert.equal(query("family"), "gpt");
   assert.equal(query("grid"), "2×2");

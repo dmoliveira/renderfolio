@@ -1,3 +1,9 @@
+import {
+  areaInfo,
+  areaOptions,
+  CatalogPicker,
+  Glyph,
+} from "./catalog-navigation";
 import { ReleasePanel } from "./release-panel";
 import { ImageInspector } from "./image-inspector";
 import { SaveButton, type Bookmarks } from "./bookmarks";
@@ -6,10 +12,7 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
-  Atom,
   AudioLines,
-  Binary,
-  Box,
   Bookmark,
   Boxes,
   Check,
@@ -20,25 +23,17 @@ import {
   ChevronsUpDown,
   CircleAlert,
   Clock3,
-  Code2,
   Copy,
   Download,
   FileText,
-  Gamepad2,
-  Globe2,
   Images,
   Layers3,
   LayoutGrid,
   List,
   SlidersHorizontal,
-  Lightbulb,
   LoaderCircle,
-  Monitor,
-  Network,
-  Palette,
   Search,
   ScanEye,
-  Sparkles,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -51,24 +46,6 @@ import {
 } from "./types";
 
 export type Index = Map<string, Run[]>;
-const art: Record<string, [LucideIcon, string]> = {
-  "3D scenes": [Box, "#a9acfe"],
-  Games: [Gamepad2, "#ffaa84"],
-  Art: [Palette, "#eb95bf"],
-  "Grand Challenges": [Sparkles, "#ffce74"],
-  "Creative challenges": [Lightbulb, "#d996f9"],
-  "Visual art and motion": [Palette, "#fb92bf"],
-  "3D objects and materials": [Boxes, "#99b7f9"],
-  "3D worlds": [Globe2, "#8cd8e7"],
-  "Image editing and asset handling": [Images, "#b4a0fa"],
-  "Physical simulation": [Atom, "#70dfc7"],
-  "Visual applications": [Monitor, "#96d5ff"],
-  "Games and interactive systems": [Gamepad2, "#ffae80"],
-  "Diagrams and data visualization": [Network, "#d6afff"],
-  "Reasoning and problem solving": [Binary, "#ffd483"],
-  "Software engineering": [Code2, "#a7caf8"],
-  "Audio and music": [AudioLines, "#e9a3db"],
-};
 export const titles: Record<ProgressState, string> = {
   verified: "Verified",
   running: "Running",
@@ -76,21 +53,6 @@ export const titles: Record<ProgressState, string> = {
   saved: "Awaiting checks",
   queued: "Queued",
 };
-const areaLabel: Record<string, string> = {
-  Games: "Original games",
-  Art: "Famous places",
-  "3D scenes": "Original 3D scenes",
-  "Games and interactive systems": "Games",
-  "Diagrams and data visualization": "Diagrams & data",
-  "Image editing and asset handling": "Images & sprites",
-  "Reasoning and problem solving": "Reasoning",
-  "3D objects and materials": "Objects & materials",
-  "Visual art and motion": "Art & motion",
-};
-export function Glyph({ area, size = 16 }: { area: string; size?: number }) {
-  const [Icon, color] = art[area] ?? [Layers3, "currentColor"];
-  return <Icon size={size} color={color} aria-hidden="true" />;
-}
 export function tally(p: Prompt, matrix: Matrix) {
   return families.filter((k) => matrix.states[p.id]?.[k] === "verified").length;
 }
@@ -108,9 +70,7 @@ function Cover({
     <span
       aria-hidden="true"
       className={"cover" + (small ? " thumb" : "")}
-      style={
-        { "--accent": art[p.class]?.[1] ?? "#7adcc0" } as React.CSSProperties
-      }
+      style={{ "--accent": areaInfo(p.class).color } as React.CSSProperties}
     >
       {r ? (
         <img
@@ -128,17 +88,63 @@ function Cover({
     </span>
   );
 }
+export function PromptQueue({
+  rows,
+  prompt,
+  byPrompt,
+  choose,
+}: {
+  rows: Prompt[];
+  prompt: Prompt;
+  byPrompt: Index;
+  choose: (p: Prompt) => void;
+}) {
+  const index = rows.indexOf(prompt);
+  const start = Math.max(0, Math.min(index - 2, rows.length - 6));
+  return (
+    <section className="prompt-queue" aria-label="Prompt queue">
+      <div className="queue-heading">
+        <strong>Prompt queue</strong>
+        <small>
+          {rows.length > 6 ? start + 1 + "–" + (start + 6) + " of " : ""}
+          {rows.length}
+        </small>
+      </div>
+      {rows.slice(start, start + 6).map((p, i) => (
+        <React.Fragment key={p.id}>
+          {(!i || rows[start + i - 1].class !== p.class) && (
+            <div className="catalog-section">{areaInfo(p.class).section}</div>
+          )}
+          <button
+            className="queue-prompt"
+            aria-current={p === prompt ? "page" : undefined}
+            onClick={() => choose(p)}
+          >
+            <Cover p={p} byPrompt={byPrompt} small />
+            <span>
+              <strong>{p.name}</strong>
+              <small>{p.subclass}</small>
+            </span>
+          </button>
+        </React.Fragment>
+      ))}
+    </section>
+  );
+}
 type SidebarProps = {
   bookmarks: Bookmarks;
   showSaved: () => void;
   prompts: Prompt[];
   prompt: Prompt;
   classes: string[];
+  areaCounts: Map<string, number>;
   group: Prompt[];
   byPrompt: Index;
   chooseClass: (c: string) => void;
   choosePrompt: (p: Prompt) => void;
   subPicker: React.ReactNode;
+  queue: React.ReactNode;
+  savedViews: React.ReactNode;
   browse: () => void;
   find: () => void;
   matrix: Matrix;
@@ -149,15 +155,33 @@ export function Sidebar({
   prompts,
   prompt,
   classes,
+  areaCounts,
   chooseClass,
   choosePrompt,
   group,
   byPrompt,
   subPicker,
+  queue,
+  savedViews,
   browse,
   find,
   matrix,
 }: SidebarProps) {
+  const [directory, setDirectory] = useState(() => {
+    try {
+      return localStorage.getItem("rf.rail") === "areas";
+    } catch {
+      return false;
+    }
+  });
+  function switchRail(areas: boolean) {
+    setDirectory(areas);
+    try {
+      localStorage.setItem("rf.rail", areas ? "areas" : "queue");
+    } catch {
+      /* Optional preference. */
+    }
+  }
   const selected = useRef<HTMLButtonElement>(null);
   // Unpinned branches follow the current prompt. Explicit choices persist
   // independently, including a deliberately collapsed current area.
@@ -209,7 +233,7 @@ export function Sidebar({
           frame.top -
           Math.min(138, Math.max(84, frame.height / 3));
     }
-  }, [prompt]);
+  }, [prompt, directory]);
   return (
     <aside className="library">
       <div className="side-head">
@@ -222,157 +246,180 @@ export function Sidebar({
             Saved prompts <small>{bookmarks.saved.size}</small>
           </button>
         )}
-        <div className="side-title">
-          <label className="area-jump">
-            Library <ChevronDown size={12} />
-            <select
-              aria-label="Jump to area"
-              value={prompt.class}
-              onChange={(e) => {
-                e.currentTarget.blur();
-                jump(e.target.value);
-              }}
-            >
-              {classes.map((c) => (
-                <option key={c} value={c}>
-                  {areaLabel[c] ?? c}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button
-            className="fold-all"
-            aria-label={any ? "Collapse all sections" : "Expand all sections"}
-            title={any ? "Collapse all sections" : "Expand all sections"}
-            onClick={() =>
-              remember({
-                ...folds,
-                ...Object.fromEntries(classes.map((c) => [areaKey(c), !any])),
-              })
-            }
-          >
-            {any ? <ChevronsDownUp size={15} /> : <ChevronsUpDown size={15} />}
+        <div
+          className="workspace-switch rail-switch"
+          role="group"
+          aria-label="Library navigation"
+        >
+          <button aria-pressed={!directory} onClick={() => switchRail(false)}>
+            <List size={14} />
+            Queue
           </button>
-          <button onClick={browse}>
-            All {prompts.length} <ArrowUpRight size={13} />
+          <button aria-pressed={directory} onClick={() => switchRail(true)}>
+            <Layers3 size={14} />
+            All areas
           </button>
         </div>
+        {directory && (
+          <div className="side-title">
+            <CatalogPicker
+              label="Jump to area"
+              caption="Library"
+              value={prompt.class}
+              choices={areaOptions(classes, areaCounts)}
+              choose={jump}
+              icon={<Layers3 size={15} />}
+            />
+            <button
+              className="fold-all"
+              aria-label={any ? "Collapse all sections" : "Expand all sections"}
+              title={any ? "Collapse all sections" : "Expand all sections"}
+              onClick={() =>
+                remember({
+                  ...folds,
+                  ...Object.fromEntries(classes.map((c) => [areaKey(c), !any])),
+                })
+              }
+            >
+              {any ? (
+                <ChevronsDownUp size={15} />
+              ) : (
+                <ChevronsUpDown size={15} />
+              )}
+            </button>
+            <button onClick={browse}>
+              All {prompts.length} <ArrowUpRight size={13} />
+            </button>
+          </div>
+        )}
       </div>
-      <div className="tree classes" role="group" aria-label="Class">
-        {classes.map((c, i) => {
-          const active = c === prompt.class;
-          const open = expanded(c);
-          const id = "library-area-" + i;
-          const label = areaLabel[c] ?? c;
-          const all = prompts.filter((p) => p.class === c);
-          const rows = active ? group : all;
-          const topics =
-            rows.length <= 3 ? [""] : [...new Set(rows.map((p) => p.subclass))];
-          return (
-            <div className="library-area" key={c}>
-              <div className="area-row">
-                <button
-                  className="area"
-                  aria-label={c}
-                  title={
-                    active
-                      ? (open ? "Collapse " : "Expand ") + label
-                      : "Go to " + label
-                  }
-                  aria-pressed={active}
-                  aria-expanded={active ? open : undefined}
-                  aria-controls={active ? id : undefined}
-                  onClick={() => (active ? fold(areaKey(c), !open) : jump(c))}
-                >
-                  <Glyph area={c} />
-                  <span>{label}</span>
-                  <small>{all.length}</small>
-                </button>
-                <button
-                  className="fold-area"
-                  aria-label={(open ? "Collapse " : "Expand ") + label}
-                  title={(open ? "Collapse " : "Expand ") + label}
-                  aria-controls={id}
-                  aria-expanded={open}
-                  onClick={() => fold(areaKey(c), !open)}
-                >
-                  <ChevronRight size={15} />
-                </button>
-              </div>
-              <div className="branch" id={id} hidden={!open}>
-                {open && (
-                  <>
-                    {active && subPicker}
-                    {topics.map((topic, j) => {
-                      const key = topicKey(c, topic);
-                      const section = topic
-                        ? rows.filter((p) => p.subclass === topic)
-                        : rows;
-                      const current = active && prompt.subclass === topic;
-                      const single = topics.length === 1;
-                      const visible = single || (folds[key] ?? current);
-                      const region = id + "-topic-" + j;
-                      return (
-                        <div key={topic} className="library-topic">
-                          {!single && (
-                            <button
-                              className="fold-topic"
-                              aria-expanded={visible}
-                              aria-controls={region}
-                              onClick={() => fold(key, !visible)}
-                              title={topic}
-                            >
-                              <ChevronRight size={13} />
-                              <span>{topic}</span>
-                              <small>{section.length}</small>
-                            </button>
-                          )}
-                          <div className="tabs" id={region} hidden={!visible}>
-                            {visible &&
-                              section.map((t) => {
-                                const n = tally(t, matrix);
-                                return (
-                                  <button
-                                    key={t.id}
-                                    ref={prompt === t ? selected : null}
-                                    className={t === prompt ? "active" : ""}
-                                    aria-current={
-                                      t === prompt ? "page" : undefined
-                                    }
-                                    onClick={() => choosePrompt(t)}
-                                  >
-                                    <Cover p={t} byPrompt={byPrompt} small />
-                                    <span>
-                                      <strong>
-                                        {t.name}
-                                        {bookmarks.saved.has(t.id) && (
-                                          <Bookmark
-                                            className="saved-mark"
-                                            size={11}
-                                            fill="currentColor"
-                                            aria-label="Saved"
-                                          />
-                                        )}
-                                      </strong>
-                                      <small>
-                                        #{t.id} <em>·</em>{" "}
-                                        {n ? n + "/4 GPT" : "Pending"}
-                                      </small>
-                                    </span>
-                                  </button>
-                                );
-                              })}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </>
+      {directory ? (
+        <div className="tree classes" role="group" aria-label="Class">
+          {classes.map((c, i) => {
+            const active = c === prompt.class;
+            const open = expanded(c);
+            const id = "library-area-" + i;
+            const { label, section } = areaInfo(c);
+            const all = prompts.filter((p) => p.class === c);
+            const rows = active ? group : all;
+            const topics =
+              rows.length <= 3
+                ? [""]
+                : [...new Set(rows.map((p) => p.subclass))];
+            return (
+              <div className="library-area" key={c}>
+                {(!i || section !== areaInfo(classes[i - 1]).section) && (
+                  <div className="catalog-section">{section}</div>
                 )}
+                <div className="area-row">
+                  <button
+                    className="area"
+                    aria-label={c}
+                    title={
+                      active
+                        ? (open ? "Collapse " : "Expand ") + label
+                        : "Go to " + label
+                    }
+                    aria-pressed={active}
+                    aria-expanded={active ? open : undefined}
+                    aria-controls={active ? id : undefined}
+                    onClick={() => (active ? fold(areaKey(c), !open) : jump(c))}
+                  >
+                    <Glyph area={c} />
+                    <span>{label}</span>
+                    <small>{all.length}</small>
+                  </button>
+                  <button
+                    className="fold-area"
+                    aria-label={(open ? "Collapse " : "Expand ") + label}
+                    title={(open ? "Collapse " : "Expand ") + label}
+                    aria-controls={id}
+                    aria-expanded={open}
+                    onClick={() => fold(areaKey(c), !open)}
+                  >
+                    <ChevronRight size={15} />
+                  </button>
+                </div>
+                <div className="branch" id={id} hidden={!open}>
+                  {open && (
+                    <>
+                      {active && subPicker}
+                      {topics.map((topic, j) => {
+                        const key = topicKey(c, topic);
+                        const section = topic
+                          ? rows.filter((p) => p.subclass === topic)
+                          : rows;
+                        const current = active && prompt.subclass === topic;
+                        const single = topics.length === 1;
+                        const visible = single || (folds[key] ?? current);
+                        const region = id + "-topic-" + j;
+                        return (
+                          <div key={topic} className="library-topic">
+                            {!single && (
+                              <button
+                                className="fold-topic"
+                                aria-expanded={visible}
+                                aria-controls={region}
+                                onClick={() => fold(key, !visible)}
+                                title={topic}
+                              >
+                                <ChevronRight size={13} />
+                                <span>{topic}</span>
+                                <small>{section.length}</small>
+                              </button>
+                            )}
+                            <div className="tabs" id={region} hidden={!visible}>
+                              {visible &&
+                                section.map((t) => {
+                                  const n = tally(t, matrix);
+                                  return (
+                                    <button
+                                      key={t.id}
+                                      ref={prompt === t ? selected : null}
+                                      className={t === prompt ? "active" : ""}
+                                      aria-current={
+                                        t === prompt ? "page" : undefined
+                                      }
+                                      onClick={() => choosePrompt(t)}
+                                    >
+                                      <Cover p={t} byPrompt={byPrompt} small />
+                                      <span>
+                                        <strong>
+                                          {t.name}
+                                          {bookmarks.saved.has(t.id) && (
+                                            <Bookmark
+                                              className="saved-mark"
+                                              size={11}
+                                              fill="currentColor"
+                                              aria-label="Saved"
+                                            />
+                                          )}
+                                        </strong>
+                                        <small>
+                                          #{t.id} <em>·</em>{" "}
+                                          {n ? n + "/4 GPT" : "Pending"}
+                                        </small>
+                                      </span>
+                                    </button>
+                                  );
+                                })}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </>
+                  )}
+                </div>
               </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="rail-workspace">
+          {queue}
+          {savedViews}
+        </div>
+      )}
     </aside>
   );
 }
@@ -382,6 +429,8 @@ export function matches(p: Prompt, value: string) {
     p.idea,
     p.name,
     p.class,
+    areaInfo(p.class).label,
+    areaInfo(p.class).section,
     p.subclass,
     p.collection,
     p.text.split("\n\n").slice(0, 2).join(" "),
@@ -798,8 +847,7 @@ export function LibraryPage({
       }}
     />
   );
-  const set = (k: string) => (e: React.ChangeEvent<HTMLSelectElement>) =>
-    go({ [k]: e.target.value });
+  const set = (key: string) => (value: string) => go({ [key]: value });
   const view = (p: Prompt, detail = "") =>
     go(
       {
@@ -935,54 +983,68 @@ export function LibraryPage({
         </button>
         <div id="library-filters">
           {filters}
-          <select
-            aria-label="Collection"
+          <CatalogPicker
+            label="Collection"
             value={collection}
-            onChange={set("collection")}
-          >
-            <option value="">All collections</option>
-            {[...new Set(prompts.map((p) => p.collection))].map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-          <select
-            aria-label="Input type"
+            choose={set("collection")}
+            icon={<Layers3 size={15} />}
+            choices={[
+              { value: "", label: "All collections" },
+              ...[...new Set(prompts.map((p) => p.collection))].map(
+                (value) => ({ value, label: value }),
+              ),
+            ]}
+          />
+          <CatalogPicker
+            label="Input type"
             value={get("inputs")}
-            onChange={set("inputs")}
-          >
-            <option value="">All inputs</option>
-            <option value="assets">With files</option>
-            <option value="image">Images</option>
-            <option value="audio">Audio files</option>
-            <option value="inline">Text only</option>
-          </select>
-          <select
-            aria-label="Run status"
+            choose={set("inputs")}
+            icon={<Images size={15} />}
+            choices={[
+              { value: "", label: "All inputs" },
+              { value: "assets", label: "With files" },
+              { value: "image", label: "Images" },
+              {
+                value: "audio",
+                label: "Audio files",
+                icon: <AudioLines size={15} />,
+              },
+              {
+                value: "inline",
+                label: "Text only",
+                icon: <FileText size={15} />,
+              },
+            ]}
+          />
+          <CatalogPicker
+            label="Run status"
             value={status}
-            onChange={set("status")}
-          >
-            <option value="">All statuses</option>
-            <option value="complete">All four verified</option>
-            <option value="available">Has results</option>
-            {Object.entries(titles).map(([k, label]) => (
-              <option value={k} key={k}>
-                {label}
-              </option>
-            ))}
-          </select>
+            choose={set("status")}
+            icon={<Clock3 size={15} />}
+            choices={[
+              { value: "", label: "All statuses" },
+              { value: "complete", label: "All four verified" },
+              { value: "available", label: "Has results" },
+              ...Object.entries(titles).map(([value, label]) => ({
+                value,
+                label,
+              })),
+            ]}
+          />
           {progress && (
-            <select
-              aria-label="Status for model"
+            <CatalogPicker
+              label="Status for model"
               value={model}
-              onChange={set("check")}
-            >
-              <option value="">Any model</option>
-              {families.map((k) => (
-                <option key={k} value={k}>
-                  {matrix.models[k]}
-                </option>
-              ))}
-            </select>
+              choose={set("check")}
+              icon={<Boxes size={15} />}
+              choices={[
+                { value: "", label: "Any model" },
+                ...families.map((value) => ({
+                  value,
+                  label: matrix.models[value],
+                })),
+              ]}
+            />
           )}
           {(savedOnly || query || activeFilters > 0) && (
             <button

@@ -1,3 +1,4 @@
+import { openSection } from "./section-nav.mjs";
 import { browserArgs } from "./browser-args.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
@@ -45,7 +46,7 @@ try {
     "Prompts",
     "Compare",
   ])
-    await p.getByRole("navigation").getByText(tab, { exact: true }).click();
+    await openSection(p, tab);
   await p.setViewportSize({ width: 390, height: 844 });
   await p.screenshot({ path: "/tmp/renderfolio-mobile.png", fullPage: true });
   assert(await p.evaluate(() => document.body.scrollWidth <= innerWidth));

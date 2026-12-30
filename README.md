@@ -161,6 +161,10 @@ The game previews show the first second of play. A time-limit label means the ru
 
 ## ⌨️ Comparison shortcuts
 
+Open **Library** to find a prompt, then **Compare** to inspect its results. Use **Queue** to move through nearby prompts in the current browsing group or **All areas** for the complete directory. On phones, open **Library** above the prompt to reach the queue. The **More** menu opens Models, Explore, Statistics, History and Progress.
+
+Switch between **Renders** and **Measurements** to inspect the same selection visually or by generation time, tokens and cost. **Save view** keeps the prompt, model filters, grid, card order and display mode on this device. Restore or remove the comparison under **Saved views** in the queue.
+
 The default **Model capacity** order groups vendors, starting with OpenAI (Luna, Terra, Sol, Astra), then Google (Hydrogen, Helium) and xAI. Use **Sort by** for cost, tokens, generation time, date or playable results first. The viewer follows the selected order.
 
 [Open the four GPT watches in 2×2](https://dmoliveira.github.io/renderfolio/?family=gpt&grid=2%C3%972). Switch prompt tabs to keep this filter and layout. Use **Share** to copy the current comparison.

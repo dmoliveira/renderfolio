@@ -1,3 +1,5 @@
+import { openSection } from "./section-nav.mjs";
+import { pickCatalog } from "./catalog-picker.mjs";
 import { browserArgs } from "./browser-args.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -101,7 +103,7 @@ try {
   await page.getByText("Checksum failed for input.png").waitFor();
   await page.unroute("**/assets/777/input.png");
   await page.goto(base + "?tab=Prompts");
-  await page.selectOption('[aria-label="Input type"]', "audio");
+  await pickCatalog(page, "Input type", "Audio files");
   assert.equal(await page.locator(".prompt-shelf article").count(), 10);
   await page.getByRole("searchbox").fill("voice in the rain");
   assert.equal(await page.locator(".prompt-shelf article").count(), 1);
@@ -118,11 +120,8 @@ try {
   await page.keyboard.type("09-34");
   await page.keyboard.press("Enter");
   await page.waitForSelector("h1:text-is('Mirror Test')");
-  await page
-    .getByRole("navigation")
-    .getByText("Progress", { exact: true })
-    .click();
-  await page.selectOption('[aria-label="Run status"]', "complete");
+  await openSection(page, "Progress");
+  await pickCatalog(page, "Run status", "All four verified");
   assert.equal(
     await page
       .locator(".matrix-table tbody tr")
