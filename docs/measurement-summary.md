@@ -1,6 +1,6 @@
 # Four-model benchmark
 
-Snapshot from 2026-12-30 05:06 UTC. **1,944 of 3,572 verified** across 893 prompts. [Compare the 474 complete sets](https://dmoliveira.github.io/renderfolio/?tab=Prompts&status=complete) or inspect the [full matrix](https://dmoliveira.github.io/renderfolio/?tab=Progress).
+Snapshot from 2026-12-30 05:28 UTC. **1,947 of 3,572 verified** across 893 prompts. [Compare the 477 complete sets](https://dmoliveira.github.io/renderfolio/?tab=Prompts&status=complete) or inspect the [full matrix](https://dmoliveira.github.io/renderfolio/?tab=Progress).
 
 ## Coverage
 
@@ -8,9 +8,9 @@ Each prompt has one slot per version at xhigh. A fresh attempt after an error st
 
 | Model | Verified | On first try | Awaiting check | Running | Held | Queued |
 | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna | 479 | 441 | 0 | 0 | 11 | 403 |
+| gpt-6-luna | 480 | 441 | 0 | 0 | 10 | 403 |
 | gpt-6.1-terra | 490 | 484 | 0 | 0 | 0 | 403 |
-| gpt-6.2-sol | 485 | 457 | 0 | 0 | 5 | 403 |
+| gpt-6.2-sol | 487 | 457 | 0 | 0 | 3 | 403 |
 | gpt-6.3-astra | 490 | 475 | 0 | 0 | 0 | 403 |
 
 ## First attempts with a five-minute limit
@@ -30,9 +30,9 @@ Counts below include failed and superseded attempts. An interrupted run can stil
 
 | Model | Finished | Retries | Held attempts | At limit | Hours | Tokens | Partial | Missing usage | Priced | Est. USD |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna | 541 | 51 | 62 | 358 | 44.28 | 128,889,608 | 352 | 8 | 533 | ≈ $5.854 |
+| gpt-6-luna | 542 | 52 | 62 | 359 | 44.36 | 129,227,380 | 353 | 8 | 534 | ≈ $5.866 |
 | gpt-6.1-terra | 496 | 6 | 6 | 43 | 27.69 | 92,317,537 | 44 | 0 | 496 | ≈ $32.446 |
-| gpt-6.2-sol | 525 | 35 | 40 | 286 | 44.55 | 305,005,254 | 280 | 4 | 521 | ≈ $112.604 |
+| gpt-6.2-sol | 527 | 37 | 40 | 287 | 44.71 | 306,284,671 | 281 | 4 | 523 | ≈ $113.030 |
 | gpt-6.3-astra | 505 | 15 | 15 | 240 | 42.70 | 180,770,952 | 236 | 8 | 497 | ≈ $362.675 |
 
 ### Why attempts were held
@@ -87,7 +87,7 @@ On 60 of those prompts the CLI also recorded distinct cumulative usage updates. 
 | [Visual art and motion](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Visual%20art%20and%20motion) | 50 | 50 | 50 | 50 | 50 | 50 |
 | [3D objects and materials](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=3D%20objects%20and%20materials) | 50 | 48 | 50 | 50 | 50 | 48 |
 | [3D worlds](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=3D%20worlds) | 80 | 74 | 80 | 78 | 80 | 72 |
-| [Image editing and asset handling](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Image%20editing%20and%20asset%20handling) | 70 | 49 | 50 | 47 | 50 | 46 |
+| [Image editing and asset handling](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Image%20editing%20and%20asset%20handling) | 70 | 50 | 50 | 49 | 50 | 49 |
 | [Physical simulation](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Physical%20simulation) | 100 | 19 | 19 | 19 | 19 | 19 |
 | [Visual applications](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Visual%20applications) | 70 | 23 | 23 | 23 | 23 | 23 |
 | [Games and interactive systems](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Games%20and%20interactive%20systems) | 150 | 22 | 22 | 22 | 22 | 22 |
