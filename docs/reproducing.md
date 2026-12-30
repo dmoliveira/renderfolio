@@ -65,6 +65,20 @@ RENDERFOLIO_RESERVE_GIB=8 RENDERFOLIO_START_RESERVE_GIB=12 \
   python3 scripts/record.py --live-usage --wait-for-load --wait-for-disk --workers 4 luna,terra,sol,astra 059
 ```
 
+### Wait for steady conditions
+
+On a shared machine, add `--stable-start-seconds 90` to `record.py` or `retry.py`. This includes waiting for both free space and host load. A low reading, a busy reading or a gap in sampling restarts the 90 seconds. The recorder checks again before each group and uses the waiting time outside the model’s budget. The active disk guard still applies. The option is incompatible with `--allow-busy-host`.
+
+```sh
+RENDERFOLIO_START_RESERVE_GIB=8 RENDERFOLIO_RESERVE_GIB=3 \
+  python3 scripts/record.py --stable-start-seconds 90 --live-usage \
+  --group-by-prompt --workers 4 luna,terra,sol,astra 059
+```
+
+A retry waits before moving the previous attempt, then checks that the same record still needs a retry. An interruption during generation still ends the batch. Review the saved attempt before retrying it.
+
+### Test a local result
+
 To test a locally generated `index.html` without submitting it, place the file in a fresh directory called `work` inside an empty temporary folder. Run `node scripts/verify-run.mjs /path/to/temporary-folder 059` from this checkout. This writes a private preview and validation report into that temporary folder. The viewer injects the registered input and engine for the given prompt. Open the temporary folder only in a trusted local environment.
 
 ### Check for leftover test browsers

@@ -428,6 +428,77 @@ def host_overloaded():
         return False
 
 
+def launch_blocker(allow_busy_host=False):
+    disk_ready = (
+        disk_reserve_available()
+        if START_RESERVE is None
+        else disk_reserve_available(START_RESERVE)
+    )
+    if not disk_ready:
+        return "disk"
+    if not allow_busy_host and host_overloaded():
+        return "load"
+    return None
+
+
+class StartWindow:
+    """Sample the launch guards before starting the clock for a prompt."""
+
+    def __init__(self, seconds):
+        if not isinstance(seconds, int) or seconds < 1:
+            raise ValueError("Start window must be a positive number of seconds")
+        self.seconds = seconds
+        self.interval = min(15, seconds)
+        self.last = None
+
+    def check(self):
+        reason = launch_blocker()
+        if reason:
+            self.last = None
+            return reason
+        # A suspended host can skip time on one clock but not the other.
+        now = time.monotonic(), time.time()
+        if self.last is None or any(
+            not 0 <= t - previous <= self.interval + 5
+            for t, previous in zip(now, self.last)
+        ):
+            self.since = now[0]
+        self.last = now
+        return "stable" if now[0] - self.since < self.seconds else None
+
+    def wait(self):
+        """Keep the old attempt in place until its replacement can start."""
+        waiting = None
+        while reason := self.check():
+            if waiting != reason:
+                print(WAIT_MESSAGES[reason], flush=True)
+                waiting = reason
+            time.sleep(self.interval)
+
+
+def add_start_window(options):
+    def parse(text):
+        try:
+            return StartWindow(int(text))
+        except ValueError:
+            raise argparse.ArgumentTypeError("expected a positive number of seconds") from None
+
+    options.add_argument(
+        "--stable-start-seconds",
+        type=parse,
+        metavar="N",
+        dest="start_window",
+        help="Wait for N seconds of healthy disk and load samples before starting work",
+    )
+
+
+WAIT_MESSAGES = {
+    "disk": "Waiting for disk space to recover",
+    "load": "Waiting for host load to fall",
+    "stable": "Waiting for sustained free space and host capacity",
+}
+
+
 def launch_groups(keys, numbers, group_by_prompt):
     """Yield units to admit to the pool after checking disk and host load."""
     for num in numbers:
@@ -448,9 +519,17 @@ def batch(
     extended_window=False,
     wait_for_disk=False,
     group_by_prompt=False,
+    start_window=None,
 ):
     if not set(keys) <= models.keys() or not set(numbers) <= TASKS.keys():
         raise ValueError("Unknown model or prompt")
+    if start_window is not None:
+        wait_for_load = wait_for_disk = True
+        print(
+            f"Checking for {start_window.seconds}s of stable resources before launch",
+            flush=True,
+        )
+    poll = start_window.interval if start_window else 30
     if wait_for_load and allow_busy_host:
         raise ValueError("Waiting for load and overriding the guard are incompatible")
     if extended_window and (
@@ -489,30 +568,24 @@ def batch(
                     )
                 if len(pending) + len(group) > workers:
                     break
-                disk_ready = (
-                    disk_reserve_available()
-                    if START_RESERVE is None
-                    else disk_reserve_available(START_RESERVE)
+                reason = (
+                    start_window.check()
+                    if start_window
+                    else launch_blocker(allow_busy_host)
                 )
-                if not disk_ready:
-                    if not wait_for_disk:
+                if reason:
+                    if reason == "disk" and not wait_for_disk:
                         print("Paused for disk space", flush=True)
                         interrupted = True
                         waiting = None
-                    else:
-                        if waiting != "disk":
-                            print("Waiting for disk space to recover", flush=True)
-                        waiting = "disk"
-                    break
-                if not allow_busy_host and host_overloaded():
-                    if not wait_for_load:
+                    elif reason == "load" and not wait_for_load:
                         print("Paused for host load", flush=True)
                         interrupted = True
                         waiting = None
                     else:
-                        if waiting != "load":
-                            print("Waiting for host load to fall", flush=True)
-                        waiting = "load"
+                        if waiting != reason:
+                            print(WAIT_MESSAGES[reason], flush=True)
+                        waiting = reason
                     break
                 if waiting:
                     print("Resources recovered; resuming", flush=True)
@@ -531,14 +604,18 @@ def batch(
                 group = None
             if not pending:
                 if waiting and not interrupted:
-                    time.sleep(30)
+                    time.sleep(poll)
                     continue
                 break
             done, _ = concurrent.futures.wait(
                 pending,
-                timeout=30 if waiting else None,
+                timeout=poll if waiting or start_window else None,
                 return_when=concurrent.futures.FIRST_COMPLETED,
             )
+            # Keep sampling while the pool is full so a healthy next group
+            # need not wait another window. Recheck just before submission.
+            if start_window and not waiting and not interrupted:
+                start_window.check()
             for future in done:
                 key, num = pending.pop(future)
                 future.result()
@@ -592,6 +669,7 @@ if __name__ == "__main__":
         action="store_true",
         help="Start despite host load and record the override in each attempt",
     )
+    add_start_window(load_options)
     parser.add_argument(
         "--wait-for-disk",
         action="store_true",
@@ -615,4 +693,5 @@ if __name__ == "__main__":
         args.extended_window,
         args.wait_for_disk,
         args.group_by_prompt,
+        args.start_window,
     )

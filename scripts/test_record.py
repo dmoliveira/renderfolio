@@ -1,5 +1,6 @@
 """Check how the recorder identifies rate-limit failures."""
 
+import argparse
 import hashlib
 import io
 import json
@@ -711,6 +712,129 @@ class BatchStopTests(unittest.TestCase):
                 record.batch(["luna"], ["001", "002", "003"], 1, True)
             self.assertEqual(stopped.exception.code, 2)
             self.assertFalse((root / "003").exists())
+
+
+class StartWindowTests(unittest.TestCase):
+    def setUp(self):
+        self.now = 0
+        self.wall = 0
+        self.dips = set()
+        self.busy = set()
+        self.clock = SimpleNamespace(
+            monotonic=lambda: self.now, time=lambda: self.wall, sleep=self.advance
+        )
+        for name, value in (
+            ("time", self.clock),
+            ("disk_reserve_available", lambda *_: self.now not in self.dips),
+            ("host_overloaded", lambda: self.now in self.busy),
+        ):
+            override = patch.object(record, name, value)
+            override.start()
+            self.addCleanup(override.stop)
+
+    def advance(self, seconds):
+        self.now += seconds
+        self.wall += seconds
+
+    def test_cli_takes_seconds_and_leaves_ordinary_runs_unchanged(self):
+        parser = argparse.ArgumentParser(exit_on_error=False)
+        record.add_start_window(parser)
+        self.assertIsNone(parser.parse_args([]).start_window)
+        args = parser.parse_args(["--stable-start-seconds", "90"])
+        self.assertEqual(args.start_window.seconds, 90)
+        for value in ("0", "-3", "0.5", "wait"):
+            with self.assertRaises(argparse.ArgumentError):
+                parser.parse_args(["--stable-start-seconds", value])
+
+    def test_validate_window(self):
+        for seconds in (0, -1, 0.5):
+            with self.assertRaises(ValueError):
+                record.StartWindow(seconds)
+        with self.assertRaises(ValueError), redirect_stdout(io.StringIO()):
+            record.batch(
+                ["luna"],
+                ["001"],
+                1,
+                allow_busy_host=True,
+                start_window=record.StartWindow(30),
+            )
+
+    def test_disk_and_load_dips_restart_the_group_wait(self):
+        self.dips = {15}
+        self.busy = {45}
+        starts = []
+        with (
+            tempfile.TemporaryDirectory() as temp,
+            patch.object(record, "PRIVATE", Path(temp)),
+            patch.object(record, "ROOT", Path(temp)),
+            patch.object(record, "run", lambda *args: starts.append((args, self.now))),
+            redirect_stdout(io.StringIO()),
+        ):
+            record.batch(
+                ["luna", "terra"],
+                ["001"],
+                2,
+                True,
+                group_by_prompt=True,
+                start_window=record.StartWindow(30),
+            )
+        # Healthy only from second 60. No preflight work enters run().
+        self.assertCountEqual(
+            starts, [((m, "001", True, 2, False, False), 90) for m in ("luna", "terra")]
+        )
+
+    def test_idle_gap_and_suspended_wall_clock_require_fresh_samples(self):
+        window = record.StartWindow(30)
+        for _ in range(2):
+            self.assertEqual(window.check(), "stable")
+            self.advance(15)
+        self.assertIsNone(window.check())
+        self.wall += 180
+        self.assertEqual(window.check(), "stable")
+        self.advance(60)
+        self.assertEqual(window.check(), "stable")
+        self.advance(15)
+        self.assertEqual(window.check(), "stable")
+        self.advance(15)
+        self.assertIsNone(window.check())
+
+    def test_retry_waits_and_preserves_a_changed_or_published_attempt(self):
+        for action in ("archive", "publish", "replace", "recover"):
+            with self.subTest(action=action):
+                self.check_retry(action)
+
+    def check_retry(self, action):
+        with (
+            tempfile.TemporaryDirectory() as temp,
+            patch.object(retry, "PRIVATE", Path(temp) / "cache"),
+            patch.object(retry, "ROOT", Path(temp)),
+            patch.object(retry, "ITERATION", 1),
+            redirect_stdout(io.StringIO()),
+        ):
+            current = retry.PRIVATE / "001/luna/record.json"
+            current.parent.mkdir(parents=True)
+            current.write_text('{"exit": -9}')
+            archived = retry.PRIVATE / "attempts/001/luna/01/record.json"
+
+            def wait(seconds):
+                self.assertTrue(current.is_file())
+                self.assertFalse(archived.exists())
+                self.advance(seconds)
+                if action == "publish":
+                    (retry.ROOT / "public/runs/001/luna/01").mkdir(parents=True)
+                elif action == "replace":
+                    current.write_text('{"exit": -15}')
+                elif action == "recover":
+                    (current.parent / "work").mkdir()
+                    (current.parent / "work/index.html").write_text("recovered")
+
+            self.clock.sleep = wait
+            ids = list(retry.archive(["001"], ["luna"], record.StartWindow(15)))
+            self.assertEqual(ids, ["001"] if action == "archive" else [])
+            self.assertEqual(current.exists(), action != "archive")
+            self.assertEqual(archived.exists(), action == "archive")
+            if archived.exists():
+                self.assertEqual(archived.read_text(), '{"exit": -9}')
 
 
 class PromptGroupTests(unittest.TestCase):

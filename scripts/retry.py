@@ -4,27 +4,40 @@ import argparse
 import json
 import os
 
-from record import ITERATION, PRIVATE, ROOT, TASKS, batch, models
+from record import ITERATION, PRIVATE, ROOT, TASKS, add_start_window, batch, models
 
 
-def archive(numbers, keys):
+def retryable(folder, published):
+    path = folder / "record.json"
+    if published.exists() or not path.exists():
+        return None
+    record = json.loads(path.read_text())
+    source = folder / "work/index.html"
+    if (
+        not (folder / "held.json").exists()
+        and record.get("interruption") != "Low disk space"
+        and not source.is_symlink()
+        and source.is_file()
+        and source.stat().st_size
+    ):
+        return None
+    return record
+
+
+def archive(numbers, keys, start_window=None):
     for num in numbers:
         for key in keys:
             if num not in TASKS or key not in models:
                 raise ValueError("Unknown model or prompt")
             folder = PRIVATE / num / key
             published = ROOT / "public/runs" / num / key / f"{ITERATION:02d}"
-            if published.exists() or not (folder / "record.json").exists():
+            record = retryable(folder, published)
+            if record is None:
                 continue
-            record = json.loads((folder / "record.json").read_text())
-            if (
-                not (folder / "held.json").exists()
-                and record.get("interruption") != "Low disk space"
-                and not (folder / "work/index.html").is_symlink()
-                and (folder / "work/index.html").is_file()
-                and (folder / "work/index.html").stat().st_size
-            ):
-                continue
+            if start_window:
+                start_window.wait()
+                if retryable(folder, published) != record:
+                    continue
             previous = PRIVATE / "attempts" / num / key
             previous.mkdir(parents=True, exist_ok=True)
             dest = previous / f"{len(list(previous.iterdir())) + 1:02d}"
@@ -43,7 +56,9 @@ if __name__ == "__main__":
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--live-usage", action="store_true")
     parser.add_argument("--extended-window", action="store_true")
-    parser.add_argument("--allow-busy-host", action="store_true")
+    launch = parser.add_mutually_exclusive_group()
+    launch.add_argument("--allow-busy-host", action="store_true")
+    add_start_window(launch)
     args = parser.parse_args()
     keys = args.models.split(",")
     if not set(args.numbers) <= TASKS.keys() or not set(keys) <= models.keys():
@@ -57,7 +72,7 @@ if __name__ == "__main__":
                 protocol = json.loads(record.read_text()).get("protocol")
                 if (protocol == "benchmark-10m-v1") != args.extended_window:
                     parser.error("Retry must use the original attempt's protocol")
-        ids = list(archive(args.numbers, [key]))
+        ids = list(archive(args.numbers, [key], args.start_window))
         if ids:
             batch(
                 [key],
@@ -66,4 +81,5 @@ if __name__ == "__main__":
                 args.live_usage,
                 allow_busy_host=args.allow_busy_host,
                 extended_window=args.extended_window,
+                start_window=args.start_window,
             )
