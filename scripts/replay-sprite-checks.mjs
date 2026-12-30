@@ -11,6 +11,8 @@ import { observeArcs, checkArcs } from "./arc-metrics.mjs";
 import { observePacking, checkPacking } from "./atlas-metrics.mjs";
 import { readInventory } from "./atlas-inventory.mjs";
 import { dragProps } from "./prop-drag.mjs";
+import { checkScarf, observePairs } from "./scarf-replay.mjs";
+import { checkPickup } from "./pickup-replay.mjs";
 import { walkRoute } from "./sprite-path.mjs";
 import { checkPoses } from "./fox-controls.mjs";
 import { coverage, itemCoverage } from "./forest-reference.mjs";
@@ -49,6 +51,7 @@ async function inspect({ run, source, task, input }) {
     if (task.id === "335") await page.addInitScript(observeWalk, { model });
     if (task.id === "336") await page.addInitScript(observeArcs);
     if (task.id === "337") await page.addInitScript(observePacking);
+    if (task.id === "341") await page.addInitScript(observePairs, model);
     await page.setContent(
       '<style>*{margin:0;border:0}</style><iframe sandbox="allow-scripts" width="960" height="540"></iframe>',
     );
@@ -76,6 +79,8 @@ async function inspect({ run, source, task, input }) {
       : null;
     const props = task.id === "338" ? await dragProps(view, model) : null;
     const route = task.id === "339" ? await walkRoute(view, model) : null;
+    const pickup = task.id === "340" ? await checkPickup(view, model) : null;
+    const scarves = task.id === "341" ? await checkScarf(view, model) : null;
     assert.deepEqual(errors, [], run.id);
     const exact = raw.sources.length === 1 && raw.sources[0] === input;
     const arcs =
@@ -114,6 +119,8 @@ async function inspect({ run, source, task, input }) {
       ...(packing ? { packing, inventory } : {}),
       ...(props ? { props } : {}),
       ...(route ? { route } : {}),
+      ...(pickup ? { pickup } : {}),
+      ...(scarves ? { scarves } : {}),
     };
   } finally {
     await page.close();
