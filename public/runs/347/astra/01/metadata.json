@@ -48,6 +48,11 @@
       {
         "name": "Change wind while base animation is paused",
         "status": "inconclusive"
+      },
+      {
+        "name": "Wind changes the canvas while idle motion is off",
+        "status": "passed",
+        "note": "Two comparisons per setting. This does not isolate individual layers."
       }
     ]
   },
