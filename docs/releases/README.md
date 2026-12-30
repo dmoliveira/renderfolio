@@ -13,6 +13,7 @@ A complete set has a verified first-iteration result for each of Luna, Terra, So
 
 | Date (UTC) | Complete sets | Verified | Held | Change |
 | --- | ---: | ---: | ---: | --- |
+| 30 Dec 2026 | 471 | 1,923 | 13 | Sol’s [Layered Hero retry](../wind-and-idle-2026-12-30.md) passed startup and the wind checks. Both attempts, resource conditions and estimated costs remain in the comparison report. |
 | 30 Dec 2026 | 470 | 1,922 | 14 | The [wind follow-up](../wind-and-idle-2026-12-30.md#one-control-at-a-time) now tests tuft, scarf and tail controls individually in Terra and Astra, with two samples per setting and raw observations. |
 | 30 Dec 2026 | 470 | 1,922 | 14 | The [wind and idle follow-up](../wind-and-idle-2026-12-30.md) compares canvas changes in Terra and Astra with idle disabled. The source observations and replay script are available for review. |
 | 30 Dec 2026 | 470 | 1,922 | 14 | Five new four-model comparisons and three additional results are ready for review. Explore [Forest Terrain](https://dmoliveira.github.io/renderfolio/?prompt=342&iteration=Run%201&grid=2%C3%972&viewport=960), the [animation previewers](https://dmoliveira.github.io/renderfolio/?prompt=343&iteration=Run%201&grid=2%C3%972&viewport=960), and the [walk cycle](https://dmoliveira.github.io/renderfolio/?prompt=344&iteration=Run%201&grid=2%C3%972&viewport=960). The [comparison report](../benchmark-batch-342-347-2026-12-30.md) records the held result, source reads and resource conditions. |

@@ -9,10 +9,11 @@ const output = process.env.RENDERFOLIO_EVIDENCE_DIR || ".private";
 fs.mkdirSync(output, { recursive: true });
 const spec = {
   terra: { canvas: "#after", idle: "#idle", kind: "checkbox" },
+  sol: { canvas: "#stage", idle: "#speed", kind: "range" },
   astra: { canvas: "#scene", idle: "#idle", kind: "range" },
 };
 const model = process.argv[2];
-if (!spec[model]) throw Error("Specify terra or astra");
+if (!spec[model]) throw Error("Specify terra, sol or astra");
 const browser = await chromium.launch({
   args: [...browserArgs, "--mute-audio"],
 });
@@ -73,6 +74,12 @@ try {
             const box = v.locator(`[data-layer="${l}"]`);
             if (enabled) await box.check();
             else await box.uncheck();
+          } else if (model === "sol") {
+            const btn = v
+              .locator("#layers .row")
+              .filter({ hasText: new RegExp("^" + l + "$") });
+            const opacity = await btn.evaluate((el) => el.style.opacity);
+            if ((opacity !== "0.45") !== enabled) await btn.click();
           } else {
             const name = { tuft: "Hair tuft", scarf: "Scarf", tail: "Tail" }[l];
             const btn = v

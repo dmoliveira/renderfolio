@@ -9,6 +9,7 @@ const output = process.env.RENDERFOLIO_EVIDENCE_DIR || ".private";
 fs.mkdirSync(output, { recursive: true });
 const specs = {
   terra: { canvas: "#after", idle: "#idle", wind: "#wind", kind: "checkbox" },
+  sol: { canvas: "#stage", idle: "#speed", wind: "#wind", kind: "range" },
   astra: { canvas: "#scene", idle: "#idle", wind: "#wind", kind: "range" },
 };
 const browser = await chromium.launch({
