@@ -1,0 +1,49 @@
+{
+  "id": "353",
+  "model": "astra",
+  "sha256": "1688f7255e5b3da1bfaaeb36a5444fab7d58c7f5aee08547a35a0dd87513dc13",
+  "testedAt": "2026-12-30T23:09:27.689Z",
+  "errors": [],
+  "states": [
+    {
+      "label": "Calm",
+      "detail": {
+        "text": "Calm",
+        "ariaPressed": "true",
+        "className": "",
+        "dataWeather": null
+      },
+      "sha256": "4a26eddadd2cf43fb1972bebef67ad1fafd2ea2463bf94f40cea96a763afc10a"
+    },
+    {
+      "label": "Rain",
+      "detail": {
+        "text": "Rain",
+        "ariaPressed": "true",
+        "className": "",
+        "dataWeather": null
+      },
+      "sha256": "4d9f6bebe3085262cf0e96e45a6051a064b3b15b43068901c3110f6648dbad6a"
+    },
+    {
+      "label": "Windy",
+      "detail": {
+        "text": "Windy",
+        "ariaPressed": "true",
+        "className": "",
+        "dataWeather": null
+      },
+      "sha256": "e3214bebbfc7cee02bbc546aaf3d5a95c9254251c18dff16f03bf9a26310ba90"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Calm, Rain and Windy controls can be clicked without a recorded page error",
+      "status": "passed"
+    },
+    {
+      "name": "Weather effects use only isolated source fragments",
+      "status": "inconclusive"
+    }
+  ]
+}

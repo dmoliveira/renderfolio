@@ -1,0 +1,49 @@
+{
+  "id": "353",
+  "model": "sol",
+  "sha256": "54bb5ee9b5ea63d424a34c92dc5072a3dfc98a59d9350f6020c626bef55c12ae",
+  "testedAt": "2026-12-30T23:09:24.112Z",
+  "errors": [],
+  "states": [
+    {
+      "label": "Calm",
+      "detail": {
+        "text": "Calm",
+        "ariaPressed": "true",
+        "className": "",
+        "dataWeather": null
+      },
+      "sha256": "53ab64f0d98ad88829dee9709b6925279a2d687cee5371faaaccf3adb2629fb1"
+    },
+    {
+      "label": "Rain",
+      "detail": {
+        "text": "Rain",
+        "ariaPressed": "true",
+        "className": "",
+        "dataWeather": null
+      },
+      "sha256": "64801a1b2ea30ef1725a4df8f7142aa413adc54a71ab20bef49fe84bf0b83924"
+    },
+    {
+      "label": "Windy",
+      "detail": {
+        "text": "Windy",
+        "ariaPressed": "true",
+        "className": "",
+        "dataWeather": null
+      },
+      "sha256": "2092670f31224b34c9f24033a3e0d6cc73d0e6609f559f908899b400ceba1f3f"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Calm, Rain and Windy controls can be clicked without a recorded page error",
+      "status": "passed"
+    },
+    {
+      "name": "Weather effects use only isolated source fragments",
+      "status": "inconclusive"
+    }
+  ]
+}
