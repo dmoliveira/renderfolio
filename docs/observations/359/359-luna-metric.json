@@ -1,0 +1,17 @@
+{
+  "id": "359",
+  "model": "luna",
+  "sha256": "b05bda8c4ccf2f63942fcf0d97fd30fae722d77af154aab71f7491364cc70e75",
+  "testedAt": "2026-12-31T06:14:29.986Z",
+  "errors": [],
+  "states": {
+    "off": {
+      "reported": "8.10",
+      "bytes": 43092
+    },
+    "on": {
+      "reported": "10.30",
+      "bytes": 53212
+    }
+  }
+}

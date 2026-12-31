@@ -1,0 +1,18 @@
+{
+  "id": "359",
+  "model": "terra",
+  "sha256": "e9f7e71796cb9fe46497c006f3f59b6f1e481cffc53553905c35db731cb92456",
+  "testedAt": "2026-12-31T06:21:43.192Z",
+  "errors": [],
+  "states": {
+    "off": {
+      "reported": "17.0",
+      "bytes": 38580
+    },
+    "on": {
+      "reported": "20.0",
+      "bytes": 67648
+    }
+  },
+  "sourceBytes": 351264
+}

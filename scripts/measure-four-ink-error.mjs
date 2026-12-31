@@ -1,0 +1,11 @@
+import fs from 'node:fs';import {PNG} from 'pngjs';import {cieLab,okLab,distance} from './color-metrics.mjs';
+const names=['luna','terra','sol','astra'];const sheet=PNG.sync.read(fs.readFileSync('public/assets/references/sheet-3.png'));if(sheet.width!==1448||sheet.height!==1086)throw Error('Unexpected input dimensions');
+const source=Buffer.alloc(362*362*4);for(let y=0;y<362;y++){const from=((724+y)*sheet.width+1086)*4;sheet.data.copy(source,y*362*4,from,from+362*4)}
+for(const m of names){
+ const record=JSON.parse(fs.readFileSync(`.private/359-${m}-metric.json`));if(record.exception||record.errors.length)throw Error(`${m}: incomplete capture`);
+ const sourcePath=`.private/359-${m}-metric-source.png`;let differing=null;if(fs.existsSync(sourcePath)){const b=PNG.sync.read(fs.readFileSync(sourcePath));if(b.width!==362||b.height!==362)throw Error('Unexpected source canvas');differing=0;for(let i=0;i<source.length;i+=4)if(source[i]!==b.data[i]||source[i+1]!==b.data[i+1]||source[i+2]!==b.data[i+2]||source[i+3]!==b.data[i+3])differing++}
+ let transform=m==='luna'||m==='sol'?okLab:cieLab,scale=m==='luna'||m==='sol'?100:1;const cache=new Map();const convert=(data,i)=>{const key=(data[i]<<16)|(data[i+1]<<8)|data[i+2];let c=cache.get(key);if(!c){c=transform(data[i],data[i+1],data[i+2]);cache.set(key,c)}return c};
+ const sourceColors=[];for(let i=0;i<source.length;i+=4)sourceColors.push(convert(source,i));const states={};
+ for(const name of ['off','on']){const image=PNG.sync.read(fs.readFileSync(`.private/359-${m}-metric-${name}.png`));if(image.width!==362||image.height!==362)throw Error('Unexpected result canvas');let sum=0,transparent=0;for(let i=0;i<image.data.length;i+=4){if(image.data[i+3]!==255)transparent++;sum+=distance(sourceColors[i/4],convert(image.data,i))*scale}const reported=record.states[name].reported,number=parseFloat(reported.replace(/[^0-9.+-]/g,''));states[name]={reported,reportedNumber:Number.isFinite(number)?number:null,independentMean:sum/(362*362),transparentPixels:transparent}}
+ console.log(JSON.stringify({model:m,metric:scale===100?'OKLab distance x100':'CIELAB ΔE76',sourceCropComparedPixels:362*362,sourceCanvasDifferingPixels:differing,states}));
+}

@@ -1,0 +1,18 @@
+{
+  "id": "359",
+  "model": "astra",
+  "sha256": "f836b8569f16f040075c7c3628cd5da4ddb253e951bd30c7fd0c2712089a615a",
+  "testedAt": "2026-12-31T06:22:35.403Z",
+  "errors": [],
+  "states": {
+    "off": {
+      "reported": "22.05 ΔE",
+      "bytes": 40481
+    },
+    "on": {
+      "reported": "25.75 ΔE",
+      "bytes": 80004
+    }
+  },
+  "sourceBytes": 351264
+}

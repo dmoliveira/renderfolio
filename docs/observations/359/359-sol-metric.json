@@ -1,0 +1,18 @@
+{
+  "id": "359",
+  "model": "sol",
+  "sha256": "9f8baae96b85ff8af6749d3a6e0829097e8d03b37bf79064b59a9b454ec4895d",
+  "testedAt": "2026-12-31T06:22:19.500Z",
+  "errors": [],
+  "states": {
+    "off": {
+      "reported": "ΔE 8.71",
+      "bytes": 42088
+    },
+    "on": {
+      "reported": "ΔE 10.50",
+      "bytes": 75548
+    }
+  },
+  "sourceBytes": 351264
+}
