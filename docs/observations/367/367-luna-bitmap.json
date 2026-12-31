@@ -1,0 +1,24 @@
+{
+  "id": "367/luna/01",
+  "sha256": "88341a241a527f80a24078a1b71861c147d2f0e2ae4f26be4cf154f3bee34a7f",
+  "assetHash": "8b913a28f34fd3d122e96a839e2b14ea0f06c9f9337d7a7db221960eba87dc0c",
+  "testedAt": "2026-12-31T06:49:08.024Z",
+  "errors": [],
+  "observed": {
+    "matched": 1,
+    "reads": [
+      {
+        "x": 0,
+        "y": 362,
+        "w": 362,
+        "h": 362
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "Embedded input bytes decoded into ImageBitmap and expected panel read",
+      "status": "passed"
+    }
+  ]
+}
