@@ -9,7 +9,7 @@ import {browserArgs} from '../scripts/browser-args.mjs';
 import {observeSheet} from './observe-sheet.mjs';
 import {sourcePanel,intersectionArea} from './panel-reference.mjs';
 const ids=process.argv.slice(2);
-assert(ids.length && ids.every(id=>/^(?:329|35[4-9]|36[0-5])(?:\/(?:luna|terra|sol|astra)\/01)?$/.test(id)),'Pass an explicit 329 or 354–365 prompt or run ID');
+assert(ids.length && ids.every(id=>/^(?:329|35[4-9]|36[0-9]|37[0-1])(?:\/(?:luna|terra|sol|astra)\/01)?$/.test(id)),'Pass an explicit 329 or 354–371 prompt or run ID');
 const browser=await chromium.launch({args:[...browserArgs,'--mute-audio']});
 try {
  for(const {run,source,task,input} of replayInputs(ids).values()) {

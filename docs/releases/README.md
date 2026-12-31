@@ -14,6 +14,7 @@ A complete set has a verified first-iteration result for each of Luna, Terra, So
 
 | Date (UTC) | Complete sets | Verified | Held | Change |
 | --- | ---: | ---: | ---: | --- |
+| 31 Dec 2026 | 489 | 1,995 | 13 | Extended source-panel replay and coordinate tests for the next six queued asset prompts. |
 | 31 Dec 2026 | 489 | 1,995 | 13 | Added six four-model asset comparisons and a [raw 32 × 32 portrait and color-count review](../benchmark-batch-360-365-2026-12-31.md), with input traces and run measurements. |
 | 31 Dec 2026 | 483 | 1,971 | 13 | Extended reproducible source-panel tracing to the next six prompts, with their coordinates covered by tests. |
 | 31 Dec 2026 | 483 | 1,971 | 13 | Added a [four-model dithering review](../four-ink-dithering-2026-12-31.md) with raw canvas color counts, pixel changes and replayable evidence. |
