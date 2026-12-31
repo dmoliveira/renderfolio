@@ -441,3 +441,14 @@ Retrying only applies to held attempts or attempts that saved no file. It moves 
 For the four-by-three reference sheets, run `node scripts/replay-asset-panels.mjs 329/luna/01` to inspect an existing result, or pass a published prompt or run ID from 354–373. The replay checks the registered prompt, source, runtime and input hashes, then reports the expected panel and observed direct source reads as JSON lines. It runs the saved submission in a muted sandbox and does not edit it. Run `node --test scripts/test-panel-reference.mjs` to check the panel coordinates and intersection arithmetic.
 
 A direct read of a broad rectangle can include the intended panel without proving which pixels were used. Conversely, canvas copies and other transformations may hide later reads from the observer. This trace does not grade the edit, its visual accuracy, or its controls; inspect those separately.
+
+## One-dimensional collision reference
+
+For prompt 377, `scripts/collision-reference.mjs` provides a reference for two point masses already at contact on one axis, with body 1 on the left. Use kilograms, meters per second and restitution from zero to one. For example:
+
+```sh
+node --input-type=module -e 'import {collision1D} from "./scripts/collision-reference.mjs"; console.log(collision1D({m1:2,m2:3,u1:4,u2:-1,e:1}))'
+node --test scripts/test-collision-reference.mjs
+```
+
+The reference reports velocities, center-of-mass frame, impulse, momentum and kinetic energy immediately before and after impact. It applies no impulse to separating or co-moving bodies. Compare it only with equivalent conditions: no external impulse during the impact and no tangential, rotational or friction effects. A time-stepped simulation can differ with time step and contact treatment; record those settings and avoid treating a mismatch as proof of failure before checking the assumptions.

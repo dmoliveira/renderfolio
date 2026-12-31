@@ -14,6 +14,7 @@ A complete set has a verified first-iteration result for each of Luna, Terra, So
 
 | Date (UTC) | Complete sets | Verified | Held | Change |
 | --- | ---: | ---: | ---: | --- |
+| 31 Dec 2026 | 495 | 2,019 | 13 | Added a tested one-dimensional collision reference for the queued unequal-mass physics prompt, with explicit assumptions and units. |
 | 31 Dec 2026 | 495 | 2,019 | 13 | Added an independent [four-model stencil connectivity review](../stencil-connectivity-2026-12-31.md), with native outputs, both pixel-connectivity rules and material-color conventions. |
 | 31 Dec 2026 | 495 | 2,019 | 13 | Extended source-panel tracing and coordinate tests to the facade and ornament prompts. |
 | 31 Dec 2026 | 495 | 2,019 | 13 | Added six four-model asset comparisons, including source-panel traces, an ImageBitmap provenance check and [opening grids](../benchmark-batch-366-371-2026-12-31.md). |
