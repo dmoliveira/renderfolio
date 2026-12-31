@@ -1,0 +1,47 @@
+{
+  "id": "359",
+  "model": "luna",
+  "sha256": "b05bda8c4ccf2f63942fcf0d97fd30fae722d77af154aab71f7491364cc70e75",
+  "testedAt": "2026-12-31T05:03:28.139Z",
+  "errors": [],
+  "checks": [
+    {
+      "name": "Visible 2D canvas pixels change when dithering is enabled",
+      "status": "passed"
+    },
+    {
+      "name": "Four inks and numeric color error are correct",
+      "status": "inconclusive"
+    }
+  ],
+  "off": [
+    {
+      "index": 0,
+      "id": "view",
+      "width": 362,
+      "height": 362,
+      "visible": true,
+      "distinctRGB": 4,
+      "alphaValues": [
+        255
+      ],
+      "readable": true
+    }
+  ],
+  "on": [
+    {
+      "index": 0,
+      "id": "view",
+      "width": 362,
+      "height": 362,
+      "visible": true,
+      "distinctRGB": 4,
+      "alphaValues": [
+        255
+      ],
+      "readable": true,
+      "compatible": true,
+      "changedPixels": 39435
+    }
+  ]
+}

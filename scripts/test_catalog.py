@@ -91,7 +91,8 @@ class ReportLinks(unittest.TestCase):
 
 class PublishedFollowupLinks(unittest.TestCase):
     def test_followup_links_do_not_conflict_with_primary_batch_report(self):
-        runs = [{"prompt": n, "iteration": 1} for n in ("350", "353")]
+        runs = [{"prompt": n, "iteration": 1} for n in ("350", "353", "359")]
         reports = catalog.experiment_reports(runs)
         self.assertEqual(reports["350/1"], "benchmark-batch-348-353-2026-12-30.md")
         self.assertEqual(reports["353/1"], "benchmark-batch-348-353-2026-12-30.md")
+        self.assertEqual(reports["359/1"], "benchmark-batch-354-359-2026-12-31.md")

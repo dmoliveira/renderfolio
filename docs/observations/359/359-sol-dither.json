@@ -1,0 +1,73 @@
+{
+  "id": "359",
+  "model": "sol",
+  "sha256": "9f8baae96b85ff8af6749d3a6e0829097e8d03b37bf79064b59a9b454ec4895d",
+  "testedAt": "2026-12-31T05:06:07.693Z",
+  "errors": [],
+  "checks": [
+    {
+      "name": "Visible 2D canvas pixels change when dithering is enabled",
+      "status": "passed"
+    },
+    {
+      "name": "Four inks and numeric color error are correct",
+      "status": "inconclusive"
+    }
+  ],
+  "off": [
+    {
+      "index": 0,
+      "id": "source",
+      "width": 362,
+      "height": 362,
+      "visible": true,
+      "distinctRGB": 109315,
+      "alphaValues": [
+        255
+      ],
+      "readable": true
+    },
+    {
+      "index": 1,
+      "id": "proof",
+      "width": 362,
+      "height": 362,
+      "visible": true,
+      "distinctRGB": 4,
+      "alphaValues": [
+        255
+      ],
+      "readable": true
+    }
+  ],
+  "on": [
+    {
+      "index": 0,
+      "id": "source",
+      "width": 362,
+      "height": 362,
+      "visible": true,
+      "distinctRGB": 109315,
+      "alphaValues": [
+        255
+      ],
+      "readable": true,
+      "compatible": true,
+      "changedPixels": 0
+    },
+    {
+      "index": 1,
+      "id": "proof",
+      "width": 362,
+      "height": 362,
+      "visible": true,
+      "distinctRGB": 4,
+      "alphaValues": [
+        255
+      ],
+      "readable": true,
+      "compatible": true,
+      "changedPixels": 34952
+    }
+  ]
+}
