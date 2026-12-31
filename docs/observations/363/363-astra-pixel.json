@@ -1,0 +1,32 @@
+{
+  "id": "363",
+  "model": "astra",
+  "sha256": "cc0ff8348f2252730417faf09d67c91c1ce352196577c195f3e4a15c0e0e8c12",
+  "testedAt": "2026-12-31T06:03:46.595Z",
+  "errors": [],
+  "checks": [
+    {
+      "name": "Result canvas is 32 × 32 pixels",
+      "status": "passed"
+    },
+    {
+      "name": "Visible result uses at most 12 RGB colors",
+      "status": "passed"
+    },
+    {
+      "name": "Hair silhouette and eye placement match the source",
+      "status": "inconclusive"
+    }
+  ],
+  "canvas": {
+    "id": "art",
+    "width": 32,
+    "height": 32,
+    "visiblePixels": 1024,
+    "distinctRGB": 12,
+    "alphaValues": [
+      255
+    ],
+    "pngSha256": "592508488de06326d870419e8b8f1d89fffb5dc528ff03603e0e5891f78607de"
+  }
+}

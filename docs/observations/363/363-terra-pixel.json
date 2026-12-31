@@ -1,0 +1,32 @@
+{
+  "id": "363",
+  "model": "terra",
+  "sha256": "08d37e12148c4afb47e14d1386f2ec0907d5d2fe95bf9e92f11ee58f64ce5bb9",
+  "testedAt": "2026-12-31T06:02:34.443Z",
+  "errors": [],
+  "checks": [
+    {
+      "name": "Result canvas is 32 × 32 pixels",
+      "status": "passed"
+    },
+    {
+      "name": "Visible result uses at most 12 RGB colors",
+      "status": "passed"
+    },
+    {
+      "name": "Hair silhouette and eye placement match the source",
+      "status": "inconclusive"
+    }
+  ],
+  "canvas": {
+    "id": "pixel",
+    "width": 32,
+    "height": 32,
+    "visiblePixels": 1024,
+    "distinctRGB": 12,
+    "alphaValues": [
+      255
+    ],
+    "pngSha256": "c9add17826736519ae513be69fd0341df5e9db1d6f9a0d5b7db6b803deeef373"
+  }
+}

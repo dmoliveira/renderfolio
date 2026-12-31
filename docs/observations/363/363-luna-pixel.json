@@ -1,0 +1,32 @@
+{
+  "id": "363",
+  "model": "luna",
+  "sha256": "5195505314af6a83373ae1527ff9bb62134e7c7ef31fc195961f4b490e9d2b07",
+  "testedAt": "2026-12-31T06:02:16.793Z",
+  "errors": [],
+  "checks": [
+    {
+      "name": "Result canvas is 32 × 32 pixels",
+      "status": "passed"
+    },
+    {
+      "name": "Visible result uses at most 12 RGB colors",
+      "status": "passed"
+    },
+    {
+      "name": "Hair silhouette and eye placement match the source",
+      "status": "inconclusive"
+    }
+  ],
+  "canvas": {
+    "id": "pixelCanvas",
+    "width": 32,
+    "height": 32,
+    "visiblePixels": 1024,
+    "distinctRGB": 12,
+    "alphaValues": [
+      255
+    ],
+    "pngSha256": "8dc0102a74322c654c8f79e78350025808180286602a683647d8e798f0cf459a"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "363",
+  "model": "sol",
+  "sha256": "143055f856ee0477c2c27f8c23361a26809cde065f2e45c7f5a959df932509f5",
+  "testedAt": "2026-12-31T06:03:06.329Z",
+  "errors": [],
+  "checks": [
+    {
+      "name": "Result canvas is 32 × 32 pixels",
+      "status": "passed"
+    },
+    {
+      "name": "Visible result uses at most 12 RGB colors",
+      "status": "passed"
+    },
+    {
+      "name": "Hair silhouette and eye placement match the source",
+      "status": "inconclusive"
+    }
+  ],
+  "canvas": {
+    "id": "art",
+    "width": 32,
+    "height": 32,
+    "visiblePixels": 1024,
+    "distinctRGB": 12,
+    "alphaValues": [
+      255
+    ],
+    "pngSha256": "0844cd3d579a9a6ee833388a765fdf736bf182eca10862acfd397f17b5da6f3d"
+  }
+}
