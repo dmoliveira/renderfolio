@@ -1,6 +1,6 @@
 # Campfire Dialogue: pause and replay
 
-[Compare the four scenes](https://dmoliveira.github.io/renderfolio/?prompt=350&iteration=Run%201&grid=2%C3%972&viewport=960) · [Original prompt](../prompts/350.md) · [Full batch and run costs](benchmark-batch-348-353-2026-12-30.md)
+[Compare the four scenes](https://dmoliveira.github.io/renderfolio/?iteration=Run%201&prompt=350&grid=2%C3%972&viewport=960) · [Original prompt](../prompts/350.md) · [Full batch and run costs](benchmark-batch-348-353-2026-12-30.md)
 
 The initial review covers Luna, Terra, Sol and Astra. In each saved page, we clicked pause and captured the full viewport twice, with an 800 ms wait between captures. All four image pairs were byte-identical, and each displayed timeline remained at the same time. We then clicked replay; all four displayed timelines returned to the beginning. The replay click raised no recorded page exception. This is a brief control observation, not proof that the whole animation stays paused or that speech cues are synchronized.
 

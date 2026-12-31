@@ -1,6 +1,6 @@
 # Weather Vignette: selecting modes
 
-[Compare the four scenes](https://dmoliveira.github.io/renderfolio/?prompt=353&iteration=Run%201&grid=2%C3%972&viewport=960) · [Original prompt](../prompts/353.md) · [Full batch and run costs](benchmark-batch-348-353-2026-12-30.md)
+[Compare the four scenes](https://dmoliveira.github.io/renderfolio/?iteration=Run%201&prompt=353&grid=2%C3%972&viewport=960) · [Original prompt](../prompts/353.md) · [Full batch and run costs](benchmark-batch-348-353-2026-12-30.md)
 
 Each saved page was opened in a muted browser. We clicked Calm, Rain and Windy in sequence. In all four pages, each clicked control reported `aria-pressed="true"` and no page exception was recorded during the observation. Screenshots were captured after each click.
 

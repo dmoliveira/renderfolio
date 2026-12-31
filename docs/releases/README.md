@@ -14,6 +14,7 @@ A complete set has a verified first-iteration result for each of Luna, Terra, So
 
 | Date (UTC) | Complete sets | Verified | Held | Change |
 | --- | ---: | ---: | ---: | --- |
+| 31 Dec 2026 | 483 | 1,971 | 13 | Added six four-model image-transformation comparisons, with exact input-panel traces, run measurements and [opening grids](../benchmark-batch-354-359-2026-12-31.md). Fixed follow-up report links so catalog generation remains unambiguous. |
 | 30 Dec 2026 | 477 | 1,947 | 13 | Added a [four-model weather control review](../weather-controls-2026-12-30.md) with selected states and screenshots; visual and source-fragment quality remain ungraded. |
 | 30 Dec 2026 | 477 | 1,947 | 13 | Completed the [dialogue pause and replay review](../dialogue-controls-2026-12-30.md) across Luna, Terra, Sol and Astra, retaining screenshots and review limitations. |
 | 30 Dec 2026 | 477 | 1,947 | 13 | Added a reproducible [pause and replay review](../dialogue-controls-2026-12-30.md) for two dialogue scenes, with the other two observations deferred. |
