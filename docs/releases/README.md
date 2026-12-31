@@ -14,6 +14,7 @@ A complete set has a verified first-iteration result for each of Luna, Terra, So
 
 | Date (UTC) | Complete sets | Verified | Held | Change |
 | --- | ---: | ---: | ---: | --- |
+| 31 Dec 2026 | 483 | 1,971 | 13 | Extended reproducible source-panel tracing to the next six prompts, with their coordinates covered by tests. |
 | 31 Dec 2026 | 483 | 1,971 | 13 | Added a [four-model dithering review](../four-ink-dithering-2026-12-31.md) with raw canvas color counts, pixel changes and replayable evidence. |
 | 31 Dec 2026 | 483 | 1,971 | 13 | Added six four-model image-transformation comparisons, with exact input-panel traces, run measurements and [opening grids](../benchmark-batch-354-359-2026-12-31.md). Fixed follow-up report links so catalog generation remains unambiguous. |
 | 30 Dec 2026 | 477 | 1,947 | 13 | Added a [four-model weather control review](../weather-controls-2026-12-30.md) with selected states and screenshots; visual and source-fragment quality remain ungraded. |

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {intersectionArea, sourcePanel} from './panel-reference.mjs';
 test('Finds the specified panel of each four by three sheet', () => {
-  const expected = {329:[0,0],354:[724,724],355:[0,362],356:[0,0],357:[362,0],358:[1086,0],359:[1086,724]};
+  const expected = {329:[0,0],354:[724,724],355:[0,362],356:[0,0],357:[362,0],358:[1086,0],359:[1086,724],360:[362,362],361:[724,0],362:[1086,0],363:[362,362],364:[1086,0],365:[362,362]};
   for (const [id,[x,y]] of Object.entries(expected)) assert.deepEqual(sourcePanel(id,1448,1086),{x,y,w:362,h:362});
   assert.throws(()=>sourcePanel('354',1447,1086));
   assert.throws(()=>sourcePanel('000',1448,1086));

@@ -1,5 +1,5 @@
 // Source panels are indexed from the top-left; dimensions are in source pixels.
-export const panelPositions = Object.freeze({329: [0, 0], 354: [2, 2], 355: [0, 1], 356: [0, 0], 357: [1, 0], 358: [3, 0], 359: [3, 2]});
+export const panelPositions = Object.freeze({329: [0, 0], 354: [2, 2], 355: [0, 1], 356: [0, 0], 357: [1, 0], 358: [3, 0], 359: [3, 2], 360: [1, 1], 361: [2, 0], 362: [3, 0], 363: [1, 1], 364: [3, 0], 365: [1, 1]});
 export function sourcePanel(id, width, height) {
   const position = panelPositions[id];
   if (!position || !Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0 || width % 4 || height % 3) throw new Error('Unknown prompt or incompatible sheet dimensions');
