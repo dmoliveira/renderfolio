@@ -1,6 +1,6 @@
 # Four-model benchmark
 
-Snapshot from 2026-12-31 09:36 UTC. **2,027 of 3,572 verified** across 893 prompts. [Compare the 497 complete sets](https://dmoliveira.github.io/renderfolio/?tab=Prompts&status=complete) or inspect the [full matrix](https://dmoliveira.github.io/renderfolio/?tab=Progress).
+Snapshot from 2026-12-31 10:03 UTC. **2,051 of 3,572 verified** across 893 prompts. [Compare the 503 complete sets](https://dmoliveira.github.io/renderfolio/?tab=Prompts&status=complete) or inspect the [full matrix](https://dmoliveira.github.io/renderfolio/?tab=Progress).
 
 ## Coverage
 
@@ -8,21 +8,21 @@ Each prompt has one slot per version at xhigh. A fresh attempt after an error st
 
 | Model | Verified | On first try | Awaiting check | Running | Held | Queued |
 | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna | 500 | 461 | 0 | 0 | 10 | 383 |
-| gpt-6.1-terra | 510 | 504 | 0 | 0 | 0 | 383 |
-| gpt-6.2-sol | 507 | 477 | 0 | 0 | 3 | 383 |
-| gpt-6.3-astra | 510 | 495 | 0 | 0 | 0 | 383 |
+| gpt-6-luna | 506 | 467 | 0 | 0 | 10 | 377 |
+| gpt-6.1-terra | 516 | 510 | 0 | 0 | 0 | 377 |
+| gpt-6.2-sol | 513 | 483 | 0 | 0 | 3 | 377 |
+| gpt-6.3-astra | 516 | 501 | 0 | 0 | 0 | 377 |
 
 ## First attempts with a five-minute limit
 
-All four models received the same inputs on **391 shared prompts** in the expanded suite. Each had five minutes at xhigh. This comparison retains timeouts and held first attempts even if a later retry passed. It excludes incomplete groups, mismatched settings and collection errors. A file can pass the browser check even if time ran out while its author was working.
+All four models received the same inputs on **395 shared prompts** in the expanded suite. Each had five minutes at xhigh. This comparison retains timeouts and held first attempts even if a later retry passed. It excludes incomplete groups, mismatched settings and collection errors. A file can pass the browser check even if time ran out while its author was working.
 
 | Model | Verified on normal exit | Verified at limit | Held | Verified total |
 | --- | --- | --- | --- | --- |
-| gpt-6-luna | 142 | 225 | 24 | 367/391 (93.9%) |
-| gpt-6.1-terra | 373 | 16 | 2 | 389/391 (99.5%) |
-| gpt-6.2-sol | 184 | 187 | 20 | 371/391 (94.9%) |
-| gpt-6.3-astra | 218 | 166 | 7 | 384/391 (98.2%) |
+| gpt-6-luna | 143 | 228 | 24 | 371/395 (93.9%) |
+| gpt-6.1-terra | 377 | 16 | 2 | 393/395 (99.5%) |
+| gpt-6.2-sol | 184 | 191 | 20 | 375/395 (94.9%) |
+| gpt-6.3-astra | 221 | 167 | 7 | 388/395 (98.2%) |
 
 ## Work across all finished attempts
 
@@ -30,10 +30,10 @@ Counts below include failed and superseded attempts. An interrupted run can stil
 
 | Model | Finished | Retries | Held attempts | At limit | Hours | Tokens | Partial | Missing usage | Priced | Est. USD |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| gpt-6-luna | 562 | 52 | 62 | 375 | 46.02 | 134,412,636 | 369 | 8 | 554 | ≈ $6.099 |
-| gpt-6.1-terra | 516 | 6 | 6 | 45 | 28.74 | 97,249,219 | 46 | 0 | 516 | ≈ $33.859 |
-| gpt-6.2-sol | 547 | 37 | 40 | 295 | 46.35 | 318,935,766 | 289 | 4 | 543 | ≈ $117.384 |
-| gpt-6.3-astra | 525 | 15 | 15 | 247 | 44.33 | 189,458,547 | 243 | 8 | 517 | ≈ $379.209 |
+| gpt-6-luna | 568 | 52 | 62 | 379 | 46.50 | 135,925,346 | 373 | 8 | 560 | ≈ $6.165 |
+| gpt-6.1-terra | 522 | 6 | 6 | 45 | 29.02 | 98,257,730 | 46 | 0 | 522 | ≈ $34.227 |
+| gpt-6.2-sol | 553 | 37 | 40 | 300 | 46.85 | 321,843,850 | 294 | 4 | 549 | ≈ $118.625 |
+| gpt-6.3-astra | 531 | 15 | 15 | 250 | 44.83 | 191,455,394 | 246 | 8 | 523 | ≈ $384.028 |
 
 ### Why attempts were held
 
@@ -88,7 +88,7 @@ On 63 of those prompts the CLI also recorded distinct cumulative usage updates. 
 | [3D objects and materials](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=3D%20objects%20and%20materials) | 50 | 48 | 50 | 50 | 50 | 48 |
 | [3D worlds](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=3D%20worlds) | 80 | 74 | 80 | 78 | 80 | 72 |
 | [Image editing and asset handling](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Image%20editing%20and%20asset%20handling) | 70 | 70 | 70 | 69 | 70 | 69 |
-| [Physical simulation](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Physical%20simulation) | 100 | 19 | 19 | 19 | 19 | 19 |
+| [Physical simulation](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Physical%20simulation) | 100 | 25 | 25 | 25 | 25 | 25 |
 | [Visual applications](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Visual%20applications) | 70 | 23 | 23 | 23 | 23 | 23 |
 | [Games and interactive systems](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Games%20and%20interactive%20systems) | 150 | 22 | 22 | 22 | 22 | 22 |
 | [Diagrams and data visualization](https://dmoliveira.github.io/renderfolio/?tab=Prompts&class=Diagrams%20and%20data%20visualization) | 50 | 16 | 16 | 16 | 16 | 16 |
