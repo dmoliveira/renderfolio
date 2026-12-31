@@ -14,6 +14,7 @@ A complete set has a verified first-iteration result for each of Luna, Terra, So
 
 | Date (UTC) | Complete sets | Verified | Held | Change |
 | --- | ---: | ---: | ---: | --- |
+| 31 Dec 2026 | 495 | 2,019 | 13 | Added an independent [four-model stencil connectivity review](../stencil-connectivity-2026-12-31.md), with native outputs, both pixel-connectivity rules and material-color conventions. |
 | 31 Dec 2026 | 495 | 2,019 | 13 | Extended source-panel tracing and coordinate tests to the facade and ornament prompts. |
 | 31 Dec 2026 | 495 | 2,019 | 13 | Added six four-model asset comparisons, including source-panel traces, an ImageBitmap provenance check and [opening grids](../benchmark-batch-366-371-2026-12-31.md). |
 | 31 Dec 2026 | 489 | 1,995 | 13 | Independently checked the [four-ink color-error displays](../four-ink-dithering-2026-12-31.md#independently-checking-the-displayed-errors) for all four models, with raw canvases and reproducible calculations. |

@@ -1,0 +1,63 @@
+{
+  "id": "368",
+  "model": "terra",
+  "sha256": "6f65e297e64ee939e39a8e59fe888e3e48612f4439cfcee2182a94c8515b32e6",
+  "assetHash": "8b913a28f34fd3d122e96a839e2b14ea0f06c9f9337d7a7db221960eba87dc0c",
+  "testedAt": "2026-12-31T07:06:03.437Z",
+  "errors": [],
+  "checks": [
+    {
+      "name": "Raw stencil contains only opaque black and white",
+      "status": "passed"
+    },
+    {
+      "name": "Physical cutout validity beyond the image bounds",
+      "status": "inconclusive"
+    }
+  ],
+  "canvas": {
+    "id": "printCanvas",
+    "width": 362,
+    "height": 362,
+    "colors": [
+      [
+        "255,255,255",
+        71087
+      ],
+      [
+        "0,0,0",
+        59957
+      ]
+    ],
+    "alphaValues": [
+      255
+    ],
+    "pngSha256": "cab35c0d5956bf31c655c6151ca9a890f0e3867a816f329c40d911c62eb789e9"
+  },
+  "components": {
+    "white4": {
+      "count": 647,
+      "boundary": 20,
+      "enclosed": 627,
+      "largestPixels": 29060
+    },
+    "white8": {
+      "count": 467,
+      "boundary": 20,
+      "enclosed": 447,
+      "largestPixels": 29577
+    },
+    "black4": {
+      "count": 1,
+      "boundary": 1,
+      "enclosed": 0,
+      "largestPixels": 59957
+    },
+    "black8": {
+      "count": 1,
+      "boundary": 1,
+      "enclosed": 0,
+      "largestPixels": 59957
+    }
+  }
+}

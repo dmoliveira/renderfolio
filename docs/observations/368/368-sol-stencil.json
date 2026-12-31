@@ -1,0 +1,63 @@
+{
+  "id": "368",
+  "model": "sol",
+  "sha256": "aac14bd95618348b7566adf66bc03bac3b79a13cf34ffdd305b3762250c83266",
+  "assetHash": "8b913a28f34fd3d122e96a839e2b14ea0f06c9f9337d7a7db221960eba87dc0c",
+  "testedAt": "2026-12-31T07:06:18.270Z",
+  "errors": [],
+  "checks": [
+    {
+      "name": "Raw stencil contains only opaque black and white",
+      "status": "passed"
+    },
+    {
+      "name": "Physical cutout validity beyond the image bounds",
+      "status": "inconclusive"
+    }
+  ],
+  "canvas": {
+    "id": "result",
+    "width": 362,
+    "height": 362,
+    "colors": [
+      [
+        "255,255,255",
+        84477
+      ],
+      [
+        "0,0,0",
+        46567
+      ]
+    ],
+    "alphaValues": [
+      255
+    ],
+    "pngSha256": "6a1426199890036abd9710d745a3ae68ed49f683669a745735a6e01cfd276e2a"
+  },
+  "components": {
+    "white4": {
+      "count": 1,
+      "boundary": 1,
+      "enclosed": 0,
+      "largestPixels": 84477
+    },
+    "white8": {
+      "count": 1,
+      "boundary": 1,
+      "enclosed": 0,
+      "largestPixels": 84477
+    },
+    "black4": {
+      "count": 172,
+      "boundary": 0,
+      "enclosed": 172,
+      "largestPixels": 25385
+    },
+    "black8": {
+      "count": 105,
+      "boundary": 0,
+      "enclosed": 105,
+      "largestPixels": 26318
+    }
+  }
+}

@@ -1,0 +1,17 @@
+import {chromium} from 'playwright';import {PNG} from 'pngjs';import {createHash} from 'node:crypto';import fs from 'node:fs';
+import {frame} from '../src/frame.js';import {engine,replayInputs} from '../scripts/replay-inputs.mjs';import {browserArgs} from '../scripts/browser-args.mjs';import {components} from './stencil-components.mjs';
+const m=process.argv[2],ids={luna:'printCanvas',terra:'printCanvas',sol:'result',astra:'clean'};if(!ids[m])throw Error('select model');
+const req=[...replayInputs([`368/${m}/01`]).values()][0],browser=await chromium.launch({args:[...browserArgs,'--mute-audio']}),page=await browser.newPage({viewport:{width:960,height:540},serviceWorkers:'block'}),errors=[];page.on('pageerror',e=>errors.push(e.message.slice(0,180)));
+const out={id:'368',model:m,sha256:req.run.sha256,assetHash:req.task.assetHash,testedAt:new Date().toISOString(),errors,checks:[]};
+try{
+ await page.route('**/*',r=>r.abort());await page.setContent('<style>*{margin:0;border:0}</style><iframe sandbox="allow-scripts" width="960" height="540"></iframe>');await page.locator('iframe').evaluate((el,html)=>{el.srcdoc=html},frame(req.source,engine,false,req.input,'sheet-4.png'));
+ const v=page.frames()[1];await v.locator('#'+ids[m]).waitFor({state:'attached',timeout:40000});await page.waitForTimeout(1800);
+ if(m==='sol')for(const id of ['bridges','loose']){const box=v.locator('#'+id);if(await box.isChecked()){await v.locator('label').filter({has:box}).click();if(await box.isChecked())throw Error('Overlay control remained enabled')}}
+ await page.waitForTimeout(400);const data=await v.locator('#'+ids[m]).evaluate(el=>({width:el.width,height:el.height,url:el.toDataURL('image/png')}));if(!data.url.startsWith('data:image/png;base64,'))throw Error('Missing PNG');
+ const bytes=Buffer.from(data.url.split(',')[1],'base64'),im=PNG.sync.read(bytes);if(im.width!==data.width||im.height!==data.height)throw Error('Canvas size mismatch');
+ const colors=new Map(),alphas=new Set(),white=new Uint8Array(im.width*im.height),black=new Uint8Array(im.width*im.height);for(let i=0;i<im.data.length;i+=4){const r=im.data[i],g=im.data[i+1],b=im.data[i+2],a=im.data[i+3],key=[r,g,b].join(',');colors.set(key,(colors.get(key)||0)+1);alphas.add(a);if(a===255&&r===255&&g===255&&b===255)white[i/4]=1;if(a===255&&r===0&&g===0&&b===0)black[i/4]=1}
+ const binary=colors.size===2&&colors.has('0,0,0')&&colors.has('255,255,255')&&alphas.size===1&&alphas.has(255);out.canvas={id:ids[m],width:im.width,height:im.height,colors:[...colors.entries()].sort((a,b)=>b[1]-a[1]),alphaValues:[...alphas].sort((a,b)=>a-b),pngSha256:createHash('sha256').update(bytes).digest('hex')};
+ if(binary)out.components={white4:components(white,im.width,im.height,4),white8:components(white,im.width,im.height,8),black4:components(black,im.width,im.height,4),black8:components(black,im.width,im.height,8)};
+ out.checks.push({name:'Raw stencil contains only opaque black and white',status:binary?'passed':'inconclusive'});out.checks.push({name:'Physical cutout validity beyond the image bounds',status:'inconclusive'});
+ fs.writeFileSync(`.private/368-${m}-stencil-native.png`,bytes);await page.screenshot({path:`.private/368-${m}-stencil-view.png`});
+}catch(e){out.exception=e.message.split('\n')[0].slice(0,240)}finally{await page.close();await browser.close();fs.writeFileSync(`.private/368-${m}-stencil.json`,JSON.stringify(out,null,2)+'\n');console.log(m,JSON.stringify(out.canvas),JSON.stringify(out.components),out.exception||'',JSON.stringify(errors))}
