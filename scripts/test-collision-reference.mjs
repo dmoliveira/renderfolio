@@ -19,3 +19,15 @@ test('Rejects invalid or overflowing input',()=>{
 test('Very small positive mass does not silently eliminate the collision',()=>{
  const r=collision1D({m1:Number.MIN_VALUE,m2:1,u1:1,u2:0,e:1});assert.equal(r.applied,true);close(r.after.v1,-1);assert.ok(r.impulse>0);
 });
+
+test('Conservation and restitution hold across deterministic unequal-mass cases',()=>{
+ let seed=0x74a92b1d;
+ const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2**32};
+ const near=(a,b)=>assert.ok(Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(a),Math.abs(b)),`${a} != ${b}`);
+ for(let i=0;i<250;i++){
+  const m1=.1+random()*20,m2=.1+random()*20,u2=-20+random()*40,u1=u2+.1+random()*30,e=random(),shift=-10+random()*20;
+  const r=collision1D({m1,m2,u1,u2,e}), shifted=collision1D({m1,m2,u1:u1+shift,u2:u2+shift,e});
+  const mu=m1*m2/(m1+m2),expectedLoss=.5*mu*(1-e*e)*(u1-u2)**2;
+  assert.equal(r.applied,true);near(r.after.momentum,r.before.momentum);near(r.after.v2-r.after.v1,e*(u1-u2));near(r.energyLost,expectedLoss);near(shifted.after.v1,r.after.v1+shift);near(shifted.after.v2,r.after.v2+shift);
+ }
+});
