@@ -455,7 +455,7 @@ The reference reports velocities, center-of-mass frame, impulse, momentum and ki
 
 ## Differential speed spot check
 
-Run `node scripts/replay-differential.mjs` to replay the four published prompt 401 submissions in a muted, network-isolated viewer and recalculate their displayed wheel-speed averages at three radii. The [review](differential-speed-check-2027-01-01.md) explains the units, rounding tolerance and limits of this arithmetic check. Prepare the pinned engine with `node scripts/vendor.mjs` first.
+Run `node scripts/replay-differential.mjs` to replay the four published prompt 401 submissions in a muted, network-isolated viewer and recalculate their displayed wheel-speed averages at three radii. Run `node scripts/check-differential-geometry.mjs` to independently compare the saved wheel speeds with the submissions’ stated turning geometry. The [review](differential-speed-check-2027-01-01.md) explains the units, corrected reference labels, rounding tolerance and limits of these checks. Prepare the pinned engine with `node scripts/vendor.mjs` first.
 
 ## Slider-crank geometry spot check
 

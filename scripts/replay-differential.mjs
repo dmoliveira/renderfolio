@@ -38,7 +38,7 @@ try{
     const average=(inner+outer)/2,delta=Math.abs(average-reference);
     assert(delta<=cfg.tolerance,`${run.id}: displayed average differs by ${delta}`);
     assert.deepEqual(errors,[]);
-    console.log(JSON.stringify({id:run.id,sha256:run.sha256,radius:actual,inner,outer,reference,referenceKind:name==='terra'?'mean displayed linear speed':'displayed carrier speed',unit:cfg.unit,average,delta,tolerance:cfg.tolerance,errors}));
+    console.log(JSON.stringify({id:run.id,sha256:run.sha256,radius:actual,inner,outer,reference,referenceKind:name==='sol'?'displayed carrier speed':name==='terra'?'displayed mean linear wheel speed':'displayed mean rotational wheel speed',unit:cfg.unit,average,delta,tolerance:cfg.tolerance,errors}));
    }
   } finally {await page.close()}
  }

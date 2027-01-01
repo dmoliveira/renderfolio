@@ -1,18 +1,22 @@
-# Differential speed spot check
+# Differential speed and turning-geometry spot check
 
-[Compare the four submissions](https://dmoliveira.github.io/renderfolio/?iteration=Run%201&prompt=401). In an isolated, muted Chromium viewer, the [replay](../scripts/replay-differential.mjs) loads the archived source and pinned runtime, presses each page's playback control once, then samples the minimum, midpoint and maximum available turn-radius settings. It independently averages the displayed inner and outer wheel speeds and compares that result with the page's displayed reference. The [raw readings](observations/401-differential-replay.jsonl) retain each source hash, selected radius, units, rounding tolerance and browser errors.
+[Compare the four submissions](https://dmoliveira.github.io/renderfolio/?iteration=Run%201&prompt=401). The [browser replay](../scripts/replay-differential.mjs) loads the archived source and pinned runtime in an isolated, muted Chromium viewer. It presses each playback control once, then samples the minimum, midpoint and maximum available turn-radius settings. The [captured readings](observations/401-differential-replay.jsonl) retain source hashes, selected radii, units and browser errors.
 
-| Model | Sampled radii, m | Reference | Largest difference from average of displayed wheel speeds |
-| --- | --- | --- | --- |
-| GPT-6 Luna | 3, 11.5, 20 | Carrier speed, rpm | 0.05 rpm |
-| GPT-6.1 Terra | 5, 10.5, 16 | Mean displayed linear speed, m/s | 0.00 m/s |
-| GPT-6.2 Sol | 2, 11, 20 | Carrier speed, rpm | 0.00 rpm |
-| GPT-6.3 Astra | 2.5, 5.8, 9 | Carrier speed, rpm | 0.00 rpm |
+The replay checks that the displayed inner and outer speeds average to a displayed reference within rounding tolerance. **Correction:** the earlier version of this review called Luna's and Astra's displayed references carrier speeds. Those fields actually show mean wheel speeds; Terra's field shows a mean linear wheel speed, and only Sol's sampled reference field displays carrier speed. The raw numeric readings have not changed, and their labels have been corrected. Averaging a pair and comparing it to a mean derived from that same pair is an arithmetic consistency check, not an independent test of the carrier.
 
-All 12 sampled values matched within the replay's allowance for displayed rounding: 0.11 rpm for one-decimal rpm values, or 0.015 m/s for Terra's two-decimal linear speeds. Astra's slider rounds its requested midpoint to 5.8 m. Terra reports linear wheel speeds and a mean linear speed; the other three report rotational wheel speeds and a carrier speed. These are different quantities and should not be compared numerically across models.
+A separate [geometry check](../scripts/check-differential-geometry.mjs) independently calculates the inner and outer wheel speeds from each page's stated inputs. For axle-midpoint turn radius `R`, track width `T`, and midpoint linear speed `V`, it uses `V × (1 − T/(2R))` for the inner wheel and `V × (1 + T/(2R))` for the outer wheel. For the rpm displays, it converts those linear speeds using the stated tire radius. All four submissions state a 1.6 m track. The [computed comparisons](observations/401-geometry-reference.jsonl) retain each expected and observed speed.
 
-This is an arithmetic consistency check of the displayed values at three settings. It does not establish that wheel speeds follow the correct turning geometry, that the simulated gears transmit torque correctly, or that every input and control behaves as intended. The replay does not alter the archived submissions.
+| Model | Sampled turn radii, m | Stated midpoint speed | Stated tire radius | Largest wheel-speed difference from computed geometry |
+| --- | --- | --- | --- | --- |
+| GPT-6 Luna | 3, 11.5, 20 | 6 m/s | 0.32 m | < 0.013 rpm |
+| GPT-6.1 Terra | 5, 10.5, 16 | 8 m/s | Not needed for linear speeds | < 0.0005 m/s |
+| GPT-6.2 Sol | 2, 11, 20 | 3 m/s | 0.33 m | < 0.040 rpm |
+| GPT-6.3 Astra | 2.5, 5.8, 9 | 2 m/s | 0.32 m | < 0.050 rpm |
+
+All 24 displayed wheel speeds across the 12 settings match the independent geometry calculation within display rounding: 0.051 rpm for the one-decimal rpm displays and 0.0051 m/s for Terra's two-decimal linear speeds. Astra's slider rounds its requested midpoint to 5.8 m. These inputs and units differ by model, so the raw speeds and small residuals are not model rankings.
+
+This spot check evaluates displayed speeds at three radii, assuming the stated no-slip geometry and equal tire radii. It does not establish that gears transmit torque correctly, that the animation matches the numbers, or that every input and control behaves as intended. The archived submissions remain unchanged.
 
 ## Reproduce
 
-Install the project dependencies, run `node scripts/vendor.mjs` to prepare the pinned engine, then run `node scripts/replay-differential.mjs`. The command emits one JSON line per sampled model and radius, verifies archive hashes and blocks network requests. It fails if a displayed average differs beyond the rounding tolerance or a browser page error occurs.
+Install the project dependencies and prepare the pinned engine with `node scripts/vendor.mjs`. Run `node scripts/replay-differential.mjs` for a new muted, network-isolated capture. The archived capture is stored separately; run `node scripts/check-differential-geometry.mjs` to recalculate the published geometry comparisons against it. Both commands verify archive hashes; the geometry command fails on out-of-tolerance speeds.
