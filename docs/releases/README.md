@@ -14,6 +14,7 @@ A complete set has a verified first-iteration result for each of Luna, Terra, So
 
 | Date (UTC) | Complete sets | Verified | Held | Change |
 | --- | ---: | ---: | ---: | --- |
+| 1 Jan 2027 | 509 | 2,075 | 13 | Added four-model differential gear and suspended cable comparisons, with run measurements and opening previews. |
 | 31 Dec 2026 | 507 | 2,067 | 13 | Added four-model chain, suspension bridge, damped door and double-pendulum comparisons; recorded contention and queued two further mechanisms pending disk space. |
 | 31 Dec 2026 | 503 | 2,051 | 13 | Added four-model physics comparisons for collision sampling, off-center mass, tower stability, robotic arms, crankshafts and pulleys; recorded host contention and follow-up checks. |
 | 31 Dec 2026 | 497 | 2,027 | 13 | Added two four-model comparisons for facade tiling and ornament restoration, with [opening grids, source traces and run measurements](../benchmark-batch-372-373-2026-12-31.md). |
