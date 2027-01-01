@@ -14,6 +14,7 @@ A complete set has a verified first-iteration result for each of Luna, Terra, So
 
 | Date (UTC) | Complete sets | Verified | Held | Change |
 | --- | ---: | ---: | ---: | --- |
+| 1 Jan 2027 | 523 | 2,131 | 13 | Added an independent slider-crank geometry, velocity and stroke spot check across four models at three radii. |
 | 1 Jan 2027 | 523 | 2,131 | 13 | Added a reproducible differential-speed arithmetic spot check across four models at three steering radii. |
 | 1 Jan 2027 | 523 | 2,131 | 13 | Added four-model tidal-force and three-body comparisons with previews and run measurements. |
 | 1 Jan 2027 | 521 | 2,123 | 13 | Added four-model curved-track, hydraulic press, escapement and orbital-trajectory comparisons; deferred two gravity prompts pending disk space. |
