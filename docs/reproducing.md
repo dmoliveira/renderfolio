@@ -452,3 +452,7 @@ node --test scripts/test-collision-reference.mjs
 ```
 
 The reference reports velocities, center-of-mass frame, impulse, momentum and kinetic energy immediately before and after impact. Its tests also check conservation, restitution, energy loss and changes of reference frame across 250 deterministic unequal-mass cases. It applies no impulse to separating or co-moving bodies. Compare it only with equivalent conditions: no external impulse during the impact and no tangential, rotational or friction effects. A time-stepped simulation can differ with time step and contact treatment; record those settings and avoid treating a mismatch as proof of failure before checking the assumptions.
+
+## Differential speed spot check
+
+Run `node scripts/replay-differential.mjs` to replay the four published prompt 401 submissions in a muted, network-isolated viewer and recalculate their displayed wheel-speed averages at three radii. The [review](differential-speed-check-2027-01-01.md) explains the units, rounding tolerance and limits of this arithmetic check. Prepare the pinned engine with `node scripts/vendor.mjs` first.
