@@ -14,6 +14,7 @@ A complete set has a verified first-iteration result for each of Luna, Terra, So
 
 | Date (UTC) | Complete sets | Verified | Held | Change |
 | --- | ---: | ---: | ---: | --- |
+| 1 Jan 2027 | 525 | 2,139 | 13 | Added four-model gravitational slingshot and wind-resistance comparisons with previews and run measurements. |
 | 1 Jan 2027 | 523 | 2,131 | 13 | Corrected differential reference labels and independently checked wheel speeds against stated turning geometry at three radii. |
 | 1 Jan 2027 | 523 | 2,131 | 13 | Added an independent slider-crank geometry, velocity and stroke spot check across four models at three radii. |
 | 1 Jan 2027 | 523 | 2,131 | 13 | Added a reproducible differential-speed arithmetic spot check across four models at three steering radii. |
