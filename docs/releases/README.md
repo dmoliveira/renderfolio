@@ -14,6 +14,7 @@ A complete set has a verified first-iteration result for each of Luna, Terra, So
 
 | Date (UTC) | Complete sets | Verified | Held | Change |
 | --- | ---: | ---: | ---: | --- |
+| 1 Jan 2027 | 515 | 2,099 | 13 | Added six four-model suspension and mechanism comparisons; retained the original Luna scissor-lift failure and its successful separate retry. |
 | 1 Jan 2027 | 509 | 2,075 | 13 | Added four-model differential gear and suspended cable comparisons, with run measurements and opening previews. |
 | 31 Dec 2026 | 507 | 2,067 | 13 | Added four-model chain, suspension bridge, damped door and double-pendulum comparisons; recorded contention and queued two further mechanisms pending disk space. |
 | 31 Dec 2026 | 503 | 2,051 | 13 | Added four-model physics comparisons for collision sampling, off-center mass, tower stability, robotic arms, crankshafts and pulleys; recorded host contention and follow-up checks. |
